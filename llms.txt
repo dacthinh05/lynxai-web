@@ -11,6 +11,7 @@ Trang lynxai.vn cập nhật mỗi ngày (lần gần nhất 10/12/2026): danh s
 - [Kho skill và công cụ miễn phí](https://lynxai.vn/kho-skill/): 39 mục, Danh sách skill và công cụ miễn phí hữu ích, gom lại một nơi, mô tả ngắn gọn và nguồn gốc rõ ràng, dễ tìm dễ dùng.
 - [Dữ liệu skills.json](https://lynxai.vn/du-lieu/skills.json): cùng danh sách đó ở dạng JSON, cập nhật 10/12/2026
 - [Bộ skill dựng video cho Claude](https://lynxai.vn/bo-skill-dung-video/): Bộ skill miễn phí giúp Claude dựng video dọc có phụ đề và ảnh bìa ngay trên máy bạn. Có video mẫu, cách cài từng bước và giới hạn của gói.
+- [Tài liệu miễn phí](https://lynxai.vn/tai-lieu/): Checklist dùng ChatGPT an toàn, câu lệnh AI cho văn phòng và mẫu Excel công nợ do Lynx AI và Lynx Kế Toán tự soạn. Tải miễn phí, không cần đăng nhập.
 
 ## Kênh
 - [YouTube Lynx AI](https://www.youtube.com/@LynxAIVN): Video ngắn, bấm vào xem là hiểu luôn một mẹo hay một công cụ.
