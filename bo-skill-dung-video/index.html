@@ -88,6 +88,23 @@ footer{padding:var(--k5) 0 var(--k6);text-align:center}
 .ca-nhom{width:min(90vw,480px);margin:0 auto var(--k3);filter:drop-shadow(0 14px 14px rgb(80 30 10/.25))}
 footer p{margin:0 0 4px}
 
+/* Chuyển trang giữa trang chủ và hai kho: mascot và màu của cửa trượt thành đầu trang kho, quay về thì ngược lại.
+   Trình duyệt chưa hỗ trợ thì bỏ qua cả khối này và chuyển trang như thường. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,0,.15,1)}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+  ::view-transition-old(.nen),::view-transition-new(.nen){height:100%;object-fit:cover;object-position:0 0;overflow:clip;border-radius:40px;mix-blend-mode:normal}
+  ::view-transition-old(.nen){animation:none}
+  ::view-transition-new(.nen){animation:vt-vao .25s .14s ease-out both}
+  ::view-transition-old(.nen):only-child,::view-transition-old(.chu){animation:vt-ra .14s ease-in both}
+  ::view-transition-new(.chu){animation:vt-vao .2s .25s ease-out both}
+}
+@keyframes vt-vao{from{opacity:0}}
+@keyframes vt-ra{to{opacity:0}}
+/* Phần nằm ngoài màn hình thì không trượt, để không có gì bay ngang cả trang. */
+.ngoai,.ngoai *{view-transition-name:none!important}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
