@@ -1,5 +1,5 @@
-// Chuyển động ở trang chủ, mỗi chỗ chạy đúng một lần: khối hiện dần khi cuộn tới, số đếm chạy, Nhịp vẫy chào, cả nhóm cúi chào.
-// Riêng Nhịp dẫn đường thì đi theo khối đang xem và đổi dáng.
+// Chuyển động ở trang chủ, mỗi chỗ chạy đúng một lần: khối hiện dần khi cuộn tới, số đếm chạy, Lynx vẫy chào, cả nhóm cúi chào.
+// Riêng Lynx dẫn đường thì đi theo khối đang xem và đổi dáng.
 // Ảnh tĩnh luôn là mặc định. Clip chỉ là lớp phủ tải sau; tải hỏng, máy chặn phát hay không đọc được nền trong thì ảnh vẫn nguyên.
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
@@ -15,10 +15,16 @@
       ds.forEach(function(el){io.observe(el)});
     }
     // Không khối nào bị giấu để chờ: khối nằm sẵn đủ chữ, tới sát mép dưới màn hình mới chạy hiện dần.
-    // Khối đã trong màn hình lúc tệp này về, hoặc gặp khi cuộn ngược lên, thì để yên. Danh sách hiện cả khối, từng dòng đứng yên.
+    // Khối đã lọt vào màn hình (lúc tệp này về, khi cuộn nhanh hoặc cuộn ngược lên) thì để yên, kẻo thứ đang đọc lại mờ đi rồi nhảy. Danh sách hiện cả khối, từng dòng đứng yên.
     var khoi=$('.len,.vao,.vao-kho h2,.vao-kho .mo-dau,.cua,.loi-tat,.duoc h2,.kenh-dau,.dang-sec h2,.moc,.dau-muc,.tin-lon,#tin .wrap>.tin-gon,.them,.kenh-kt,.rh-sec h2,.rh-sec .mo-dau,.rh-sec .wrap>.rh,.cg-sec h2,.cg-sec .mo-dau,.cg,.kt,.nhom-o');
     // Vị trí lúc đầu lấy từ lượt báo đầu tiên của bộ theo dõi, không hỏi thẳng trang, để máy yếu khỏi phải dàn lại cả trang ngay lúc này.
     var daBiet=new WeakSet();
+    // Lướt nhanh (hơn khoảng một màn hình mỗi giây, hoặc bấm link nhảy xa) thì mọi khối hiện luôn, không thì người xem chỉ thấy màn trống.
+    var yCu=scrollY,tCu=performance.now(),tocDo=0;
+    addEventListener('scroll',function(){
+      var y=scrollY,t=performance.now();
+      tocDo=Math.abs(y-yCu)/Math.max(8,Math.min(50,t-tCu));yCu=y;tCu=t;
+    },{passive:true});
     var ioKhoi=new IntersectionObserver(function(es){
       var thu=0;
       es.forEach(function(e){
@@ -26,13 +32,12 @@
         if(!daBiet.has(el)){daBiet.add(el);if(tren<innerHeight){ioKhoi.unobserve(el);return}}
         if(!e.isIntersecting)return;
         ioKhoi.unobserve(el);
-        if(tren<0)return;
-        el.style.setProperty('--cho',Math.min(thu++,5)*.12+'s');
-        if(tren<innerHeight-160)el.style.setProperty('--mo',1);
+        if(tren<innerHeight-8||(tocDo>1&&e.time-tCu<150)||Math.abs(scrollY-yCu)>200)return;
+        el.style.setProperty('--cho',Math.min(thu++,5)*.08+'s');
         el.classList.add(el.matches('.vao')?'hien':'hien-khoi');
-        if(el.matches('.so li'))demSo(el.querySelector('b'),150+(thu-1)*120);
+        if(el.matches('.so li'))demSo(el.querySelector('b'),50+(thu-1)*80);
       });
-    },{rootMargin:'0px 0px 40px 0px'});
+    },{rootMargin:'0px 0px 80px 0px'});
     khoi.forEach(function(el){ioKhoi.observe(el)});
 
     // Số thật nằm sẵn trong trang. Chạy từ 0 lên đúng số đó rồi trả lại nguyên chữ gốc; bề rộng giữ cố định suốt lúc chạy.
@@ -74,7 +79,10 @@
         if(dau||xong)return;dau=true;
         if(trong&&!nenTrong(v))return go();
         khiThay([o],{threshold:nguong},function(){
-          v.ontimeupdate=function(){if(v.currentTime>0&&!xong)o.classList.add('dang-phat')};
+          // Thay ảnh ngay ở khung đầu, lúc clip còn cùng dáng với ảnh. Đợi timeupdate thì clip đã chạy tới 1/4 giây, nhìn như giật.
+          var hien=function(){if(!xong)o.classList.add('dang-phat')};
+          if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(hien);
+          else v.ontimeupdate=function(){if(v.currentTime>0)hien()};
           var p=v.play();if(p)p.catch(go);
         });
       };
@@ -82,7 +90,7 @@
       return go;
     }
 
-    // Nhịp vẫy chào một lần mỗi lượt ghé; quay lại từ kho thì thôi, tải lại trang thì vẫy lại.
+    // Lynx vẫy chào một lần mỗi lượt ghé; quay lại từ kho thì thôi, tải lại trang thì vẫy lại.
     function chao(){
       var o=document.querySelector('.dau-anh'),loai=(performance.getEntriesByType('navigation')[0]||{}).type;
       try{
@@ -93,18 +101,23 @@
       var go=phat(o,rong.matches?'anh/b-hero-nhip-vay.mp4':'anh/b-hero-doc-vay.mp4',false,.5);
       if(rong.addEventListener)rong.addEventListener('change',go);
     }
+    // Tải trước các dáng mascot nhỏ (vài KB mỗi ảnh), để cuộn tới nơi là có ngay, không phải chữ ra trước rồi mascot mới hiện.
+    function taiTruoc(){
+      if(!o)taoNhip();
+      $('.cua .mc,.bang img,.loi-tat img,.kenh-dau img,.kenh img,.nhip-noi img').forEach(function(im){im.loading='eager'});
+    }
     // Chờ trang yên hẳn hơn một giây mới tải clip, để clip không giành đường truyền với ảnh đầu trang.
-    function hen(){setTimeout(function(){(window.requestIdleCallback||setTimeout)(chao)},1200)}
+    function hen(){setTimeout(function(){(window.requestIdleCallback||setTimeout)(function(){chao();taiTruoc()})},1200)}
     if(document.readyState==='complete')hen();else addEventListener('load',hen);
 
     khiThay(document.querySelectorAll('.nhom-o'),{rootMargin:'0px 0px 500px 0px'},function(o){
       phat(o,'anh/b-ca-nhom-cui-chao.webm',true,.7);
     });
 
-    // Nhịp dẫn đường. Mỗi lúc chỉ có một Nhịp trên màn hình: khối nào đã có Nhịp của nó (ảnh đầu trang, Bạn được gì, kênh, Đã đăng gì, cuối trang) thì Nhịp này lui đi.
-    var DANG={chi:'anh/b-nhip-cam-bang-300x360.webp',bao:'anh/b-tin-tuan-240x240.webp',don:'anh/b-rong-tin-400x400.webp'};
-    var CHANG=[['.vao-kho','#vao-kho','chi'],['.rh-sec','#repo-hay','chi'],['#tin','#tin-ai','bao'],['.cg-sec','#ten-chuyen-gia','don'],['.kt-sec','.kt','chi']];
-    var le=matchMedia('(min-width:1430px)'),nhipKhac=new Set(),chang=null,dangO=null,o=null,luot=0;
+    // Lynx dẫn đường. Mỗi lúc chỉ có một Lynx trên màn hình: khối nào đã có Lynx của nó (ảnh đầu trang, Bạn được gì, kênh, Đã đăng gì, cuối trang) thì Lynx này lui đi.
+    var DANG={chi:'anh/b-nhip-cam-bang-300x360.webp',bao:'anh/b-tin-tuan-240x240.webp'};
+    var CHANG=[['.vao-kho','#vao-kho','chi'],['.rh-sec','#repo-hay','chi'],['#tin','#tin-ai','bao'],['.cg-sec','#ten-chuyen-gia','chi'],['.kt-sec','.kt','chi']];
+    var le=matchMedia('(min-width:1430px)'),nhipKhac=new Set(),chang=null,dangO=null,o=null,luot=0,dangLui=false,dangNhay=false;
 
     function taoNhip(){
       o=document.createElement('span');o.className='dan-duong';o.setAttribute('aria-hidden','true');
@@ -133,27 +146,41 @@
         if(!cho.matches('.kt'))canhChu(cho);
       }
       o.classList.add('co');
+    }
+    function buocRa(){
+      dungVao(dangO);
       o.animate([{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'translateY(-6%) scale(1.03,1.06)',offset:.6},{transform:'none'}],{duration:420,easing:'ease-out'});
+    }
+    // Đợi người xem dừng ở một khối rồi mới bước ra, cuộn vù qua thì không hiện rồi biến liên tục.
+    function henRa(){
+      var n=++luot;
+      if(dangO)setTimeout(function(){
+        if(n!==luot)return;
+        if(tocDo>1&&performance.now()-tCu<150)return henRa();
+        o.querySelector('[data-dang='+dangO[2]+']').decode().then(function(){if(n===luot)buocRa()},function(){});
+      },140);
     }
     function capNhat(){
       var toi=nhipKhac.size?null:chang;
       if(toi===dangO)return;
       if(!o)taoNhip();
-      var cu=dangO,n=++luot;dangO=toi;
-      var hien=o.classList.contains('co');
-      if(cu&&toi&&hien&&le.matches&&o.classList.contains('le')){
-        // Ở lề: nhún nhảy một cái, tới đỉnh thì sang dáng mới.
+      dangO=toi;
+      if(dangLui)return; // đang lui: lui xong sẽ tự theo khối mới nhất
+      if(!o.classList.contains('co'))return henRa();
+      if(toi&&le.matches&&o.classList.contains('le')){
+        // Ở lề: nhún nhảy một cái, tới đỉnh thì sang dáng mới. Đang nhảy dở mà qua khối nữa thì đổi dáng luôn trong cú nhảy đó.
+        if(dangNhay)return;
+        if(o.querySelector('.dang').dataset.dang===toi[2])return;
+        dangNhay=true;
         o.animate([{transform:'none'},{transform:'scale(1.06,.92)',offset:.2},{transform:'translateY(-20%) scale(.96,1.05)',offset:.5},{transform:'scale(1.04,.95)',offset:.82},{transform:'none'}],{duration:560,easing:'ease-in-out'});
-        setTimeout(function(){if(n===luot)doiDang(toi[2])},270);
+        setTimeout(function(){if(dangO)doiDang(dangO[2])},270);
+        setTimeout(function(){dangNhay=false;if(dangO)doiDang(dangO[2])},560);
         return;
       }
-      var lui=hien?o.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.5)'}],{duration:180,easing:'ease-in',fill:'forwards'}):null;
-      setTimeout(function(){
-        if(lui)lui.cancel();
-        if(n!==luot)return;
-        if(toi)Promise.all([].map.call(o.children,function(im){return im.decode()})).then(function(){if(n===luot)dungVao(toi)},function(){});
-        else o.classList.remove('co');
-      },lui?170:0);
+      // Ẩn hẳn rồi mới gỡ hiệu ứng lui, không thì Lynx hiện lại một khung ở chỗ cũ.
+      dangLui=true;
+      var lui=o.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.5)'}],{duration:180,easing:'ease-in',fill:'forwards'});
+      setTimeout(function(){o.classList.remove('co');lui.cancel();dangLui=false;henRa()},180);
     }
     var ioNhip=new IntersectionObserver(function(es){
       es.forEach(function(e){nhipKhac[e.isIntersecting?'add':'delete'](e.target)});capNhat();
@@ -163,6 +190,10 @@
       es.forEach(function(e){if(e.isIntersecting)chang=CHANG.filter(function(c){return e.target.matches(c[0])})[0]||null});capNhat();
     },{rootMargin:'-58% 0px -42% 0px'});
     $('main>section,footer').forEach(function(el){ioChang.observe(el)});
-    if(le.addEventListener)le.addEventListener('change',function(){if(dangO&&o)dungVao(dangO)});
+    // Đổi cỡ cửa sổ, xoay máy hoặc phông chữ về muộn làm tiêu đề dài ngắn khác đi: đứng lại cho đúng chỗ, không diễn lại.
+    var rong=innerWidth;
+    function dungLai(){if(o&&dangO&&!dangLui&&o.classList.contains('co'))dungVao(dangO)}
+    addEventListener('resize',function(){if(innerWidth!==rong){rong=innerWidth;dungLai()}});
+    if(document.fonts)document.fonts.addEventListener('loadingdone',dungLai);
   }
 })();

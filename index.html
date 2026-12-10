@@ -28,7 +28,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Nhóm mascot Lynx AI: Nhịp, Mạch, Chớp và Gấp">
+<meta property="og:image:alt" content="Lynx, mascot của Lynx AI, đứng trên sân khấu đưa tay chào">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://lynxai.vn/anh/b-og-1200x630.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lynxai.vn/#org", "name": "Lynx AI", "url": "https://lynxai.vn/", "logo": "https://lynxai.vn/anh/b-og-1200x630.jpg", "sameAs": ["https://www.youtube.com/@LynxAIVN", "https://www.tiktok.com/@lynxai.vn", "https://www.threads.com/@lynxaivn", "https://www.facebook.com/people/Lynx-AI/61596954824546/", "https://www.youtube.com/@lynxketoan"]}, {"@type": "WebSite", "@id": "https://lynxai.vn/#site", "name": "Lynx AI", "url": "https://lynxai.vn/", "inLanguage": "vi", "publisher": {"@id": "https://lynxai.vn/#org"}}]}</script>
@@ -100,6 +100,7 @@ background:radial-gradient(ellipse at 70% 0%,rgb(255 170 80/.22),transparent 60%
 .tem{flex:none;margin:0;text-decoration:none;padding:6px 18px;border-radius:var(--tron);background:var(--chu);color:#1d0e18;font:800 1.25rem/1.3 var(--hien-thi);rotate:-3deg}
 .tem span{color:#c4570f}
 .thanh ul{list-style:none;margin:0 -10px;padding:0;display:flex;flex-wrap:wrap}
+@media (max-width:449px){.thanh nav{flex-basis:100%}}
 .thanh li a{display:flex;align-items:center;min-height:44px;padding:0 10px;color:var(--chu);font-weight:600;font-size:.9375rem;text-decoration:none;white-space:nowrap}
 .thanh li a:hover,.thanh li a[aria-current]{color:var(--chop);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
 .nut{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;margin-top:var(--k3);border-radius:var(--tron);background:var(--nut);color:var(--nut-chu);font:800 1.125rem/1 var(--hien-thi);text-decoration:none;box-shadow:0 10px 30px -8px rgb(255 170 80/.6);transition:transform var(--td) var(--em)}
@@ -152,9 +153,15 @@ html{scroll-behavior:auto}
 .dau-anh img{width:100%}
 .dau h1{grid-area:anh;align-self:start;z-index:1;font-size:clamp(2.25rem,1.5rem + 3.6vw,5rem);max-width:13ch;margin-top:var(--k2);text-shadow:0 2px 18px rgb(0 0 0/.5)}
 .dau h1 em{font-style:normal;color:var(--chop);display:inline-block;rotate:-2deg}
-.loi-chao-o{grid-area:loi;position:relative;z-index:2;margin-top:-64px}
+.loi-chao-o{grid-area:loi;position:relative;z-index:2;margin-top:-6px}
 .loi-chao{max-width:30em;color:#3a1a10}
 .loi-chao::after{right:64px;top:-20px;rotate:180deg}
+@media (max-width:899px){
+.dau-anh{height:min(133.4vw,max(65.5vw + 10.6rem,100vh - 18rem));height:min(133.4vw,max(65.5vw + 10.6rem,100svh - 18rem))}
+.dau-anh picture,.dau-anh img{height:100%}
+.dau-anh img{object-fit:cover;object-position:50% 100%}
+.dau-anh::after{content:"";position:absolute;inset:auto 0 0;height:3.6vw;background:linear-gradient(transparent,#1d0e18)}
+}
 @media (min-width:900px){
 .dau{padding-bottom:var(--k6)}
 .dau .wrap{grid-template-columns:1fr minmax(0,540px);grid-template-areas:"tem tem" "h1 anh" "loi anh";grid-template-rows:auto 1fr auto;column-gap:var(--k4)}
@@ -348,11 +355,11 @@ html{scroll-behavior:auto}
     <div class="thanh"><p class="tem">Lynx&nbsp;<span>AI</span></p><nav aria-label="Các phần của trang"><ul><li><a href="kho-repo/">Repo</a></li><li><a href="kho-skill/">Skill</a></li><li><a href="#tin">Tin tuần</a></li><li><a href="#chuyen-gia">Chuyên gia</a></li></ul></nav></div>
     <div class="dau-anh"><picture>
       <source media="(min-width:900px)" srcset="anh/b-hero-nhip-600x700.webp 600w, anh/b-hero-nhip-1200x1400.webp 1200w" sizes="540px" width="1200" height="1400">
-      <img src="anh/b-hero-doc-900x1200.webp" srcset="anh/b-hero-doc-600x800.webp 600w, anh/b-hero-doc-780x1040.webp 780w, anh/b-hero-doc-900x1200.webp 900w" sizes="100vw" width="900" height="1200" alt="Nhịp đứng giữa sân khấu dưới đèn vàng, đưa tay chỉ vào lời chào" fetchpriority="high">
+      <img src="anh/b-hero-doc-900x1200.webp" srcset="anh/b-hero-doc-600x800.webp 600w, anh/b-hero-doc-780x1040.webp 780w, anh/b-hero-doc-900x1200.webp 900w" sizes="100vw" width="900" height="1200" alt="Lynx đứng giữa sân khấu dưới đèn vàng, đưa tay chỉ vào lời chào" fetchpriority="high">
     </picture><div class="lop-clip"></div></div>
     <h1 id="tieu-de" data-chu="hero-tieu-de">Mẹo và tin AI bằng tiếng&nbsp;Việt, <em>có kiểm&nbsp;nguồn</em></h1>
     <div class="loi-chao-o">
-      <div class="bong-thoai loi-chao"><p data-chu="hero-loi-chao">Chào, mình là Nhịp. Mỗi hôm mình lục mẹo dùng AI miễn phí, repo GitHub hay và tin lừa đảo mới, kể lại bằng tiếng&nbsp;Việt dễ hiểu. Bài nào cũng có link&nbsp;nguồn, bạn tự kiểm lại được.</p></div>
+      <div class="bong-thoai loi-chao"><p data-chu="hero-loi-chao">Chào, mình là Lynx. Mỗi hôm mình lục mẹo dùng AI miễn phí, repo GitHub hay và tin lừa đảo mới, kể lại bằng tiếng&nbsp;Việt dễ hiểu. Bài nào cũng có link&nbsp;nguồn, bạn tự kiểm lại được.</p></div>
       <a class="nut" href="#tin" data-chu="hero-nut">Xem bài mới nhất</a>
     </div>
   </div>
@@ -371,7 +378,7 @@ html{scroll-behavior:auto}
   <div class="wrap">
     <h2 id="duoc-gi">Bạn được gì</h2>
     <ul class="bang">
-      <li class="vao"><img src="anh/b-nhip-cam-bang-180x216.webp" srcset="anh/b-nhip-cam-bang-180x216.webp 180w, anh/b-nhip-cam-bang-300x360.webp 300w, anh/b-nhip-cam-bang-500x600.webp 500w" sizes="(min-width:900px) 150px, 96px" width="500" height="600" loading="lazy" decoding="async" alt="Nhịp giơ tay chỉ lên tấm bảng"><p data-chu="duoc-1">Mẹo và công cụ AI miễn phí, chỉ cần vài bước là thử được ngay, không phải đọc tài liệu kỹ thuật dài dòng.</p></li>
+      <li class="vao"><img src="anh/b-nhip-cam-bang-180x216.webp" srcset="anh/b-nhip-cam-bang-180x216.webp 180w, anh/b-nhip-cam-bang-300x360.webp 300w, anh/b-nhip-cam-bang-500x600.webp 500w" sizes="(min-width:900px) 150px, 96px" width="500" height="600" loading="lazy" decoding="async" alt="Lynx giơ tay chỉ lên tấm bảng"><p data-chu="duoc-1">Mẹo và công cụ AI miễn phí, chỉ cần vài bước là thử được ngay, không phải đọc tài liệu kỹ thuật dài dòng.</p></li>
       <li class="vao"><img src="anh/b-mach-cam-bang-180x216.webp" srcset="anh/b-mach-cam-bang-180x216.webp 180w, anh/b-mach-cam-bang-300x360.webp 300w, anh/b-mach-cam-bang-500x600.webp 500w" sizes="(min-width:900px) 150px, 96px" width="500" height="600" loading="lazy" decoding="async" alt="Mạch giơ tay chỉ lên tấm bảng"><p data-chu="duoc-2">Với repo GitHub, mình đọc giới thiệu và kiểm giấy phép, chưa chạy thử từng cái. Phần nào miễn phí, phần nào phải trả tiền, mình nói thẳng.</p></li>
       <li class="vao"><img src="anh/b-chop-cam-bang-180x216.webp" srcset="anh/b-chop-cam-bang-180x216.webp 180w, anh/b-chop-cam-bang-300x360.webp 300w, anh/b-chop-cam-bang-500x600.webp 500w" sizes="(min-width:900px) 150px, 96px" width="500" height="600" loading="lazy" decoding="async" alt="Chớp giơ tay chỉ lên tấm bảng"><p data-chu="duoc-3">Tin và cảnh báo lừa đảo mới trong 7&nbsp;ngày gần đây. Tin cũ thì mình không gọi là tin mới.</p></li>
       <li class="vao"><img src="anh/b-gap-cam-bang-180x216.webp" srcset="anh/b-gap-cam-bang-180x216.webp 180w, anh/b-gap-cam-bang-300x360.webp 300w, anh/b-gap-cam-bang-500x600.webp 500w" sizes="(min-width:900px) 150px, 96px" width="500" height="600" loading="lazy" decoding="async" alt="Gấp giơ tay chỉ lên tấm bảng"><p data-chu="duoc-4">Mọi bài đều có link&nbsp;nguồn, bạn tự kiểm lại nếu thấy nghi.</p></li>
@@ -383,7 +390,7 @@ html{scroll-behavior:auto}
   <div class="wrap">
     <div class="kenh-dau">
       <h2 id="kenh">Các trang của chúng tôi</h2>
-      <img src="anh/b-nhom-800x600.webp" srcset="anh/b-nhom-560x420.webp 560w, anh/b-nhom-800x600.webp 800w" sizes="(min-width:900px) 400px, 75vw" width="800" height="600" loading="lazy" decoding="async" alt="Nhịp, Mạch, Chớp và Gấp nhảy vui trên sân khấu">
+      <img src="anh/b-nhom-800x600.webp" srcset="anh/b-nhom-560x420.webp 560w, anh/b-nhom-800x600.webp 800w" sizes="(min-width:900px) 400px, 75vw" width="800" height="600" loading="lazy" decoding="async" alt="Lynx, Mạch, Chớp và Gấp nhảy vui trên sân khấu">
     </div>
     <ul class="kenh">
       <li class="len"><span class="av" style="--av:#dbe2ff"><img src="anh/b-av-nhip-192x192.webp" width="192" height="192" loading="lazy" decoding="async" alt="" style="object-fit:cover;transform:none"></span><h3>YouTube Lynx&nbsp;AI</h3><p data-chu="kenh-youtube">Video ngắn, bấm vào xem là hiểu luôn một mẹo hay một công cụ.</p><a href="https://www.youtube.com/@LynxAIVN" target="_blank" rel="noopener noreferrer">Theo dõi trên YouTube</a></li>
@@ -399,7 +406,7 @@ html{scroll-behavior:auto}
   <div class="wrap">
     <h2 id="da-dang">Đã đăng gì</h2>
     <div class="nhip-noi len">
-      <img src="anh/b-nhip-noi-600x600.webp" srcset="anh/b-nhip-noi-360x360.webp 360w, anh/b-nhip-noi-600x600.webp 600w" sizes="(min-width:900px) 200px, 120px" width="600" height="600" loading="lazy" decoding="async" alt="Nhịp cầm tấm bảng trên sân khấu, chỉ sang câu nói bên phải">
+      <img src="anh/b-nhip-noi-600x600.webp" srcset="anh/b-nhip-noi-360x360.webp 360w, anh/b-nhip-noi-600x600.webp 600w" sizes="(min-width:900px) 200px, 120px" width="600" height="600" loading="lazy" decoding="async" alt="Lynx cầm tấm bảng trên sân khấu, chỉ sang câu nói bên phải">
       <div class="bong-thoai"><p data-chu="dang-nhip-noi">Đây là mấy con số mình đã làm thật, không phải lời hứa.</p></div>
     </div>
     <p class="nho moc" data-chu="dang-moc">Số bài tính đến 10/12/2026, không tính story.</p>
@@ -460,7 +467,7 @@ html{scroll-behavior:auto}
 
 <footer>
   <div class="wrap">
-    <div class="nhom-o"><img class="ca-nhom" src="anh/b-ca-nhom-cui-chao-720x300.webp" srcset="anh/b-ca-nhom-cui-chao-720x300.webp 720w, anh/b-ca-nhom-cui-chao-1200x500.webp 1200w" sizes="(min-width:900px) 480px, 90vw" width="1200" height="500" loading="lazy" decoding="async" alt="Mạch, Nhịp, Chớp và Gấp đứng thành hàng cúi chào"></div>
+    <div class="nhom-o"><img class="ca-nhom" src="anh/b-ca-nhom-cui-chao-720x300.webp" srcset="anh/b-ca-nhom-cui-chao-720x300.webp 720w, anh/b-ca-nhom-cui-chao-1200x500.webp 1200w" sizes="(min-width:900px) 480px, 90vw" width="1200" height="500" loading="lazy" decoding="async" alt="Mạch, Lynx, Chớp và Gấp đứng thành hàng cúi chào"></div>
     <p data-chu="chan-trang">Lynx&nbsp;AI, mẹo, công cụ và tin AI bằng tiếng&nbsp;Việt, có kiểm&nbsp;nguồn.</p>
     <p class="nho">Nội dung tin thuộc về các nguồn gốc được dẫn link. Cập nhật 10/12/2026.</p>
   </div>
