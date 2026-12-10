@@ -38,7 +38,7 @@
   --nen:#ffe8d2;--nen-2:#ffd9b8;--the:#fff7ee;--chu:#3a1a10;--chu-2:#6b4434;--ke:#f1c7a3;
   --den:#fff4c9;--nut:#2340c8;--nut-chu:#fff;--lien:#2340c8;
   --nhip:#2340c8;--mach:#7a5cc9;--chop:#d9750f;--gap:#4fae84;
-  --tron:999px;--bo:32px;
+  --tron:999px;--bo:32px;--vach:color-mix(in oklab,var(--ke) 65%,transparent);
   --bong:0 2px 4px rgb(90 40 10/.08),0 18px 40px -16px rgb(90 40 10/.35);
   --hien-thi:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;
   --sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
@@ -72,9 +72,31 @@ h2{font-size:var(--c4)}
 /* Đầu trang: sân khấu. Ảnh sân khấu luôn tối nên khối này giữ màu tối ở cả hai chế độ. */
 .dau{--chu:#fff1e4;--the:#fff7ee;--nhip:#a9b8ff;--chop:#ffb25c;--nut:#ffc46b;--nut-chu:#2a1208;--lien:#ffd28f;
   background:radial-gradient(ellipse at 70% 0%,rgb(255 170 80/.22),transparent 60%),#1d0e18;color:var(--chu);border-radius:0 0 56px 56px;padding:0 0 var(--k5);overflow:hidden}
-.dau .wrap{display:grid;grid-template-areas:"tem" "anh" "loi"}
-.tem{grid-area:tem;justify-self:start;margin:var(--k3) 0 var(--k2);padding:6px 18px;border-radius:var(--tron);background:var(--chu);color:#1d0e18;font:800 1.25rem/1.3 var(--hien-thi);rotate:-3deg}
+.thanh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px var(--k3);padding:var(--k3) 0 var(--k1)}
+.tem{flex:none;margin:0;text-decoration:none;padding:6px 18px;border-radius:var(--tron);background:var(--chu);color:#1d0e18;font:800 1.25rem/1.3 var(--hien-thi);rotate:-3deg}
 .tem span{color:#c4570f}
+.thanh ul{list-style:none;margin:0 -10px;padding:0;display:flex;flex-wrap:wrap}
+.thanh li a{display:flex;align-items:center;min-height:44px;padding:0 10px;color:var(--chu);font-weight:600;font-size:.9375rem;text-decoration:none;white-space:nowrap}
+.thanh li a:hover,.thanh li a[aria-current]{color:var(--chop);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+.nut{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;margin-top:var(--k3);border-radius:var(--tron);background:var(--nut);color:var(--nut-chu);font:800 1.125rem/1 var(--hien-thi);text-decoration:none;box-shadow:0 10px 30px -8px rgb(255 170 80/.6);transition:transform var(--td) var(--em)}
+.nut:hover{transform:translateY(-3px) rotate(-1deg)}
+.nut:active{transform:scale(.97)}
+.mo{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--lien);font-weight:600;font-size:.9375rem;text-decoration:none}
+.mo::after{content:"";width:9px;height:9px;background:currentColor;clip-path:polygon(15% 0,100% 0,100% 85%,78% 85%,78% 38%,16% 100%,0 84%,62% 22%,15% 22%)}
+.mo:hover{text-decoration:underline;text-underline-offset:4px}
+.m-nhip{--m:var(--nhip)}.m-mach{--m:var(--mach)}.m-chop{--m:var(--chop)}.m-gap{--m:var(--gap)}
+[hidden]{display:none!important}
+.an{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+footer{padding:var(--k5) 0 var(--k6);text-align:center}
+.ca-nhom{width:min(90vw,480px);margin:0 auto var(--k3);filter:drop-shadow(0 14px 14px rgb(80 30 10/.25))}
+footer p{margin:0 0 4px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+.dau .wrap{display:grid;grid-template-areas:"tem" "anh" "loi"}
+.thanh{grid-area:tem}
 .dau-anh{grid-area:anh;margin:0 calc(-1 * var(--gut))}
 .dau-anh img{width:100%}
 .dau h1{grid-area:anh;align-self:start;z-index:1;font-size:clamp(2.25rem,1.5rem + 3.6vw,5rem);max-width:13ch;margin-top:var(--k2);text-shadow:0 2px 18px rgb(0 0 0/.5)}
@@ -82,18 +104,43 @@ h2{font-size:var(--c4)}
 .loi-chao-o{grid-area:loi;position:relative;z-index:2;margin-top:-64px}
 .loi-chao{max-width:30em;color:#3a1a10}
 .loi-chao::after{right:64px;top:-20px;rotate:180deg}
-.nut{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;margin-top:var(--k3);border-radius:var(--tron);background:var(--nut);color:var(--nut-chu);font:800 1.125rem/1 var(--hien-thi);text-decoration:none;box-shadow:0 10px 30px -8px rgb(255 170 80/.6);transition:transform var(--td) var(--em)}
-.nut:hover{transform:translateY(-3px) rotate(-1deg)}
-.nut:active{transform:scale(.97)}
 @media (min-width:900px){
   .dau{padding-bottom:var(--k6)}
-  .dau .wrap{grid-template-columns:1fr minmax(0,540px);grid-template-areas:"tem anh" "h1 anh" "loi anh";grid-template-rows:auto 1fr auto;column-gap:var(--k4)}
+  .dau .wrap{grid-template-columns:1fr minmax(0,540px);grid-template-areas:"tem tem" "h1 anh" "loi anh";grid-template-rows:auto 1fr auto;column-gap:var(--k4)}
   .dau h1{grid-area:h1;align-self:end;margin:0}
-  .dau-anh{margin:var(--k4) 0 0}
+  .dau-anh{margin:var(--k2) 0 0}
   .dau-anh img{border-radius:999px 999px 48px 48px;box-shadow:0 0 0 10px rgb(255 196 107/.14),0 30px 80px -20px rgb(255 150 60/.45)}
   .loi-chao-o{margin-top:var(--k3)}
   .loi-chao::after{right:-18px;top:40%;rotate:-90deg}
 }
+
+/* Vào kho: hai cửa lớn của Mạch và Gấp, rồi các lối tắt */
+.mo-dau{margin:var(--k1) 0 0;font-size:var(--c3);color:var(--chu-2);max-width:34em}
+.hai-cua{display:grid;gap:var(--k3);margin:var(--k4) 0}
+.cua{--chu:#fff6ec;--lien:#fff6ec;--nut:#ffc46b;--nut-chu:#2a1208;position:relative;overflow:hidden;display:flex;flex-direction:column;border-radius:40px;background:var(--cn);color:var(--chu);box-shadow:var(--bong)}
+.c-mach{--cn:#4b3192}.c-chop{--cn:#8b3d0c}
+.cua>div{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:var(--k3)}
+.cua h3{font-size:clamp(1.625rem,1.3rem + 1.4vw,2.25rem);max-width:11em}
+.cua p{margin:var(--k1) 0 0}
+.cua .dem b{font:800 2.5rem/1 var(--hien-thi);color:#ffd28f}
+.cua .nut{margin-top:auto}
+.cua .mc{position:absolute;right:2px;bottom:12px;width:106px}
+.tat{list-style:none;margin:var(--k2) 0 var(--k3);padding:0;display:flex;flex-wrap:wrap;gap:var(--k1)}
+.tat a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--k2);border-radius:var(--tron);border:2px solid rgb(255 246 236/.45);font-weight:600;font-size:var(--c1);text-decoration:none}
+.tat a:hover{background:rgb(255 246 236/.16)}
+.loi-tat{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.loi-tat a{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:var(--k2);height:100%;padding:12px var(--k2);border-radius:28px;background:color-mix(in oklab,var(--m) 26%,var(--the));color:var(--chu);text-decoration:none;font-size:var(--c1);transition:transform var(--td) var(--em)}
+.loi-tat a:hover{transform:translateY(-2px) rotate(-.4deg)}
+.loi-tat a:hover b{text-decoration:underline}
+.loi-tat b{display:block;font:700 1.25rem/1.25 var(--hien-thi)}
+.loi-tat img{width:72px;height:72px;object-fit:contain}
+@media (min-width:640px){.loi-tat{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){
+  .hai-cua{grid-template-columns:1.15fr 1fr}
+  .cua .mc{width:230px;right:16px;bottom:20px}
+  .cua>div{padding:var(--k4) 250px var(--k4) var(--k4)}
+}
+@media (min-width:1100px){.loi-tat{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
 
 /* Bạn được gì: mỗi mascot cầm một tấm bảng */
 .duoc h2{margin-bottom:var(--k4);transform:rotate(-1.5deg);display:inline-block}
@@ -175,45 +222,71 @@ h2{font-size:var(--c4)}
 .play{flex:none;width:36px;height:36px;border-radius:50%;background:var(--nhip);display:grid;place-items:center}
 .play::before{content:"";border-left:11px solid var(--the);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
 
-/* Tin */
-.tin-o{background:var(--the);border-radius:48px;padding:var(--k4) var(--k3);box-shadow:var(--bong)}
-.cot{display:grid;gap:var(--k5)}
-@media (min-width:1000px){.cot{grid-template-columns:1.7fr 1fr;gap:var(--k4)}.tin-o{padding:var(--k5)}}
+/* Tin: một tin lớn, vài tin gọn, rồi góc chuyên gia và kế toán thành phần riêng. Cùng kiểu thẻ với hai trang kho. */
+#tin{padding-bottom:var(--k4)}
 .dau-muc{display:grid;gap:var(--k1);margin-bottom:var(--k3)}
 .dau-muc p{margin:0}
-ul.tin{list-style:none;margin:0;padding:0}
-ul.tin li{padding:14px 0;border-bottom:2px dotted var(--ke);break-inside:avoid}
-ul.tin li>a{display:inline-block;min-height:44px;padding:8px 0;font-weight:600;color:var(--chu);text-decoration:none;font-size:var(--c3);line-height:1.4}
-ul.tin li>a:hover{color:var(--lien);text-decoration:underline}
-ul.tin p{margin:6px 0 0}
-.tt{font-size:var(--c1)}
-ul.tin .muted{font-size:var(--c1);color:var(--chu-2)}
-details.them summary{cursor:pointer;min-height:48px;display:inline-flex;align-items:center;margin-top:var(--k2);padding:0 var(--k3);border-radius:var(--tron);background:var(--nen-2);font-weight:600}
-details.them[open] summary{margin-bottom:var(--k2)}
-.ben h3{font-size:1.5rem;margin-bottom:var(--k1)}
-.kt{margin-top:var(--k4);border-radius:32px;padding:var(--k3);background:color-mix(in oklab,var(--gap) 14%,var(--the));border:2px solid color-mix(in oklab,var(--gap) 40%,transparent)}
-.kt .dan{margin:0 0 var(--k1);font-size:var(--c3)}
-.kt .lien{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-.kt h3{font-size:1.25rem;margin:var(--k2) 0 var(--k1)}
+.tin-lon,.tin-gon,.cg li,.kt{background:var(--the);border-radius:20px}
+.tin-lon p,.tin-gon p,.cg p{margin:0}
+.loai{font-size:var(--c1);font-weight:600;color:var(--chu-2)}
+.nguon{font-size:.8125rem;color:var(--chu-2)}
+.tin-lon{padding:var(--k3) 22px 14px}
+.tin-lon h3{margin:6px 0 12px;font-size:clamp(1.625rem,1.2rem + 1.8vw,2.5rem);font-weight:800;line-height:1.15}
+.tin-lon .tt{font-size:var(--c3);margin-bottom:12px}
+.tin-gon{list-style:none;margin:20px 0 0;padding:4px 22px}
+.tin-gon li{display:grid;gap:4px;padding:18px 0}
+.tin-gon li+li{border-top:1px solid var(--vach)}
+.tin-gon h3,.cg h3{font:600 var(--c3)/1.4 var(--sans)}
+.tin-gon h3 a,.cg h3 a{display:block;padding:10px 0;margin:-10px 0;color:var(--chu);text-decoration:none}
+.tin-gon h3 a:hover,.cg h3 a:hover{color:var(--lien);text-decoration:underline}
+.tin-gon .tt,.cg .tt{margin-top:4px;color:var(--chu-2)}
+.tin-gon .nguon{margin-top:4px}
+.them{margin-top:20px}
+.them summary{cursor:pointer;list-style:none;width:max-content;margin:0 auto;min-height:44px;display:flex;align-items:center;padding:0 20px;border-radius:var(--tron);border:1px solid var(--chu-2);font-weight:600;font-size:var(--c1)}
+.them summary::-webkit-details-marker{display:none}
+.them summary:hover{background:var(--nen-2)}
+@media (min-width:900px){
+  .tin-lon{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 var(--k5);padding:var(--k4) var(--k4) var(--k3)}
+  .tin-lon .loai{grid-column:1/-1}
+  .tin-gon{padding:8px var(--k4)}
+  .tin-gon li{grid-template-columns:9.5em minmax(0,1fr) 11em;gap:0 var(--k3);align-items:baseline;padding:20px 0}
+  .tin-gon li>div{grid-column:2}
+  .tin-gon .nguon{grid-column:3;text-align:right}
+}
 
-footer{padding:var(--k5) 0 var(--k6);text-align:center}
-.ca-nhom{width:min(90vw,480px);margin:0 auto var(--k3);filter:drop-shadow(0 14px 14px rgb(80 30 10/.25))}
-footer p{margin:0 0 4px}
+.cg-sec{padding:var(--k4) 0}
+.cg{list-style:none;margin:var(--k3) 0 0;padding:0;display:grid;gap:var(--k2)}
+.cg li{display:flex;flex-direction:column;gap:4px;padding:20px 22px}
+.cg .tac-gia{font:800 1.375rem/1.2 var(--hien-thi)}
+.cg h3{font-size:var(--c2)}
+.cg .nguon{margin-bottom:8px}
+@media (min-width:640px){.cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+@media (min-width:1100px){.cg{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+
+.kt-sec{padding:var(--k4) 0 var(--k5)}
+.kt{display:grid;gap:var(--k2) var(--k5);padding:var(--k3) 22px}
+.kt .dan{margin:0;font-size:var(--c3)}
+.kt h3{font-size:1.5rem}
+.kt .nho{margin-top:4px}
+.kt ul{list-style:none;margin:12px 0 0;padding:0}
+.kt li{padding:12px 0}
+.kt li+li{border-top:1px solid var(--vach)}
+.kt li a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--chu);text-decoration:none}
+.kt li a:hover{color:var(--lien);text-decoration:underline}
+.kt li p{margin:0}
+.kt .muted{font-size:.8125rem;color:var(--chu-2)}
+@media (min-width:900px){.kt{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);padding:var(--k4)}}
 
 @keyframes nhun{to{transform:translateY(-8px)}}
 .dong .len{opacity:0;transform:translateY(26px) scale(.98);transition:opacity .55s ease-out,transform .7s var(--em)}
 .dong .len.hien{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
 </style>
 </head>
 <body>
 <main>
 <section class="dau" aria-labelledby="tieu-de">
   <div class="wrap">
-    <p class="tem">Lynx&nbsp;<span>AI</span></p>
+    <div class="thanh"><p class="tem">Lynx&nbsp;<span>AI</span></p><nav aria-label="Các phần của trang"><ul><li><a href="kho-repo/">Repo</a></li><li><a href="kho-skill/">Skill</a></li><li><a href="#tin">Tin tuần</a></li><li><a href="#chuyen-gia">Chuyên gia</a></li></ul></nav></div>
     <picture class="dau-anh">
       <source media="(min-width:900px)" srcset="anh/b-hero-nhip-600x700.webp 600w, anh/b-hero-nhip-1200x1400.webp 1200w" sizes="540px" width="1200" height="1400">
       <img src="anh/b-hero-doc-900x1200.webp" srcset="anh/b-hero-doc-600x800.webp 600w, anh/b-hero-doc-780x1040.webp 780w, anh/b-hero-doc-900x1200.webp 900w" sizes="100vw" width="900" height="1200" alt="Nhịp đứng giữa sân khấu dưới đèn vàng, đưa tay chỉ vào lời chào" fetchpriority="high">
@@ -226,12 +299,21 @@ footer p{margin:0 0 4px}
   </div>
 </section>
 
+<section class="vao-kho" aria-labelledby="vao-kho">
+  <div class="wrap">
+    <h2 id="vao-kho">Bạn đang cần gì?</h2>
+    <p class="mo-dau">Repo, skill, mẹo và tin, xếp sẵn để bạn vào thẳng chỗ cần.</p>
+    <div class="hai-cua"><article class="cua c-mach"><img class="mc" src="anh/b-kho-repo-600x600.webp" srcset="anh/b-kho-repo-240x240.webp 240w, anh/b-kho-repo-400x400.webp 400w, anh/b-kho-repo-600x600.webp 600w" sizes="(min-width:900px) 230px, 120px" width="600" height="600" alt="" loading="lazy" decoding="async"><div><h3>Kho repo hay</h3><p class="dem"><b>219</b> repo</p><p>Repo GitHub được chọn kỹ, cho người làm nội dung và kế toán.</p><ul class="tat"><li><a href="kho-repo/?danh-cho=noi-dung">Cho người làm nội dung</a></li><li><a href="kho-repo/?danh-cho=ke-toan">Cho kế toán, văn phòng</a></li></ul><a class="nut" href="kho-repo/">Vào kho repo</a></div></article><article class="cua c-chop"><img class="mc" src="anh/b-kho-skill-600x600.webp" srcset="anh/b-kho-skill-240x240.webp 240w, anh/b-kho-skill-400x400.webp 400w, anh/b-kho-skill-600x600.webp 600w" sizes="(min-width:900px) 230px, 120px" width="600" height="600" alt="" loading="lazy" decoding="async"><div><h3>Kho skill và công cụ miễn phí</h3><p class="dem"><b>39</b> mục</p><p>Skill và công cụ miễn phí, gom lại một nơi cho dễ tìm, dễ dùng.</p><ul class="tat"><li><a href="kho-skill/?loai=skill">24 skill</a></li><li><a href="kho-skill/?loai=cong-cu">15 công cụ</a></li></ul><a class="nut" href="kho-skill/">Vào kho skill</a></div></article></div>
+    <ul class="loi-tat"><li class="m-gap"><a href="#meo"><img class="mc" src="anh/b-meo-240x240.webp" srcset="anh/b-meo-160x160.webp 160w, anh/b-meo-240x240.webp 240w" sizes="80px" width="240" height="240" alt="" loading="lazy" decoding="async"><span><b>Mẹo công cụ</b>Video ngắn và bài Threads mới của Lynx AI.</span></a></li><li class="m-nhip"><a href="#tin"><img class="mc" src="anh/b-tin-tuan-240x240.webp" srcset="anh/b-tin-tuan-160x160.webp 160w, anh/b-tin-tuan-240x240.webp 240w" sizes="80px" width="240" height="240" alt="" loading="lazy" decoding="async"><span><b>Bản tin tuần</b>Tin AI trong 7 ngày qua, bấm vào là tới bài gốc.</span></a></li><li class="m-mach"><a href="#chuyen-gia"><img class="mc" src="anh/b-mach-cam-bang-500x600.webp" srcset="anh/b-mach-cam-bang-180x216.webp 180w, anh/b-mach-cam-bang-300x360.webp 300w, anh/b-mach-cam-bang-500x600.webp 500w" sizes="80px" width="500" height="600" alt="" loading="lazy" decoding="async"><span><b>Góc chuyên gia</b>Bài mới của những người làm AI lâu năm.</span></a></li><li class="m-chop"><a href="#van-ban"><img class="mc" src="anh/b-chop-cam-bang-500x600.webp" srcset="anh/b-chop-cam-bang-180x216.webp 180w, anh/b-chop-cam-bang-300x360.webp 300w, anh/b-chop-cam-bang-500x600.webp 500w" sizes="80px" width="500" height="600" alt="" loading="lazy" decoding="async"><span><b>Văn bản thuế, kế toán</b>Nghị định, thông tư mới, kèm link bản chính thức.</span></a></li></ul>
+  </div>
+</section>
+
 <section class="duoc" aria-labelledby="duoc-gi">
   <div class="wrap">
     <h2 id="duoc-gi">Bạn được gì</h2>
     <ul class="bang">
       <li class="len"><img src="anh/b-nhip-cam-bang-180x216.webp" srcset="anh/b-nhip-cam-bang-180x216.webp 180w, anh/b-nhip-cam-bang-300x360.webp 300w, anh/b-nhip-cam-bang-500x600.webp 500w" sizes="(min-width:900px) 150px, 96px" width="500" height="600" loading="lazy" decoding="async" alt="Nhịp giơ tay chỉ lên tấm bảng"><p data-chu="duoc-1">Mẹo và công cụ AI miễn phí, chỉ cần vài bước là thử được ngay, không phải đọc tài liệu kỹ thuật dài dòng.</p></li>
-      <li class="len"><img src="anh/b-mach-cam-bang-180x216.webp" srcset="anh/b-mach-cam-bang-180x216.webp 180w, anh/b-mach-cam-bang-300x360.webp 300w, anh/b-mach-cam-bang-500x600.webp 500w" sizes="(min-width:900px) 150px, 96px" width="500" height="600" loading="lazy" decoding="async" alt="Mạch giơ tay chỉ lên tấm bảng"><p data-chu="duoc-2">Repo GitHub mình tự kiểm còn chạy được, nói thẳng phần nào miễn phí thật, phần nào phải trả tiền.</p></li>
+      <li class="len"><img src="anh/b-mach-cam-bang-180x216.webp" srcset="anh/b-mach-cam-bang-180x216.webp 180w, anh/b-mach-cam-bang-300x360.webp 300w, anh/b-mach-cam-bang-500x600.webp 500w" sizes="(min-width:900px) 150px, 96px" width="500" height="600" loading="lazy" decoding="async" alt="Mạch giơ tay chỉ lên tấm bảng"><p data-chu="duoc-2">Với repo GitHub, mình đọc giới thiệu và kiểm giấy phép, chưa chạy thử từng cái. Phần nào miễn phí, phần nào phải trả tiền, mình nói thẳng.</p></li>
       <li class="len"><img src="anh/b-chop-cam-bang-180x216.webp" srcset="anh/b-chop-cam-bang-180x216.webp 180w, anh/b-chop-cam-bang-300x360.webp 300w, anh/b-chop-cam-bang-500x600.webp 500w" sizes="(min-width:900px) 150px, 96px" width="500" height="600" loading="lazy" decoding="async" alt="Chớp giơ tay chỉ lên tấm bảng"><p data-chu="duoc-3">Tin và cảnh báo lừa đảo mới trong 7&nbsp;ngày gần đây. Tin cũ thì mình không gọi là tin mới.</p></li>
       <li class="len"><img src="anh/b-gap-cam-bang-180x216.webp" srcset="anh/b-gap-cam-bang-180x216.webp 180w, anh/b-gap-cam-bang-300x360.webp 300w, anh/b-gap-cam-bang-500x600.webp 500w" sizes="(min-width:900px) 150px, 96px" width="500" height="600" loading="lazy" decoding="async" alt="Gấp giơ tay chỉ lên tấm bảng"><p data-chu="duoc-4">Mọi bài đều có link&nbsp;nguồn, bạn tự kiểm lại nếu thấy nghi.</p></li>
     </ul>
@@ -263,40 +345,47 @@ footer p{margin:0 0 4px}
     </div>
     <p class="nho moc" data-chu="dang-moc">Số bài tính đến 10/12/2026, không tính story.</p>
     <ul class="so">
-      <li class="len"><b>93</b><span>bài đã đăng trên Facebook, YouTube và Threads</span></li>
-      <li class="len"><b>55</b><span>bài trên Trang Facebook</span></li>
-      <li class="len"><b>21</b><span>video trên YouTube</span></li>
-      <li class="len"><b>40</b><span>tin AI 7&nbsp;ngày qua trên trang này</span></li>
+      <li class="len"><b>104</b><span>bài đã đăng trên Facebook, YouTube và Threads</span></li>
+      <li class="len"><b>60</b><span>bài trên Trang Facebook</span></li>
+      <li class="len"><b>22</b><span>video trên YouTube</span></li>
+      <li class="len"><b>12</b><span>tin AI 7&nbsp;ngày qua trên trang này</span></li>
     </ul>
-    <div class="hai">
-      <div class="len"><h3>Video nổi bật</h3><ul class="ds"><li><a href="https://www.youtube.com/shorts/z1lx-Xle9OY" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Ting Ting Thì Kệ! 🔔 MV giới thiệu kênh Lynx AI</span><small>08/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/lW0BDBhat-Y" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">AI sửa riêng 1 món trong ảnh, hỏi Analytics bằng câu thường | Bản tin AI 09/12</span><small>09/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/asQusy0h7nk" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">AI chuyên đi hack website bị chính mục tiêu hack ngược 33 trên 36 lần</span><small>09/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/xFa899r3NjQ" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Scan hồ sơ ra PDF không dính logo, miễn phí cho Android</span><small>09/12/2026</small></span></a></li></ul></div>
-      <div class="len"><h3>Bài mới trên Threads</h3><ul class="ds"><li><a href="https://www.threads.com/@lynxaivn/post/Dgv7GrVkkVQ" target="_blank" rel="noopener noreferrer"><span><span class="t">Hỏi AI mà câu trả lời cứ chung chung, phải hỏi lại 2-3 lần mới ra ý mình cần?</span><small>10/12/2026</small></span></a></li><li><a href="https://www.threads.com/@lynxaivn/post/Dgv0X3ckuYG" target="_blank" rel="noopener noreferrer"><span><span class="t">Top 7 phần mềm AI chạy ngay trên máy, không cần mạng: Jan, AnythingLLM, Ollama, KoboldCpp, Open WebUI, LocalAI, llama.cpp.</span><small>10/12/2026</small></span></a></li><li><a href="https://www.threads.com/@lynxaivn/post/Dgu539IAtct" target="_blank" rel="noopener noreferrer"><span><span class="t">Sổ tay 100 trang, vài phút sau Gemini Notebook (NotebookLM) đã đọc thành một đoạn podcast tiếng Việt dài 4 phút 39 giây.</span><small>09/12/2026</small></span></a></li></ul></div>
+    <div class="hai" id="meo">
+      <div class="len"><h3>Video nổi bật</h3><ul class="ds"><li><a href="https://www.youtube.com/shorts/z1lx-Xle9OY" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Ting Ting Thì Kệ! 🔔 MV giới thiệu kênh Lynx AI</span><small>08/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/j_518v7zUjE" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">AI của Google chọn thuốc giúp diệt tế bào ung thư kháng trị trong 48 giờ, mới ở phòng lab</span><small>10/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/lW0BDBhat-Y" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">AI sửa riêng 1 món trong ảnh, hỏi Analytics bằng câu thường | Bản tin AI 09/12</span><small>09/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/asQusy0h7nk" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">AI chuyên đi hack website bị chính mục tiêu hack ngược 33 trên 36 lần</span><small>09/12/2026</small></span></a></li></ul></div>
+      <div class="len"><h3>Bài mới trên Threads</h3><ul class="ds"><li><a href="https://www.threads.com/@lynxaivn/post/DgwcSwoiQXR" target="_blank" rel="noopener noreferrer"><span><span class="t">Google vừa mở bản thử Pillowfort: làm game 2D, 3D chỉ từ một ý tưởng hoặc hình phác thảo, chạy bằng Gemini 4.</span><small>10/12/2026</small></span></a></li><li><a href="https://www.threads.com/@lynxaivn/post/DgwaANBiV0o" target="_blank" rel="noopener noreferrer"><span><span class="t">Gõ một câu, Gemini xuất luôn file Word, Excel hay PDF, không cần copy ra rồi dán vào lại.</span><small>10/12/2026</small></span></a></li><li><a href="https://www.threads.com/@lynxaivn/post/DgwTPlxCUlh" target="_blank" rel="noopener noreferrer"><span><span class="t">5 mẹo viết lệnh cho AI mà chính OpenAI, Anthropic và Google đều khuyên: nói rõ kết quả muốn, cho bối cảnh, đưa ví dụ mẫu, nói việc cần làm…</span><small>10/12/2026</small></span></a></li></ul></div>
     </div>
   </div>
 </section>
 
 <section id="tin" aria-labelledby="tin-ai">
   <div class="wrap">
-    <div class="tin-o cot">
+    <div class="dau-muc">
+      <h2 id="tin-ai">Tin AI 7&nbsp;ngày gần nhất</h2>
+      <p data-chu="tin-mo-dau">Chỉ tin công bố trong 7&nbsp;ngày gần đây, kèm cảnh báo an toàn khi có. Tin cũ mình không gọi là tin mới.</p>
+      <p class="nho">Cập nhật 10/12/2026 · bấm tiêu đề để đọc bài gốc.</p>
+    </div>
+    <article class="tin-lon"><p class="loai">Mô hình AI</p><h3 class="td">Nano Banana 3 sửa đúng một chi tiết, giữ nguyên phần còn lại của ảnh</h3><div><p class="tt">Google ra mô hình ảnh mới, tách được từng lớp và xuất nền trong suốt. Ai làm ảnh sản phẩm thử được ngay trong ứng dụng Gemini; một số tính năng cần gói trả phí.</p><p class="nguon">Google · <time datetime="2026-12-08">08/12</time></p><a class="mo" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener noreferrer">Đọc bài gốc<span class="an">: Nano Banana 3 sửa đúng một chi tiết, giữ nguyên phần còn lại của ảnh, mở thẻ mới</span></a></div></article><ul class="tin-gon"><li><p class="loai">Doanh nghiệp</p><div><h3><a href="https://www.sggp.org.vn/nguoi-dung-viet-nam-co-the-thanh-toan-chatgpt-qua-momo-post885919.html" target="_blank" rel="noopener noreferrer">Trả tiền ChatGPT bằng ví MoMo, không cần thẻ quốc tế</a></h3><p class="tt">Người dùng Việt Nam mua được gói Go, Plus, Pro ngay trên chatgpt.com. Tự mua bằng tài khoản của mình thì khỏi nhờ người lạ mua hộ.</p></div><p class="nguon">Sài Gòn Giải Phóng · <time datetime="2026-12-09">09/12</time></p></li><li><p class="loai">Nghiên cứu</p><div><h3><a href="https://vnexpress.net/claude-vuot-chatgpt-trong-bang-xu-huong-tim-kiem-tai-viet-nam-5154290.html" target="_blank" rel="noopener noreferrer">Người Việt tìm gì năm 2026: Claude hạng 4, ChatGPT hạng 8</a></h3><p class="tt">Google công bố bảng từ khóa tăng mạnh nhất ở Việt Nam. Bảng xếp theo mức tăng, nên không có nghĩa Claude đông người dùng hơn ChatGPT.</p></div><p class="nguon">VnExpress · <time datetime="2026-12-09">09/12</time></p></li><li><p class="loai">Nghiên cứu</p><div><h3><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/" target="_blank" rel="noopener noreferrer">Hỏi ChatGPT một câu tốn bao nhiêu nước và điện?</a></h3><p class="tt">OpenAI tự đo: câu hỏi điển hình tốn 0,33 Wh điện, bằng TV chạy 15 giây. Con số chưa gồm khâu huấn luyện, còn việc nặng như sửa nhiều mã thì tốn hơn hẳn.</p></div><p class="nguon">OpenAI · <time datetime="2026-12-09">09/12</time></p></li><li><p class="loai">Công cụ mới</p><div><h3><a href="https://claude.com/resources/articles/explore-artifacts" target="_blank" rel="noopener noreferrer">Claude mở trang trưng bày ứng dụng để bạn lấy về sửa</a></h3><p class="tt">Trang Explore bày các ứng dụng nhỏ làm bằng Claude, xem không cần đăng nhập. Muốn có bản riêng thì tả bằng lời phần cần đổi, không phải viết mã.</p></div><p class="nguon">Anthropic · <time datetime="2026-12-09">09/12</time></p></li><li><p class="loai">An toàn, lừa đảo</p><div><h3><a href="https://vtv.vn/mao-danh-cong-doan-tung-deepfake-lua-cong-nhan-nhan-ho-tro-tet-100261208050613605.htm" target="_blank" rel="noopener noreferrer">Giả công đoàn, dùng video AI dụ công nhân nhận &quot;hỗ trợ Tết&quot;</a></h3><p class="tt">Công an Hà Nội cảnh báo tin nhắn kèm link hứa hỗ trợ Tết, vé xe miễn phí. Hỏi lại công đoàn nơi làm việc, đừng cài ứng dụng từ link lạ.</p></div><p class="nguon">VTV · <time datetime="2026-12-08">08/12</time></p></li></ul><details class="them"><summary>Xem thêm 6 tin</summary><ul class="tin-gon"><li><p class="loai">Công cụ mới</p><div><h3><a href="https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/" target="_blank" rel="noopener noreferrer">Hỏi Google Analytics bằng câu thường để biết vì sao mất khách</a></h3><p class="tt">Ask Advisor trả lời các câu như &quot;vì sao tỉ lệ mua giảm, khách bỏ đi ở bước nào&quot;. Bản thử nghiệm này mới chạy với tài khoản Analytics dùng tiếng Anh.</p></div><p class="nguon">Google · <time datetime="2026-12-08">08/12</time></p></li><li><p class="loai">Công cụ mới</p><div><h3><a href="https://robert.wittams.com/posts/earshot/" target="_blank" rel="noopener noreferrer">Earshot chép lời ngay trong trình duyệt, âm thanh ở lại trên máy</a></h3><p class="tt">Công cụ chép lời từ micro hoặc tệp ghi âm và phân biệt người nói. Hợp với ghi âm cuộc họp cần giữ kín; lần đầu phải tải khoảng 290 MB.</p></div><p class="nguon">Robert Wittams · <time datetime="2026-12-08">08/12</time></p></li><li><p class="loai">Mô hình AI</p><div><h3><a href="https://cohere.com/blog/transcribe-2" target="_blank" rel="noopener noreferrer">Cohere Transcribe 2 chép lời tiếng Việt, tải về dùng miễn phí</a></h3><p class="tt">Mô hình mở cho 14 ngôn ngữ, dùng được cả vào việc kinh doanh. Cohere tự đo: cứ 100 từ tiếng Việt sai khoảng 3 từ, với giọng đọc rõ.</p></div><p class="nguon">Cohere · <time datetime="2026-12-07">07/12</time></p></li><li><p class="loai">An toàn, lừa đảo</p><div><h3><a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" target="_blank" rel="noopener noreferrer">TeamViewer có lỗi nghiêm trọng, cập nhật ngay nếu máy bạn còn cài</a></h3><p class="tt">Lỗi này có thể để kẻ xấu chiếm máy từ xa. Hãng đã có bản vá và nói chưa thấy ai lợi dụng; không còn dùng thì gỡ luôn.</p></div><p class="nguon">TeamViewer · <time datetime="2026-12-07">07/12</time></p></li><li><p class="loai">Doanh nghiệp</p><div><h3><a href="https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/" target="_blank" rel="noopener noreferrer">YouTube ngừng chia tiền thuê bao cho nhạc hoàn toàn do AI</a></h3><p class="tt">Nhạc AI vẫn được đăng, nhưng bài hoàn toàn do máy làm không còn phần trong tiền thuê bao. YouTube cũng gắn nhãn khi AI góp phần đáng kể.</p></div><p class="nguon">YouTube · <time datetime="2026-12-04">04/12</time></p></li><li><p class="loai">An toàn, lừa đảo</p><div><h3><a href="https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/" target="_blank" rel="noopener noreferrer">Tiện ích trình duyệt giả lấy cắp cả tài khoản ChatGPT, Claude</a></h3><p class="tt">Check Point tìm thấy hơn 1.000 video YouTube dẫn tới tiện ích cài mã độc. Đừng cài tiện ích từ link dưới video; lỡ cài thì gỡ ra và đổi mật khẩu.</p></div><p class="nguon">Check Point Research · <time datetime="2026-12-04">04/12</time></p></li></ul></details>
+  </div>
+</section>
+
+<section class="cg-sec" id="chuyen-gia" aria-labelledby="ten-chuyen-gia">
+  <div class="wrap">
+    <h2 id="ten-chuyen-gia">Góc nhìn chuyên gia</h2>
+    <p class="mo-dau">Bài mới của những người làm AI lâu năm.</p>
+    <ul class="cg"><li><p class="tac-gia">swyx</p><p class="nguon">Latent Space · <time datetime="2026-12-09">09/12</time></p><h3><a href="https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/" target="_blank" rel="noopener noreferrer">Nano Banana 3 mạnh ở khâu sửa ảnh hơn là vẽ mới</a></h3><p class="tt">Bài điểm lại các bảng xếp hạng và lời chê ban đầu: sửa một chỗ đôi khi vẫn lem sang chỗ khác.</p></li><li><p class="tac-gia">Mikael</p><p class="nguon">Klabbet · <time datetime="2026-12-07">07/12</time></p><h3><a href="https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/" target="_blank" rel="noopener noreferrer">AI chạy trên máy nhà đã đủ để làm việc thật chưa?</a></h3><p class="tt">Thử cùng một việc lập trình: bản trên máy phải sửa khoảng 10 lần, bản đám mây 4 lần. Tác giả khuyên dùng cả hai.</p></li><li><p class="tac-gia">Simon Willison</p><p class="nguon">Simon Willison’s Weblog · <time datetime="2026-12-07">07/12</time></p><h3><a href="https://simonwillison.net/2026/Dec/7/llm-ui-smells/" target="_blank" rel="noopener noreferrer">Dấu hiệu nhận ra giao diện do AI làm, và cách soát lại</a></h3><p class="tt">Simon Willison dùng danh sách dấu hiệu này soát một dự án của mình và tìm ra một lỗi từng bỏ sót.</p></li><li><p class="tac-gia">Linch</p><p class="nguon">Forethought · <time datetime="2026-12-07">07/12</time></p><h3><a href="https://newsletter.forethought.org/p/why-i-worry-about-superhuman-ai-persuasion" target="_blank" rel="noopener noreferrer">Khi AI thuyết phục giỏi hơn người, ta nên lo điều gì?</a></h3><p class="tt">Tác giả cho rằng AI nay đã ngang người giỏi trong phòng thử, và các quyết định quan trọng cần được bảo vệ sớm.</p></li></ul>
+  </div>
+</section>
+
+<section class="kt-sec" aria-label="Lynx Kế Toán">
+  <div class="wrap">
+    <div class="kt">
       <div>
-        <div class="dau-muc">
-          <h2 id="tin-ai">Tin AI 7&nbsp;ngày gần nhất</h2>
-          <p data-chu="tin-mo-dau">Chỉ tin công bố trong 7&nbsp;ngày gần đây, tin cũ mình không gọi là tin mới.</p>
-          <p class="nho">Cập nhật 10/12/2026 · bấm tiêu đề để đọc bài gốc.</p>
-        </div>
-        <ul class="tin"><li><a href="https://news.ycombinator.com/item?id=50822944" target="_blank" rel="noopener noreferrer">Why are we taking AI executives seriously?</a><p class="muted">Hacker News · 09/12/2026</p></li><li><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/" target="_blank" rel="noopener noreferrer">How much water and electricity does AI use?</a><p class="muted">Hacker News, OpenAI · 09/12/2026</p></li><li><a href="https://weightspacelabs.ai/theta/" target="_blank" rel="noopener noreferrer">Theta – A foundation model trained on neural network weights directly</a><p class="muted">Hacker News · 09/12/2026</p></li><li><a href="https://openai.com/index/violence-interventions-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm</a><p class="muted">OpenAI · 09/12/2026</p></li><li><a href="https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx" target="_blank" rel="noopener noreferrer">What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)</a><p class="muted">Hugging Face · 09/12/2026</p></li><li><a href="https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up" target="_blank" rel="noopener noreferrer">Agents That Wake Up: How CUGA Listens, Acts and Reports Back</a><p class="muted">Hugging Face · 09/12/2026</p></li><li><a href="https://huggingface.co/blog/recall-eval" target="_blank" rel="noopener noreferrer">Can Your Agent&#x27;s Memory Find the Answer? Introducing recall-eval</a><p class="muted">Hugging Face · 09/12/2026</p></li><li><a href="https://www.bbc.com/news/articles/cmg46px4gee7o" target="_blank" rel="noopener noreferrer">Anthropic tries to block Claude from being used to crack security systems</a><p class="muted">Hacker News · 09/12/2026</p></li><li><a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges" target="_blank" rel="noopener noreferrer">Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges</a><p class="muted">Hacker News · 09/12/2026</p></li><li><a href="https://www.reuters.com/world/americans-sour-nvidia-ceo-huang-skeptical-ai-reutersipsos-poll-finds-2026-12-09/" target="_blank" rel="noopener noreferrer">Americans sour on Nvidia CEO Huang, skeptical of AI, Reuters/Ipsos poll finds</a><p class="muted">Hacker News · 09/12/2026</p></li><li><a href="https://isellsoap.net/articles/ai-made-me-quit-my-developer-career/" target="_blank" rel="noopener noreferrer">AI made me quit my developer career</a><p class="muted">Hacker News · 09/12/2026</p></li><li><a href="https://www.nature.com/articles/d41586-026-04017-8" target="_blank" rel="noopener noreferrer">AI&#x27;s water use is colossal – scientists are now revealing just how big</a><p class="muted">Hacker News · 09/12/2026</p></li></ul><details class="them"><summary>Xem thêm 28 tin</summary><ul class="tin"><li><a href="https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end" target="_blank" rel="noopener noreferrer">On Donald Knuth’s lecture “Claude and The Art of Computer Programming”</a><p class="muted">Hacker News · 08/12/2026</p></li><li><a href="https://www.ibtimes.co.uk/anthropic-linked-contributions-senate-banking-committee-1837380" target="_blank" rel="noopener noreferrer">Senators at Jensen Huang&#x27;s Hearing Got $1.2M in Anthropic-Related Donations</a><p class="muted">Hacker News · 08/12/2026</p></li><li><a href="https://github.com/erkamyaman/sleepytoken" target="_blank" rel="noopener noreferrer">erkamyaman/sleepytoken</a><p class="tt">Spends your leftover AI tokens while you sleep, turning the ideas in your notes into projects.</p><p class="muted">GitHub · 08/12/2026</p></li><li><a href="https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/" target="_blank" rel="noopener noreferrer">Nano Banana 3 brings precise creative control to your images</a><p class="muted">Google DeepMind · 08/12/2026</p></li><li><a href="https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/" target="_blank" rel="noopener noreferrer">Local LLM development is here?</a><p class="muted">Hacker News · 08/12/2026</p></li><li><a href="https://openrouter.ai/state-of-ai/2026" target="_blank" rel="noopener noreferrer">State of AI, 2026</a><p class="muted">Hacker News · 08/12/2026</p></li><li><a href="https://github.com/mehmoodmughal0019-gif/pinokio-local-ai" target="_blank" rel="noopener noreferrer">mehmoodmughal0019-gif/pinokio-local-ai</a><p class="tt">A Pinokio-centered catalog of local AI tools and projects.</p><p class="muted">GitHub · 08/12/2026</p></li><li><a href="https://github.com/ThinkOffApp/tensorfold-iphone" target="_blank" rel="noopener noreferrer">ThinkOffApp/tensorfold-iphone</a><p class="tt">TensorFold for iPhone: offline voice and text chat running Qwen4-35B-A3B on an 8 GB iPhone (preview). App: AG</p><p class="muted">GitHub · 08/12/2026</p></li><li><a href="https://github.com/browser-use/ui-harness" target="_blank" rel="noopener noreferrer">browser-use/ui-harness</a><p class="tt">Give your agent your browser and your whole Mac: Chrome and native apps over MCP. The successor to browser-harness,</p><p class="muted">GitHub · 08/12/2026</p></li><li><a href="https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b3098686.html" target="_blank" rel="noopener noreferrer">Anthropic makes first payment in record £1.1B settlement</a><p class="muted">Hacker News · 08/12/2026</p></li><li><a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/" target="_blank" rel="noopener noreferrer">Copilot Fusion</a><p class="muted">Hacker News · 08/12/2026</p></li><li><a href="https://zhoujingyu.com/nedo/" target="_blank" rel="noopener noreferrer">Neural Deformable Optimizer: a learned iterative solver for cloth simulation</a><p class="muted">Hacker News · 08/12/2026</p></li><li><a href="https://web.eecs.umich.edu/~paulgrub/essay.html" target="_blank" rel="noopener noreferrer">Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad</a><p class="muted">Hacker News · 08/12/2026</p></li><li><a href="https://openai.com/index/vulnerability-response-with-ai" target="_blank" rel="noopener noreferrer">Scaling a coordinated response to critical vulnerabilities</a><p class="muted">OpenAI · 08/12/2026</p></li><li><a href="https://openai.com/index/millennium-expands-openai-access" target="_blank" rel="noopener noreferrer">Millennium expands access to OpenAI models and expertise</a><p class="muted">OpenAI · 08/12/2026</p></li><li><a href="https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/" target="_blank" rel="noopener noreferrer">See what worked in 2026 before you plan 2027, with Ask Advisor in Google Analytics.</a><p class="muted">Google AI · 08/12/2026</p></li><li><a href="https://huggingface.co/blog/allenai/specter3" target="_blank" rel="noopener noreferrer">SPECTER3: Embeddings for scientific search and patent retrieval</a><p class="muted">Hugging Face · 08/12/2026</p></li><li><a href="https://arxiv.org/abs/2612.13678v1" target="_blank" rel="noopener noreferrer">Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation</a><p class="muted">arXiv cs.AI/cs.CL · 08/12/2026</p></li><li><a href="https://github.com/DominikScholz/walzer" target="_blank" rel="noopener noreferrer">DominikScholz/walzer</a><p class="tt">The three.js of audio: write songs in a few lines of JavaScript in a live editor, then play them in any app with a sma</p><p class="muted">GitHub · 07/12/2026</p></li><li><a href="https://github.com/machina-exm/machinas-ugc-studio" target="_blank" rel="noopener noreferrer">machina-exm/machinas-ugc-studio</a><p class="tt">Machina&#x27;s UGC Studio — open-source local AI UGC production studio + 4 agent skills (teardown, ref-to-prompt</p><p class="muted">GitHub · 07/12/2026</p></li><li><a href="https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/" target="_blank" rel="noopener noreferrer">Join Google and Kaggle’s new AI Evaluation Intensive</a><p class="muted">Google AI · 07/12/2026</p></li><li><a href="https://huggingface.co/blog/harness-adapters-for-all" target="_blank" rel="noopener noreferrer">Harness Adapters for All, Now!</a><p class="muted">Hugging Face · 07/12/2026</p></li><li><a href="https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html" target="_blank" rel="noopener noreferrer">What AI math is like: a look into the sub-n-log-n multiplication algorithm</a><p class="muted">Hacker News · 07/12/2026</p></li><li><a href="https://www.cnas.org/publications/reports/sovereign-agents" target="_blank" rel="noopener noreferrer">Sovereign Agents: The Pathway to Irreversible Loss of Control</a><p class="muted">Hacker News · 07/12/2026</p></li><li><a href="https://www.thecityreporter.nyc/2026/12/07/google-classroom-public-schools-mamdani-kamar-samuels-technology/" target="_blank" rel="noopener noreferrer">NYC Schools Shut Off AI Features in Google Search: &#x27;We Are Taking a Stand&#x27;</a><p class="muted">Hacker News · 07/12/2026</p></li><li><a href="https://www.doubleai.com/research/gb300-speed-on-b200-hardware" target="_blank" rel="noopener noreferrer">Maxwell made DeepSeek-v4.1-Flash on B200s faster than comparable GB300s</a><p class="muted">Hacker News · 07/12/2026</p></li><li><a href="https://news.ycombinator.com/item?id=50796504" target="_blank" rel="noopener noreferrer">Ask HN: Is AI &quot;Skill&quot; Irrelevant?</a><p class="muted">Hacker News · 07/12/2026</p></li><li><a href="https://www.oblomovka.com/wp/2026/12/06/eavesdropping-on-the-nsa-what-are-they-telling-the-ai-labs/" target="_blank" rel="noopener noreferrer">Eavesdropping on the NSA – What Are They Telling the AI Labs?</a><p class="muted">Hacker News · 07/12/2026</p></li></ul></details>
+        <p class="dan" data-chu="ketoan-dan">Làm kế toán hay thuế? Bên Lynx&nbsp;Kế&nbsp;Toán mình cũng cập nhật văn bản mới, trích đúng điều khoản, kèm link văn bản gốc.</p>
+        <a class="mo" href="https://www.youtube.com/@lynxketoan" target="_blank" rel="noopener noreferrer">Xem Lynx&nbsp;Kế&nbsp;Toán</a>
       </div>
-      <div class="ben">
-        <h3>Góc nhìn chuyên gia</h3>
-        <ul class="tin"><li><a href="https://simonwillison.net/2026/Dec/9/datasette/" target="_blank" rel="noopener noreferrer">datasette 1.0a48</a><p class="muted">Simon Willison · 09/12/2026</p></li><li><a href="https://simonwillison.net/2026/Dec/9/dbshare-town/" target="_blank" rel="noopener noreferrer">dbshare.town publishes SQLite databases via AT Protocol and Bluesky</a><p class="muted">Simon Willison · 09/12/2026</p></li><li><a href="https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/" target="_blank" rel="noopener noreferrer">[AINews] Nano Banana 3: Editability is All You Need</a><p class="muted">Latent Space · 09/12/2026</p></li><li><a href="https://simonwillison.net/2026/Dec/8/earshot/" target="_blank" rel="noopener noreferrer">Earshot: speech to text that stays on your device</a><p class="muted">Simon Willison · 08/12/2026</p></li><li><a href="https://simonwillison.net/2026/Dec/8/anthropic/" target="_blank" rel="noopener noreferrer">Quoting Anthropic</a><p class="muted">Simon Willison · 08/12/2026</p></li><li><a href="https://latent.space/p/time-travel/" target="_blank" rel="noopener noreferrer">How Web Time Travel Helps Post-Train Models in Forecasting</a><p class="muted">Latent Space · 08/12/2026</p></li><li><a href="https://latent.space/p/apify/" target="_blank" rel="noopener noreferrer">⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify</a><p class="muted">Latent Space · 08/12/2026</p></li><li><a href="https://www.youtube.com/watch?v=9cAkSBXcPUk" target="_blank" rel="noopener noreferrer">This Free AI Just Made AI Subscriptions Look Ridiculous</a><p class="muted">Two Minute Papers (YouTube) · 08/12/2026</p></li><li><a href="https://simonwillison.net/2026/Dec/7/transcribe-2/" target="_blank" rel="noopener noreferrer">A web app for running live transcription through Cohere Transcribe 2</a><p class="muted">Simon Willison · 07/12/2026</p></li><li><a href="https://simonwillison.net/2026/Dec/7/llm-ui-smells/" target="_blank" rel="noopener noreferrer">LLM UI Smells &amp; How to Avoid Them</a><p class="muted">Simon Willison · 07/12/2026</p></li><li><a href="https://latent.space/p/how_to_build_a_factory_for_one_patient_fred_parietti_multiply_labs/" target="_blank" rel="noopener noreferrer">🔬 How to Build a Factory for One Patient — Fred Parietti, Multiply Labs</a><p class="muted">Latent Space · 07/12/2026</p></li><li><a href="https://importai.substack.com/p/import-ai-484-semi-autonomous-ai" target="_blank" rel="noopener noreferrer">Import AI 484: Semi-autonomous AI research; Google&#x27;s cell LLM; and a love letter for an AI</a><p class="muted">Jack Clark (Import AI) · 07/12/2026</p></li><li><a href="https://www.interconnects.ai/p/rsis-human-factors" target="_blank" rel="noopener noreferrer">RSI&#x27;s human factors</a><p class="muted">Nathan Lambert (Interconnects) · 07/12/2026</p></li><li><a href="https://simonwillison.net/2026/Dec/6/datasette-apps/" target="_blank" rel="noopener noreferrer">Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6)</a><p class="muted">Simon Willison · 06/12/2026</p></li><li><a href="https://latent.space/p/aisys/" target="_blank" rel="noopener noreferrer">The Case for AI Systems Engineering</a><p class="muted">Latent Space · 06/12/2026</p></li></ul>
-        <aside class="kt" aria-label="Lynx Kế Toán">
-          <p class="dan" data-chu="ketoan-dan">Làm kế toán hay thuế? Bên Lynx&nbsp;Kế&nbsp;Toán mình cũng cập nhật văn bản mới, trích đúng điều khoản, kèm link văn bản gốc.</p>
-          <a class="lien" href="https://www.youtube.com/@lynxketoan" target="_blank" rel="noopener noreferrer">Xem Lynx&nbsp;Kế&nbsp;Toán →</a>
-          <h3>Văn bản kế toán, thuế mới</h3>
+      <div><h3 id="van-ban">Văn bản kế toán, thuế mới</h3>
           <p class="nho" data-chu="ketoan-mo-dau">Nghị định, thông tư mới về thuế và kế toán, trích đúng điều khoản, kèm link văn bản gốc.</p>
-          <ul class="tin"><li><a href="https://chinhphu.vn/?docid=220138&amp;pageid=27160" target="_blank" rel="noopener noreferrer">Nghị định 398/2026/NĐ-CP</a><p class="tt">giảm 30% thuế TNCN/TNDN</p><p class="muted">Ký 29/10/2026 · Hiệu lực 29/10/2026</p></li><li><a href="https://baochinhphu.vn/quy-dinh-moi-ve-muc-dong-bhxh-bat-buoc-vao-quy-bao-hiem-tai-nan-lao-dong-benh-nghe-nghiep-102261128182252702.htm" target="_blank" rel="noopener noreferrer">Nghị định 424/2026/NĐ-CP</a><p class="tt">mức đóng BHXH vào Quỹ tai nạn lao động, bệnh nghề nghiệp</p><p class="muted">Ký 27/11/2026 · Hiệu lực 01/02/2027</p></li><li><a href="https://chinhphu.vn/?pageid=27160&amp;docid=220546" target="_blank" rel="noopener noreferrer">Nghị định 436/2026/NĐ-CP</a><p class="tt">sửa đổi quy định thanh toán không dùng tiền mặt</p><p class="muted">Ký 05/12/2026 · Hiệu lực 01/03/2027</p></li></ul>
-        </aside>
-      </div>
+          <ul class="tin"><li><a href="https://chinhphu.vn/?docid=220138&amp;pageid=27160" target="_blank" rel="noopener noreferrer">Nghị định 398/2026/NĐ-CP</a><p class="tt">giảm 30% thuế TNCN/TNDN</p><p class="muted">Ký 29/10/2026 · Hiệu lực 29/10/2026</p></li><li><a href="https://baochinhphu.vn/quy-dinh-moi-ve-muc-dong-bhxh-bat-buoc-vao-quy-bao-hiem-tai-nan-lao-dong-benh-nghe-nghiep-102261128182252702.htm" target="_blank" rel="noopener noreferrer">Nghị định 424/2026/NĐ-CP</a><p class="tt">mức đóng BHXH vào Quỹ tai nạn lao động, bệnh nghề nghiệp</p><p class="muted">Ký 27/11/2026 · Hiệu lực 01/02/2027</p></li><li><a href="https://chinhphu.vn/?pageid=27160&amp;docid=220546" target="_blank" rel="noopener noreferrer">Nghị định 436/2026/NĐ-CP</a><p class="tt">sửa đổi quy định thanh toán không dùng tiền mặt</p><p class="muted">Ký 05/12/2026 · Hiệu lực 01/03/2027</p></li></ul></div>
     </div>
   </div>
 </section>
