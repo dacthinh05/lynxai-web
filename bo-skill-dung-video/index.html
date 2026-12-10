@@ -30,19 +30,36 @@
 <meta name="twitter:image" content="https://lynxai.vn/anh/b-og-1200x630.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://lynxai.vn/bo-skill-dung-video/#trang","url":"https://lynxai.vn/bo-skill-dung-video/","name":"Bộ skill dựng video cho Claude","description":"Bộ skill miễn phí giúp Claude dựng video dọc có phụ đề và ảnh bìa ngay trên máy bạn. Có video mẫu, cách cài từng bước và giới hạn của gói.","inLanguage":"vi","isPartOf":{"@type":"WebSite","@id":"https://lynxai.vn/#site","name":"Lynx AI","url":"https://lynxai.vn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lynx AI","item":"https://lynxai.vn/"},{"@type":"ListItem","position":2,"name":"Kho skill","item":"https://lynxai.vn/kho-skill/"},{"@type":"ListItem","position":3,"name":"Bộ skill dựng video cho Claude","item":"https://lynxai.vn/bo-skill-dung-video/"}]}]}</script>
 <style>
+:root {
+--co-1: .75rem;
+--co-2: .875rem;
+--co-3: .9375rem;
+--co-4: 1.0625rem;
+--co-5: 1.25rem;
+--co-6: 1.5rem;
+--co-7: clamp(1.625rem, 1.2rem + 1.2vw, 2.25rem);
+--co-8: clamp(2rem, 1.4rem + 1.8vw, 3rem);
+--bo-1: 12px;
+--bo-2: 20px;
+--bo-3: 32px;
+--bo-4: 56px;
+}
 /* Hướng B: sân khấu mascot. Nền mơ ấm (tối: nâu ca cao), đèn rọi vàng, mascot to và lệch. */
 :root{
   --nen:#ffe8d2;--nen-2:#ffd9b8;--the:#fff7ee;--chu:#3a1a10;--chu-2:#6b4434;--ke:#f1c7a3;
   --den:#fff4c9;--nut:#2340c8;--nut-chu:#fff;--lien:#2340c8;
   --nhip:#2340c8;--mach:#7a5cc9;--chop:#d9750f;--gap:#4fae84;
-  --tron:999px;--bo:32px;--vach:color-mix(in oklab,var(--ke) 65%,transparent);
+  --tron:999px;--bo:var(--bo-3);--vach:color-mix(in oklab,var(--ke) 65%,transparent);
   --bong:0 2px 4px rgb(90 40 10/.08),0 18px 40px -16px rgb(90 40 10/.35);
   --hien-thi:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;
   --sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --c1:.875rem;--c2:1rem;--c3:1.125rem;--c4:clamp(1.75rem,1.3rem + 2vw,2.75rem);--c5:clamp(2.6rem,1.6rem + 5vw,5.5rem);
+  /* Cỡ chữ và bo góc lấy từ token-chung.css. Chỉ --co-9 là riêng của Lynx AI: tiêu đề sân khấu, 36 tới 72px. */
+  --co-9:clamp(2.25rem,1.5rem + 3.3vw,4.5rem);
+  --c1:var(--co-2);--c2:var(--co-4);--c3:var(--co-4);--c4:var(--co-7);
   --k1:8px;--k2:16px;--k3:24px;--k4:40px;--k5:72px;--k6:120px;
   --gut:20px;--max:1180px;--td:260ms;--em:cubic-bezier(.34,1.4,.5,1);
 }
+@media (min-width:900px){:root{--c4:var(--co-8)}}
 @media (prefers-color-scheme:dark){:root{
   --nen:#24120d;--nen-2:#311a12;--the:#3b2219;--chu:#fff1e4;--chu-2:#e6c6b0;--ke:#5a3526;
   --den:rgb(255 176 96/.26);--nut:#a9b8ff;--nut-chu:#1d0f0a;--lien:#b6c3ff;
@@ -54,11 +71,12 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--nen);color:var(--chu);font:400 var(--c2)/1.65 var(--sans);overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--lien);text-underline-offset:3px;overflow-wrap:anywhere}
-a:focus-visible,summary:focus-visible{outline:3px solid var(--lien);outline-offset:3px;border-radius:10px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--lien);outline-offset:3px;border-radius:var(--bo-1)}
 h1,h2,h3{font-family:var(--hien-thi);font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
 h3{font-weight:700;line-height:1.2}
 p,li{text-wrap:pretty}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+small{font-size:var(--c1)}
 .nho{font-size:var(--c1);color:var(--chu-2);margin:0}
 section{padding:var(--k5) 0;position:relative}
 h2{font-size:var(--c4)}
@@ -68,19 +86,19 @@ h2{font-size:var(--c4)}
 
 /* Đầu trang: sân khấu. Ảnh sân khấu luôn tối nên khối này giữ màu tối ở cả hai chế độ. */
 .dau{--chu:#fff1e4;--the:#fff7ee;--nhip:#a9b8ff;--chop:#ffb25c;--nut:#ffc46b;--nut-chu:#2a1208;--lien:#ffd28f;
-  background:radial-gradient(ellipse at 70% 0%,rgb(255 170 80/.22),transparent 60%),#1d0e18;color:var(--chu);border-radius:0 0 56px 56px;padding:0 0 var(--k5);overflow:hidden}
+  background:radial-gradient(ellipse at 70% 0%,rgb(255 170 80/.22),transparent 60%),#1d0e18;color:var(--chu);border-radius:0 0 var(--bo-4) var(--bo-4);padding:0 0 var(--k5);overflow:hidden}
 .thanh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px var(--k3);padding:var(--k3) 0 var(--k1)}
-.tem{flex:none;margin:0;text-decoration:none;padding:6px 18px;border-radius:var(--tron);background:var(--chu);color:#1d0e18;font:800 1.25rem/1.3 var(--hien-thi);rotate:-3deg}
+.tem{flex:none;margin:0;text-decoration:none;padding:6px 18px;border-radius:var(--tron);background:var(--chu);color:#1d0e18;font:800 var(--co-5)/1.3 var(--hien-thi);rotate:-3deg}
 .tem span{color:#c4570f}
 .thanh ul{list-style:none;margin:0 -10px;padding:0;display:flex;flex-wrap:wrap}
 /* Ở khoảng 412-440px logo và menu vừa khít một hàng hay không tùy phông nào về trước, nên cả trang giật 42px. Dưới 450px menu luôn ở hàng riêng. */
 @media (max-width:449px){.thanh nav{flex-basis:100%}}
-.thanh li a{display:flex;align-items:center;min-height:44px;padding:0 10px;color:var(--chu);font-weight:600;font-size:.9375rem;text-decoration:none;white-space:nowrap}
+.thanh li a{display:flex;align-items:center;min-height:44px;padding:0 10px;color:var(--chu);font-weight:600;font-size:var(--co-3);text-decoration:none;white-space:nowrap}
 .thanh li a:hover,.thanh li a[aria-current]{color:var(--chop);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
-.nut{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;margin-top:var(--k3);border-radius:var(--tron);background:var(--nut);color:var(--nut-chu);font:800 1.125rem/1 var(--hien-thi);text-decoration:none;box-shadow:0 10px 30px -8px rgb(255 170 80/.6);transition:transform var(--td) var(--em)}
+.nut{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;margin-top:var(--k3);border-radius:var(--tron);background:var(--nut);color:var(--nut-chu);font:800 var(--co-4)/1 var(--hien-thi);text-decoration:none;box-shadow:0 10px 30px -8px rgb(255 170 80/.6);transition:transform var(--td) var(--em)}
 .nut:hover{transform:translateY(-3px) rotate(-1deg)}
 .nut:active{transform:scale(.97)}
-.mo{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--lien);font-weight:600;font-size:.9375rem;text-decoration:none}
+.mo{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--lien);font-weight:600;font-size:var(--co-3);text-decoration:none}
 .mo::after{content:"";width:9px;height:9px;background:currentColor;clip-path:polygon(15% 0,100% 0,100% 85%,78% 85%,78% 38%,16% 100%,0 84%,62% 22%,15% 22%)}
 .mo:hover{text-decoration:underline;text-underline-offset:4px}
 .m-nhip{--m:var(--nhip)}.m-mach{--m:var(--mach)}.m-chop{--m:var(--chop)}.m-gap{--m:var(--gap)}
@@ -96,7 +114,7 @@ footer p{margin:0 0 4px}
   @view-transition{navigation:auto}
   ::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,0,.15,1)}
   ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
-  ::view-transition-old(.nen),::view-transition-new(.nen){height:100%;object-fit:cover;object-position:0 0;overflow:clip;border-radius:40px;mix-blend-mode:normal}
+  ::view-transition-old(.nen),::view-transition-new(.nen){height:100%;object-fit:cover;object-position:0 0;overflow:clip;border-radius:var(--bo-3);mix-blend-mode:normal}
   ::view-transition-old(.nen){animation:none}
   ::view-transition-new(.nen){animation:vt-vao .25s .14s ease-out both}
   ::view-transition-old(.nen):only-child,::view-transition-old(.chu){animation:vt-ra .14s ease-in both}
@@ -113,7 +131,8 @@ footer p{margin:0 0 4px}
 }
 
 /* Trang bộ skill: ba khung hình dọc do chính gói dựng ra đứng trên sân khấu, Lynx đứng cạnh. */
-h1{font-size:clamp(2.25rem,1.5rem + 3vw,4.25rem)}
+.tem{padding-block:8px}
+h1{font-size:var(--co-9)}
 .dau .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:0 var(--k4)}
 .dan{margin:var(--k2) 0 0;font-size:var(--c3);max-width:32em}
 .khoa{border:2px dashed #ffc46b;background:transparent;color:#ffe0ae;box-shadow:none;cursor:not-allowed}
@@ -121,7 +140,7 @@ h1{font-size:clamp(2.25rem,1.5rem + 3vw,4.25rem)}
 .tep{margin:12px 0 0;max-width:32em}
 .phim{margin:var(--k4) 0 0;position:relative}
 .phim div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:center}
-.phim .k{width:100%;border-radius:18px;border:2px solid #4a5aa8;box-shadow:0 18px 40px -14px rgb(0 0 0/.9)}
+.phim .k{width:100%;border-radius:var(--bo-2);border:2px solid #4a5aa8;box-shadow:0 18px 40px -14px rgb(0 0 0/.9)}
 .phim .k:first-child{rotate:-4deg}
 .phim .k:nth-child(2){translate:0 -8px}
 .phim .k:nth-child(3){rotate:4deg}
@@ -137,39 +156,39 @@ figcaption{margin-top:var(--k3);font-size:var(--c1);padding-right:88px}
   figcaption{padding-right:130px}
 }
 
-.nhap{margin:0;padding:12px 18px;border:2px dashed var(--chop);border-radius:20px;background:var(--the)}
+.nhap{margin:0;padding:12px 18px;border:2px dashed var(--chop);border-radius:var(--bo-2);background:var(--the)}
 .nhap b{display:inline-block;margin-right:6px;padding:1px 10px;border-radius:var(--tron);background:#ffb25c;color:#2a1208;font-size:var(--c1)}
 .mo-dau{display:grid;grid-template-columns:72px minmax(0,1fr);gap:var(--k3);align-items:end;margin:var(--k3) 0 var(--k4);max-width:46em}
 .mo-dau .bong-thoai::after{left:-16px;bottom:22px;transform:rotate(90deg)}
 .video{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--k4)}
 .video li{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--k2);align-content:start}
-.video h3{font-size:1.375rem}
+.video h3{font-size:var(--co-6)}
 .video p{margin:8px 0 0}
 .video .kieu{margin:0 0 4px;color:var(--chu-2);font-weight:600;font-size:var(--c1)}
 .gio{color:var(--chu-2);font-size:var(--c1)}
 .ngoai{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-.man{position:relative;display:block;width:100%;max-width:300px;aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#101a3c;box-shadow:var(--bong)}
+.man{position:relative;display:block;width:100%;max-width:300px;aspect-ratio:9/16;border-radius:var(--bo-3);overflow:hidden;background:#101a3c;box-shadow:var(--bong)}
 .man img{width:100%;height:100%;object-fit:cover}
 .man i{position:absolute;left:50%;bottom:28px;width:72px;height:72px;translate:-50% 0;border-radius:50%;background:#ffc46b;box-shadow:0 8px 24px rgb(0 0 0/.5);transition:transform var(--td) var(--em)}
 .man i::after{content:"";position:absolute;inset:22px 20px 22px 27px;background:#2a1208;clip-path:polygon(0 0,100% 50%,0 100%)}
 .phat:hover i{transform:scale(1.1)}
-.phat:focus-visible{outline-offset:4px;border-radius:28px}
+.phat:focus-visible{outline-offset:4px;border-radius:var(--bo-3)}
 iframe.man{border:0}
 .trong{display:grid;align-items:center;padding:20px;background:transparent;border:3px dashed var(--ke);box-shadow:none}
 @media (min-width:560px) and (max-width:899px){.video li{grid-template-columns:220px minmax(0,1fr);gap:var(--k3);align-items:center}}
 @media (min-width:900px){.video{grid-template-columns:repeat(3,minmax(0,300px));justify-content:space-between}}
 
-.goi{background:var(--nen-2);border-radius:64px 64px 0 0}
+.goi{background:var(--nen-2);border-radius:var(--bo-4) var(--bo-4) 0 0}
 .hai{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--k4)}
 .hai>*{min-width:0}
 .co{margin:var(--k3) 0 0}
 .co div{padding:14px 0;border-top:2px dotted var(--chu-2)}
-dt{font:700 1.25rem/1.3 var(--hien-thi)}
+dt{font:700 var(--co-5)/1.3 var(--hien-thi)}
 dd{margin:2px 0 0}
 .ds-tep summary{cursor:pointer;min-height:48px;display:inline-flex;align-items:center;padding:0 var(--k3);border-radius:var(--tron);background:var(--the);font-weight:600}
 .ds-tep ul{margin:var(--k2) 0 0;padding-left:1.2em}
-.chua{align-self:start;padding:var(--k3);border-radius:40px;background:var(--the);box-shadow:var(--bong)}
-.chua h3{font-size:1.5rem}
+.chua{align-self:start;padding:var(--k3);border-radius:var(--bo-3);background:var(--the);box-shadow:var(--bong)}
+.chua h3{font-size:var(--co-6)}
 .chua ul{margin:var(--k2) 0 0;padding-left:1.2em;display:grid;gap:10px}
 .chua img{width:96px;margin:0 0 var(--k1)}
 @media (min-width:900px){.hai{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--k5)}}
@@ -178,28 +197,29 @@ dd{margin:2px 0 0}
 .cai .luu{margin:var(--k2) 0 0;max-width:44em}
 .buoc{list-style:none;counter-reset:b;margin:var(--k4) 0 0;padding:0;display:grid;gap:var(--k4);max-width:860px}
 .buoc>li{counter-increment:b;display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 var(--k2)}
-.buoc>li::before{content:counter(b);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--nut);color:var(--nut-chu);font:800 1.5rem/1 var(--hien-thi)}
-.buoc h3{font-size:1.375rem;padding-top:9px}
+.buoc>li::before{content:counter(b);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--nut);color:var(--nut-chu);font:800 var(--co-6)/1 var(--hien-thi)}
+.buoc h3{font-size:var(--co-6);padding-top:9px}
 .buoc>li>div{min-width:0}
 .buoc p{margin:10px 0 0}
 .may{font-weight:600}
-code{font:.9375em/1.6 ui-monospace,Consolas,"Cascadia Mono",monospace;overflow-wrap:anywhere}
-pre{margin:6px 0 0;padding:14px 18px;border-radius:18px;background:#1d0e18;color:#ffe9d2;overflow-x:auto}
+code{font:var(--co-3)/1.6 ui-monospace,Consolas,"Cascadia Mono",monospace;overflow-wrap:anywhere}
+pre{margin:6px 0 0;padding:14px 18px;border-radius:var(--bo-2);background:#1d0e18;color:#ffe9d2;overflow-x:auto}
 pre code{white-space:pre;overflow-wrap:normal}
 pre:focus-visible{outline:3px solid var(--lien);outline-offset:3px}
 @media (max-width:599px){.trong{aspect-ratio:auto;min-height:180px}pre code{white-space:pre-wrap;overflow-wrap:anywhere}.buoc>li{grid-template-columns:minmax(0,1fr)}.buoc h3{padding-top:10px}}
 
 .phep{background:var(--nen-2)}
-.phep h3{font-size:1.5rem;margin-top:var(--k3)}
+.phep h3{font-size:var(--co-6);margin-top:var(--k3)}
 .dk{margin:6px 0 0;padding-left:1.2em;display:grid;gap:6px}
 .phep .nhap,.phep .hai p{margin-top:var(--k2)}
 table{width:100%;border-collapse:collapse;margin-top:var(--k2)}
 th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-top:2px dotted var(--chu-2)}
 thead th{border-top:0;font-size:var(--c1);color:var(--chu-2)}
 tbody th{font-weight:600}
+@media (max-width:768px){tbody th a{display:inline-flex;align-items:center;min-height:44px}}
 td a{display:inline-block;padding:2px 0}
 .lien{background:var(--nen-2);padding-top:0}
-.lien>div>div{padding:var(--k4) var(--k3);border-radius:48px;background:#16245e;color:#fff1e4}
+.lien>div>div{padding:var(--k4) var(--k3);border-radius:var(--bo-4);background:#16245e;color:#fff1e4}
 .lien p{margin:var(--k1) 0 0;max-width:40em}
 .lien .nut{background:#ffc46b;color:#2a1208}
 .lien .nut:focus-visible{outline-color:#fff4c9}
@@ -215,7 +235,7 @@ footer{background:var(--nen-2)}
     <div class="loi">
       <h1 id="tieu-de">Bộ skill dựng video cho Claude</h1>
       <p class="dan">Bạn đưa cho Claude một tin hoặc một mẹo. Claude viết lời, điền thẻ chữ rồi dựng thành video dọc có phụ đề và ảnh bìa. Phần dựng hình chạy ngay trên máy bạn. Gói miễn phí, do Lynx AI tự viết.</p>
-      <a class="nut" href="https://github.com/dacthinh05/lynxai-web/releases/download/bo-skill-v1/lynx-dung-video-mien-phi.zip">Tải gói zip miễn phí</a><p class="tep">35 KB, 18 tệp. Đã tải 7 lượt.</p>
+      <a class="nut" href="https://github.com/dacthinh05/lynxai-web/releases/download/bo-skill-v1/lynx-dung-video-mien-phi.zip">Tải gói zip miễn phí</a><p class="tep">35 KB, 18 tệp. Đã tải 8 lượt.</p>
     </div>
     <figure class="phim">
       <div>

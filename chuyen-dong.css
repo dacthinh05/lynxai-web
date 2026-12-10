@@ -4,7 +4,7 @@
 .dau-anh video,.nhom-o video{position:absolute;left:0;bottom:0;width:100%;height:auto;pointer-events:none;opacity:0}
 .dau-anh video{transition:opacity .16s linear}
 .dang-phat video{opacity:1}
-@media (min-width:900px){.lop-clip{border-radius:999px 999px 48px 48px}}
+@media (min-width:900px){.lop-clip{border-radius:999px 999px var(--bo-4) var(--bo-4)}}
 /* Rê chuột hoặc đi tới bằng bàn phím: Mạch nghiêng người ngó ra, Chớp nhún một cái. Mỗi lần vào thẻ chạy một lượt. */
 .cua .mc{transform-origin:45% 96%}
 .c-mach:focus-within .mc{animation:ngo .9s ease-in-out}
