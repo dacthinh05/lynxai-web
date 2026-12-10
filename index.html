@@ -31,7 +31,7 @@
 <meta property="og:image:alt" content="Nhóm mascot Lynx AI: Nhịp, Mạch, Chớp và Gấp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://lynxai.vn/anh/b-og-1200x630.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lynxai.vn/#org", "name": "Lynx AI", "url": "https://lynxai.vn/", "logo": "https://lynxai.vn/anh/b-og-1200x630.jpg", "sameAs": ["https://www.youtube.com/@LynxAIVN", "https://www.tiktok.com/@lynxai.vn", "https://www.instagram.com/lynxai.vn/", "https://www.threads.com/@lynxaivn", "https://www.facebook.com/people/Lynx-AI/61596954824546/", "https://www.youtube.com/@lynxketoan"]}, {"@type": "WebSite", "@id": "https://lynxai.vn/#site", "name": "Lynx AI", "url": "https://lynxai.vn/", "inLanguage": "vi", "publisher": {"@id": "https://lynxai.vn/#org"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lynxai.vn/#org", "name": "Lynx AI", "url": "https://lynxai.vn/", "logo": "https://lynxai.vn/anh/b-og-1200x630.jpg", "sameAs": ["https://www.youtube.com/@LynxAIVN", "https://www.tiktok.com/@lynxai.vn", "https://www.threads.com/@lynxaivn", "https://www.facebook.com/people/Lynx-AI/61596954824546/", "https://www.youtube.com/@lynxketoan"]}, {"@type": "WebSite", "@id": "https://lynxai.vn/#site", "name": "Lynx AI", "url": "https://lynxai.vn/", "inLanguage": "vi", "publisher": {"@id": "https://lynxai.vn/#org"}}]}</script>
 <script>
 (function(){
 var a=window.navigation&&navigation.activation,ve=!!a&&a.navigationType==='traverse',khoa='cuon:'+location.pathname;
@@ -220,14 +220,17 @@ html{scroll-behavior:auto}
 @media (max-width:339px){.kenh a{padding:0 14px}}
 .kenh a:hover{transform:translateY(-2px)}
 @media (min-width:900px){
-.kenh{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:var(--k4) var(--k3);padding-top:var(--k3)}
-.kenh li{width:clamp(240px,30%,340px);padding:72px var(--k3) var(--k3);text-align:center;border-radius:48% 52% 44% 56%/40% 42% 58% 60%;display:flex;flex-direction:column;align-items:center}
+.kenh{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:var(--k5) var(--k3);padding-top:var(--k3)}
+.kenh li{width:340px;padding:72px var(--k3) var(--k4);text-align:center;border-radius:48% 52% 46% 54%/36% 38% 34% 36%;display:flex;flex-direction:column;align-items:center}
 .kenh .av{left:50%;top:-40px;transform:translateX(-50%);width:104px;height:104px}
-.kenh li:nth-child(1){width:340px;rotate:-2deg}
-.kenh li:nth-child(2){margin-top:64px;rotate:2deg}
-.kenh li:nth-child(3){margin-top:-8px}
-.kenh li:nth-child(4){margin-top:24px;rotate:-1.5deg}
-.kenh li:nth-child(5){margin-top:-24px;width:360px;rotate:1.5deg}
+.kenh li:nth-child(odd){rotate:-1.5deg}
+.kenh li:nth-child(even){align-self:auto;rotate:1.5deg}
+}
+@media (min-width:1200px){
+.kenh{flex-wrap:nowrap}
+.kenh li{flex:1;width:auto;padding-inline:var(--k2)}
+.kenh li:nth-child(even){margin-top:40px}
+.kenh li:nth-child(odd){margin-bottom:40px}
 }
 .kenh-kt{display:flex;justify-content:center;align-items:center;gap:0 10px;margin:var(--k3) 0 0;white-space:nowrap;font-size:var(--c1)}
 .kenh-kt a{display:inline-flex;align-items:center;min-height:44px;color:var(--lien);font-weight:600}
@@ -379,7 +382,6 @@ html{scroll-behavior:auto}
     <ul class="kenh">
       <li class="len"><span class="av" style="--av:#dbe2ff"><img src="anh/b-av-nhip-192x192.webp" width="192" height="192" loading="lazy" decoding="async" alt="" style="object-fit:cover;transform:none"></span><h3>YouTube Lynx&nbsp;AI</h3><p data-chu="kenh-youtube">Video ngắn, bấm vào xem là hiểu luôn một mẹo hay một công cụ.</p><a href="https://www.youtube.com/@LynxAIVN" target="_blank" rel="noopener noreferrer">Theo dõi trên YouTube</a></li>
       <li class="len"><span class="av" style="--av:#ffe1b8"><img src="anh/b-av-chop-192x192.webp" width="192" height="192" loading="lazy" decoding="async" alt="" style="object-fit:cover;transform:none"></span><h3>TikTok</h3><p data-chu="kenh-tiktok">Clip như trên, lướt nhanh vài chục giây.</p><a href="https://www.tiktok.com/@lynxai.vn" target="_blank" rel="noopener noreferrer">Theo dõi trên TikTok</a></li>
-      <li class="len"><span class="av" style="--av:#ebe2ff"><img src="anh/b-av-mach-192x192.webp" width="192" height="192" loading="lazy" decoding="async" alt="" style="object-fit:cover;transform:none"></span><h3>Instagram</h3><p data-chu="kenh-instagram">Ảnh và chữ gọn, lưu lại dùng khi cần.</p><a href="https://www.instagram.com/lynxai.vn/" target="_blank" rel="noopener noreferrer">Theo dõi trên Instagram</a></li>
       <li class="len"><span class="av" style="--av:#d6f0e3"><img src="anh/b-av-gap-192x192.webp" width="192" height="192" loading="lazy" decoding="async" alt="" style="object-fit:cover;transform:none"></span><h3>Threads</h3><p data-chu="kenh-threads">Bài ngắn, link&nbsp;nguồn nằm ngay dưới.</p><a href="https://www.threads.com/@lynxaivn" target="_blank" rel="noopener noreferrer">Theo dõi trên Threads</a></li>
       <li class="len"><span class="av" style="--av:#1b2440"><img src="anh/b-av-nhom.webp" width="192" height="192" loading="lazy" decoding="async" alt="" style="object-fit:cover;transform:none"></span><h3>Facebook Trang</h3><p data-chu="kenh-facebook">Bài đầy đủ nhất, có cả mẹo, công cụ và tin.</p><a href="https://www.facebook.com/profile.php?id=61596954824546" target="_blank" rel="noopener noreferrer">Theo dõi trên Facebook</a></li>
     </ul>
@@ -396,14 +398,14 @@ html{scroll-behavior:auto}
     </div>
     <p class="nho moc" data-chu="dang-moc">Số bài tính đến 10/12/2026, không tính story.</p>
     <ul class="so">
-      <li class="len"><b>121</b><span>bài đã đăng trên Facebook, YouTube và Threads</span></li>
-      <li class="len"><b>67</b><span>bài trên Trang Facebook</span></li>
-      <li class="len"><b>27</b><span>video trên YouTube</span></li>
+      <li class="len"><b>124</b><span>bài đã đăng trên Facebook, YouTube và Threads</span></li>
+      <li class="len"><b>68</b><span>bài trên Trang Facebook</span></li>
+      <li class="len"><b>28</b><span>video trên YouTube</span></li>
       <li class="len"><b>12</b><span>tin AI 7&nbsp;ngày qua trên trang này</span></li>
     </ul>
     <div class="hai" id="meo">
-      <div class="len"><h3>Video nổi bật</h3><ul class="ds"><li><a href="https://www.youtube.com/shorts/z1lx-Xle9OY" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Ting Ting Thì Kệ! 🔔 MV giới thiệu kênh Lynx AI</span><small>08/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/rdl3HEe6DjA" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Hai hãng AI tìm ra lỗ hổng mật mã mà giấu cách làm: đúng hay sai? (05/12/2026)</span><small>10/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/VGLU4LgSnFI" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Thiết bị AI cho camera UniFi giá 799 đô, repo này làm việc tương tự miễn phí</span><small>10/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/KhOrtC0juLI" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Dặn AI từ sáng, tới chiều nó hỏi &quot;bạn tên gì?&quot; 😵</span><small>10/12/2026</small></span></a></li></ul></div>
-      <div class="len"><h3>Bài mới trên Threads</h3><ul class="ds"><li><a href="https://www.threads.com/@lynxaivn/post/DgxQ7kGCf3c" target="_blank" rel="noopener noreferrer"><span><span class="t">Dùng Claude hay hết lượt giữa chừng?</span><small>10/12/2026</small></span></a></li><li><a href="https://www.threads.com/@lynxaivn/post/DgxI7GUicov" target="_blank" rel="noopener noreferrer"><span><span class="t">Gõ văn bản bằng cách nói, chữ hiện thẳng vào chỗ đang gõ, ở bất kỳ app nào trên Windows — chạy nhận giọng ngay trên máy cũng được, dữ liệu…</span><small>10/12/2026</small></span></a></li><li><a href="https://www.threads.com/@lynxaivn/post/Dgw45r9iVj0" target="_blank" rel="noopener noreferrer"><span><span class="t">Gõ văn bản dài tay mỏi, mà phần mềm chuyển giọng nói thì giọng lại rời khỏi máy, gửi lên đâu chẳng rõ?</span><small>10/12/2026</small></span></a></li></ul></div>
+      <div class="len"><h3>Video nổi bật</h3><ul class="ds"><li><a href="https://www.youtube.com/shorts/z1lx-Xle9OY" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Ting Ting Thì Kệ! 🔔 MV giới thiệu kênh Lynx AI</span><small>08/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/g28VZVq_jZA" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Video bị ồn? Lọc sạch tiếng ngay trên máy | 3 repo GitHub 10/12</span><small>10/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/rdl3HEe6DjA" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Hai hãng AI tìm ra lỗ hổng mật mã mà giấu cách làm: đúng hay sai? (05/12/2026)</span><small>10/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/VGLU4LgSnFI" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Thiết bị AI cho camera UniFi giá 799 đô, repo này làm việc tương tự miễn phí</span><small>10/12/2026</small></span></a></li></ul></div>
+      <div class="len"><h3>Bài mới trên Threads</h3><ul class="ds"><li><a href="https://www.threads.com/@lynxaivn/post/DgxUX0PiXa7" target="_blank" rel="noopener noreferrer"><span><span class="t">Làm video ngắn tốn cả buổi để cắt cảnh, viết lời dẫn, lồng tiếng.</span><small>10/12/2026</small></span></a></li><li><a href="https://www.threads.com/@lynxaivn/post/DgxQ7kGCf3c" target="_blank" rel="noopener noreferrer"><span><span class="t">Dùng Claude hay hết lượt giữa chừng?</span><small>10/12/2026</small></span></a></li><li><a href="https://www.threads.com/@lynxaivn/post/DgxI7GUicov" target="_blank" rel="noopener noreferrer"><span><span class="t">Gõ văn bản bằng cách nói, chữ hiện thẳng vào chỗ đang gõ, ở bất kỳ app nào trên Windows — chạy nhận giọng ngay trên máy cũng được, dữ liệu…</span><small>10/12/2026</small></span></a></li></ul></div>
     </div>
   </div>
 </section>
