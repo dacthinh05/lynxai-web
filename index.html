@@ -225,7 +225,7 @@ html{scroll-behavior:auto}
 .duoc h2{margin-bottom:var(--k4);transform:rotate(-1.5deg);display:inline-block}
 .bang{list-style:none;margin:0;padding:0;display:grid;gap:var(--k4)}
 .bang li{display:grid;grid-template-columns:96px 1fr;align-items:end;gap:0}
-.bang img{width:96px;position:relative;z-index:1;filter:drop-shadow(0 10px 10px rgb(80 30 10/.25))}
+.bang img{width:114px;max-width:none;margin:-22px 0 0 -12px;position:relative;z-index:1;filter:drop-shadow(0 10px 10px rgb(80 30 10/.25))}
 .bang p{margin:0 0 var(--k3) -10px;padding:var(--k2) var(--k3);border-radius:var(--bo-3) var(--bo-3) var(--bo-3) var(--bo-1);background:color-mix(in oklab,var(--m) 16%,var(--the));border:2px solid color-mix(in oklab,var(--m) 45%,transparent);font-size:var(--c3);line-height:1.5;box-shadow:var(--bong);transform:rotate(var(--x,0deg))}
 .bang li:nth-child(1){--m:var(--nhip);--x:-1.2deg}
 .bang li:nth-child(2){--m:var(--mach);--x:1deg}
@@ -234,7 +234,7 @@ html{scroll-behavior:auto}
 @media (min-width:900px){
 .bang{grid-template-columns:repeat(12,1fr);gap:var(--k4) var(--k3)}
 .bang li{grid-template-columns:150px 1fr}
-.bang img{width:150px}
+.bang img{width:166px;margin:-19.2px 0 0 -14px}
 .bang li:nth-child(1){grid-column:1/8}
 .bang li:nth-child(2){grid-column:5/13}
 .bang li:nth-child(3){grid-column:2/9}
@@ -272,7 +272,7 @@ html{scroll-behavior:auto}
 .dang-sec{background:var(--nen-2)}
 .dang-sec .wrap{display:grid;gap:var(--k3)}
 .nhip-noi{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:var(--k2)}
-.nhip-noi img{width:120px;border-radius:50%;box-shadow:0 0 0 6px var(--the),var(--bong)}
+.nhip-noi img{width:132px;max-width:none;margin:-6px 0 -6px -12px;filter:drop-shadow(0 8px 8px rgb(80 30 10/.25))}
 .nhip-noi .bong-thoai::after{left:-18px;top:40%;transform:rotate(90deg)}
 .so{list-style:none;margin:var(--k3) 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--k2);justify-content:center}
 .so li{flex:none;width:150px;aspect-ratio:1;border-radius:50%;background:var(--m);color:var(--mc);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;box-shadow:var(--bong);rotate:var(--x);line-height:1.25}
@@ -293,7 +293,7 @@ html{scroll-behavior:auto}
 .so li:nth-child(4){margin-top:-30px;margin-left:60px}
 .hai{grid-column:1/-1;grid-template-columns:1fr 1fr}
 .nhip-noi{grid-template-columns:200px 1fr}
-.nhip-noi img{width:200px}
+.nhip-noi img{width:216px;margin:-8px 0 -8px -14px}
 }
 .hai h3{font-size:var(--co-6);margin-bottom:var(--k2)}
 .ds{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -400,10 +400,10 @@ html{scroll-behavior:auto}
   <div class="wrap">
     <h2 id="duoc-gi">Bạn được gì</h2>
     <ul class="bang">
-      <li class="vao"><img src="anh/b-nhip-cam-bang-180x216.webp" srcset="anh/b-nhip-cam-bang-180x216.webp 180w, anh/b-nhip-cam-bang-300x360.webp 300w, anh/b-nhip-cam-bang-500x600.webp 500w" sizes="(min-width:900px) 150px, 96px" width="500" height="600" loading="lazy" decoding="async" alt="Lynx giơ tay chỉ lên tấm bảng"><p data-chu="duoc-1">Mẹo và công cụ AI miễn phí, chỉ cần vài bước là thử được ngay, không phải đọc tài liệu kỹ thuật dài dòng.</p></li>
-      <li class="vao"><img src="anh/b-mach-cam-bang-180x216.webp" srcset="anh/b-mach-cam-bang-180x216.webp 180w, anh/b-mach-cam-bang-300x360.webp 300w, anh/b-mach-cam-bang-500x600.webp 500w" sizes="(min-width:900px) 150px, 96px" width="500" height="600" loading="lazy" decoding="async" alt="Mạch giơ tay chỉ lên tấm bảng"><p data-chu="duoc-2">Với repo GitHub, mình đọc giới thiệu và kiểm giấy phép, chưa chạy thử từng cái. Phần nào miễn phí, phần nào phải trả tiền, mình nói thẳng.</p></li>
-      <li class="vao"><img src="anh/b-chop-cam-bang-180x216.webp" srcset="anh/b-chop-cam-bang-180x216.webp 180w, anh/b-chop-cam-bang-300x360.webp 300w, anh/b-chop-cam-bang-500x600.webp 500w" sizes="(min-width:900px) 150px, 96px" width="500" height="600" loading="lazy" decoding="async" alt="Chớp giơ tay chỉ lên tấm bảng"><p data-chu="duoc-3">Tin và cảnh báo lừa đảo mới trong 7&nbsp;ngày gần đây. Tin cũ thì mình không gọi là tin mới.</p></li>
-      <li class="vao"><img src="anh/b-gap-cam-bang-180x216.webp" srcset="anh/b-gap-cam-bang-180x216.webp 180w, anh/b-gap-cam-bang-300x360.webp 300w, anh/b-gap-cam-bang-500x600.webp 500w" sizes="(min-width:900px) 150px, 96px" width="500" height="600" loading="lazy" decoding="async" alt="Gấp giơ tay chỉ lên tấm bảng"><p data-chu="duoc-4">Mọi bài đều có link&nbsp;nguồn, bạn tự kiểm lại nếu thấy nghi.</p></li>
+      <li class="vao"><img src="anh/b-dang-bac-thang-180x216.webp" srcset="anh/b-dang-bac-thang-180x216.webp 180w, anh/b-dang-bac-thang-300x360.webp 300w, anh/b-dang-bac-thang-500x600.webp 500w" sizes="(min-width:900px) 166px, 114px" width="500" height="600" loading="lazy" decoding="async" alt="Lynx dang tay bước lên bậc thang cao nhất"><p data-chu="duoc-1">Mẹo và công cụ AI miễn phí, chỉ cần vài bước là thử được ngay, không phải đọc tài liệu kỹ thuật dài dòng.</p></li>
+      <li class="vao"><img src="anh/b-dang-can-180x216.webp" srcset="anh/b-dang-can-180x216.webp 180w, anh/b-dang-can-300x360.webp 300w, anh/b-dang-can-500x600.webp 500w" sizes="(min-width:900px) 166px, 114px" width="500" height="600" loading="lazy" decoding="async" alt="Mạch cầm cân, một đĩa đựng đồng xu, đĩa kia đựng hộp quà"><p data-chu="duoc-2">Với repo GitHub, mình đọc giới thiệu và kiểm giấy phép, chưa chạy thử từng cái. Phần nào miễn phí, phần nào phải trả tiền, mình nói thẳng.</p></li>
+      <li class="vao"><img src="anh/b-dang-khien-180x216.webp" srcset="anh/b-dang-khien-180x216.webp 180w, anh/b-dang-khien-300x360.webp 300w, anh/b-dang-khien-500x600.webp 500w" sizes="(min-width:900px) 166px, 114px" width="500" height="600" loading="lazy" decoding="async" alt="Chớp giơ khiên chặn lưỡi câu"><p data-chu="duoc-3">Tin và cảnh báo lừa đảo mới trong 7&nbsp;ngày gần đây. Tin cũ thì mình không gọi là tin mới.</p></li>
+      <li class="vao"><img src="anh/b-dang-mat-xich-180x216.webp" srcset="anh/b-dang-mat-xich-180x216.webp 180w, anh/b-dang-mat-xich-300x360.webp 300w, anh/b-dang-mat-xich-500x600.webp 500w" sizes="(min-width:900px) 166px, 114px" width="500" height="600" loading="lazy" decoding="async" alt="Gấp cầm hai mắt xích móc vào nhau"><p data-chu="duoc-4">Mọi bài đều có link&nbsp;nguồn, bạn tự kiểm lại nếu thấy nghi.</p></li>
     </ul>
   </div>
 </section>
@@ -428,18 +428,18 @@ html{scroll-behavior:auto}
   <div class="wrap">
     <h2 id="da-dang">Đã đăng gì</h2>
     <div class="nhip-noi len">
-      <img src="anh/b-nhip-noi-600x600.webp" srcset="anh/b-nhip-noi-360x360.webp 360w, anh/b-nhip-noi-600x600.webp 600w" sizes="(min-width:900px) 200px, 120px" width="600" height="600" loading="lazy" decoding="async" alt="Lynx cầm tấm bảng trên sân khấu, chỉ sang câu nói bên phải">
+      <img src="anh/b-dang-day-xe-600x600.webp" srcset="anh/b-dang-day-xe-360x360.webp 360w, anh/b-dang-day-xe-600x600.webp 600w" sizes="(min-width:900px) 216px, 132px" width="600" height="600" loading="lazy" decoding="async" alt="Lynx đẩy xe chở khung ảnh và cuộn phim">
       <div class="bong-thoai"><p data-chu="dang-nhip-noi">Đây là mấy con số mình đã làm thật, không phải lời hứa.</p></div>
     </div>
     <p class="nho moc" data-chu="dang-moc">Số bài tính đến 11/12/2026, không tính story.</p>
     <ul class="so">
-      <li class="len"><b>138</b><span>bài đã đăng trên Facebook, YouTube và Threads</span></li>
-      <li class="len"><b>74</b><span>bài trên Trang Facebook</span></li>
-      <li class="len"><b>29</b><span>video trên YouTube</span></li>
+      <li class="len"><b>141</b><span>bài đã đăng trên Facebook, YouTube và Threads</span></li>
+      <li class="len"><b>76</b><span>bài trên Trang Facebook</span></li>
+      <li class="len"><b>30</b><span>video trên YouTube</span></li>
       <li class="len"><b>12</b><span>tin AI 7&nbsp;ngày qua trên trang này</span></li>
     </ul>
     <div class="hai" id="meo">
-      <div class="len"><h3>Video nổi bật</h3><ul class="ds"><li><a href="https://www.youtube.com/shorts/z1lx-Xle9OY" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Ting Ting Thì Kệ! 🔔 MV giới thiệu kênh Lynx AI</span><small>08/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/nOch1wdBtzs" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Claude Duet: Việt Nam dùng được chưa? Gói nào có, cần nhớ gì</span><small>11/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/g28VZVq_jZA" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Video bị ồn? Lọc sạch tiếng ngay trên máy | 3 repo GitHub 10/12</span><small>10/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/rdl3HEe6DjA" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Hai hãng AI tìm ra lỗ hổng mật mã mà giấu cách làm: đúng hay sai? (05/12/2026)</span><small>10/12/2026</small></span></a></li></ul></div>
+      <div class="len"><h3>Video nổi bật</h3><ul class="ds"><li><a href="https://www.youtube.com/shorts/z1lx-Xle9OY" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Ting Ting Thì Kệ! 🔔 MV giới thiệu kênh Lynx AI</span><small>08/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/VrI3xP8Vows" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Gọi video cũng giả được: 2 trang của Google giúp bạn nhận ra #shorts</span><small>11/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/nOch1wdBtzs" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Claude Duet: Việt Nam dùng được chưa? Gói nào có, cần nhớ gì</span><small>11/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/g28VZVq_jZA" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Video bị ồn? Lọc sạch tiếng ngay trên máy | 3 repo GitHub 10/12</span><small>10/12/2026</small></span></a></li></ul></div>
       <div class="len"><h3>Bài mới trên Threads</h3><ul class="ds"><li><a href="https://www.threads.com/@lynxaivn/post/DgzJGNiCano" target="_blank" rel="noopener noreferrer"><span><span class="t">Sửa một file trên máy ở nhà, qua máy công ty lại quên copy lại, làm nhầm bản cũ, quen chưa?</span><small>11/12/2026</small></span></a></li><li><a href="https://www.threads.com/@lynxaivn/post/DgzBFTwiXIk" target="_blank" rel="noopener noreferrer"><span><span class="t">Google Search thêm Gemini 4 Neon vào Chế độ AI, chọn bằng nút &quot;+&quot; trong ô tìm kiếm, trả lời câu hỏi nhiều bước.</span><small>11/12/2026</small></span></a></li><li><a href="https://www.threads.com/@lynxaivn/post/Dgy-y9SiXbK" target="_blank" rel="noopener noreferrer"><span><span class="t">Hết lượt Claude mà định ngồi chờ?</span><small>11/12/2026</small></span></a></li></ul></div>
     </div>
   </div>

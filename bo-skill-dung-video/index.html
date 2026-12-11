@@ -144,7 +144,7 @@ h1{font-size:var(--co-9)}
 .phim .k:first-child{rotate:-4deg}
 .phim .k:nth-child(2){translate:0 -8px}
 .phim .k:nth-child(3){rotate:4deg}
-.phim .nv{position:absolute;right:-6px;bottom:34px;width:84px;filter:drop-shadow(0 10px 10px rgb(0 0 0/.5))}
+.phim .nv{position:absolute;right:-10px;bottom:34px;width:100px;filter:drop-shadow(0 10px 10px rgb(0 0 0/.5))}
 figcaption{margin-top:var(--k3);font-size:var(--c1);padding-right:88px}
 @media (min-width:900px){
   .thanh{grid-column:1/-1}
@@ -152,14 +152,17 @@ figcaption{margin-top:var(--k3);font-size:var(--c1);padding-right:88px}
   .loi{align-self:center;padding-top:var(--k2)}
   .phim{margin-top:var(--k3);padding:0 var(--k3) 0 var(--k1)}
   .phim div{gap:16px}
-  .phim .nv{width:150px;right:-28px;bottom:20px}
+  .phim .nv{width:172px;right:-20px;bottom:20px}
   figcaption{padding-right:130px}
 }
 
 .nhap{margin:0;padding:12px 18px;border:2px dashed var(--chop);border-radius:var(--bo-2);background:var(--the)}
 .nhap b{display:inline-block;margin-right:6px;padding:1px 10px;border-radius:var(--tron);background:#ffb25c;color:#2a1208;font-size:var(--c1)}
-.mo-dau{display:grid;grid-template-columns:72px minmax(0,1fr);gap:var(--k3);align-items:end;margin:var(--k3) 0 var(--k4);max-width:46em}
-.mo-dau .bong-thoai::after{left:-16px;bottom:22px;transform:rotate(90deg)}
+/* Màn hẹp: Mạch và máy quay đứng trên bong bóng, để đủ to mà chữ không bị ép hẹp lại. */
+.mo-dau{display:grid;grid-template-columns:minmax(0,1fr);gap:12px var(--k3);align-items:end;margin:var(--k3) 0 var(--k4);max-width:46em}
+.mo-dau img{width:132px;filter:drop-shadow(0 6px 6px rgb(80 30 10/.25))}
+.mo-dau .bong-thoai::after{left:84px;top:-12px;bottom:auto;transform:rotate(180deg)}
+@media (min-width:900px){.mo-dau{grid-template-columns:132px minmax(0,1fr);max-width:calc(46em + 60px)}.mo-dau .bong-thoai::after{left:-16px;top:auto;bottom:22px;transform:rotate(90deg)}}
 .video{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--k4)}
 .video li{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--k2);align-content:start}
 .video h3{font-size:var(--co-6)}
@@ -190,7 +193,7 @@ dd{margin:2px 0 0}
 .chua{align-self:start;padding:var(--k3);border-radius:var(--bo-3);background:var(--the);box-shadow:var(--bong)}
 .chua h3{font-size:var(--co-6)}
 .chua ul{margin:var(--k2) 0 0;padding-left:1.2em;display:grid;gap:10px}
-.chua img{width:96px;margin:0 0 var(--k1)}
+.chua img{width:150px;filter:drop-shadow(0 3px 4px rgb(80 30 10/.3));margin:0 0 var(--k1)}
 @media (min-width:900px){.hai{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--k5)}}
 
 .cai{background:var(--nen)}
@@ -243,7 +246,7 @@ footer{background:var(--nen-2)}
         <img class="k" src="../anh/b-bs-khung-2-405x720.webp" srcset="../anh/b-bs-khung-2-270x480.webp 270w, ../anh/b-bs-khung-2-405x720.webp 405w" sizes="(min-width:900px) 160px, 30vw" width="405" height="720" alt="Khung bước 2: thẻ Sửa tệp spec.json kèm phụ đề ở dưới">
         <img class="k" src="../anh/b-bs-khung-3-405x720.webp" srcset="../anh/b-bs-khung-3-270x480.webp 270w, ../anh/b-bs-khung-3-405x720.webp 405w" sizes="(min-width:900px) 160px, 30vw" width="405" height="720" alt="Khung so sánh: một câu khó hiểu và câu đã nói đủ ý">
       </div>
-      <img class="nv" src="../anh/b-nhip-cam-bang-300x360.webp" width="300" height="360" alt="">
+      <img class="nv" src="../anh/b-dang-clapper-240x240.webp" srcset="../anh/b-dang-clapper-240x240.webp 240w, ../anh/b-dang-clapper-400x400.webp 400w" sizes="(min-width:900px) 172px, 100px" width="400" height="400" alt="">
       <figcaption>Ba khung này do chính gói miễn phí dựng ra, từ hai ví dụ kèm trong gói.</figcaption>
     </figure>
   </div>
@@ -253,7 +256,7 @@ footer{background:var(--nen-2)}
   <div class="wrap">
     <h2 id="video-mau">Video mẫu trên kênh Lynx AI</h2>
     <div class="mo-dau">
-      <img src="../anh/b-mach-cam-bang-180x216.webp" width="180" height="216" alt="" loading="lazy" decoding="async">
+      <img src="../anh/b-dang-may-quay-200x160.webp" srcset="../anh/b-dang-may-quay-200x160.webp 200w, ../anh/b-dang-may-quay-400x320.webp 400w" sizes="132px" width="400" height="320" alt="" loading="lazy" decoding="async">
       <div class="bong-thoai"><p>Video mẫu làm bằng bộ công cụ đầy đủ của nhóm, gói miễn phí cho kết quả đơn giản hơn. Giọng và một phần hình do AI tạo. Nhạc nền là nhạc miễn phí của Mixkit, không kèm trong gói.</p></div>
     </div>
     <ul class="video"><li><a class="man phat" href="https://www.youtube.com/shorts/lW0BDBhat-Y" target="_blank" rel="noopener" data-yt="lW0BDBhat-Y" data-ten="AI sửa riêng 1 món trong ảnh, hỏi Analytics bằng câu thường"><img src="../anh/b-bs-mau-ban-tin-540x960.webp" srcset="../anh/b-bs-mau-ban-tin-360x640.webp 360w, ../anh/b-bs-mau-ban-tin-540x960.webp 540w" sizes="(min-width:900px) 300px, 70vw" width="540" height="960" alt="" loading="lazy" decoding="async"><span class="an">Phát video: AI sửa riêng 1 món trong ảnh, hỏi Analytics bằng câu thường</span><i aria-hidden="true"></i></a><div><p class="kieu">Bản tin ngắn</p><h3>AI sửa riêng 1 món trong ảnh, hỏi Analytics bằng câu thường</h3><p>Ba tin trong 28 giây, đưa kết quả lên trước. Có ảnh chụp trang nguồn, mascot ra ở đoạn kết.</p><p class="gio">Khoảng 1 giờ từ lúc có kịch bản tới bản sửa xong.</p><a class="ngoai" href="https://www.youtube.com/shorts/lW0BDBhat-Y" target="_blank" rel="noopener">Mở trên YouTube</a></div></li><li><a class="man phat" href="https://www.youtube.com/shorts/xFa899r3NjQ" target="_blank" rel="noopener" data-yt="xFa899r3NjQ" data-ten="Scan hồ sơ ra PDF không dính logo"><img src="../anh/b-bs-mau-tung-buoc-540x960.webp" srcset="../anh/b-bs-mau-tung-buoc-360x640.webp 360w, ../anh/b-bs-mau-tung-buoc-540x960.webp 540w" sizes="(min-width:900px) 300px, 70vw" width="540" height="960" alt="" loading="lazy" decoding="async"><span class="an">Phát video: Scan hồ sơ ra PDF không dính logo</span><i aria-hidden="true"></i></a><div><p class="kieu">Từng bước</p><h3>Scan hồ sơ ra PDF không dính logo</h3><p>Một câu mở, ba bước, một câu chốt, gói trong 25 giây. Hình minh họa vẽ bằng code, kèm ảnh thật của ứng dụng.</p><p class="gio">Khoảng 35 phút từ lúc lấy ảnh ứng dụng tới bản sửa theo góp ý.</p><a class="ngoai" href="https://www.youtube.com/shorts/xFa899r3NjQ" target="_blank" rel="noopener">Mở trên YouTube</a></div></li><li><a class="man phat" href="https://www.youtube.com/shorts/rdl3HEe6DjA" target="_blank" rel="noopener" data-yt="rdl3HEe6DjA" data-ten="Kéo Búa Bao số 1: giấu lỗ hổng mật mã có đúng?"><img src="../anh/b-bs-mau-keo-bua-bao-540x960.webp" srcset="../anh/b-bs-mau-keo-bua-bao-360x640.webp 360w, ../anh/b-bs-mau-keo-bua-bao-540x960.webp 540w" sizes="(min-width:900px) 300px, 70vw" width="540" height="960" alt="" loading="lazy" decoding="async"><span class="an">Phát video: Kéo Búa Bao số 1: giấu lỗ hổng mật mã có đúng?</span><i aria-hidden="true"></i></a><div><p class="kieu">Mascot đối đáp</p><h3>Kéo Búa Bao số 1: giấu lỗ hổng mật mã có đúng?</h3><p>Ba mascot tranh luận ba hiệp, mỗi bạn một giọng, có trọng tài chốt. Dài khoảng 1 phút.</p><p class="gio">Khoảng 4 giờ rưỡi cho bản đầu, sau đó còn sửa nhiều vòng.</p><a class="ngoai" href="https://www.youtube.com/shorts/rdl3HEe6DjA" target="_blank" rel="noopener">Mở trên YouTube</a></div></li></ul>
@@ -268,7 +271,7 @@ footer{background:var(--nen-2)}
       <details class="ds-tep"><summary>Xem danh sách 18 tệp</summary><ul><li><code>LICENSE</code></li><li><code>README.md</code></li><li><code>NGUON-VA-GIAY-PHEP.md</code></li><li><code>lam-ban-tin-video/SKILL.md</code></li><li><code>lam-ban-tin-video/assets/cau-hinh-khung.json</code></li><li><code>lam-ban-tin-video/fonts/doc-truoc.txt</code></li><li><code>lam-ban-tin-video/references/ghi-nguon.md</code></li><li><code>lam-ban-tin-video/references/hook-va-loi-doc.md</code></li><li><code>lam-ban-tin-video/references/ra-soat.md</code></li><li><code>lam-ban-tin-video/references/spec.md</code></li><li><code>lam-ban-tin-video/scripts/chong_rot_dong.py</code></li><li><code>lam-ban-tin-video/scripts/doc_vieneu.py</code></li><li><code>lam-ban-tin-video/scripts/dung.py</code></li><li><code>lam-ban-tin-video/scripts/kiem_cuoi.py</code></li><li><code>lam-ban-tin-video/scripts/trich_khung.py</code></li><li><code>lam-ban-tin-video/vi-du/ban-tin/spec.json</code></li><li><code>lam-ban-tin-video/vi-du/hoi-dap/spec.json</code></li><li><code>lam-ban-tin-video/vi-du/tung-buoc/spec.json</code></li></ul></details>
     </div>
     <div class="chua">
-      <img src="../anh/b-gap-cam-bang-180x216.webp" width="180" height="216" alt="" loading="lazy" decoding="async">
+      <img src="../anh/b-dang-nhun-vai-240x180.webp" srcset="../anh/b-dang-nhun-vai-240x180.webp 240w, ../anh/b-dang-nhun-vai-480x360.webp 480w" sizes="150px" width="480" height="360" alt="" loading="lazy" decoding="async">
       <h3>Gói này chưa làm được</h3>
       <ul>
         <li>Không có mascot cử động. Nhân vật bạn thêm vào là ảnh đứng yên.</li>
