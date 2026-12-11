@@ -6,7 +6,7 @@ Trang lynxai.vn cập nhật mỗi ngày (lần gần nhất 11/12/2026): danh s
 
 ## Trang
 - [Lynx AI](https://lynxai.vn/): tin AI 7 ngày, văn bản kế toán mới, link các kênh
-- [Kho repo hay](https://lynxai.vn/kho-repo/): 222 mục, Repo GitHub được Lynx AI chọn lọc, lọc theo chủ đề, sao và giấy phép, có đánh dấu dùng được cho nội dung và kế toán.
+- [Kho repo hay](https://lynxai.vn/kho-repo/): 225 mục, Repo GitHub được Lynx AI chọn lọc, lọc theo chủ đề, sao và giấy phép, có đánh dấu dùng được cho nội dung và kế toán.
 - [Dữ liệu repos.json](https://lynxai.vn/du-lieu/repos.json): cùng danh sách đó ở dạng JSON, cập nhật 11/12/2026
 - [Kho skill và công cụ miễn phí](https://lynxai.vn/kho-skill/): 39 mục, Danh sách skill và công cụ miễn phí hữu ích, gom lại một nơi, mô tả ngắn gọn và nguồn gốc rõ ràng, dễ tìm dễ dùng.
 - [Dữ liệu skills.json](https://lynxai.vn/du-lieu/skills.json): cùng danh sách đó ở dạng JSON, cập nhật 11/12/2026
