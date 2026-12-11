@@ -115,8 +115,8 @@
     });
 
     // Lynx dẫn đường. Mỗi lúc chỉ có một Lynx trên màn hình: khối nào đã có Lynx của nó (ảnh đầu trang, Bạn được gì, kênh, Đã đăng gì, cuối trang) thì Lynx này lui đi.
-    var DANG={chi:'anh/b-nhip-cam-bang-300x360.webp',bao:'anh/b-tin-tuan-240x240.webp'};
-    var CHANG=[['.vao-kho','#vao-kho','chi'],['.rh-sec','#repo-hay','chi'],['#tin','#tin-ai','bao'],['.cg-sec','#ten-chuyen-gia','chi'],['.kt-sec','.kt','chi']];
+    var DANG={vay:'anh/b-dang-ngoi-vay-300x360.webp',bao:'anh/b-tin-tuan-240x240.webp'};
+    var CHANG=[['.vao-kho','#vao-kho','vay'],['.rh-sec','#repo-hay','vay'],['#tin','#tin-ai','bao'],['.cg-sec','#ten-chuyen-gia','vay'],['.kt-sec','.kt','vay']];
     var le=matchMedia('(min-width:1430px)'),nhipKhac=new Set(),chang=null,dangO=null,o=null,luot=0,dangLui=false,dangNhay=false;
 
     function taoNhip(){

@@ -34,10 +34,12 @@
 .dan-duong.co{visibility:visible}
 .dan-duong img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;visibility:hidden;filter:drop-shadow(0 8px 8px rgb(80 30 10/.25))}
 .dan-duong.co img.dang{visibility:visible}
-/* Đứng bên phải tiêu đề thì lật lại để tay chỉ về phía chữ, không chỉ ra ngoài trang. */
-.dan-duong:not(.le) [data-dang=chi]{transform:scaleX(-1)}
 .cho-dung{position:relative}
 .dan-duong.tren{right:0;bottom:calc(100% + 9px);width:66px;height:73px}
 @media (min-width:700px){.dan-duong{width:96px;height:106px}}
 .kt>.dan-duong{right:20px;bottom:calc(100% - 5px);width:64px;height:72px}
 .dan-duong.le{position:fixed;right:auto;left:calc(50vw - 704px);bottom:28px;width:124px;height:138px}
+/* Dáng ngồi có thêm khối bên dưới nên vẽ cao hơn, đáy khối vẫn ngang chân dáng đứng. */
+.dan-duong.le [data-dang=vay]{top:auto;height:149px}
+/* Bóng chạm đất để khối không như lơ lửng giữa lề. */
+.dan-duong.le:has([data-dang=vay].dang)::before{content:"";position:absolute;left:26px;right:10px;bottom:-5px;height:17px;border-radius:50%;background:radial-gradient(closest-side,rgb(50 18 6/.5),transparent)}
