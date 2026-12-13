@@ -187,7 +187,7 @@
     });
     $('.dau-anh,.bang li:first-child,.kenh-dau img,.nhip-noi,.nhom-o').forEach(function(el){ioNhip.observe(el)});
     var ioChang=new IntersectionObserver(function(es){
-      es.forEach(function(e){if(e.isIntersecting)chang=CHANG.filter(function(c){return e.target.matches(c[0])})[0]||null});capNhat();
+      es.forEach(function(e){if(e.isIntersecting)chang=CHANG.filter(function(c){var h=document.querySelector(c[1]);return e.target.matches(c[0])&&h&&h.getClientRects().length&&!h.closest('details:not([open])')})[0]||null});capNhat(); // tiêu đề đang ẩn (hàng thu gọn trên điện thoại) thì không có chỗ đứng
     },{rootMargin:'-58% 0px -42% 0px'});
     $('main>section,footer').forEach(function(el){ioChang.observe(el)});
     // Đổi cỡ cửa sổ, xoay máy hoặc phông chữ về muộn làm tiêu đề dài ngắn khác đi: đứng lại cho đúng chỗ, không diễn lại.
