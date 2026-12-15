@@ -31,7 +31,7 @@
 <meta property="og:image:alt" content="Lynx, mascot của Lynx AI, đứng trên sân khấu đưa tay chào">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://lynxai.vn/anh/b-og-1200x630.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lynxai.vn/#org", "name": "Lynx AI", "url": "https://lynxai.vn/", "logo": "https://lynxai.vn/anh/b-og-1200x630.jpg", "sameAs": ["https://www.youtube.com/@LynxAIVN", "https://www.tiktok.com/@lynxai.vn", "https://www.threads.com/@lynxaivn", "https://www.facebook.com/people/Lynx-AI/61596954824546/", "https://www.youtube.com/@lynxketoan"]}, {"@type": "WebSite", "@id": "https://lynxai.vn/#site", "name": "Lynx AI", "url": "https://lynxai.vn/", "inLanguage": "vi", "publisher": {"@id": "https://lynxai.vn/#org"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://lynxai.vn/#org", "name": "Lynx AI", "url": "https://lynxai.vn/", "logo": "https://lynxai.vn/anh/b-og-1200x630.jpg", "sameAs": ["https://www.youtube.com/@LynxAIVN", "https://www.tiktok.com/@lynxai.vn", "https://www.threads.com/@lynxaivn", "https://www.facebook.com/people/Lynx-AI/61596954824546/", "https://www.facebook.com/profile.php?id=61597506983082", "https://www.youtube.com/@lynxketoan"]}, {"@type": "WebSite", "@id": "https://lynxai.vn/#site", "name": "Lynx AI", "url": "https://lynxai.vn/", "inLanguage": "vi", "publisher": {"@id": "https://lynxai.vn/#org"}}]}</script>
 <script>
 (function(){
 var a=window.navigation&&navigation.activation,ve=!!a&&a.navigationType==='traverse',khoa='cuon:'+location.pathname;
@@ -127,7 +127,7 @@ background:radial-gradient(ellipse at 70% 0%,rgb(255 170 80/.22),transparent 60%
 .mo{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--lien);font-weight:600;font-size:var(--co-3);text-decoration:none}
 .mo::after{content:"";width:9px;height:9px;background:currentColor;clip-path:polygon(15% 0,100% 0,100% 85%,78% 85%,78% 38%,16% 100%,0 84%,62% 22%,15% 22%)}
 .mo:hover{text-decoration:underline;text-underline-offset:4px}
-.m-nhip{--m:var(--nhip)}.m-mach{--m:var(--mach)}.m-chop{--m:var(--chop)}.m-gap{--m:var(--gap)}
+.m-nhip{--m:var(--nhip)}.m-mach{--m:var(--mach)}.m-chop{--m:var(--chop)}.m-gap{--m:var(--gap)}.m-kt{--m:var(--gap)}
 [hidden]{display:none!important}
 .an{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 footer{padding:var(--k5) 0 var(--k6);text-align:center}
@@ -262,8 +262,7 @@ html{scroll-behavior:auto}
 .kenh li:nth-child(even){align-self:auto;rotate:1.5deg}
 }
 @media (min-width:1200px){
-.kenh{flex-wrap:nowrap}
-.kenh li{flex:1;width:auto;padding-inline:var(--k2)}
+.kenh li{flex:1 1 300px;width:auto;padding-inline:var(--k2)}
 .kenh li:nth-child(even){margin-top:40px}
 .kenh li:nth-child(odd){margin-bottom:40px}
 }
@@ -355,6 +354,16 @@ html{scroll-behavior:auto}
 @media (min-width:640px){.cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
 @media (min-width:1100px){.cg{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
 .kt-sec{padding:var(--k4) 0 var(--k5)}
+.kt-gt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--k2) var(--k3)}
+.kt-gt h2{font-size:var(--co-7)}
+.kt-nhan{display:inline-block;margin:0 0 8px;padding:3px 12px;border-radius:var(--tron);background:var(--chu);color:var(--nen);font:600 var(--co-2)/1.5 var(--sans)}
+.kt-gt .dan{margin:8px 0 0;font-size:var(--c3);line-height:1.55}
+.kt-nut{display:flex;flex-wrap:wrap;gap:10px;margin-top:var(--k2)}
+.kt-nut a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:var(--tron);background:var(--chu);color:var(--nen);font-weight:600;font-size:var(--c1);text-decoration:none;transition:transform var(--td) var(--em)}
+.kt-nut a+a{background:none;color:var(--lien);border:2px solid var(--lien);padding:0 16px}
+.kt-nut a:hover{transform:translateY(-2px)}
+.kt-anh{width:clamp(90px,14vw,150px);height:auto;justify-self:end}
+@media (max-width:899px){.kt-gt{column-gap:12px}.kt-anh{width:76px;align-self:start}}
 .kt{display:grid;gap:var(--k2) var(--k5);padding:var(--k3) 22px}
 .kt .dan{margin:0;font-size:var(--c3)}
 .kt h3{font-size:var(--co-6)}
@@ -366,7 +375,7 @@ html{scroll-behavior:auto}
 .kt li a:hover{color:var(--lien);text-decoration:underline}
 .kt li p{margin:0}
 .kt .muted{font-size:var(--co-2);color:var(--chu-2)}
-@media (min-width:900px){.kt{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);padding:var(--k4)}}
+@media (min-width:900px){.kt{grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr);padding:var(--k4)}}
 .nhom-o{position:relative;width:min(90vw,480px);margin:0 auto var(--k3);filter:drop-shadow(0 14px 14px rgb(80 30 10/.25))}
 .nhom-o .ca-nhom{width:100%;margin:0;filter:none}
 .dem-k,.nut-them,.hep>summary{display:none}
@@ -502,16 +511,18 @@ footer{padding:32px 0 48px}
       <img src="anh/b-nhom-800x600.webp" srcset="anh/b-nhom-560x420.webp 560w, anh/b-nhom-800x600.webp 800w" sizes="(min-width:900px) 400px, 75vw" width="800" height="600" loading="lazy" decoding="async" alt="Lynx, Mạch, Chớp và Gấp nhảy vui trên sân khấu">
     </div>
     <ul class="kenh">
-      <li class="len"><span class="av" style="--av:#dbe2ff"><img src="anh/b-av-nhip-192x192.webp" width="192" height="192" loading="lazy" decoding="async" alt="" style="object-fit:cover;transform:none"></span><h3>YouTube Lynx&nbsp;AI</h3><p class="dem-k">41 video</p><p data-chu="kenh-youtube">Video ngắn, bấm vào xem là hiểu luôn một mẹo hay một công cụ.</p><a href="https://www.youtube.com/@LynxAIVN" target="_blank" rel="noopener noreferrer">Theo dõi<span class="ten-k">&nbsp;trên YouTube</span></a></li>
+      <li class="len"><span class="av" style="--av:#dbe2ff"><img src="anh/b-av-nhip-192x192.webp" width="192" height="192" loading="lazy" decoding="async" alt="" style="object-fit:cover;transform:none"></span><h3>YouTube Lynx&nbsp;AI</h3><p class="dem-k">42 video</p><p data-chu="kenh-youtube">Video ngắn, bấm vào xem là hiểu luôn một mẹo hay một công cụ.</p><a href="https://www.youtube.com/@LynxAIVN" target="_blank" rel="noopener noreferrer">Theo dõi<span class="ten-k">&nbsp;trên YouTube</span></a></li>
       <li class="len"><span class="av" style="--av:#ffe1b8"><img src="anh/b-av-chop-192x192.webp" width="192" height="192" loading="lazy" decoding="async" alt="" style="object-fit:cover;transform:none"></span><h3>TikTok</h3><p data-chu="kenh-tiktok">Clip như trên, lướt nhanh vài chục giây.</p><a href="https://www.tiktok.com/@lynxai.vn" target="_blank" rel="noopener noreferrer">Theo dõi<span class="ten-k">&nbsp;trên TikTok</span></a></li>
-      <li class="len"><span class="av" style="--av:#d6f0e3"><img src="anh/b-av-gap-192x192.webp" width="192" height="192" loading="lazy" decoding="async" alt="" style="object-fit:cover;transform:none"></span><h3>Threads</h3><p class="dem-k">99 bài</p><p data-chu="kenh-threads">Bài ngắn, link&nbsp;nguồn nằm ngay dưới.</p><a href="https://www.threads.com/@lynxaivn" target="_blank" rel="noopener noreferrer">Theo dõi<span class="ten-k">&nbsp;trên Threads</span></a></li>
-      <li class="len"><span class="av" style="--av:#1b2440"><img src="anh/b-av-nhom.webp" width="192" height="192" loading="lazy" decoding="async" alt="" style="object-fit:cover;transform:none"></span><h3>Facebook Trang</h3><p class="dem-k">134 bài</p><p data-chu="kenh-facebook">Bài đầy đủ nhất, có cả mẹo, công cụ và tin.</p><a href="https://www.facebook.com/profile.php?id=61596954824546" target="_blank" rel="noopener noreferrer">Theo dõi<span class="ten-k">&nbsp;trên Facebook</span></a></li>
+      <li class="len"><span class="av" style="--av:#d6f0e3"><img src="anh/b-av-gap-192x192.webp" width="192" height="192" loading="lazy" decoding="async" alt="" style="object-fit:cover;transform:none"></span><h3>Threads</h3><p class="dem-k">100 bài</p><p data-chu="kenh-threads">Bài ngắn, link&nbsp;nguồn nằm ngay dưới.</p><a href="https://www.threads.com/@lynxaivn" target="_blank" rel="noopener noreferrer">Theo dõi<span class="ten-k">&nbsp;trên Threads</span></a></li>
+      <li class="len"><span class="av" style="--av:#1b2440"><img src="anh/b-av-nhom.webp" width="192" height="192" loading="lazy" decoding="async" alt="" style="object-fit:cover;transform:none"></span><h3>Facebook Trang</h3><p class="dem-k">136 bài</p><p data-chu="kenh-facebook">Bài đầy đủ nhất, có cả mẹo, công cụ và tin.</p><a href="https://www.facebook.com/profile.php?id=61596954824546" target="_blank" rel="noopener noreferrer">Theo dõi<span class="ten-k">&nbsp;trên Facebook</span></a></li>
+      <li class="len"><span class="av" style="--av:#e3e8f4"><img src="anh/b-av-kt-192x192.webp" width="192" height="192" loading="lazy" decoding="async" alt="" style="object-fit:cover;transform:none"></span><h3>Facebook Lynx&nbsp;Kế&nbsp;Toán</h3><p data-chu="kenh-kt-facebook">Mẹo kế toán, kiểm toán, thuế và văn bản mới, kèm link nguồn.</p><a href="https://www.facebook.com/profile.php?id=61597506983082" target="_blank" rel="noopener noreferrer">Xem fanpage</a></li>
+      <li class="len"><span class="av" style="--av:#e3e8f4"><img src="anh/b-av-kt-192x192.webp" width="192" height="192" loading="lazy" decoding="async" alt="" style="object-fit:cover;transform:none"></span><h3>YouTube Lynx&nbsp;Kế&nbsp;Toán</h3><p data-chu="kenh-kt-youtube">Video ngắn về kế toán, kiểm toán và thuế.</p><a href="https://www.youtube.com/@lynxketoan" target="_blank" rel="noopener noreferrer">Xem trên YouTube</a></li>
     </ul>
-    <p class="kenh-kt"><span>Kế toán:</span><a href="https://www.facebook.com/profile.php?id=61597506983082" target="_blank" rel="noopener noreferrer">Lynx&nbsp;Kế&nbsp;Toán</a><a href="https://www.facebook.com/groups/1412853590807852/" target="_blank" rel="noopener noreferrer">Nhóm Kế Toán Dùng AI</a></p>
+    <p class="kenh-kt"><span>Cộng đồng:</span><a href="https://www.facebook.com/groups/1412853590807852/" target="_blank" rel="noopener noreferrer">Nhóm Kế Toán Dùng AI</a></p>
   </div>
 </section>
 
-<section class="dang-sec" aria-labelledby="da-dang"><details class="hep" open><summary class="m-gap"><img src="anh/b-gap-cam-bang-180x216.webp" width="180" height="216" alt="" loading="lazy" decoding="async"><span><b>Đã đăng gì</b>274 bài, video nổi bật và bài Threads mới</span></summary>
+<section class="dang-sec" aria-labelledby="da-dang"><details class="hep" open><summary class="m-gap"><img src="anh/b-gap-cam-bang-180x216.webp" width="180" height="216" alt="" loading="lazy" decoding="async"><span><b>Đã đăng gì</b>278 bài, video nổi bật và bài Threads mới</span></summary>
   <div class="wrap">
     <h2 id="da-dang">Đã đăng gì</h2>
     <div class="nhip-noi len">
@@ -520,14 +531,14 @@ footer{padding:32px 0 48px}
     </div>
     <p class="nho moc" data-chu="dang-moc">Số bài tính đến 15/12/2026, không tính story.</p>
     <ul class="so">
-      <li class="len"><b>274</b><span>bài đã đăng trên Facebook, YouTube và Threads</span></li>
-      <li class="len"><b>134</b><span>bài trên Trang Facebook</span></li>
-      <li class="len"><b>41</b><span>video trên YouTube</span></li>
+      <li class="len"><b>278</b><span>bài đã đăng trên Facebook, YouTube và Threads</span></li>
+      <li class="len"><b>136</b><span>bài trên Trang Facebook</span></li>
+      <li class="len"><b>42</b><span>video trên YouTube</span></li>
       <li class="len"><b>9</b><span>tin AI 7&nbsp;ngày qua trên trang này</span></li>
     </ul>
     <div class="hai" id="meo">
-      <div class="len"><h3>Video nổi bật</h3><ul class="ds"><li><a href="https://www.youtube.com/shorts/z1lx-Xle9OY" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Ting Ting Thì Kệ! 🔔 MV giới thiệu kênh Lynx AI</span><small>08/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/vnl6cfiVRVg" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Tự cắt khoảng lặng trong video bằng Auto-Editor #shorts</span><small>14/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/BQLtmGied_0" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Bắt AI trích câu gốc trước khi kết luận</span><small>14/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/IN5vn_D5FyU" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Nhờ ChatGPT vẽ selfie chung với mình: nó lấy gì mà vẽ?</span><small>13/12/2026</small></span></a></li></ul></div>
-      <div class="len"><h3>Bài mới trên Threads</h3><ul class="ds"><li><a href="https://www.threads.com/@lynxaivn/post/Dg83qNCEsvA" target="_blank" rel="noopener noreferrer"><span><span class="t">Có số trong bảng rồi, cần bảng điều khiển gửi sếp?</span><small>15/12/2026</small></span></a></li><li><a href="https://www.threads.com/@lynxaivn/post/Dg81XdQkvxl" target="_blank" rel="noopener noreferrer"><span><span class="t">💸 Gõ đúng số tài khoản, màn hình hiện đúng, mà tiền vẫn sang người khác.</span><small>15/12/2026</small></span></a></li><li><a href="https://www.threads.com/@lynxaivn/post/Dg8tWpEkj-G" target="_blank" rel="noopener noreferrer"><span><span class="t">Đọc dở thông tư trên điện thoại? Mở tiếp trên máy tính.</span><small>15/12/2026</small></span></a></li></ul></div>
+      <div class="len"><h3>Video nổi bật</h3><ul class="ds"><li><a href="https://www.youtube.com/shorts/z1lx-Xle9OY" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Ting Ting Thì Kệ! 🔔 MV giới thiệu kênh Lynx AI</span><small>08/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/DOHbxlT4nKY" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Dán đoạn văn vào Copilot trong Edge để tóm tắt</span><small>15/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/vnl6cfiVRVg" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Tự cắt khoảng lặng trong video bằng Auto-Editor #shorts</span><small>14/12/2026</small></span></a></li><li><a href="https://www.youtube.com/shorts/BQLtmGied_0" target="_blank" rel="noopener noreferrer"><span class="play" aria-hidden="true"></span><span><span class="t">Bắt AI trích câu gốc trước khi kết luận</span><small>14/12/2026</small></span></a></li></ul></div>
+      <div class="len"><h3>Bài mới trên Threads</h3><ul class="ds"><li><a href="https://www.threads.com/@lynxaivn/post/Dg9FY6QkmvU" target="_blank" rel="noopener noreferrer"><span><span class="t">Mùa quyết toán, thời gian đi đâu hết?</span><small>15/12/2026</small></span></a></li><li><a href="https://www.threads.com/@lynxaivn/post/Dg83qNCEsvA" target="_blank" rel="noopener noreferrer"><span><span class="t">Có số trong bảng rồi, cần bảng điều khiển gửi sếp?</span><small>15/12/2026</small></span></a></li><li><a href="https://www.threads.com/@lynxaivn/post/Dg81XdQkvxl" target="_blank" rel="noopener noreferrer"><span><span class="t">💸 Gõ đúng số tài khoản, màn hình hiện đúng, mà tiền vẫn sang người khác.</span><small>15/12/2026</small></span></a></li></ul></div>
     </div>
   </div>
 </details></section>
@@ -559,12 +570,20 @@ footer{padding:32px 0 48px}
   </div>
 </details></section>
 
-<section class="kt-sec" aria-label="Lynx Kế Toán"><details class="hep" open><summary class="m-chop"><img src="anh/b-chop-cam-bang-180x216.webp" width="180" height="216" alt="" loading="lazy" decoding="async"><span><b>Lynx Kế Toán</b>3 văn bản kế toán, thuế mới</span></summary>
+<section class="kt-sec" aria-labelledby="ke-toan"><details class="hep" open><summary class="m-kt"><img src="anh/b-kt-cam-bang-180x216.webp" width="180" height="216" alt="" loading="lazy" decoding="async"><span><b>Lynx Kế Toán</b>3 văn bản kế toán, thuế mới</span></summary>
   <div class="wrap">
     <div class="kt">
-      <div>
-        <p class="dan" data-chu="ketoan-dan">Làm kế toán hay thuế? Bên Lynx&nbsp;Kế&nbsp;Toán mình cũng cập nhật văn bản mới, trích đúng điều khoản, kèm link văn bản gốc.</p>
-        <a class="mo" href="https://www.youtube.com/@lynxketoan" target="_blank" rel="noopener noreferrer">Xem Lynx&nbsp;Kế&nbsp;Toán</a>
+      <div class="kt-gt">
+        <div>
+          <p class="kt-nhan">Kênh riêng</p>
+          <h2 id="ke-toan">Lynx Kế Toán</h2>
+          <p class="dan" data-chu="ketoan-dan">Dành cho người làm kế toán, kiểm toán và thuế: mẹo dùng AI làm bớt việc tay như đối chiếu, nhập liệu, rà hóa đơn, cùng văn bản thuế, kế toán mới trích đúng điều khoản, kèm link gốc. Kênh riêng, nội dung khác với Lynx&nbsp;AI.</p>
+          <div class="kt-nut">
+            <a href="https://www.facebook.com/profile.php?id=61597506983082" target="_blank" rel="noopener noreferrer">Facebook Lynx&nbsp;Kế&nbsp;Toán</a>
+            <a href="https://www.youtube.com/@lynxketoan" target="_blank" rel="noopener noreferrer">YouTube Lynx&nbsp;Kế&nbsp;Toán</a>
+          </div>
+        </div>
+        <img class="kt-anh" src="anh/b-kt-may-tinh-360x360.webp" srcset="anh/b-kt-may-tinh-360x360.webp 360w, anh/b-kt-may-tinh-720x720.webp 720w" sizes="(min-width:900px) 190px, 110px" width="360" height="360" loading="lazy" decoding="async" alt="Máy tính mặt trắng, mascot kênh Lynx Kế Toán">
       </div>
       <div><h3 id="van-ban">Văn bản kế toán, thuế mới</h3>
           <p class="nho" data-chu="ketoan-mo-dau">Nghị định, thông tư mới về thuế và kế toán, trích đúng điều khoản, kèm link văn bản gốc.</p>
