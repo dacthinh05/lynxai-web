@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1d0e18">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Cách gom hóa đơn điện tử cả năm ra Excel từ cổng thuế</title>
+<meta name="description" content="Hướng dẫn cách gom hóa đơn điện tử mua vào bán ra cả năm từ cổng hoadondientu.gdt.gov.vn ra Excel, tách hóa đơn hủy điều chỉnh và đối chiếu bảng kê thuế.">
+<link rel="canonical" href="https://lynxai.vn/bai-viet/cach-gom-hoa-don-dien-tu-ca-nam-ra-excel/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="../../anh/b-icon-96x96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;600&display=swap"></noscript>
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Lynx AI">
+<meta property="og:url" content="https://lynxai.vn/bai-viet/cach-gom-hoa-don-dien-tu-ca-nam-ra-excel/">
+<meta property="og:title" content="Cách gom hóa đơn điện tử cả năm ra Excel từ cổng thuế">
+<meta property="og:description" content="Hướng dẫn cách gom hóa đơn điện tử mua vào bán ra cả năm từ cổng hoadondientu.gdt.gov.vn ra Excel, tách hóa đơn hủy điều chỉnh và đối chiếu bảng kê thuế.">
+<meta property="og:image" content="https://lynxai.vn/anh/bv-cach-gom-hoa-don-dien-tu-ca-nam-ra-excel-og-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hướng dẫn gom hóa đơn điện tử mua vào bán ra cả năm từ cổng thuế ra Excel bằng Power Query và lọc hóa đơn hủy điều chỉnh.">
+<meta property="article:published_time" content="2026-12-16T16:38:00+07:00">
+<meta property="article:modified_time" content="2026-12-16T16:38:00+07:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cách gom hóa đơn điện tử cả năm ra Excel từ cổng thuế">
+<meta name="twitter:description" content="Hướng dẫn cách gom hóa đơn điện tử mua vào bán ra cả năm từ cổng hoadondientu.gdt.gov.vn ra Excel, tách hóa đơn hủy điều chỉnh và đối chiếu bảng kê thuế.">
+<meta name="twitter:image" content="https://lynxai.vn/anh/bv-cach-gom-hoa-don-dien-tu-ca-nam-ra-excel-og-1200x630.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://lynxai.vn/bai-viet/cach-gom-hoa-don-dien-tu-ca-nam-ra-excel/#bai","mainEntityOfPage":"https://lynxai.vn/bai-viet/cach-gom-hoa-don-dien-tu-ca-nam-ra-excel/","url":"https://lynxai.vn/bai-viet/cach-gom-hoa-don-dien-tu-ca-nam-ra-excel/","headline":"Cách gom hóa đơn điện tử cả năm ra Excel từ cổng thuế","description":"Hướng dẫn cách gom hóa đơn điện tử mua vào bán ra cả năm từ cổng hoadondientu.gdt.gov.vn ra Excel, tách hóa đơn hủy điều chỉnh và đối chiếu bảng kê thuế.","image":["https://lynxai.vn/anh/bv-cach-gom-hoa-don-dien-tu-ca-nam-ra-excel-og-1200x630.jpg","https://lynxai.vn/anh/bv-cach-gom-hoa-don-dien-tu-ca-nam-ra-excel-bia-1280x720.webp"],"datePublished":"2026-12-16T16:38:00+07:00","dateModified":"2026-12-16T16:38:00+07:00","inLanguage":"vi","author":{"@type":"Organization","@id":"https://lynxai.vn/#org","name":"Lynx AI","url":"https://lynxai.vn/"},"publisher":{"@type":"Organization","@id":"https://lynxai.vn/#org","name":"Lynx AI","url":"https://lynxai.vn/","logo":{"@type":"ImageObject","url":"https://lynxai.vn/anh/b-logo-192x192.png","width":192,"height":192}},"isPartOf":{"@type":"WebSite","@id":"https://lynxai.vn/#site","name":"Lynx AI","url":"https://lynxai.vn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lynx AI","item":"https://lynxai.vn/"},{"@type":"ListItem","position":2,"name":"Bài viết","item":"https://lynxai.vn/bai-viet/"},{"@type":"ListItem","position":3,"name":"Cách gom hóa đơn điện tử cả năm ra Excel từ cổng thuế","item":"https://lynxai.vn/bai-viet/cach-gom-hoa-don-dien-tu-ca-nam-ra-excel/"}]},{"@type":"FAQPage","@id":"https://lynxai.vn/bai-viet/cach-gom-hoa-don-dien-tu-ca-nam-ra-excel/#faq","mainEntity":[{"@type":"Question","name":"1. Vì sao khi xuất Excel từ cổng hóa đơn điện tử lại không thấy tên hàng hóa chi tiết?","acceptedAnswer":{"@type":"Answer","text":"File Excel xuất trực tiếp từ chức năng Xuất Excel trên hoadondientu.gdt.gov.vn chỉ là bảng kê tổng hợp phần đầu hóa đơn (người bán, người mua, tiền hàng, tiền thuế, trạng thái). Để lấy được chi tiết từng dòng hàng hóa, đơn vị tính, số lượng, đơn giá, bạn phải tải tệp gốc định dạng .xml của hóa đơn rồi dùng phần mềm đọc XML hoặc công cụ đồng bộ hóa đơn để bóc tách ra bảng tính."}},{"@type":"Question","name":"2. Hóa đơn đầu vào của quý 1 nhưng tháng 5 kế toán mới phát hiện bỏ sót thì có nằm trong file tải tháng 1–3 không?","acceptedAnswer":{"@type":"Answer","text":"Có. Cổng hóa đơn điện tử lọc hóa đơn theo Ngày lập hóa đơn (ngày ký phát hành trên hóa đơn), không lọc theo kỳ bạn kê khai thuế. Do đó, hóa đơn lập ngày 18/02/2026 sẽ luôn nằm trong file tải của tháng 02/2026 dù bạn kê khai bổ sung vào quý nào."}},{"@type":"Question","name":"3. Tại sao gộp bằng Power Query xong lại thấy dòng tiền thuế bị báo lỗi #VALUE! khi cộng bằng hàm SUM?","acceptedAnswer":{"@type":"Answer","text":"Lỗi này xảy ra khi cột tiền tệ trong file gốc bị lẫn dấu phẩy và dấu chấm thập phân khác với cài đặt vùng (Regional Settings) của máy tính Windows. Cách sửa nhanh trong Power Query là click chuột phải vào cột số tiền -> chọn Change Type -> Using Locale... -> chọn Decimal Number và Locale là Vietnamese (Vietnam) hoặc English (United States) khớp với định dạng dấu phẩy/dấu chấm trong file tải về."}},{"@type":"Question","name":"4. Hóa đơn điện tử tải từ cổng thuế có cần lưu thêm file XML về máy không?","acceptedAnswer":{"@type":"Answer","text":"Rất nên lưu đủ file XML song song với bảng kê Excel. Theo quy định về lưu trữ chứng từ kế toán điện tử, file XML có chữ ký số hợp lệ mới là bản gốc có giá trị pháp lý khi cơ quan thuế thanh tra, kiểm tra; bảng kê Excel hay file PDF thể hiện chỉ mang tính chất hỗ trợ tra cứu và đối chiếu số liệu."}}]}]}</script>
+<style>
+:root {
+--co-1: .75rem;
+--co-2: .875rem;
+--co-3: .9375rem;
+--co-4: 1.0625rem;
+--co-5: 1.25rem;
+--co-6: 1.5rem;
+--co-7: clamp(1.625rem, 1.2rem + 1.2vw, 2.25rem);
+--co-8: clamp(2rem, 1.4rem + 1.8vw, 3rem);
+--bo-1: 12px;
+--bo-2: 20px;
+--bo-3: 32px;
+--bo-4: 56px;
+}
+:root{
+--nen:#ffe8d2;--nen-2:#ffd9b8;--the:#fff7ee;--chu:#3a1a10;--chu-2:#6b4434;--ke:#f1c7a3;
+--den:#fff4c9;--nut:#2340c8;--nut-chu:#fff;--lien:#2340c8;
+--nhip:#2340c8;--mach:#7a5cc9;--chop:#d9750f;--gap:#4fae84;
+--tron:999px;--bo:var(--bo-3);--vach:color-mix(in oklab,var(--ke) 65%,transparent);
+--bong:0 2px 4px rgb(90 40 10/.08),0 18px 40px -16px rgb(90 40 10/.35);
+--hien-thi:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;
+--sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+--co-9:clamp(2.25rem,1.5rem + 3.3vw,4.5rem);
+--c1:var(--co-2);--c2:var(--co-4);--c3:var(--co-4);--c4:var(--co-7);
+--k1:8px;--k2:16px;--k3:24px;--k4:40px;--k5:72px;--k6:120px;
+--gut:20px;--max:1180px;--td:260ms;--em:cubic-bezier(.34,1.4,.5,1);
+}
+@media (min-width:900px){:root{--c4:var(--co-8)}}
+@media (prefers-color-scheme:dark){:root{
+--nen:#24120d;--nen-2:#311a12;--the:#3b2219;--chu:#fff1e4;--chu-2:#e6c6b0;--ke:#5a3526;
+--den:rgb(255 176 96/.26);--nut:#a9b8ff;--nut-chu:#1d0f0a;--lien:#b6c3ff;
+--nhip:#93a7ff;--mach:#c4b0ff;--chop:#ffb25c;--gap:#86d6b1;
+--bong:0 2px 4px rgb(0 0 0/.3),0 18px 40px -16px rgb(0 0 0/.7);
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--nen);color:var(--chu);font:400 var(--c2)/1.65 var(--sans);overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--lien);text-underline-offset:3px;overflow-wrap:anywhere}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--lien);outline-offset:3px;border-radius:var(--bo-1)}
+h1,h2,h3{font-family:var(--hien-thi);font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h3{font-weight:700;line-height:1.2}
+p,li{text-wrap:pretty}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+small{font-size:var(--c1)}
+.nho{font-size:var(--c1);color:var(--chu-2);margin:0}
+section{padding:var(--k5) 0;position:relative}
+h2{font-size:var(--c4)}
+.bong-thoai{position:relative;background:var(--the);color:var(--chu);border-radius:var(--bo);padding:var(--k2) var(--k3);box-shadow:var(--bong)}
+.bong-thoai p{margin:0;font-size:var(--c3);line-height:1.55}
+.bong-thoai::after{content:"";position:absolute;width:28px;height:28px;background:inherit;clip-path:polygon(0 0,100% 0,30% 100%)}
+.dau{--chu:#fff1e4;--the:#fff7ee;--nhip:#a9b8ff;--chop:#ffb25c;--nut:#ffc46b;--nut-chu:#2a1208;--lien:#ffd28f;
+background:radial-gradient(ellipse at 70% 0%,rgb(255 170 80/.22),transparent 60%),#1d0e18;color:var(--chu);border-radius:0 0 var(--bo-4) var(--bo-4);padding:0 0 var(--k5);overflow:hidden}
+.thanh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px var(--k3);padding:var(--k3) 0 var(--k1)}
+.tem{flex:none;margin:0;text-decoration:none;padding:6px 18px;border-radius:var(--tron);background:var(--chu);color:#1d0e18;font:800 var(--co-5)/1.3 var(--hien-thi);rotate:-3deg}
+.tem span{color:#c4570f}
+.thanh ul{list-style:none;margin:0 -10px;padding:0;display:flex;flex-wrap:wrap}
+@media (max-width:449px){.thanh nav{flex-basis:100%}}
+.thanh li a{display:flex;align-items:center;min-height:44px;padding:0 10px;color:var(--chu);font-weight:600;font-size:var(--co-3);text-decoration:none;white-space:nowrap}
+.thanh li a:hover,.thanh li a[aria-current]{color:var(--chop);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+.nut{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;margin-top:var(--k3);border-radius:var(--tron);background:var(--nut);color:var(--nut-chu);font:800 var(--co-4)/1 var(--hien-thi);text-decoration:none;box-shadow:0 10px 30px -8px rgb(255 170 80/.6);transition:transform var(--td) var(--em)}
+.nut:hover{transform:translateY(-3px) rotate(-1deg)}
+.nut:active{transform:scale(.97)}
+.mo{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--lien);font-weight:600;font-size:var(--co-3);text-decoration:none}
+.mo::after{content:"";width:9px;height:9px;background:currentColor;clip-path:polygon(15% 0,100% 0,100% 85%,78% 85%,78% 38%,16% 100%,0 84%,62% 22%,15% 22%)}
+.mo:hover{text-decoration:underline;text-underline-offset:4px}
+.m-nhip{--m:var(--nhip)}.m-mach{--m:var(--mach)}.m-chop{--m:var(--chop)}.m-gap{--m:var(--gap)}.m-kt{--m:var(--gap)}
+[hidden]{display:none!important}
+.an{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+footer{padding:var(--k5) 0 var(--k6);text-align:center}
+.ca-nhom{width:min(90vw,480px);margin:0 auto var(--k3);filter:drop-shadow(0 14px 14px rgb(80 30 10/.25))}
+footer p{margin:0 0 4px}
+@media (prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,0,.15,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+::view-transition-old(.nen),::view-transition-new(.nen){height:100%;object-fit:cover;object-position:0 0;overflow:clip;border-radius:var(--bo-3);mix-blend-mode:normal}
+::view-transition-old(.nen){animation:none}
+::view-transition-new(.nen){animation:vt-vao .25s .14s ease-out both}
+::view-transition-old(.nen):only-child,::view-transition-old(.chu){animation:vt-ra .14s ease-in both}
+::view-transition-new(.chu){animation:vt-vao .2s .25s ease-out both}
+}
+@keyframes vt-vao{from{opacity:0}}
+@keyframes vt-ra{to{opacity:0}}
+.ngoai,.ngoai *{view-transition-name:none!important}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation:none!important;transition:none!important}
+}
+.tem{padding-block:8px}
+.dau{padding-bottom:var(--k4)}
+h1{font-size:var(--co-8);line-height:1.12}
+.dan{margin:var(--k1) 0 0;max-width:34em}
+.tg{margin:var(--k2) 0 0;font-size:var(--c1);color:var(--chu-2)}
+.dau .tg{color:#ffd9a6}
+.duong{display:flex;flex-wrap:wrap;margin:var(--k1) 0 0 -8px}
+.duong a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-weight:600;font-size:var(--c1);text-decoration:none}
+.duong a:hover{text-decoration:underline}
+.duong a+a::before{content:"/";margin-right:16px;display:inline-block;color:#ffd9a6}
+.bai .cot,.chu-bai{max-width:720px;margin-inline:auto}
+.dau .wrap{position:relative}
+.dau .nv{display:none;position:absolute;right:var(--gut);bottom:calc(-1*var(--k4));width:200px;filter:drop-shadow(0 6px 6px rgb(0 0 0/.35))}
+.ds .dau .nv{width:160px}
+@media (min-width:1180px){.dau .nv{display:block}}
+figure{margin:0}
+.phong{display:block;font-size:var(--c1);font-weight:600}
+.phong span{display:flex;align-items:center;gap:8px;min-height:44px}
+.phong span::before{content:"";width:14px;height:14px;background:currentColor;clip-path:polygon(40% 0,60% 0,60% 40%,100% 40%,100% 60%,60% 60%,60% 100%,40% 100%,40% 60%,0 60%,0 40%,40% 40%)}
+.phong+figcaption{margin-top:0}
+figcaption{margin-top:var(--k1);font-size:var(--c1);color:var(--chu-2)}
+.chu-bai{padding-top:var(--k3);line-height:1.75}
+.chu-bai>*{margin:var(--k3) 0 0}
+.chu-bai h2{margin-top:var(--k4);font-size:var(--co-7);line-height:1.2}
+.chu-bai h3{margin-top:var(--k3);font-size:var(--co-5)}
+.chu-bai h2+*,.chu-bai h3+*{margin-top:12px}
+.chu-bai ul,.chu-bai ol{padding-left:1.4em}
+.chu-bai li+li{margin-top:var(--k1)}
+.chu-bai li::marker{color:var(--lien);font-weight:600}
+.chu-bai figure{margin-block:var(--k4)}
+.chu-bai figure img{width:100%;border-radius:var(--bo-2);border:1px solid var(--vach)}
+.chu-bai blockquote{padding:var(--k2) var(--k3);border-radius:var(--bo-2);background:var(--the)}
+.chu-bai blockquote p{margin:0}
+.chu-bai code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:var(--co-3);padding:2px 6px;border-radius:var(--bo-1);background:var(--the)}
+.chu-bai pre{overflow-x:auto;padding:var(--k2) var(--k3);border-radius:var(--bo-2);background:var(--the);border:1px solid var(--vach);line-height:1.55}
+.chu-bai pre code{display:block;padding:0;border-radius:0;background:none;font-size:var(--co-2);white-space:pre}
+.bang{overflow-x:auto;border-radius:var(--bo-2);background:var(--the);border:1px solid var(--vach);padding:var(--k1) var(--k2)}
+table{width:100%;border-collapse:collapse;line-height:1.5;font-size:var(--co-3)}
+th,td{text-align:left;vertical-align:top;padding:12px var(--k2) 12px 0}
+th:last-child,td:last-child{padding-right:0}
+tbody tr{border-top:1px solid var(--vach)}
+td:first-child{font-weight:600}
+.ds-bv{list-style:none;margin:0;padding:var(--k4) 0 0;display:grid;gap:var(--k3)}
+.ds-bv li{position:relative;display:grid;gap:var(--k2);padding:var(--k2);border-radius:var(--bo-3);background:var(--the);box-shadow:var(--bong)}
+.ds-bv img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--bo-2)}
+.ds-bv h2{font-size:var(--co-6);line-height:1.2}
+.ds-bv p{margin:var(--k1) 0 0}
+.ds-bv h2 a{display:block;min-height:44px;align-content:center;color:var(--chu);text-decoration:none}
+.ds-bv h2 a::after{content:"";position:absolute;inset:0;border-radius:var(--bo-3)}
+.ds-bv h2 a:focus-visible{outline:none}
+.ds-bv h2 a:focus-visible::after{outline:3px solid var(--lien);outline-offset:3px}
+.ds-bv li:hover h2 a{color:var(--lien);text-decoration:underline}
+@media (min-width:800px){.ds-bv li{grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:var(--k4);align-items:center;padding:var(--k3)}}
+footer{padding-top:var(--k5)}
+</style>
+</head>
+<body class="bai">
+<main>
+<header class="dau">
+  <div class="wrap">
+    <div class="thanh"><a class="tem" href="../../">Lynx&nbsp;<span>AI</span></a><nav aria-label="Các phần của trang"><ul><li><a href="../../kho-repo/">Repo</a></li><li><a href="../../kho-skill/">Skill</a></li><li><a href="../../tai-lieu/">Tài liệu</a></li><li><a href="../../bai-viet/" aria-current="page">Bài viết</a></li><li><a href="../../#tin">Tin tuần</a></li><li><a href="../../#chuyen-gia">Chuyên gia</a></li></ul></nav></div>
+    <div class="cot">
+    <nav class="duong" aria-label="Vị trí trang"><a href="../../">Trang chủ</a><a href="../">Bài viết</a></nav>
+    <h1 id="tieu-de">Cách gom hóa đơn điện tử cả năm ra Excel từ cổng thuế</h1>
+    <p class="tg">Lynx AI · <time datetime="2026-12-16T16:38:00+07:00">16/12/2026</time></p>
+    </div>
+    <img class="nv" src="../../anh/b-dang-doc-bao-240x180.webp" srcset="../../anh/b-dang-doc-bao-240x180.webp 240w, ../../anh/b-dang-doc-bao-480x360.webp 480w" sizes="200px" width="480" height="360" alt="" loading="lazy">
+  </div>
+</header>
+<article class="wrap" aria-labelledby="tieu-de"><div class="chu-bai">
+<p>Trước mỗi kỳ quyết toán thuế cuối năm hoặc khi tiếp nhận bàn giao sổ sách từ kế toán cũ, việc đầu tiên phải làm là tải toàn bộ hóa đơn mua vào và bán ra cả năm từ cổng <a href="https://hoadondientu.gdt.gov.vn/" target="_blank" rel="noopener">hoadondientu.gdt.gov.vn</a> về đối chiếu. Vướng mắc lớn nhất là cổng hóa đơn điện tử chỉ cho phép lọc tối đa khoảng thời gian <b>1 tháng</b> cho mỗi lần tra cứu.</p>
+<p>Để gom đủ 12 tháng, kế toán phải tải riêng từng tháng cho cả hóa đơn bán ra, hóa đơn mua vào thường và hóa đơn từ máy tính tiền. Nếu mở từng file rồi copy-paste thủ công, rất dễ sót tháng, lệch cột tiền thuế hoặc mất số 0 ở đầu mã số thuế. Bài viết này hướng dẫn cách xuất đủ dữ liệu từ cổng thuế, gom toàn bộ file trong 5 phút bằng Power Query và lọc sạch hóa đơn hủy, thay thế trước khi đối chiếu sổ sách.</p>
+<h2>3 cách gom hóa đơn điện tử cả năm ra Excel phổ biến</h2>
+<p>Tùy vào số lượng hóa đơn phát sinh trong năm (vài trăm hay vài chục nghìn hóa đơn) và việc bạn có cần đọc chi tiết từng dòng hàng hóa trong file XML hay không, bạn chọn một trong 3 phương án dưới đây:</p>
+<div class="bang"><table><thead><tr><th scope="col">Tiêu chí so sánh</th><th scope="col">Xuất từng tháng + Copy thủ công</th><th scope="col">Xuất từng tháng + Gộp bằng Power Query</th><th scope="col">Dùng công cụ đồng bộ hóa đơn (InvoiceDesk)</th></tr></thead><tbody><tr><td><b>Thời gian thực hiện</b></td><td>45–90 phút cho 24–36 file</td><td>15–20 phút (tải thủ công + gộp tự động)</td><td>3–5 phút đồng bộ theo khoảng ngày</td></tr><tr><td><b>Độ chính xác cấu trúc cột</b></td><td>Dễ lệch cột, mất số 0 đầu MST</td><td>Giữ nguyên cấu trúc nếu cùng mẫu cổng thuế</td><td>Chuẩn hóa sẵn cột, giữ đúng định dạng MST</td></tr><tr><td><b>Chi tiết tên hàng hóa, đơn giá</b></td><td>Không có (file Excel cổng thuế chỉ có tổng tiền)</td><td>Không có (chỉ lấy được bảng kê tổng hợp)</td><td>Đọc trực tiếp file XML, tách đủ từng dòng hàng hóa</td></tr><tr><td><b>Phù hợp với</b></td><td>Doanh nghiệp dưới 20 hóa đơn/tháng</td><td>Doanh nghiệp cần bảng kê tổng hợp đối chiếu thuế GTGT</td><td>Dịch vụ kế toán, doanh nghiệp nhiều hóa đơn cần hạch toán kho</td></tr></tbody></table></div>
+<h2>Bước 1: Tải đủ file Excel từ cổng hoadondientu.gdt.gov.vn không bị sót</h2>
+<p>Nhiều kế toán mới chỉ tải ở tab mặc định mà quên mất rất nhiều nhà hàng, siêu thị, cửa hàng bán lẻ đã chuyển sang xuất <b>hóa đơn điện tử có mã khởi tạo từ máy tính tiền</b>.</p>
+<p>Để không thiếu hóa đơn đầu vào (đặc biệt là hóa đơn tiếp khách, văn phòng phẩm, xăng dầu), khi đăng nhập vào <a href="https://hoadondientu.gdt.gov.vn/" target="_blank" rel="noopener"><a href="https://hoadondientu.gdt.gov.vn/" target="_blank" rel="noopener">https://hoadondientu.gdt.gov.vn/</a></a> -&gt; chọn <b>Tra cứu</b> -&gt; <b>Tra cứu hóa đơn</b>, bạn cần xuất đủ cả 3 nhóm sau cho từng tháng từ tháng 01 đến tháng 12:</p>
+<ol><li><b>Tab Tra cứu hóa đơn điện tử bán ra:</b> Chọn từ ngày đầu tháng đến ngày cuối tháng -&gt; nhấn <b>Tìm kiếm</b> -&gt; nhấn <b>Xuất Excel</b>.</li><li><b>Tab Tra cứu hóa đơn điện tử mua vào -&gt; mục Kết quả kiểm tra hóa đơn (hóa đơn thường):</b> Xuất từng tháng một.</li><li><b>Tab Tra cứu hóa đơn điện tử mua vào -&gt; mục Hóa đơn có mã khởi tạo từ máy tính tiền:</b> Lọc và xuất thêm từng tháng một.</li></ol>
+<p><b>Mẹo đặt tên thư mục để không bị rối:</b> Tạo sẵn hai thư mục riêng trên máy tính là <code>HoaDon_BanRa_2026</code> và <code>HoaDon_MuaVao_2026</code>. Lưu file theo quy tắc <code>2026-01-Thuong.xlsx</code>, <code>2026-01-MTT.xlsx</code>. Không để lẫn file bán ra và mua vào chung một thư mục vì cấu trúc cột người bán, người mua của hai mẫu file này khác nhau.</p>
+<h2>Bước 2: Gộp 12–24 file Excel thành 1 bảng tổng hợp bằng Power Query</h2>
+<p>File Excel tải từ cổng thuế có 5 dòng tiêu đề thừa ở phía trên (tên cơ quan thuế, tiêu đề bảng kê, ngày xuất) nên không thể gộp trực tiếp ngay lập tức. Bạn dùng tính năng <b>Power Query</b> có sẵn trên Excel (từ bản Excel 2016 trở lên) để xử lý tự động toàn bộ thư mục một lần duy nhất:</p>
+<ol><li>Mở một file Excel trắng mới -&gt; vào thẻ <b>Data</b> -&gt; <b>Get Data</b> -&gt; <b>From File</b> -&gt; <b>From Folder</b>.</li><li>Chọn đường dẫn tới thư mục <code>HoaDon_MuaVao_2026</code> -&gt; nhấn <b>Open</b>.</li><li>Tại cửa sổ danh sách file hiện ra, nhấn <b>Combine</b> -&gt; chọn <b>Combine &amp; Transform Data</b>.</li><li>Chọn tên sheet chứa dữ liệu (thường là <code>Sheet1</code>) rồi nhấn <b>OK</b> để mở trình chỉnh sửa Power Query Editor.</li><li>Vào thẻ <b>Home</b> -&gt; <b>Remove Rows</b> -&gt; <b>Remove Top Rows</b> -&gt; nhập số dòng tiêu đề thừa phía trên dòng tiêu đề cột thật (thường là <code>5</code> dòng) rồi nhấn <b>OK</b>.</li><li>Nhấn <b>Use First Row as Headers</b> để đẩy dòng tên cột (<code>Ký hiệu mẫu số</code>, <code>Ký hiệu hóa đơn</code>, <code>Số hóa đơn</code>, <code>Ngày lập</code>, <code>MST người bán</code>, <code>Tổng tiền chưa thuế</code>, <code>Tổng tiền thuế</code>...) lên làm tiêu đề.</li><li>Click vào biểu tượng lọc ở cột <code>Số hóa đơn</code>, bỏ tích các ô trống (<code>null</code>) và bỏ tích dòng chữ <code>&quot;Số hóa đơn&quot;</code> lặp lại từ các file tháng 2 đến tháng 12.</li><li>Đổi kiểu dữ liệu cột <code>MST người bán</code>, <code>Ký hiệu hóa đơn</code>, <code>Số hóa đơn</code> sang dạng <b>Text</b> (<code>ABC</code>) để Excel không tự động xóa mất số 0 đứng đầu (ví dụ MST dạng <code>010xxxx456</code> nếu để dạng số sẽ bị mất số <code>0</code> đầu).</li><li>Đổi kiểu dữ liệu các cột <code>Tổng tiền chưa thuế</code>, <code>Tổng tiền thuế</code>, <code>Tổng tiền thanh toán</code> sang dạng <b>Decimal Number</b> hoặc <b>Whole Number</b>, rồi nhấn <b>Close &amp; Load</b> để đổ toàn bộ bảng kê hóa đơn cả năm ra một sheet duy nhất.</li></ol>
+<p>Nếu doanh nghiệp phát sinh vài nghìn hóa đơn mỗi năm hoặc bạn làm dịch vụ kế toán cho nhiều công ty cùng lúc, việc đăng nhập nhập mã xác nhận 24–36 lần mỗi công ty rất mất sức. Trong trường hợp đó, bạn có thể tham khảo công cụ tự động tải, đọc XML và xuất bảng kê Excel đồng bộ nhiều tháng <a href="https://tenstartup.com/tools/invoicedesk/" target="_blank" rel="noopener">InvoiceDesk</a> để gom luôn cả phần chi tiết mặt hàng phục vụ nhập kho và hạch toán phần mềm.</p>
+<h2>Bước 3: Lọc sạch hóa đơn hủy, thay thế, điều chỉnh trước khi đối chiếu thuế</h2>
+<p>File gom từ cổng thuế chứa <b>tất cả</b> hóa đơn từng phát hành trong năm, bao gồm cả những hóa đơn đã bị hủy hoặc bị thay thế. Nếu bạn vội vàng dùng hàm <code>SUM</code> cộng toàn bộ cột <code>Tổng tiền thuế</code>, số liệu chắc chắn sẽ bị đội lên cao hơn tờ khai thuế GTGT <code>01/GTGT</code>.</p>
+<p>Bạn cần kiểm tra cột <b>Trạng thái hóa đơn</b> và phân nhóm xử lý ngay trên Excel:</p>
+<ul><li><b>Hóa đơn mới:</b> Giữ nguyên để cộng vào tổng doanh thu / giá trị mua vào.</li><li><b>Hóa đơn đã bị hủy:</b> Loại bỏ khỏi tổng cộng (gán hệ số <code>0</code>).</li><li><b>Hóa đơn đã bị thay thế:</b> Loại bỏ hóa đơn cũ bị thay thế, chỉ giữ lại <b>Hóa đơn thay thế</b> mới phát hành.</li><li><b>Hóa đơn đã bị điều chỉnh và Hóa đơn điều chỉnh:</b> Giữ cả hai hóa đơn. Lưu ý kiểm tra dấu âm (<code>-</code>) trên hóa đơn điều chỉnh giảm. Nhiều file Excel xuất từ cổng thuế hiển thị số dương ở cột tiền dù là hóa đơn điều chỉnh giảm; nếu không soát lại XML hoặc PDF của các dòng mang trạng thái <code>Hóa đơn điều chỉnh</code>, bạn sẽ cộng nhầm tiền thuế của hóa đơn điều chỉnh giảm thành tăng.</li></ul>
+<h3>Checklist đối chiếu nhanh sau khi gom xong</h3>
+<p>Sau khi lọc sạch trạng thái, bạn lập một bảng Pivot Table theo từng quý (Quý 1 đến Quý 4) rồi so khớp trực tiếp với 4 tờ khai <code>01/GTGT</code> đã nộp trong năm (nếu cần tải lại tờ khai đã nộp, xem hướng dẫn <a href="https://lynxai.vn/bai-viet/cach-tai-to-khai-thue-dien-tu-khong-can-usb-token/">tải tờ khai thuế điện tử không cần USB Token</a>):</p>
+<ol><li>Tổng <code>Tổng tiền chưa thuế</code> bán ra cả năm khớp với tổng chỉ tiêu <code>[27]</code> (hoặc <code>[34]</code> tùy loại hàng hóa dịch vụ) trên 4 tờ khai <code>01/GTGT</code> và khớp với sổ cái tài khoản <code>511</code>.</li><li>Tổng <code>Tổng tiền thuế</code> mua vào đủ điều kiện khấu trừ khớp với chỉ tiêu <code>[24]</code> và <code>[25]</code> trên tờ khai <code>01/GTGT</code>. Nếu chênh lệch (ví dụ chênh <code>15.400.000 đồng</code>), lọc theo mã số thuế từng nhà cung cấp bằng <a href="https://lynxai.vn/bai-viet/mau-excel-doi-chieu-hoa-don-dien-tu/">mẫu Excel đối chiếu hóa đơn điện tử</a> để tìm hóa đơn bị bỏ sót chưa kê khai hoặc hóa đơn không đủ điều kiện khấu trừ (như thiếu chứng từ thanh toán không dùng tiền mặt theo ngưỡng quy định thuế GTGT hiện hành hoặc chi phí không phục vụ sản xuất kinh doanh). Dữ liệu hóa đơn đã làm sạch cũng có thể đưa thẳng vào <a href="https://lynxai.vn/bai-viet/mau-excel-theo-doi-cong-no-phai-thu-phai-tra/">mẫu Excel theo dõi công nợ phải thu phải trả</a>.</li></ol>
+<h2>Câu hỏi thường gặp (FAQ)</h2>
+<h3>1. Vì sao khi xuất Excel từ cổng hóa đơn điện tử lại không thấy tên hàng hóa chi tiết?</h3>
+<p>File Excel xuất trực tiếp từ chức năng <code>Xuất Excel</code> trên <code>hoadondientu.gdt.gov.vn</code> chỉ là bảng kê tổng hợp phần đầu hóa đơn (người bán, người mua, tiền hàng, tiền thuế, trạng thái). Để lấy được chi tiết từng dòng hàng hóa, đơn vị tính, số lượng, đơn giá, bạn phải tải tệp gốc định dạng <code>.xml</code> của hóa đơn rồi dùng phần mềm đọc XML hoặc công cụ đồng bộ hóa đơn để bóc tách ra bảng tính.</p>
+<h3>2. Hóa đơn đầu vào của quý 1 nhưng tháng 5 kế toán mới phát hiện bỏ sót thì có nằm trong file tải tháng 1–3 không?</h3>
+<p>Có. Cổng hóa đơn điện tử lọc hóa đơn theo <b>Ngày lập hóa đơn</b> (ngày ký phát hành trên hóa đơn), không lọc theo kỳ bạn kê khai thuế. Do đó, hóa đơn lập ngày 18/02/2026 sẽ luôn nằm trong file tải của tháng 02/2026 dù bạn kê khai bổ sung vào quý nào.</p>
+<h3>3. Tại sao gộp bằng Power Query xong lại thấy dòng tiền thuế bị báo lỗi <code>#VALUE!</code> khi cộng bằng hàm SUM?</h3>
+<p>Lỗi này xảy ra khi cột tiền tệ trong file gốc bị lẫn dấu phẩy và dấu chấm thập phân khác với cài đặt vùng (Regional Settings) của máy tính Windows. Cách sửa nhanh trong Power Query là click chuột phải vào cột số tiền -&gt; chọn <b>Change Type</b> -&gt; <b>Using Locale...</b> -&gt; chọn <b>Decimal Number</b> và Locale là <b>Vietnamese (Vietnam)</b> hoặc <b>English (United States)</b> khớp với định dạng dấu phẩy/dấu chấm trong file tải về.</p>
+<h3>4. Hóa đơn điện tử tải từ cổng thuế có cần lưu thêm file XML về máy không?</h3>
+<p>Rất nên lưu đủ file XML song song với bảng kê Excel. Theo quy định về lưu trữ chứng từ kế toán điện tử, file XML có chữ ký số hợp lệ mới là bản gốc có giá trị pháp lý khi cơ quan thuế thanh tra, kiểm tra; bảng kê Excel hay file PDF thể hiện chỉ mang tính chất hỗ trợ tra cứu và đối chiếu số liệu.</p>
+</div></article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="ca-nhom" src="../../anh/b-ca-nhom-cui-chao-720x300.webp" srcset="../../anh/b-ca-nhom-cui-chao-720x300.webp 720w, ../../anh/b-ca-nhom-cui-chao-1200x500.webp 1200w" sizes="(min-width:900px) 480px, 90vw" width="1200" height="500" loading="lazy" decoding="async" alt="Mạch, Lynx, Chớp và Gấp đứng thành hàng cúi chào">
+    <p>Lynx AI, mẹo, công cụ và tin AI bằng tiếng Việt, có kiểm nguồn.</p>
+  </div>
+</footer>
+</body>
+</html>
