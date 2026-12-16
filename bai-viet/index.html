@@ -121,6 +121,64 @@ footer p{margin:0 0 4px}
 html{scroll-behavior:auto}
 *,*::before,*::after{animation:none!important;transition:none!important}
 }
+.wl-sec{padding:var(--k4) 0}
+.wl-nen2{background:var(--nen-2)}
+.wl-the{position:relative;padding:var(--k3);border-radius:var(--bo-3);background:var(--the);border:2px solid var(--ke);box-shadow:var(--bong)}
+.wl-bai .wl-the{max-width:720px;margin-inline:auto}
+.wl-nhan{display:inline-block;margin:0 0 10px;padding:4px 14px;border-radius:var(--tron);background:#ffc46b;color:#2a1208;font:600 var(--co-2)/1.4 var(--sans)}
+.wl-the h2,.wl-pop-hop h2{font-size:var(--co-7);line-height:1.15}
+.wl-dan{margin:10px 0 0;font-size:var(--co-4);color:var(--chu-2);max-width:44em}
+.wl-form{margin-top:var(--k3);display:grid;gap:var(--k2)}
+.wl-nhom{margin:0;padding:0;border:0}
+.wl-nhom legend{padding:0;margin-bottom:10px;font:600 var(--co-3)/1.4 var(--sans);color:var(--chu)}
+.wl-chon{display:flex;flex-wrap:wrap;gap:10px}
+.wl-chip{position:relative;display:inline-flex;align-items:center;cursor:pointer;margin:0}
+.wl-chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:var(--tron);border:2px solid var(--ke);background:var(--nen);color:var(--chu);font:600 var(--co-3)/1.3 var(--sans);transition:background var(--td) var(--em),border-color var(--td) var(--em),color var(--td) var(--em)}
+.wl-chip:hover span{border-color:var(--lien)}
+.wl-chip input:checked+span{background:var(--nut);border-color:var(--nut);color:var(--nut-chu)}
+.wl-chip input:focus-visible+span{outline:3px solid var(--lien);outline-offset:3px}
+.wl-hang{display:grid;gap:12px}
+.wl-o{display:grid;gap:6px}
+.wl-o label{font:600 var(--co-3)/1.4 var(--sans);color:var(--chu)}
+.wl-in{width:100%;min-height:52px;padding:0 18px;border-radius:var(--bo-1);border:2px solid var(--ke);background:var(--nen);color:var(--chu);font:400 var(--co-4)/1.4 var(--sans)}
+.wl-in::placeholder{color:var(--chu-2);opacity:.85}
+.wl-in:focus-visible{outline:3px solid var(--lien);outline-offset:2px;border-color:var(--lien)}
+.wl-gui{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:var(--tron);background:var(--nut);color:var(--nut-chu);font:800 var(--co-4)/1 var(--hien-thi);cursor:pointer;white-space:nowrap;box-shadow:0 10px 26px -10px rgb(35 64 200/.55);transition:transform var(--td) var(--em)}
+.wl-gui:hover{transform:translateY(-2px)}
+.wl-gui:active{transform:scale(.98)}
+.wl-gui:focus-visible{outline:3px solid var(--lien);outline-offset:3px}
+.wl-gui:disabled{opacity:.7;cursor:wait;transform:none}
+.wl-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+.wl-tb{margin:0;padding:12px 16px;border-radius:var(--bo-1);font:600 var(--co-3)/1.5 var(--sans)}
+.wl-tb.wl-ok{background:color-mix(in oklab,var(--gap) 20%,var(--nen));color:var(--chu);border:1px solid var(--gap)}
+.wl-tb.wl-loi{background:color-mix(in oklab,var(--chop) 20%,var(--nen));color:var(--chu);border:1px solid var(--chop)}
+.wl-ghi{margin-top:2px}
+.wl-fab{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:90;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border:2px solid #ffc46b;border-radius:var(--tron);background:var(--nut);color:var(--nut-chu);font:700 var(--co-3)/1 var(--hien-thi);cursor:pointer;box-shadow:0 10px 28px -8px rgb(29 14 24/.48);transition:transform var(--td) var(--em),box-shadow var(--td) var(--em)}
+.wl-fab:hover{transform:translateY(-2px);box-shadow:0 14px 32px -8px rgb(29 14 24/.58)}
+.wl-fab:active{transform:scale(.97)}
+.wl-fab:focus-visible{outline:3px solid var(--lien);outline-offset:3px}
+.wl-fab-ic{flex:none;display:block}
+html.wl-khoa,html.wl-khoa body{overflow:hidden}
+.wl-pop-bg{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:16px;background:rgb(29 14 24/.64);backdrop-filter:blur(4px)}
+.wl-pop-hop{position:relative;width:min(100%,560px);max-height:calc(100dvh - 32px);overflow-y:auto;padding:var(--k3);border-radius:var(--bo-3);background:var(--the);color:var(--chu);border:2px solid var(--ke);box-shadow:0 24px 60px -16px rgb(29 14 24/.65)}
+.wl-pop-hop h2{font-size:var(--co-6);padding-right:48px}
+.wl-pop-hop .wl-dan{font-size:var(--co-3)}
+.wl-pop-hop .wl-form{margin-top:var(--k2)}
+.wl-pop-hop .wl-chon{gap:8px}
+.wl-pop-hop .wl-chip span{padding:6px 14px;font-size:var(--co-2)}
+.wl-pop-dong{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:2px solid var(--ke);border-radius:var(--tron);background:var(--nen);color:var(--chu);font:700 var(--co-5)/1 var(--sans);cursor:pointer;transition:background var(--td) var(--em),border-color var(--td) var(--em)}
+.wl-pop-dong:hover{border-color:var(--lien);background:var(--nen-2)}
+.wl-pop-dong:focus-visible{outline:3px solid var(--lien);outline-offset:2px}
+@media (min-width:640px){
+.wl-hang{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.wl-pop-hop{padding:var(--k4)}
+.wl-pop-hop h2{font-size:var(--co-7)}
+.wl-fab{right:24px;bottom:24px;min-height:48px;padding:0 20px;font-size:var(--co-4)}
+}
+@media (min-width:900px){
+.wl-the{padding:var(--k4) var(--k5)}
+.wl-bai .wl-the{padding:var(--k4)}
+}
 .tem{padding-block:8px}
 .dau{padding-bottom:var(--k4)}
 h1{font-size:var(--co-8);line-height:1.12}
@@ -154,15 +212,16 @@ figcaption{margin-top:var(--k1);font-size:var(--c1);color:var(--chu-2)}
 .chu-bai figure img{width:100%;border-radius:var(--bo-2);border:1px solid var(--vach)}
 .chu-bai blockquote{padding:var(--k2) var(--k3);border-radius:var(--bo-2);background:var(--the)}
 .chu-bai blockquote p{margin:0}
-.chu-bai code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:var(--co-3);padding:2px 6px;border-radius:var(--bo-1);background:var(--the)}
+.chu-bai code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:var(--co-3);padding:2px 6px;border-radius:var(--bo-1);background:var(--the);overflow-wrap:anywhere}
 .chu-bai pre{overflow-x:auto;padding:var(--k2) var(--k3);border-radius:var(--bo-2);background:var(--the);border:1px solid var(--vach);line-height:1.55}
-.chu-bai pre code{display:block;padding:0;border-radius:0;background:none;font-size:var(--co-2);white-space:pre}
+.chu-bai pre code{display:block;padding:0;border-radius:0;background:none;font-size:var(--co-2);white-space:pre;overflow-wrap:normal}
 .bang{overflow-x:auto;border-radius:var(--bo-2);background:var(--the);border:1px solid var(--vach);padding:var(--k1) var(--k2)}
 table{width:100%;border-collapse:collapse;line-height:1.5;font-size:var(--co-3)}
 th,td{text-align:left;vertical-align:top;padding:12px var(--k2) 12px 0}
 th:last-child,td:last-child{padding-right:0}
 tbody tr{border-top:1px solid var(--vach)}
-td:first-child{font-weight:600}
+td:first-child{font-weight:600;min-width:110px}
+td a{display:inline-flex;align-items:center;min-width:44px;min-height:44px}
 .ds-bv{list-style:none;margin:0;padding:var(--k4) 0 0;display:grid;gap:var(--k3)}
 .ds-bv li{position:relative;display:grid;gap:var(--k2);padding:var(--k2);border-radius:var(--bo-3);background:var(--the);box-shadow:var(--bong)}
 .ds-bv img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--bo-2)}
@@ -191,6 +250,7 @@ footer{padding-top:var(--k5)}
   </div>
 </header>
 <div class="wrap"><ul class="ds-bv"><li><img src="../anh/bv-cach-tai-to-khai-thue-dien-tu-khong-can-usb-token-bia-1280x720.webp" srcset="../anh/bv-cach-tai-to-khai-thue-dien-tu-khong-can-usb-token-bia-640x360.webp 640w, ../anh/bv-cach-tai-to-khai-thue-dien-tu-khong-can-usb-token-bia-1280x720.webp 1280w" sizes="(min-width:800px) 480px, 92vw" width="1280" height="720" alt=""><div><h2><a href="cach-tai-to-khai-thue-dien-tu-khong-can-usb-token/">Cách tải tờ khai thuế điện tử không cần USB Token 2026</a></h2><p>Hướng dẫn 4 bước tra cứu và tải tờ khai thuế điện tử XML, thông báo nộp thuế trên thuedientu.gdt.gov.vn mà không cần cắm USB Token vào máy tính.</p><p class="tg"><time datetime="2026-12-16T16:58:00+07:00">16/12/2026</time></p></div></li><li><img src="../anh/bv-phan-mem-chuyen-giong-noi-cuoc-hop-thanh-chu-offline-bia-1280x720.webp" srcset="../anh/bv-phan-mem-chuyen-giong-noi-cuoc-hop-thanh-chu-offline-bia-640x360.webp 640w, ../anh/bv-phan-mem-chuyen-giong-noi-cuoc-hop-thanh-chu-offline-bia-1280x720.webp 1280w" sizes="(min-width:800px) 480px, 92vw" width="1280" height="720" alt="" loading="lazy" decoding="async"><div><h2><a href="phan-mem-chuyen-giong-noi-cuoc-hop-thanh-chu-offline/">Phần mềm chuyển giọng nói cuộc họp thành chữ offline chuẩn</a></h2><p>So sánh và hướng dẫn dùng 3 phần mềm gỡ băng cuộc họp offline miễn phí: Meetily, Buzz và Whisper giúp chuyển âm thanh tiếng Việt thành văn bản bảo mật.</p><p class="tg"><time datetime="2026-12-16T16:56:00+07:00">16/12/2026</time></p></div></li><li><img src="../anh/bv-phan-mem-ghep-cat-nen-pdf-offline-stirling-pdf-bia-1280x720.webp" srcset="../anh/bv-phan-mem-ghep-cat-nen-pdf-offline-stirling-pdf-bia-640x360.webp 640w, ../anh/bv-phan-mem-ghep-cat-nen-pdf-offline-stirling-pdf-bia-1280x720.webp 1280w" sizes="(min-width:800px) 480px, 92vw" width="1280" height="720" alt="" loading="lazy" decoding="async"><div><h2><a href="phan-mem-ghep-cat-nen-pdf-offline-stirling-pdf/">Stirling-PDF: Phần mềm ghép, cắt, nén PDF offline miễn phí</a></h2><p>Khám phá Stirling-PDF — bộ công cụ mã nguồn mở giúp ghép, tách trang, nén dung lượng, OCR và ký số PDF ngay trên máy tính mà không lo lộ tài liệu mật.</p><p class="tg"><time datetime="2026-12-16T16:54:00+07:00">16/12/2026</time></p></div></li><li><img src="../anh/bv-cai-anythingllm-doc-tai-lieu-noi-bo-offline-bia-1280x720.webp" srcset="../anh/bv-cai-anythingllm-doc-tai-lieu-noi-bo-offline-bia-640x360.webp 640w, ../anh/bv-cai-anythingllm-doc-tai-lieu-noi-bo-offline-bia-1280x720.webp 1280w" sizes="(min-width:800px) 480px, 92vw" width="1280" height="720" alt="" loading="lazy" decoding="async"><div><h2><a href="cai-anythingllm-doc-tai-lieu-noi-bo-offline/">Cài AnythingLLM đọc tài liệu nội bộ offline bảo mật</a></h2><p>Hướng dẫn chi tiết cách cài đặt AnythingLLM chạy offline trên máy tính cá nhân để đọc, tra cứu và hỏi đáp tài liệu PDF, Word, Excel nội bộ an toàn.</p><p class="tg"><time datetime="2026-12-16T16:52:00+07:00">16/12/2026</time></p></div></li><li><img src="../anh/bv-cau-lenh-ai-cho-dan-van-phong-viet-email-bao-cao-excel-bia-1280x720.webp" srcset="../anh/bv-cau-lenh-ai-cho-dan-van-phong-viet-email-bao-cao-excel-bia-640x360.webp 640w, ../anh/bv-cau-lenh-ai-cho-dan-van-phong-viet-email-bao-cao-excel-bia-1280x720.webp 1280w" sizes="(min-width:800px) 480px, 92vw" width="1280" height="720" alt="" loading="lazy" decoding="async"><div><h2><a href="cau-lenh-ai-cho-dan-van-phong-viet-email-bao-cao-excel/">Câu lệnh AI cho dân văn phòng: Email, báo cáo và Excel</a></h2><p>Tổng hợp bộ câu lệnh AI thực chiến giúp dân văn phòng viết email chuẩn mực, tóm tắt báo cáo dài và xử lý công thức Excel phức tạp chỉ trong vài phút.</p><p class="tg"><time datetime="2026-12-16T16:50:00+07:00">16/12/2026</time></p></div></li><li><img src="../anh/bv-cach-dung-google-ai-studio-doc-file-pdf-dai-bia-1280x720.webp" srcset="../anh/bv-cach-dung-google-ai-studio-doc-file-pdf-dai-bia-640x360.webp 640w, ../anh/bv-cach-dung-google-ai-studio-doc-file-pdf-dai-bia-1280x720.webp 1280w" sizes="(min-width:800px) 480px, 92vw" width="1280" height="720" alt="" loading="lazy" decoding="async"><div><h2><a href="cach-dung-google-ai-studio-doc-file-pdf-dai/">Cách dùng Google AI Studio miễn phí đọc file PDF dài hàng trăm trang</a></h2><p>Hướng dẫn dùng Google AI Studio miễn phí đọc và trích xuất thông tin từ file PDF dài hàng trăm trang. Cách đặt câu lệnh tránh sót ý và lưu ý bảo mật.</p><p class="tg"><time datetime="2026-12-16T16:48:00+07:00">16/12/2026</time></p></div></li><li><img src="../anh/bv-web-ai-mien-phi-cho-dan-van-phong-khong-can-the-bia-1280x720.webp" srcset="../anh/bv-web-ai-mien-phi-cho-dan-van-phong-khong-can-the-bia-640x360.webp 640w, ../anh/bv-web-ai-mien-phi-cho-dan-van-phong-khong-can-the-bia-1280x720.webp 1280w" sizes="(min-width:800px) 480px, 92vw" width="1280" height="720" alt="" loading="lazy" decoding="async"><div><h2><a href="web-ai-mien-phi-cho-dan-van-phong-khong-can-the/">Web AI miễn phí cho dân văn phòng không cần thẻ</a></h2><p>Tổng hợp 7 web AI miễn phí cho dân văn phòng dùng ngay không cần thẻ thanh toán: soạn văn bản, đọc PDF dài, tra cứu có nguồn, tạo slide và làm sạch ảnh.</p><p class="tg"><time datetime="2026-12-16T16:46:00+07:00">16/12/2026</time></p></div></li><li><img src="../anh/bv-lo-trinh-tu-hoc-ai-cho-dan-van-phong-khong-biet-code-bia-1280x720.webp" srcset="../anh/bv-lo-trinh-tu-hoc-ai-cho-dan-van-phong-khong-biet-code-bia-640x360.webp 640w, ../anh/bv-lo-trinh-tu-hoc-ai-cho-dan-van-phong-khong-biet-code-bia-1280x720.webp 1280w" sizes="(min-width:800px) 480px, 92vw" width="1280" height="720" alt="" loading="lazy" decoding="async"><div><h2><a href="lo-trinh-tu-hoc-ai-cho-dan-van-phong-khong-biet-code/">Lộ trình tự học AI cho dân văn phòng không biết code</a></h2><p>Lộ trình tự học AI 4 tuần cho dân văn phòng không biết code. Bắt đầu từ công cụ miễn phí, mẫu câu lệnh thực chiến và quy tắc bảo mật dữ liệu công ty.</p><p class="tg"><time datetime="2026-12-16T16:44:00+07:00">16/12/2026</time></p></div></li><li><img src="../anh/bv-chung-chi-elements-of-ai-co-gia-tri-khong-bia-1280x720.webp" srcset="../anh/bv-chung-chi-elements-of-ai-co-gia-tri-khong-bia-640x360.webp 640w, ../anh/bv-chung-chi-elements-of-ai-co-gia-tri-khong-bia-1280x720.webp 1280w" sizes="(min-width:800px) 480px, 92vw" width="1280" height="720" alt="" loading="lazy" decoding="async"><div><h2><a href="chung-chi-elements-of-ai-co-gia-tri-khong/">Chứng chỉ Elements of AI có giá trị không và cách học nhanh</a></h2><p>Đánh giá thực tế giá trị chứng chỉ Elements of AI từ Đại học Helsinki. Ai nên học, lộ trình hoàn thành 6 chương trong 1 tuần và cách tải chứng chỉ.</p><p class="tg"><time datetime="2026-12-16T16:42:00+07:00">16/12/2026</time></p></div></li><li><img src="../anh/bv-cach-hoc-anthropic-academy-nhan-chung-chi-mien-phi-bia-1280x720.webp" srcset="../anh/bv-cach-hoc-anthropic-academy-nhan-chung-chi-mien-phi-bia-640x360.webp 640w, ../anh/bv-cach-hoc-anthropic-academy-nhan-chung-chi-mien-phi-bia-1280x720.webp 1280w" sizes="(min-width:800px) 480px, 92vw" width="1280" height="720" alt="" loading="lazy" decoding="async"><div><h2><a href="cach-hoc-anthropic-academy-nhan-chung-chi-mien-phi/">Cách học Anthropic Academy nhận chứng chỉ miễn phí</a></h2><p>Hướng dẫn đăng ký và học Anthropic Academy miễn phí từ đầu. Lộ trình chọn khóa phù hợp dân văn phòng, mẹo vượt bài kiểm tra và cách nhận chứng chỉ.</p><p class="tg"><time datetime="2026-12-16T16:40:00+07:00">16/12/2026</time></p></div></li><li><img src="../anh/bv-cach-gom-hoa-don-dien-tu-ca-nam-ra-excel-bia-1280x720.webp" srcset="../anh/bv-cach-gom-hoa-don-dien-tu-ca-nam-ra-excel-bia-640x360.webp 640w, ../anh/bv-cach-gom-hoa-don-dien-tu-ca-nam-ra-excel-bia-1280x720.webp 1280w" sizes="(min-width:800px) 480px, 92vw" width="1280" height="720" alt="" loading="lazy" decoding="async"><div><h2><a href="cach-gom-hoa-don-dien-tu-ca-nam-ra-excel/">Cách gom hóa đơn điện tử cả năm ra Excel từ cổng thuế</a></h2><p>Hướng dẫn cách gom hóa đơn điện tử mua vào bán ra cả năm từ cổng hoadondientu.gdt.gov.vn ra Excel, tách hóa đơn hủy điều chỉnh và đối chiếu bảng kê thuế.</p><p class="tg"><time datetime="2026-12-16T16:38:00+07:00">16/12/2026</time></p></div></li><li><img src="../anh/bv-cach-lap-phu-luc-05-giao-dich-lien-ket-bia-1280x720.webp" srcset="../anh/bv-cach-lap-phu-luc-05-giao-dich-lien-ket-bia-640x360.webp 640w, ../anh/bv-cach-lap-phu-luc-05-giao-dich-lien-ket-bia-1280x720.webp 1280w" sizes="(min-width:800px) 480px, 92vw" width="1280" height="720" alt="" loading="lazy" decoding="async"><div><h2><a href="cach-lap-phu-luc-05-giao-dich-lien-ket/">Cách lập Phụ lục 05 giao dịch liên kết và tìm công ty so sánh</a></h2><p>Hướng dẫn lập Phụ lục giao dịch liên kết (Phụ lục I NĐ 132/2020 &amp; NĐ 20/2025) trên HTKK, quy trình sàng lọc công ty so sánh và tính khoảng tứ phân vị.</p><p class="tg"><time datetime="2026-12-16T16:36:00+07:00">16/12/2026</time></p></div></li><li><img src="../anh/bv-mau-bang-tinh-chi-phi-lai-vay-khong-che-30-ebitda-bia-1280x720.webp" srcset="../anh/bv-mau-bang-tinh-chi-phi-lai-vay-khong-che-30-ebitda-bia-640x360.webp 640w, ../anh/bv-mau-bang-tinh-chi-phi-lai-vay-khong-che-30-ebitda-bia-1280x720.webp 1280w" sizes="(min-width:800px) 480px, 92vw" width="1280" height="720" alt="" loading="lazy" decoding="async"><div><h2><a href="mau-bang-tinh-chi-phi-lai-vay-khong-che-30-ebitda/">Mẫu bảng tính chi phí lãi vay bị khống chế 30% EBITDA</a></h2><p>Hướng dẫn lập mẫu bảng tính chi phí lãi vay khống chế 30% EBITDA theo Khoản 3 Điều 16 NĐ 132/2020/NĐ-CP và cập nhật chuyển tiếp theo NĐ 20/2025/NĐ-CP.</p><p class="tg"><time datetime="2026-12-16T16:34:00+07:00">16/12/2026</time></p></div></li><li><img src="../anh/bv-mau-google-sheets-quan-ly-dong-tien-doanh-nghiep-nho-bia-1280x720.webp" srcset="../anh/bv-mau-google-sheets-quan-ly-dong-tien-doanh-nghiep-nho-bia-640x360.webp 640w, ../anh/bv-mau-google-sheets-quan-ly-dong-tien-doanh-nghiep-nho-bia-1280x720.webp 1280w" sizes="(min-width:800px) 480px, 92vw" width="1280" height="720" alt="" loading="lazy" decoding="async"><div><h2><a href="mau-google-sheets-quan-ly-dong-tien-doanh-nghiep-nho/">Mẫu Google Sheets quản lý dòng tiền doanh nghiệp nhỏ</a></h2><p>Cách dựng mẫu Google Sheets quản lý dòng tiền doanh nghiệp nhỏ theo tuần, tách 3 nhóm thu chi, dự báo hụt quỹ sớm 30 ngày và phân quyền xem cho giám đốc.</p><p class="tg"><time datetime="2026-12-16T16:32:00+07:00">16/12/2026</time></p></div></li><li><img src="../anh/bv-mau-excel-theo-doi-cong-no-phai-thu-phai-tra-bia-1280x720.webp" srcset="../anh/bv-mau-excel-theo-doi-cong-no-phai-thu-phai-tra-bia-640x360.webp 640w, ../anh/bv-mau-excel-theo-doi-cong-no-phai-thu-phai-tra-bia-1280x720.webp 1280w" sizes="(min-width:800px) 480px, 92vw" width="1280" height="720" alt="" loading="lazy" decoding="async"><div><h2><a href="mau-excel-theo-doi-cong-no-phai-thu-phai-tra/">Mẫu Excel theo dõi công nợ phải thu phải trả có cảnh báo quá hạn</a></h2><p>Hướng dẫn dựng mẫu Excel theo dõi công nợ phải thu phải trả tự động cảnh báo quá hạn, phân nhóm tuổi nợ 30-60-90 ngày và đối chiếu sổ cái chuẩn kế toán.</p><p class="tg"><time datetime="2026-12-16T16:30:00+07:00">16/12/2026</time></p></div></li><li><img src="../anh/bv-giao-dich-lien-ket-nghi-dinh-132-va-20-2025-bia-1280x720.webp" srcset="../anh/bv-giao-dich-lien-ket-nghi-dinh-132-va-20-2025-bia-640x360.webp 640w, ../anh/bv-giao-dich-lien-ket-nghi-dinh-132-va-20-2025-bia-1280x720.webp 1280w" sizes="(min-width:800px) 480px, 92vw" width="1280" height="720" alt="" loading="lazy" decoding="async"><div><h2><a href="giao-dich-lien-ket-nghi-dinh-132-va-20-2025/">So sánh Nghị định 132/2020 và Nghị định 20/2025/NĐ-CP về giao dịch liên kết</a></h2><p>So sánh Nghị định 132/2020/NĐ-CP và Nghị định 20/2025/NĐ-CP về giao dịch liên kết: gỡ vướng vay ngân hàng, chuyển tiếp lãi vay 30% EBITDA và Phụ lục I.</p><p class="tg"><time datetime="2026-12-16T16:20:00+07:00">16/12/2026</time></p></div></li><li><img src="../anh/bv-mau-excel-doi-chieu-hoa-don-dien-tu-bia-1280x720.webp" srcset="../anh/bv-mau-excel-doi-chieu-hoa-don-dien-tu-bia-640x360.webp 640w, ../anh/bv-mau-excel-doi-chieu-hoa-don-dien-tu-bia-1280x720.webp 1280w" sizes="(min-width:800px) 480px, 92vw" width="1280" height="720" alt="" loading="lazy" decoding="async"><div><h2><a href="mau-excel-doi-chieu-hoa-don-dien-tu/">Mẫu Excel đối chiếu hóa đơn điện tử đầu vào với sổ kế toán</a></h2><p>Cách dựng mẫu Excel đối chiếu bảng kê hóa đơn điện tử đầu vào với sổ kế toán theo mã số thuế và số hóa đơn, lọc nhanh tờ bị sót, trùng hoặc lệch.</p><p class="tg"><time datetime="2026-12-16T16:15:00+07:00">16/12/2026</time></p></div></li><li><img src="../anh/bv-chay-ai-offline-tieng-viet-bang-ollama-bia-1280x720.webp" srcset="../anh/bv-chay-ai-offline-tieng-viet-bang-ollama-bia-640x360.webp 640w, ../anh/bv-chay-ai-offline-tieng-viet-bang-ollama-bia-1280x720.webp 1280w" sizes="(min-width:800px) 480px, 92vw" width="1280" height="720" alt="" loading="lazy" decoding="async"><div><h2><a href="chay-ai-offline-tieng-viet-bang-ollama/">Cách chạy AI offline tiếng Việt trên máy tính bằng Ollama</a></h2><p>Hướng dẫn cài Ollama chạy AI offline tiếng Việt miễn phí trên Windows, chọn mô hình theo mức RAM 8-32 GB và gắn giao diện chat Open WebUI, Jan.</p><p class="tg"><time datetime="2026-12-16T16:10:00+07:00">16/12/2026</time></p></div></li><li><img src="../anh/bv-cach-dung-napkin-ai-tao-so-do-bao-cao-bia-1280x720.webp" srcset="../anh/bv-cach-dung-napkin-ai-tao-so-do-bao-cao-bia-640x360.webp 640w, ../anh/bv-cach-dung-napkin-ai-tao-so-do-bao-cao-bia-1280x720.webp 1280w" sizes="(min-width:800px) 480px, 92vw" width="1280" height="720" alt="" loading="lazy" decoding="async"><div><h2><a href="cach-dung-napkin-ai-tao-so-do-bao-cao/">Cách dùng Napkin AI tạo sơ đồ báo cáo miễn phí cho dân văn phòng</a></h2><p>Hướng dẫn 4 bước dùng Napkin AI biến đoạn văn tiếng Việt thành sơ đồ báo cáo, cách đổi font không lỗi dấu, hạn mức gói miễn phí và mẹo xuất ảnh.</p><p class="tg"><time datetime="2026-12-16T16:05:00+07:00">16/12/2026</time></p></div></li><li><img src="../anh/bv-khoa-hoc-ai-mien-phi-co-chung-chi-bia-1280x720.webp" srcset="../anh/bv-khoa-hoc-ai-mien-phi-co-chung-chi-bia-640x360.webp 640w, ../anh/bv-khoa-hoc-ai-mien-phi-co-chung-chi-bia-1280x720.webp 1280w" sizes="(min-width:800px) 480px, 92vw" width="1280" height="720" alt="" loading="lazy" decoding="async"><div><h2><a href="khoa-hoc-ai-mien-phi-co-chung-chi/">5 khóa học AI miễn phí có chứng chỉ chính chủ từ hãng lớn</a></h2><p>Tổng hợp 5 khóa học AI miễn phí có chứng chỉ từ Anthropic, OpenAI, Đại học Helsinki, Kaggle và Hugging Face: thời lượng, yêu cầu và cách chọn.</p><p class="tg"><time datetime="2026-12-16T16:00:00+07:00">16/12/2026</time></p></div></li><li><img src="../anh/bv-claude-duet-la-gi-bia-1280x720.webp" srcset="../anh/bv-claude-duet-la-gi-bia-640x360.webp 640w, ../anh/bv-claude-duet-la-gi-bia-1280x720.webp 1280w" sizes="(min-width:800px) 480px, 92vw" width="1280" height="720" alt="" loading="lazy" decoding="async"><div><h2><a href="claude-duet-la-gi/">Claude Duet là gì? Giá và cách dùng ở Việt Nam</a></h2><p>Claude Duet là gì, làm được gì, ở Việt Nam dùng được chưa? Giá từng gói, hạn mức, cách bắt đầu và những điểm cần biết trước khi kết nối email.</p><p class="tg"><time datetime="2026-12-11T10:37:00+07:00">11/12/2026</time> · Ảnh: Anthropic</p></div></li></ul></div>
+
 </main>
 
 <footer>
@@ -199,5 +259,69 @@ footer{padding-top:var(--k5)}
     <p>Lynx AI, mẹo, công cụ và tin AI bằng tiếng Việt, có kiểm nguồn.</p>
   </div>
 </footer>
+<button type="button" class="wl-fab" id="wl-fab" aria-haspopup="dialog" aria-controls="wl-popup"><svg class="wl-fab-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg><span>Nhận Ebook miễn phí</span></button><div class="wl-pop-bg" id="wl-popup" role="dialog" aria-modal="true" aria-labelledby="wl-pop-tieu-de" hidden><div class="wl-pop-hop"><button type="button" class="wl-pop-dong" aria-label="Đóng hộp thoại">&times;</button><p class="wl-nhan">Quà tặng &amp; Wishlist Pro</p><h2 id="wl-pop-tieu-de">Nhận Ebook miễn phí &amp; Vào Wishlist bản Pro</h2><p class="wl-dan">Để lại email để nhận Ebook, checklist áp dụng ngay và vào danh sách ưu tiên bản Pro của Lynx AI.</p><form class="wl-form wl-pop-form" data-endpoint="https://script.google.com/macros/s/AKfycbynFg58SPreLsRgqLcJmdeeDVPxuo8WdLYphVkNs8OG_F7gxii6OOjv_mNBA9I7dH_JsQ/exec" data-nguon="popup-bai-viet" novalidate><fieldset class="wl-nhom"><legend>Bạn quan tâm nhất mục nào?</legend><div class="wl-chon"><label class="wl-chip"><input class="an" type="radio" name="interest" value="Studio Kit V2 / Channel OS"><span>Studio Kit V2 / Channel OS</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Ebook Thuế &amp; Hóa đơn SME 2027"><span>Ebook Thuế &amp; Hóa đơn SME 2027</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Ebook AI Văn Phòng 50 câu lệnh" checked><span>Ebook AI Văn Phòng 50 câu lệnh</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Công cụ kế toán mới"><span>Công cụ kế toán mới</span></label></div></fieldset><div class="wl-hp" aria-hidden="true"><label for="wl-pop-bai-viet-hp">Trang web</label><input id="wl-pop-bai-viet-hp" type="text" name="website" tabindex="-1" autocomplete="off"></div><div class="wl-hang"><div class="wl-o"><label for="wl-pop-bai-viet-email">Email nhận Ebook &amp; thông báo</label><input id="wl-pop-bai-viet-email" class="wl-in" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="Nhập email của bạn"></div><button class="wl-gui" type="submit">Đăng ký nhận ngay</button></div><p class="wl-tb" role="status" aria-live="polite" hidden></p><p class="nho wl-ghi">Không spam. Chỉ gửi Ebook miễn phí và thông báo khi bản Pro mở.</p></form></div></div>
+<script>(function(){
+var KEY='lynxai_wl_hide_until',NGAY7=7*24*60*60*1000,re=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function luuAn(){try{localStorage.setItem(KEY,String(Date.now()+NGAY7))}catch(_){}}
+function conAn(){try{return Number(localStorage.getItem(KEY)||0)>Date.now()}catch(_){return false}}
+
+var ds=document.querySelectorAll('.wl-form');
+ds.forEach(function(f){
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var em=f.querySelector('input[name="email"]'),hp=f.querySelector('input[name="website"]'),
+        ch=f.querySelector('input[name="interest"]:checked'),nut=f.querySelector('.wl-gui'),tb=f.querySelector('.wl-tb');
+    var bao=function(loai,chu){tb.textContent=chu;tb.className='wl-tb '+loai;tb.hidden=false};
+    var mail=(em&&em.value||'').trim();
+    if(!re.test(mail)){bao('wl-loi','Bạn nhập đúng địa chỉ email nhé.');if(em)em.focus();return}
+    if(hp&&hp.value){bao('wl-ok','Đã ghi nhận đăng ký của bạn. Cảm ơn bạn đã quan tâm!');f.reset();luuAn();return}
+    var url=(f.getAttribute('data-endpoint')||'').trim();
+    if(!url){bao('wl-ok','Cổng nhận Wishlist đang hoàn thiện và sẽ mở sớm. Cảm ơn bạn đã quan tâm, hẹn bạn quay lại sau ít ngày nhé!');return}
+    var goc=nut.textContent;nut.disabled=true;nut.textContent='Đang gửi...';tb.hidden=true;
+    var p=new URLSearchParams();
+    p.set('email',mail);
+    p.set('interest',ch?ch.value:'');
+    p.set('source_page',(location&&location.pathname)||f.getAttribute('data-nguon')||'/');
+    p.set('timestamp',new Date().toISOString());
+    fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:p.toString()})
+      .then(function(){luuAn();bao('wl-ok','Đã ghi nhận! Lynx AI sẽ gửi Ebook và thông báo bản Pro sớm nhất qua email của bạn.');if(em)em.value=''})
+      .catch(function(){bao('wl-loi','Chưa gửi được lúc này, bạn kiểm tra mạng rồi thử lại nhé.')})
+      .finally(function(){nut.disabled=false;nut.textContent=goc});
+  });
+});
+
+var pop=document.getElementById('wl-popup'),fab=document.getElementById('wl-fab');
+if(!pop)return;
+var dongNut=pop.querySelector('.wl-pop-dong'),hen=0,daTuMo=false;
+function huyTuMo(){if(hen){clearTimeout(hen);hen=0}window.removeEventListener('scroll',khiCuon)}
+function mo(chuDong){
+  huyTuMo();
+  if(!chuDong&&(daTuMo||conAn()||!pop.hidden))return;
+  if(!chuDong)daTuMo=true;
+  pop.hidden=false;
+  document.documentElement.classList.add('wl-khoa');
+  var o=pop.querySelector('input[name="email"]');
+  if(o)setTimeout(function(){o.focus()},40);
+}
+function dong(traFocus){
+  if(pop.hidden)return;
+  pop.hidden=true;
+  document.documentElement.classList.remove('wl-khoa');
+  luuAn();
+  if(traFocus&&fab)fab.focus();
+}
+function khiCuon(){
+  var cao=document.documentElement.scrollHeight-window.innerHeight;
+  if(cao>0&&(window.scrollY/cao)>=0.45)mo(false);
+}
+if(fab)fab.addEventListener('click',function(){mo(true)});
+if(dongNut)dongNut.addEventListener('click',function(){dong(true)});
+pop.addEventListener('click',function(ev){if(ev.target===pop)dong(false)});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!pop.hidden)dong(true)});
+if(!conAn()){
+  hen=setTimeout(function(){mo(false)},15000);
+  window.addEventListener('scroll',khiCuon,{passive:true});
+}
+})();</script>
 </body>
 </html>
