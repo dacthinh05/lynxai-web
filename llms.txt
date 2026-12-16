@@ -12,7 +12,12 @@ Trang lynxai.vn cập nhật mỗi ngày (lần gần nhất 16/12/2026): danh s
 - [Dữ liệu skills.json](https://lynxai.vn/du-lieu/skills.json): cùng danh sách đó ở dạng JSON, cập nhật 16/12/2026
 - [Bộ skill dựng video cho Claude](https://lynxai.vn/bo-skill-dung-video/): Bộ skill miễn phí giúp Claude dựng video dọc có phụ đề và ảnh bìa ngay trên máy bạn. Có video mẫu, cách cài từng bước và giới hạn của gói.
 - [Tài liệu miễn phí](https://lynxai.vn/tai-lieu/): Checklist dùng ChatGPT an toàn, câu lệnh AI cho văn phòng và mẫu Excel công nợ do Lynx AI và Lynx Kế Toán tự soạn. Tải miễn phí, không cần đăng nhập.
-- [Bài viết](https://lynxai.vn/bai-viet/): Bài viết của Lynx AI về công cụ và tin AI, bằng tiếng Việt, có link nguồn.
+- [Bài viết](https://lynxai.vn/bai-viet/): Bài viết hướng dẫn dùng công cụ AI miễn phí, cài repo mã nguồn mở offline, tin AI và quy định kế toán, thuế mới nhất bằng tiếng Việt, có link nguồn.
+- [So sánh Nghị định 132/2020 và Nghị định 20/2025/NĐ-CP về giao dịch liên kết](https://lynxai.vn/bai-viet/giao-dich-lien-ket-nghi-dinh-132-va-20-2025/): So sánh Nghị định 132/2020/NĐ-CP và Nghị định 20/2025/NĐ-CP về giao dịch liên kết: gỡ vướng vay ngân hàng, chuyển tiếp lãi vay 30% EBITDA và Phụ lục I.
+- [Mẫu Excel đối chiếu hóa đơn điện tử đầu vào với sổ kế toán](https://lynxai.vn/bai-viet/mau-excel-doi-chieu-hoa-don-dien-tu/): Cách dựng mẫu Excel đối chiếu bảng kê hóa đơn điện tử đầu vào với sổ kế toán theo mã số thuế và số hóa đơn, lọc nhanh tờ bị sót, trùng hoặc lệch.
+- [Cách chạy AI offline tiếng Việt trên máy tính bằng Ollama](https://lynxai.vn/bai-viet/chay-ai-offline-tieng-viet-bang-ollama/): Hướng dẫn cài Ollama chạy AI offline tiếng Việt miễn phí trên Windows, chọn mô hình theo mức RAM 8-32 GB và gắn giao diện chat Open WebUI, Jan.
+- [Cách dùng Napkin AI tạo sơ đồ báo cáo miễn phí cho dân văn phòng](https://lynxai.vn/bai-viet/cach-dung-napkin-ai-tao-so-do-bao-cao/): Hướng dẫn 4 bước dùng Napkin AI biến đoạn văn tiếng Việt thành sơ đồ báo cáo, cách đổi font không lỗi dấu, hạn mức gói miễn phí và mẹo xuất ảnh.
+- [5 khóa học AI miễn phí có chứng chỉ chính chủ từ hãng lớn](https://lynxai.vn/bai-viet/khoa-hoc-ai-mien-phi-co-chung-chi/): Tổng hợp 5 khóa học AI miễn phí có chứng chỉ từ Anthropic, OpenAI, Đại học Helsinki, Kaggle và Hugging Face: thời lượng, yêu cầu và cách chọn.
 - [Claude Duet là gì? Giá và cách dùng ở Việt Nam](https://lynxai.vn/bai-viet/claude-duet-la-gi/): Claude Duet là gì, làm được gì, ở Việt Nam dùng được chưa? Giá từng gói, hạn mức, cách bắt đầu và những điểm cần biết trước khi kết nối email.
 
 ## Kênh
