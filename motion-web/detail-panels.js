@@ -1,9 +1,9 @@
 'use strict';
 const deepData = {
  gian: [
-  ['Sân trước','house4','12 m²','Tây nam','Lối vào gỗ và đá nhám, đặt lệch khỏi trục cổng để che góc nhìn từ đường.'],
-  ['Phòng khách & bếp','house3','42 m²','Thông ra sân sau','Bàn sáu chỗ cạnh bếp. Cửa kính trượt mở hết chiều ngang khi dùng chung với sân.'],
-  ['Hồ bơi','house1','21 m²','7 m × 3 m','Hồ ngay sau hiên, có sàn nghỉ và lối quay vào phòng khách.']
+  ['Sân trước','gian0','12 m²','Tây nam','Lối vào gỗ và đá nhám, đặt lệch khỏi trục cổng để che góc nhìn từ đường.'],
+  ['Phòng khách & bếp','gian1','42 m²','Thông ra sân sau','Bàn sáu chỗ cạnh bếp. Cửa kính trượt mở hết chiều ngang khi dùng chung với sân.'],
+  ['Hồ bơi','gian2','21 m²','7 m × 3 m','Hồ ngay sau hiên, có sàn nghỉ và lối quay vào phòng khách.']
  ],
  forme: [
   ['Đỏ son','wear3','1.180.000','Rộng vai','Áo khoác khối thẳng, tạo khoảng trống để mặc thêm lớp bên trong.'],

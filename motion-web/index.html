@@ -4,21 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Motion Web · Lynx AI</title>
-<meta name="description" content="Thư viện 19 mẫu website tương tác cho quán cà phê, showroom, thương hiệu thời trang, bất động sản và nhiều ngành khác.">
+<meta name="description" content="Những bản thiết kế Motion Web chọn lọc, có video và tương tác để thử trước khi làm website.">
 <meta name="theme-color" content="#101527">
 <link rel="canonical" href="https://lynxai.vn/motion-web/">
 <link rel="icon" href="assets/lynx.png">
 <link rel="preload" href="assets/be0.ttf" as="font" crossorigin>
 <link rel="preload" href="assets/be2.ttf" as="font" crossorigin>
+<link rel="preload" href="assets/feature-forme.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/feature-lua-bac.webp" as="image" media="(min-width:691px)">
+<link rel="preload" href="assets/feature-bep.webp" as="image" media="(min-width:1051px)">
 <link rel="stylesheet" href="gallery.css">
 <link rel="stylesheet" href="stages.css">
 <link rel="stylesheet" href="story.css">
 <link rel="stylesheet" href="detail-panels.css">
+<link rel="stylesheet" href="cinema.css">
+<link rel="stylesheet" href="showcase.css">
 <link rel="stylesheet" href="mcp-ui.css">
 <script defer src="catalog.js"></script>
 <script defer src="story.js"></script>
 <script defer src="sequence.js"></script>
 <script defer src="detail-panels.js"></script>
+<script defer src="gym-engine.js"></script>
+<script defer src="gym-fly.js"></script>
+<script defer src="outfit-lab.js"></script>
 <script defer src="app.js"></script>
 <script defer src="mcp-ui.js"></script>
 <script defer src="../lynx-audio.js"></script>
@@ -32,17 +40,24 @@
  </div></header>
  <main class="wrap" id="gallery">
   <div class="intro">
-    <div><h1>Motion <span>Web</span></h1><p>Video tự chạy không tiếng khi hiện trên màn hình. Mở demo để thử tương tác.</p></div>
+    <div><h1>Motion <span>Web</span></h1><p>Mở một mẫu để thử tương tác như khách ghé trang.</p></div>
     <div class="actions"><button class="motion" data-motion></button><button id="favorites" aria-pressed="false"></button></div>
+  </div>
+  <div class="collection" role="group" aria-label="Chọn bộ sưu tập">
+   <button type="button" data-collection="featured" aria-pressed="true">Tuyển chọn</button>
+   <button type="button" data-collection="explore" aria-pressed="false">Khám phá thêm</button>
+   <button type="button" class="collection-strip-motion motion" data-motion></button>
   </div>
   <div class="tools"><div id="filters" role="group" aria-label="Lọc theo ngành"></div>
   <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Tìm ngành, tên mẫu" aria-label="Tìm ngành, tên mẫu" id="search"></label></div>
-  <div class="count"><strong role="status" id="count"></strong><span id="legend">15 mẫu mới</span></div>
+  <div class="count"><strong role="status" id="count"></strong><span id="legend"></span></div>
   <div id="cards"></div>
+  <div class="collection-utilities"></div>
+  <div class="collection-end"><button type="button" id="collection-more">Khám phá các mẫu khác</button></div>
   <section id="empty" hidden><h2>Chưa có mẫu phù hợp</h2><p id="emptytext"></p><button type="button" id="reset">Xem tất cả mẫu</button></section>
  </main>
  <footer class="wrap"><p>Các mẫu chỉ để trải nghiệm. Thương hiệu và số liệu được minh họa, không có giao dịch thật.</p><a href="assets/credits.txt">Nguồn hình ảnh</a></footer>
 </div>
 <div id="view" hidden></div>
-<noscript><p>Bật JavaScript để xem đủ 19 mẫu. Bốn demo gốc:</p><ul><li><a href="./afterlight/index.html">Afterlight</a></li><li><a href="./afterhours/index.html">Afterhours</a></li><li><a href="./stillwild/index.html">Stillwild</a></li><li><a href="./relay/index.html">Relay</a></li></ul></noscript>
+<noscript><p>Bật JavaScript để xem thư viện đầy đủ. Bốn demo gốc:</p><ul><li><a href="./afterlight/index.html">Afterlight</a></li><li><a href="./afterhours/index.html">Afterhours</a></li><li><a href="./stillwild/index.html">Stillwild</a></li><li><a href="./relay/index.html">Relay</a></li></ul></noscript>
 </body></html>

@@ -39,3 +39,9 @@ Afterlight, Afterhours, Stillwild, Relay: poster và clip tại https://lynxai.v
 Phông chữ Be Vietnam Pro, Playfair Display và DM Sans từ Google Fonts, SIL Open Font License (xem các tệp OFL).
 
 Các clip-* là preview do Lynx AI thiết kế cho bản thử, dựng từ minh họa Unsplash đã ghi nguồn và đồ họa gốc; không có nhạc/giọng nói.
+
+Pace Club: mô hình 3D, lộ trình và clip được dựng riêng cho bản xem thử. Forme: ảnh studio hư cấu tạo bằng AI, ảnh cận lấy từ đúng bộ phối trong bản demo. Lụa Bạc: mô hình nhẫn, clip và ảnh minh họa dựng riêng.
+
+Afterhours và Relay (v6): cảnh, UI và video minh họa dựng riêng; không dùng hình ảnh buổi diễn hay yêu cầu khách hàng thật. Xem giấy phép phông chữ đi kèm.
+
+RẦM Studio, Chảo Lửa và Bơ Bông (v6): cảnh nhân vật minh họa mới, dựng cho bản thử. Xem giấy phép phông chữ trong characters/.

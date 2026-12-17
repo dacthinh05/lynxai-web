@@ -1,0 +1,82 @@
+.gym-tour,.outfit-lab{margin:0;background:#142120;color:#edf8f0;padding:clamp(37px,6vw,88px) max(5.4vw,16px) clamp(38px,8vw,100px);scroll-margin:77px}
+.gym-head h3,.outfit-head h3{font:800 clamp(2.7rem,7.4vw,7.2rem)/.99 var(--sans);letter-spacing:-.087em;margin:.18em 0 .28em;text-wrap:balance}
+.gym-head>p:first-child,.outfit-head>p:first-child{font-size:.83rem;letter-spacing:.19em;font-weight:800;color:#d1f570}
+.gym-head>p:last-child,.outfit-head>p:last-child{max-width:60ch;color:#c8dad0;font-size:clamp(1rem,1.4vw,1.25rem)}
+.gym-track{margin-top:38px;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:clamp(18px,4vw,60px);align-items:start}
+.gym-camera{position:sticky;top:93px;z-index:1;margin:0;min-width:0;background:#142120}
+.gym-screen{aspect-ratio:16/9;position:relative;border-radius:16px;overflow:hidden;isolation:isolate;background:#203331}
+.gym-screen canvas,.gym-screen>img{width:100%;height:100%;position:absolute;inset:0;display:block}
+.gym-screen canvas:not(.is-drawn){opacity:0}.gym-screen .is-drawn{opacity:1}
+.gym-hud{position:absolute;inset:12px 12px auto;display:flex;gap:8px;justify-content:space-between;font-size:clamp(.7rem,1.1vw,1rem)}
+.gym-hud strong,.gym-hud span{padding:.45em .75em;border-radius:5px;background:#0d1717db;border:1px solid #ffffff43}
+.gym-hud strong{color:#d3f759}
+.gym-progress{position:absolute;height:3px;bottom:0;left:0;right:0;background:#abc7a94a}
+.gym-progress span{display:block;height:100%;transform-origin:left;background:#d3f759;transform:scaleX(0)}
+.gym-camera figcaption{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:11px 0 7px}
+.gym-camera figcaption>div{display:flex;flex-wrap:wrap;gap:7px}
+.gym-camera small{font-size:.78rem;color:#b8cbbf}
+.gym-camera button,.outfit-lab button,.outfit-lab select{background:none;color:inherit;border:1px solid #ffffff4c;border-radius:24px;padding:.65em 1em;min-height:42px}
+.gym-camera button:hover,.outfit-lab button:hover{background:#ffffff22}
+.gym-camera button[aria-pressed=true]{background:#d5f96a;color:#152315;border-color:#d5f96a}
+.gym-zones{list-style:none;margin:0;padding:0}
+.gym-zones li{min-height:clamp(280px,52vh,580px);padding:30px 0 30px 20px;display:grid;align-content:center;border-top:1px solid #c6ded43d;border-left:2px solid #dde7df30}
+.gym-zones li.active{border-left-color:#d3f759}
+.gym-zones li h4{font-size:clamp(1.4rem,2.95vw,2.8rem);letter-spacing:-.05em;margin:.35em 0 .5em}
+.gym-zones li>p:first-child{color:#d3f759;font-size:.87rem;text-transform:uppercase;font-weight:800;letter-spacing:.1em}
+.gym-zones li>p:last-child{color:#d5e1da;max-width:38ch}
+.paused .gym-progress,.paused .gym-camera{transition:none}
+.outfit-lab{background:#222126;color:#fff6ef}
+.outfit-head h3{font:500 clamp(3.2rem,8vw,7.3rem)/1 var(--ser);letter-spacing:-.062em}
+.outfit-head>p:first-child{color:#fbc5ac}.outfit-head>p:last-child{color:#eee3df}
+.outfit-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);align-items:start;gap:clamp(21px,6vw,90px);max-width:1150px;margin:38px auto 0}
+.outfit-camera{position:sticky;top:93px;max-width:100%;width:min(100%,380px);aspect-ratio:1/2;overflow:hidden;border-radius:15px;background:var(--outfit-tone,#4d3133);outline-offset:4px;touch-action:pan-y;margin:0 auto}
+.outfit-model,.outfit-pins{position:absolute;inset:0;width:100%;height:100%;user-select:none}
+.outfit-model{object-fit:cover;pointer-events:none}
+.outfit-pins{pointer-events:none}
+.outfit-pins button{position:absolute;left:var(--pin-x);top:var(--pin-y);transform:translate(-50%,-50%);padding:0;width:42px;height:42px;border-radius:50%;color:#fff7ea;background:#1916198a;border:1px solid #fff8;pointer-events:auto}
+.outfit-pins button:after{content:"+";font-size:1.22rem;line-height:1}
+.outfit-pins button[aria-pressed=true]{background:#ffe3c2;color:#342421;border-color:#fff0df}
+.outfit-pins button[aria-pressed=true]:after{content:"−";}
+.outfit-arrows{position:absolute;inset:auto 14px 16px auto;display:flex;gap:6px}
+.outfit-arrows button{padding:0;font-size:1.65rem;line-height:1;width:42px;height:42px;border-radius:50%;background:#21191ab8}
+.outfit-look-label{position:absolute;left:14px;bottom:16px;text-shadow:0 1px 12px #0c071a;color:white;pointer-events:none}
+.outfit-look-label small{font-weight:800;letter-spacing:.15em;font-size:.67rem}
+.outfit-look-label strong{display:block;font:500 clamp(1.65rem,4vw,3.5rem)/1.17 var(--ser)}
+.outfit-desk{min-width:0}
+.outfit-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.outfit-thumbs button{border-radius:12px;overflow:hidden;min-width:0;display:flex;flex-direction:column;gap:0;padding:0;background:#29262d}
+.outfit-thumbs img{display:block;width:100%;aspect-ratio:1.34;object-fit:cover;object-position:50% 43%}
+.outfit-thumbs span{padding:.65em .25em;width:100%;white-space:nowrap;font-weight:600}
+.outfit-thumbs button[aria-pressed=true],.outfit-selects button[aria-pressed=true]{background:#fce3d2;color:#28191e}
+.outfit-selects,.outfit-buttons{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.outfit-selects button{font-size:.82rem}
+.outfit-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:15px;padding:19px 0;margin-top:12px;border-block:1px solid #fff3}
+.outfit-close{width:100%;height:auto;aspect-ratio:1;object-fit:cover;align-self:center;background:#342927;border-radius:11px}
+.outfit-item>div{display:grid;align-content:center;gap:.45em}
+.outfit-item h4{font-size:clamp(1.03rem,2vw,1.6rem);margin:0;line-height:1.28}
+.outfit-fabric{color:#dbcbc8;font-size:.88rem}
+.outfit-price{color:#ffdfc5}
+.outfit-item label{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.91rem;margin-top:4px}
+.outfit-item select{background:#38272d;color:#fff6ef;border-radius:9px;padding:.42em .7em}
+.outfit-buttons .outfit-main{background:#ffe3c2;color:#211722}
+.outfit-bag{margin-top:22px;border:1px solid #fff3;border-radius:12px;padding:15px 14px}
+.outfit-bag>div,.outfit-bag>p{display:flex;gap:6px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+.outfit-bag small{color:#d0bcbb}
+.outfit-bag ul{list-style:none;margin:9px 0;padding:0}
+.outfit-bag li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:7px;padding:6px 0;font-size:.86rem}
+.outfit-bag li button{min-height:36px;padding:.4em .65em}
+.outfit-bag>p{border-top:1px solid #fff3;padding-top:10px}
+.outfit-status{color:#ffe3c2;font-size:.87rem;min-height:20px;margin-top:11px}
+@media(max-width:760px){
+ .gym-tour,.outfit-lab{scroll-margin:67px}
+ .gym-track,.outfit-layout{grid-template-columns:1fr;margin-top:25px}
+ .gym-camera{top:69px;padding-bottom:0}
+ .gym-camera figcaption{padding-block:7px}
+ .gym-camera figcaption>small{display:none}
+ .gym-camera button{font-size:clamp(.69rem,2.8vw,.8rem);padding:.45em .6em;min-height:39px}
+ .gym-zones li{min-height:clamp(220px,54vh,390px);padding-top:25px}
+ .outfit-camera{position:relative;top:auto;width:min(100%,310px)}
+ .outfit-layout{gap:21px}
+ .outfit-bag li{font-size:.79rem;gap:5px}
+ .outfit-bag li b{white-space:nowrap}
+}

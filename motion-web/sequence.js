@@ -2,7 +2,7 @@
 const showCues={
  vay:['pan','VISTA'],mono:['signal','SIGNAL'],forme:['flip','ATELIER'], 'ca-phe':['rings','BREW'],gian:['trace','STUDIO'],apex:['rush','GT'],tulip:['bloom','BLOOM'],pace:['signal','INTERVAL'],lua:['aperture','RITUAL'],bep:['rings','BISTRO'],gom:['bars','GOM.'],cau:['flip','CLUB']
 };
-const chapterAssets={vay:['travel0','travel0','travel0'], 'ca-phe':['coffee0','coffee3','coffee1'],gian:['house4','house3','house1'],bep:['food4','food2','food3'],cau:['learn2','learn3','learn2']};
+const chapterAssets={vay:['travel0','travel0','travel0'], 'ca-phe':['coffee0','coffee3','coffee1'],gian:['gian0','gian1','gian2'],bep:['food4','food2','food3'],cau:['learn2','learn3','learn2']};
 const accents={
  vay:['#e6efe8','#213c32','#225b49'],mono:['#ffdea6','#22180c','#934900'],forme:['#fae8dd','#48262e','#952e37'],'ca-phe':['#f9e5ce','#45261a','#964717'],
  gian:['#e9ede2','#20382b','#406039'],apex:['#eeede8','#1a202c','#a72610'],tulip:['#fce9ee','#701d3c','#9e234d'],pace:['#ecf2d7','#222e17','#466b16'],

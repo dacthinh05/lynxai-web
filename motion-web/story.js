@@ -130,21 +130,21 @@ const stories = {
         "label": "Đỏ son · F01",
         "title": "Áo khoác vai xuôi",
         "copy": "Dáng rộng đủ chỗ cho một lớp áo dệt kim mỏng. Khăn xếp nếp màu đỏ son là phụ kiện bán riêng.",
-        "image": "wear3",
+        "image": "outfit0",
         "meta": "1.180.000 đ · S / M / L"
       },
       {
         "label": "Nắng · F02",
         "title": "Bộ vàng nghệ",
         "copy": "Áo ngắn ngang hông đi cùng quần cạp cao. Hai túi xéo đủ sâu để cất điện thoại khi đi bộ.",
-        "image": "wear5",
+        "image": "outfit1",
         "meta": "1.490.000 đ · XS đến XL"
       },
       {
         "label": "Sương · F03",
         "title": "Đầm xanh cổ sơ mi",
         "copy": "Hàng nút chạy dọc thân, đai rời cùng màu. Tháo đai để mặc suông hoặc thắt lệch sang một bên.",
-        "image": "wear1",
+        "image": "outfit2",
         "meta": "980.000 đ · S / M / L"
       }
     ],
@@ -246,21 +246,21 @@ const stories = {
         "label": "01 · Phía đường",
         "title": "Khoảng lùi dưới tán cây",
         "copy": "Cửa chính lùi sau hàng cây. Một vách gỗ chắn tầm nhìn từ cổng vào bàn ăn nhưng vẫn chừa lối sáng ở phía trên.",
-        "image": "house4",
+        "image": "gian0",
         "meta": "Sân trước · 3 × 4 m"
       },
       {
         "label": "02 · Giữa nhà",
         "title": "Bàn ăn thay cho vách ngăn",
         "copy": "Bàn gỗ dài 2,2 m nằm giữa bếp và sofa. Khi có khách, ghế dài bên cửa sổ cũng thành chỗ ngồi quanh bàn.",
-        "image": "house3",
+        "image": "gian1",
         "meta": "Khách và bếp · 6 × 7 m"
       },
       {
         "label": "03 · Cuối nhà",
         "title": "Một bậc ra hồ",
         "copy": "Cửa kính trượt xếp về một bên. Hiên có mái che chạy dọc cạnh hồ để người từ dưới nước lên không phải đi qua phòng khách.",
-        "image": "house1",
+        "image": "gian2",
         "meta": "Mặt nước · 3 × 7 m"
       }
     ],

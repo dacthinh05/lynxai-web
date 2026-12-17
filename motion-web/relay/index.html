@@ -1,8 +1,44 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#eef3eb"><title>Relay · Motion Web</title><link rel="stylesheet" href="../assets/relay.css"><script defer src="../assets/season-camera.js"></script><script defer src="../assets/relay.js"></script><script defer src="../../lynx-audio.js"></script>
-</head>
-<body><header class="rl-top"><div class="rl-wrap"><a class="rl-sign" href="#relay"><span class="rl-symbol" aria-hidden="true">R</span>Relay</a><a href="../index.html">Bộ sưu tập ↗</a></div></header>
-<main class="rl-wrap"><section class="rl-hero" aria-labelledby="relay"><div><p class="rl-kicker">PHẦN MỀM / MẪU RA MẮT</p><h1 id="relay">Vào đúng luồng.</h1></div><p class="rl-lead">Thử bàn điều phối Relay: chọn một yêu cầu, chuyển đúng nhóm rồi xem lịch sử xử lý đổi ngay.</p></section>
-<section class="rl-board" aria-labelledby="rl-demo"><div class="rl-board-cover"><h2 id="rl-demo">Bàn điều phối Relay</h2><span class="rl-badge">DỮ LIỆU GIẢ LẬP</span></div><div class="rl-progress" aria-label="Tiến độ"><div aria-current="step">01 · Tiếp nhận</div><div>02 · Phân tuyến</div><div>03 · Xử lý</div></div><div class="rl-meter" aria-hidden="true"><i></i></div>
-<div class="rl-workspace"><div class="rl-box"><h3>Yêu cầu chờ xử lý</h3><ul class="rl-list"><li><button type="button" class="rl-pick" aria-pressed="true"><span>Hỏi báo giá</span><small>RF-018</small></button></li><li><button type="button" class="rl-pick" aria-pressed="false"><span>Vướng hồ sơ</span><small>RF-023</small></button></li><li><button type="button" class="rl-pick" aria-pressed="false"><span>Góp ý bản thử</span><small>RF-024</small></button></li></ul></div>
-<div class="rl-box"><p class="rl-card-key">RF-018 · Bản xem thử</p><p class="rl-selected">Hỏi báo giá</p><label class="rl-route">Nhóm tiếp nhận <select id="rl-route"><option>Kinh doanh</option><option>Vận hành</option><option>Sản phẩm</option></select></label><div class="rl-actions" hidden><button type="button" class="rl-next">Phân tuyến</button><button type="button" class="rl-reset">Làm lại</button></div><p class="rl-status" role="status">Chờ phân tuyến</p><noscript><p>Bật JavaScript để thử các bước; không có dữ liệu thật.</p></noscript></div></div></section>
-<section class="rl-history" aria-labelledby="rl-history"><h2 id="rl-history">Lịch sử mô phỏng</h2><p>Đây là một mẫu giới thiệu sản phẩm, không phải phần mềm đang cung cấp. Không có tài khoản, máy chủ hay dữ liệu thật.</p><ol><li>Bắt đầu phiên xem thử.</li></ol><a href="../index.html">← Về bộ sưu tập</a></section></main></body></html>
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f8ec"><title>Relay · Một yêu cầu qua ba chặng</title>
+<meta name="description" content="Theo dõi yêu cầu RF-018 từ hộp thư đến lúc đóng. Thử phân tuyến trên dữ liệu giả lập.">
+<link rel="stylesheet" href="../assets/lr-base.css"><link rel="stylesheet" href="relay.css"><script defer src="relay.js"></script><link rel="canonical" href="https://lynxai.vn/motion-web/relay/"></head>
+<body>
+<header class="mast wrap"><a class="brand" href="#relay"><i class="relay-mark" aria-hidden="true"></i> Relay</a><a href="../#gallery">← Bộ sưu tập</a></header>
+<main id="relay">
+<section class="relay-hero wrap" aria-labelledby="title">
+ <div><p class="kicker"><i></i> Phần mềm điều phối / Hồ sơ 018</p><h1 id="title">Ai đang xử lý<br><span>yêu cầu này?</span></h1></div>
+ <div class="lede"><p>Theo dõi một lần đổi lịch giao từ lúc hộp thư nhận yêu cầu đến khi khách nhận ngày mới.</p><a class="action dark" href="#ban-thu">Thử bàn điều phối <b aria-hidden="true">↘</b></a></div>
+</section>
+<section class="relay-scroll wrap" aria-label="Hành trình yêu cầu RF-018">
+ <div class="flow" data-phase="0">
+  <div class="flow-top"><span><i></i> Bản xem thử</span><button type="button" id="motion" data-js>Tạm dừng chuyển động</button></div>
+  <div class="route-track" aria-hidden="true"><div class="track-line"><i></i></div><div class="marker marker-a"></div><div class="marker marker-b"></div><div class="marker marker-c"></div><div class="signal"></div></div>
+  <div class="phase-select" data-js aria-label="Chọn chặng minh họa">
+   <button data-jump="0" type="button" aria-pressed="true"><small>01</small> Nhận</button><button data-jump="1" type="button" aria-pressed="false"><small>02</small> Giao</button><button data-jump="2" type="button" aria-pressed="false"><small>03</small> Xong</button>
+  </div>
+  <div class="ticket"><div class="ticket-id"><span>RF-018</span><span id="badge">MỚI NHẬN</span></div><h2>Đổi lịch giao đơn 482</h2><p id="ticket-note">Cửa hàng xin dời lịch giao từ thứ Ba sang thứ Năm, cùng khung giờ buổi sáng.</p><div class="ticket-meta"><span id="ticket-owner">Hộp thư chung</span><time id="ticket-time">09:04</time></div></div>
+ </div>
+ <div class="flow-story">
+  <article class="flow-step" id="ch-1" data-step="0"><div><p class="kicker">01 / 09:04</p><h2>Nhận yêu cầu.</h2><p>Hộp thư chung nhận tin từ cửa hàng. Người trực ghi mã đơn 482 và khung giờ mới vào cùng một phiếu để nhóm sau khỏi phải hỏi lại.</p><small>Đang ở: Hộp thư chung</small></div></article>
+  <article class="flow-step" id="ch-2" data-step="1"><div><p class="kicker">02 / 09:12</p><h2>Giao đúng người.</h2><p>Đơn chưa lên xe. Nhóm Kho vận có thể dời chỗ trên chuyến sáng thứ Năm nên nhận xử lý. Phần trao đổi ban đầu vẫn đi cùng phiếu.</p><small>Đang ở: Kho vận</small></div></article>
+  <article class="flow-step" id="ch-3" data-step="2"><div><p class="kicker">03 / 09:20</p><h2>Xác nhận rồi đóng.</h2><p>Nhóm Kho vận đã cập nhật lịch. Cửa hàng thấy đúng khung giờ mới trong xác nhận. Lịch sử giữ lại cả người chuyển phiếu và giờ hoàn tất.</p><small>Đã xong: Thứ Năm · 09:00–11:00</small></div></article>
+ </div>
+</section>
+<section id="ban-thu" class="work wrap" aria-labelledby="trial-title">
+ <div class="work-head"><div><p class="kicker">Bàn thử / RF-018</p><h2 id="trial-title">Nếu chưa giữ được chỗ?</h2></div><p>Chuyển cho Kho vận để chốt lịch, hoặc giao Chăm sóc khách hàng gọi lại nếu còn vướng. Hai hướng để lại ghi chú khác nhau.</p></div>
+ <noscript><p class="offline-note">Bật JavaScript để đổi người xử lý. Trong ví dụ trên, phiếu được giao Kho vận và đóng lúc 09:20.</p></noscript>
+ <div class="queue">
+  <section aria-labelledby="queue-title" class="controls"><p class="kicker">1 phiếu trong hàng chờ</p><h3 id="queue-title">RF-018 · Đổi lịch giao đơn 482</h3>
+   <details><summary>Nội dung yêu cầu</summary><p>“Bên mình đóng cửa sáng thứ Ba. Nhờ dời đơn 482 sang sáng thứ Năm, khung 09:00–11:00. Nếu hết chỗ, gọi lại giúp mình.”</p></details>
+   <form id="form" data-js><label for="owner">Chuyển cho nhóm</label><select id="owner" name="team"><option value="w">Kho vận · Kiểm tra chỗ trên xe</option><option value="s">Chăm sóc khách hàng · Gọi xác nhận</option></select>
+    <div class="buttons"><button class="action dark" id="assign" type="button">Giao phiếu <b aria-hidden="true">→</b></button><button class="action light" id="reset" type="button">Làm lại</button></div>
+   </form>
+   <p id="status" role="status">Đang chờ giao phiếu.</p>
+  </section>
+  <section aria-labelledby="history-title" class="history"><p class="kicker">Nhật ký của riêng phiếu này</p><h3 id="history-title">Ai đã làm gì?</h3>
+   <ol id="log"><li><time>09:04</time><div><strong>Tiếp nhận yêu cầu</strong><p>Hộp thư chung lưu nội dung đổi lịch.</p></div></li></ol>
+  </section>
+ </div>
+</section>
+<footer class="footer wrap tiny"><p>Relay là bản minh họa. Mã đơn và thông tin trên trang là giả định. Bấm các nút không gửi dữ liệu hay liên hệ bất kỳ ai.</p><a href="../#gallery">← Bộ sưu tập Lynx AI</a></footer></main></body></html>

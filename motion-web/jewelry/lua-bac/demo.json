@@ -1,0 +1,19 @@
+{
+  "id": "lua-bac",
+  "name": "Lụa Bạc · Vòng Nước",
+  "brand": "Lụa Bạc",
+  "industry": "Trang sức",
+  "cat": "shop",
+  "keywords": "nhẫn bạc 925 trang sức bán lẻ cửa hàng quay sản phẩm chọn size",
+  "hint": "Nhẫn bạc 925 xoay dưới ánh đèn; xem trên tay, chọn bản và thử giỏ hàng.",
+  "art": "lua-bac",
+  "path": "jewelry/lua-bac/index.html",
+  "poster": "assets/lua-bac.webp",
+  "video": "assets/lua-bac.mp4",
+  "options": ["4 mm · Đánh bóng", "6 mm · Phay mờ"],
+  "headline": "Vòng Nước.",
+  "sections": ["Trên tay", "Đường sóng", "Chọn nhẫn"],
+  "accent": "#D7E48D",
+  "cta": "Chọn nhẫn",
+  "demoOnly": true
+}
