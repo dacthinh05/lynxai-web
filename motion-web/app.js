@@ -281,12 +281,18 @@ function route(){
  ui.view.innerHTML='<div class="demo-bar"><div class="demo-nav"><button class="back" data-return>'+icon('close')+'Thư viện</button><span class="demo-name"><b>'+d.name+'</b> '+d.industry+'</span></div><div class="demo-actions"><button data-motion class="motion"></button>'+star(d)+'<button class="next" data-next="'+next.id+'">Mẫu tiếp</button></div></div><main><div class="presentation"></div><div class="demo-tail"><div><h2>'+d.name+' · '+d.industry+'</h2><p>'+d.hint+'</p><small>Trải nghiệm minh họa. Không có giao dịch thật.</small></div><button data-next="'+next.id+'">Xem '+next.name+'</button></div></main>';
  const frame=stage(d,false);$('.presentation',ui.view).append(frame);
  const stopDemo=setupDemo(frame,d);
+ const mountScene=window.LynxSceneModules?.[d.id];
+ let stopScene=()=>{};
+ if(typeof mountScene==='function'){
+  try{const dispose=mountScene(frame,d,ui.view,allowMotion);if(typeof dispose==='function')stopScene=dispose;}
+  catch(error){console.warn('Unable to open optional motion scene: '+d.id,error);}
+ }
  const stopStory=typeof setupStory==='function'?setupStory(d,ui.view):()=>{};
  const stopOutfit=typeof openOutfitLab==='function'?openOutfitLab(d,ui.view):null;
  const stopGym=typeof openGymTour==='function'?openGymTour(d,ui.view):()=>{};
  const stopGian=typeof openGianCamera==='function'?openGianCamera(d,ui.view):()=>{};
  const stopDetails=stopOutfit||(typeof setupDetails==='function'?setupDetails(d,ui.view):()=>{});
- removeHandlers=()=>{stopDemo();stopStory();stopDetails();stopGym();stopGian()};
+ removeHandlers=()=>{stopDemo();stopStory();stopDetails();stopGym();stopGian();try{stopScene()}catch(error){console.warn('Unable to close optional motion scene: '+d.id,error);}};
  const signature=signatures[d.id], target=signature&&$(signature[1],ui.view);
  let shot;
  if(target){
