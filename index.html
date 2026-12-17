@@ -823,6 +823,23 @@ footer{padding:32px 0 48px}
     </div>
   </div>
 </details></section>
+
+<section class="lx-zalo" id="ho-tro-zalo" aria-labelledby="lx-zalo-title">
+  <div class="wrap">
+    <div class="lx-zalo-card">
+      <div class="lx-zalo-copy">
+        <p class="lx-zalo-kicker">Hỗ trợ cộng đồng trên Zalo</p>
+        <h2 id="lx-zalo-title">AI cho kế toán, kiểm toán</h2>
+        <p>Trao đổi cách dùng AI trong công việc kế toán, kiểm toán và hỏi đáp cùng cộng đồng.</p>
+        <a class="lx-zalo-link" href="https://zalo.me/g/wgz2tslti2jenb6semhm" target="_blank" rel="noopener noreferrer">Vào nhóm Zalo <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="lx-zalo-qr">
+        <img src="anh/lynx-zalo-ke-toan.svg" width="123" height="123" loading="lazy" decoding="async" alt="Mã QR của nhóm Zalo AI cho kế toán, kiểm toán">
+        <figcaption>Quét để mở Zalo</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -912,7 +929,8 @@ trigger.addEventListener('click',function(){mo(true)});
 if(dongNut)dongNut.addEventListener('click',dong);
 pop.addEventListener('click',function(ev){if(ev.target===pop)dong()});
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!pop.hidden)dong()});
-if(!conAn()){
+// A direct support link should not open an unrelated automatic popup.
+if(location.hash!=='#ho-tro-zalo'&&!conAn()){
   hen=setTimeout(function(){mo(false)},15000);
   window.addEventListener('scroll',khiCuon,{passive:true});
 }

@@ -1019,3 +1019,31 @@ main:has(.lx-reel)+footer .nho {color:#d7e5ff}
   }
   @keyframes lx-beacon {0%,100%{opacity:0} 30%{opacity:1}}
 }
+
+/* Inline Zalo support by Lynx Kế Toán; no overlay or third-party embed. */
+html:has(#ho-tro-zalo:target) {scroll-behavior:auto}
+.lx-zalo {padding-block:clamp(20px,4vw,48px)}
+.lx-zalo-card {
+  display:grid;gap:20px;align-items:center;padding:clamp(17px,3vw,36px);
+  border:1px solid #8fbbf25b;border-radius:clamp(17px,2.3vw,26px);
+  background:radial-gradient(ellipse at 100% 4%,#405d9e6b,transparent 64%),#172845;
+  color:#f5f8ff;
+}
+.lx-zalo .lx-zalo-kicker {
+  margin:0 0 6px;color:#b7e6ff;font-weight:750;font-size:.75rem;letter-spacing:.075em;text-transform:uppercase;
+}
+.lx-zalo h2 {margin:0;font-size:clamp(1.55rem,3vw,2.35rem);line-height:1.15;letter-spacing:-.025em;color:#f5f8ff}
+.lx-zalo .lx-zalo-copy>p:not(.lx-zalo-kicker) {margin:.62em 0 .85em;color:#d0dff6;max-width:58ch}
+.lx-zalo .lx-zalo-link {
+  display:inline-flex;align-items:center;justify-content:center;gap:.46em;min-height:46px;
+  padding:.3em 1em;border-radius:.68em;border:1px solid #d1f1ff;
+  color:#122340;background:#d1f1ff;text-decoration:none;font-weight:800;
+}
+.lx-zalo .lx-zalo-link:hover {background:#edf9ff;text-decoration:underline;text-underline-offset:.2em}
+.lx-zalo .lx-zalo-link:focus-visible {outline:2px solid #fff3c3;outline-offset:4px}
+.lx-zalo .lx-zalo-qr {display:none}
+@media(min-width:680px){
+  .lx-zalo-card {grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,5vw,72px)}
+  .lx-zalo .lx-zalo-qr {display:grid;justify-items:center;gap:6px;margin:0;color:#d0dff6;font-size:.73rem;white-space:nowrap}
+  .lx-zalo .lx-zalo-qr img {display:block;background:#fff;border-radius:6px}
+}
