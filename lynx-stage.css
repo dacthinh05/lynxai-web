@@ -1047,3 +1047,26 @@ html:has(#ho-tro-zalo:target) {scroll-behavior:auto}
   .lx-zalo .lx-zalo-qr {display:grid;justify-items:center;gap:6px;margin:0;color:#d0dff6;font-size:.73rem;white-space:nowrap}
   .lx-zalo .lx-zalo-qr img {display:block;background:#fff;border-radius:6px}
 }
+
+/* Lynx AI: leave the camera transform on .lx-shot to lynx-stage.js.
+   The poster, animated canvas, mask and floor shadow share one stage.
+   An 82% desktop subject keeps a 91.84% halo around the smaller pose. */
+@media (min-width:900px) {
+  .lx-stage .lx-shot {width:min(32.8vw,51.66svh,545.3px)}
+  .lx-stage .lx-shot .lx-halo {transform:scale(1.12)}
+}
+/* On tall phones and tablets, scale the flow margins with the subject.
+   Compact phones already have a separate, smaller 31–33svh layout. */
+@media (min-width:570px) and (max-width:899px) {
+  .lx-stage .lx-shot {
+    width:min(43.12svh,320.32px);
+    margin-block:max(-14.96svh,-110.88px);
+  }
+}
+@media (min-width:351px) and (max-width:569px) and (min-height:761px) {
+  .lx-stage .lx-shot {
+    width:min(68.08vw,46svh,404.8px);
+    margin-top:max(-15.64svh,-23vw);
+    margin-bottom:max(-13.8svh,-13.8vw);
+  }
+}

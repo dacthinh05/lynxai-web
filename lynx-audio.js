@@ -6,8 +6,8 @@
   const script=document.currentScript;
   if(!script||!document.body||!window.URL||!window.history?.pushState)return;
   const root=new URL('./',script.src);
-  const music=new URL('anh/lynx-galaxy-ambient.mp3',root).href;
-  const opt='lynx-music-choice-v1', position='lynx-music-pos-v1';
+  const music=new URL('anh/lynx-orbit-skip.mp3',root).href;
+  const opt='lynx-music-choice-v1', position='lynx-music-pos-orbit-skip-v1';
   const allowed=new Set(['','kho-repo/','kho-skill/','tai-lieu/','bai-viet/','bo-skill-dung-video/',
     'motion-web/','motion-web/afterlight/','motion-web/stillwild/','motion-web/afterhours/','motion-web/relay/']);
   const local=url=>url.origin===root.origin&&url.pathname.startsWith(root.pathname);
