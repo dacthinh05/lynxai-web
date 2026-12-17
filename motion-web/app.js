@@ -9,6 +9,7 @@ let picks=new Set();
 try{ picks=new Set(JSON.parse(localStorage.getItem('lynx-motion-picks-v1')||'[]').filter(k=>models.some(d=>d.id===k))); }catch{}
 const media=matchMedia('(prefers-reduced-motion: reduce)');
 let curationMounted=false;
+let manualPreview=null;
 let paused=false, cat='all',collection='featured',onlyPicks=false,removeHandlers=()=>{},active=null,oldY=0,focusId='',openedFromLibrary=false;
 const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();
 const star=d=>'<button class="star" data-save="'+d.id+'" aria-label="Lưu '+d.name+'" aria-pressed="'+picks.has(d.id)+'">'+icon('heart')+'</button>';
@@ -46,7 +47,12 @@ function applyMotion(){
  $$('.poster').forEach(refreshPoster);
 }
 function refreshPoster(p){
- const v=$('video',p), play=collection==='featured'&&cat==='all'&&!ui.search.value.trim()&&!onlyPicks&&p.closest('.card').dataset.featured==='true'&&p.classList.contains('visible')&&allowMotion()&&!ui.library.hidden&&!p.closest('.card').hidden&&!document.hidden;
+ const v=$('video',p), card=p.closest('.card'), m=$('[data-play-teaser]',card);
+ const canShow=p.classList.contains('visible')&&allowMotion()&&!ui.library.hidden&&!card.hidden&&!document.hidden;
+ if(manualPreview===p&&!canShow)manualPreview=null;
+ const automatic=cat==='all'&&!ui.search.value.trim()&&!onlyPicks&&((collection==='featured'&&card.dataset.featured==='true')||(collection==='new'&&card.dataset.lead==='true'));
+ const play=canShow&&(automatic||manualPreview===p);
+ if(m){const on=manualPreview===p;const name=card.querySelector('h2').innerText;m.textContent=on?'Dừng video':'Phát video';m.setAttribute('aria-pressed',String(on));m.setAttribute('aria-label',(on?'Dừng video ':'Phát video ')+name);m.disabled=!allowMotion();}
  const fallback=$('[data-retry]',p);
  p.classList.toggle('moving',play);
  if(!play){
@@ -71,10 +77,17 @@ function gallery(){
  ui.filters.innerHTML=Object.entries(categories).map(([id,val])=>'<button data-cat="'+id+'" aria-pressed="'+(id==='all')+'">'+val+'</button>').join('');
  models.forEach(d=>{
   const card=document.createElement('article');card.className='card';card.dataset.id=d.id;card.dataset.featured=String(featured.includes(d.id));
+  if(d.batch){card.dataset.batch='yes';card.dataset.lead=String(Boolean(d.lead));}
   const url=d.path|| (d.character?'characters/'+d.id+'/index.html':d.archive?'./'+d.id+'/index.html':'#mau/'+d.id);
   const attrs='href="'+url+'" '+(d.archive&&!d.path?'target="_blank" rel="noopener"':(d.character||d.path)?'':'data-demo="'+d.id+'"');
   card.innerHTML='<div class="poster"><a class="poster-target" '+attrs+' aria-label="Mở demo '+d.name+(d.archive&&!d.path?' (tab mới)':'')+'"><span class="hover-open">'+icon('play')+'Mở demo</span></a></div><div class="card-info"><div><h2><a '+attrs+'>'+d.name+'</a></h2><small>'+d.industry+'</small></div><div class="card-tools"><a class="detail" '+attrs+' aria-label="Xem '+d.name+(d.archive&&!d.path?' (tab mới)':'')+'">'+icon('play')+'Mở demo</a>'+star(d)+'</div></div>';
   const poster=$('.poster',card);
+  if(d.batch){
+   const detail=$('.detail',card), button=document.createElement('button');
+   detail.textContent=d.cta;detail.setAttribute('aria-label',d.cta+' · '+d.name);
+   if(!d.lead){button.type='button';button.className='batch-play';button.setAttribute('data-play-teaser','');button.setAttribute('aria-pressed','false');button.textContent='Phát video';poster.append(button);}
+   const row=document.createElement('p');row.className='batch-card-summary';row.textContent=d.hint;$('.card-info',card).after(row);
+  }
   const signature=signatures[d.id];
   if(signature&&featured.includes(d.id)){
    const detail=$('.detail',card);detail.innerHTML=icon('play')+signature[0];
@@ -83,11 +96,13 @@ function gallery(){
   }
   const promo=featured.includes(d.id)?'feature-'+d.id:d.id==='pace'?'pace-tour':d.id==='forme'?'forme-lookbook':null;
   const journeyRev=d.id==='gian'?'?v=walkthrough1':'';
-  if(d.archive||d.character||d.path||promo){
+  if(d.batch){
+   const still=document.createElement('img');still.className='still';still.alt='';still.decoding='async';still.loading='lazy';still.width=896;still.height=504;still.src=d.poster;poster.prepend(still);
+  }else if(d.archive||d.character||d.path||promo){
    poster.insertAdjacentHTML('afterbegin','<img class="still" '+(featured.includes(d.id)?'':'loading="lazy" ')+'decoding="async" width="896" height="504" alt="" src="assets/'+(promo||d.id)+(d.archive&&!d.path?'-poster':'')+'.webp'+journeyRev+'">');
   } else poster.prepend(stage(d,true));
   poster.insertAdjacentHTML('beforeend','<video class="preview-video" muted playsinline loop aria-hidden="true" preload="none" tabindex="-1" data-src="assets/'+((d.archive||d.character||d.path)?d.id:'clip-'+d.id)+'.mp4'+journeyRev+'"></video><button class="retry-video" data-retry type="button" aria-label="Phát video xem trước '+d.name+'" hidden>'+icon('play')+'Phát video</button>');
-  const clip=$('video',poster);
+  const clip=$('video',poster);if(d.batch)clip.dataset.src=d.preview;
   clip.addEventListener('playing',()=>{
    if(!poster.classList.contains('moving')){clip.pause();return}
    poster.classList.add('playing');$('[data-retry]',poster).hidden=true;
@@ -100,12 +115,14 @@ function gallery(){
   ui.cards.append(card);
   if(io)io.observe(poster);else poster.classList.add('visible');
  });
+ $('#batch-size').textContent=newCollection.length;
+ $('[data-collection=new]').hidden=!newCollection.length;
  filter();
 }
 function mountUtilities(){
  const intro=$('#gallery .intro'),dock=$('.collection-utilities'),actions=$('#gallery .actions');
  if(!intro||!dock||!actions)return;
- const dest=ui.library.classList.contains('curated')&&matchMedia('(max-width: 690px)').matches?dock:intro;
+ const dest=ui.library.matches('.curated,.new-batch')&&matchMedia('(max-width: 690px)').matches?dock:intro;
  if(actions.parentNode!==dest)dest.append(actions);
 }
 function filter(){
@@ -113,7 +130,7 @@ function filter(){
  let count=0,newCount=0;
  models.forEach((d,n)=>{
   const focused=onlyPicks||!!query||cat!=='all';
-  const inCollection=focused||(collection==='featured'?featured.includes(d.id):!featured.includes(d.id));
+  const inCollection=onlyPicks?true:collection==='new'?Boolean(d.batch):focused?true:collection==='featured'?featured.includes(d.id):!featured.includes(d.id)&&!d.batch;
   const match=inCollection&&(!onlyPicks||picks.has(d.id))&&(cat==='all'||(cat==='character'&&d.character)||d.cat===cat)&&query.split(/\s+/).every(word=>fold([d.name,d.industry,d.keywords||'',categories[d.cat],d.hint].join(' ')).includes(word));
   ui.cards.children[n].hidden=!match;
   if(match){count++;if(!d.archive)newCount++}
@@ -121,8 +138,11 @@ function filter(){
  ui.count.textContent=count+' mẫu';
  const curated=collection==='featured'&&!onlyPicks&&!query&&cat==='all';
  ui.library.classList.toggle('curated',curated);
+ const batch=collection==='new'&&!onlyPicks;const cleanBatch=batch&&!query&&cat==='all';
+ ui.library.classList.toggle('new-batch',batch);ui.library.classList.toggle('plain-batch',cleanBatch);
+ $('#bo-suu-tap-moi').hidden=!cleanBatch;
  if(curationMounted)mountUtilities();
- $('#legend').textContent=curated?'Video xem nhanh · Không tiếng':'Ảnh xem trước · Mở mẫu để thử';
+ $('#legend').textContent=curated?'Video xem nhanh · Không tiếng':cleanBatch?'Video nổi bật chạy không tiếng':'Ảnh xem trước · Mở mẫu để thử';
  $('#collection-more').hidden=!curated;
  $$('[data-collection]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.collection===collection&&!onlyPicks&&!query&&cat==='all')));
  $('#empty').hidden=!!count;
@@ -185,6 +205,7 @@ function setupDemo(frame,d){
  return ()=>stop();
 }
 function route(){
+ if(location.hash==='#bo-suu-tap-moi'&&newCollection.length&&collection!=='new'){collection='new';cat='all';ui.search.value='';onlyPicks=false;filter();}
  removeHandlers();removeHandlers=()=>{};
  const d=sequences.find(d=>location.hash.split('?')[0]==='#mau/'+d.id);
  if(!d){
@@ -228,6 +249,9 @@ function back(){
 document.addEventListener('click',e=>{
  const t=e.target.closest('a,button');if(!t)return;
  if(t.matches('[data-motion]')&&!media.matches){paused=!paused;applyMotion()}
+ if(t.hasAttribute('data-play-teaser')&&allowMotion()){
+  const poster=t.closest('.poster');manualPreview=manualPreview===poster?null:poster;$$('.poster').forEach(refreshPoster);
+ }
  if(t.hasAttribute('data-retry')){
   const p=t.closest('.poster'),video=$('video',p);
   if(allowMotion()&&p.classList.contains('moving')){
@@ -239,7 +263,10 @@ document.addEventListener('click',e=>{
  if(t.matches('[data-cat]')){cat=t.dataset.cat;filter();t.scrollIntoView({block:'nearest',inline:'nearest'})}
  if(t===ui.favorites){onlyPicks=!onlyPicks;filter()}
  if(t.dataset.collection||t.id==='collection-more'){
-  collection=t.dataset.collection||'explore';cat='all';ui.search.value='';onlyPicks=false;filter();
+  collection=t.dataset.collection||'explore';cat='all';ui.search.value='';onlyPicks=false;manualPreview=null;
+  if(collection==='new')history.replaceState(null,'','#bo-suu-tap-moi');
+  else if(location.hash==='#bo-suu-tap-moi')history.replaceState(null,'',location.pathname+location.search+'#gallery');
+  filter();
   if(t.id==='collection-more'){
    const tab=$('[data-collection="explore"]');tab.focus();tab.scrollIntoView({block:'center',behavior:allowMotion()?'smooth':'instant'});
   }
@@ -249,7 +276,7 @@ document.addEventListener('click',e=>{
   try{localStorage.setItem('lynx-motion-picks-v1',JSON.stringify([...picks]))}catch{}
   filter();
  }
- if(t.id==='reset'){collection='featured';cat='all';ui.search.value='';onlyPicks=false;filter();ui.search.focus()}
+ if(t.id==='reset'){collection=location.hash==='#bo-suu-tap-moi'?'new':'featured';cat='all';onlyPicks=false;ui.search.value='';filter();ui.search.focus()}
  if(t.matches('.burger'))t.setAttribute('aria-expanded',String($('#menu').classList.toggle('open')));
  else{$('#menu').classList.remove('open');$('.burger').setAttribute('aria-expanded','false')}
  if(t.matches('a[data-demo]')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();openedFromLibrary=true;history.pushState(null,'',t.hash);route()}

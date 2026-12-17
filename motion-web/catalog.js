@@ -74,6 +74,6 @@ const characters = [
 ];
 const jewelry={"id": "lua-bac", "name": "Lụa Bạc · Vòng Nước", "brand": "Lụa Bạc", "industry": "Trang sức", "cat": "shop", "keywords": "nhẫn bạc 925, trang sức, bán lẻ, cửa hàng, quay sản phẩm, chọn size", "hint": "Nhẫn bạc 925 xoay dưới ánh đèn; xem trên tay, chọn bản và thử giỏ hàng.", "path": "jewelry/lua-bac/index.html"};
 const featured=["forme","lua-bac","bep","gian","vay"];
-const allModels=[jewelry,...characters,...sequences,...archive];
+const allModels=[jewelry,...characters,...sequences,...archive,...newCollection];
 const models=[...featured.map(id=>allModels.find(s=>s.id===id)).filter(Boolean),...allModels.filter(s=>!featured.includes(s.id))];
 

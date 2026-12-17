@@ -1,0 +1,42 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Phiến Studio — Ghi lại phần còn lại của ánh sáng</title><meta name="description" content="Studio nhiếp ảnh giả lập: từ ánh sáng trên set tới ảnh chọn, thử lens và dựng tóm tắt phiên."><link rel="stylesheet" href="style.css"><script src="app.js" defer></script><link rel="canonical" href="https://lynxai.vn/motion-web/bo-suu-tap/phong-anh-phien/">
+</head><body>
+<a class="skip" href="#main">Bỏ qua điều hướng</a><header><div class="top shell"><a href="./" class="brand" aria-label="Phiến Studio, trang chủ">PHIẾN<span> / </span>STUDIO</a><nav aria-label="Điều hướng"><a href="#selected">Bộ ảnh</a><a href="#lens">Thử ống kính</a><a href="#session">Chọn phiên</a></nav><a href="../../#bo-suu-tap-moi" class="back">Thư viện motion</a></div></header>
+<main id="main">
+<section class="darkroom shell" aria-labelledby="title">
+ <div class="numberline"><span>PHIẾN 01 / CHÂN DUNG &amp; VẬT THỂ</span><span>Ảnh dựng nguyên gốc · Demo</span></div>
+ <figure class="trio"><img src="portrait.webp" alt="Chân dung trong áo đỏ với bóng xiên" width="580" height="887" fetchpriority="high"><img src="still.webp" alt="Tĩnh vật gốm thủy tinh mận đỏ" width="580" height="887" fetchpriority="high"><img src="space.webp" alt="Hành lang bê tông màu son với vệt sáng màu hổ phách" width="580" height="887" fetchpriority="high"></figure>
+ <div class="darkroom-copy"><p>Phiên chụp thử nghiệm</p><h1 id="title">Ghi lại phần còn lại<br>của ánh sáng.</h1><a href="#exposure" class="btn white">Xem cách tạo khung <span aria-hidden="true">↓</span></a></div>
+ <div class="numberline caption"><span>01 / Người</span><span>02 / Vật</span><span>03 / Không gian</span></div>
+</section>
+<section id="exposure" class="exposure" aria-labelledby="ex-title"><div class="ex-view shell">
+ <p class="eyebrow"><i></i> Phòng tối · 01</p><h2 id="ex-title">Từ một đốm sáng.</h2>
+ <div class="optical" id="optical"><div class="beam" aria-hidden="true"></div><div class="stage-marks" aria-hidden="true"></div>
+  <div class="viewfinder"><div class="developed"><img src="portrait.webp" width="580" height="887" loading="lazy" alt=""></div><div class="focus"></div><span class="finder-id">FRAME 01</span><i class="iris"></i></div>
+  <div class="stand" aria-hidden="true"><span class="lightbox"></span><i></i><b></b></div>
+  <div class="opt-foot"><span>KEY LIGHT</span><span>Kính ngắm · điểm nét</span><span>Khung chọn</span></div>
+ </div>
+ <div class="ex-controls"><span id="status">01 · Dịch đèn vào set</span><label for="scrub">Tiến trình tạo ảnh</label><input type="range" id="scrub" min="0" max="100" value="0"><button type="button" id="follow" hidden>Theo cuộn</button></div>
+ </div></section>
+<section class="contact shell" id="selected" aria-labelledby="s-title">
+ <div class="rowhead"><div><p class="eyebrow"><i></i> Contact sheet · 02</p><h2 id="s-title">Ba khung đã chọn.</h2></div><p>Cùng một bảng màu son, thay đổi điểm nét và độ cứng của bóng. Chọn một khung để xem ghi chú.</p></div>
+ <div class="contact-list" role="group" aria-label="Chọn khung ảnh">
+  <button type="button" data-shot="0" aria-pressed="true"><img src="portrait.webp" width="580" height="887" alt="" loading="lazy"><span><b>01</b> Vệt son</span></button>
+  <button type="button" data-shot="1" aria-pressed="false"><img src="still.webp" width="580" height="887" alt="" loading="lazy"><span><b>02</b> Dấu thủy tinh</span></button>
+  <button type="button" data-shot="2" aria-pressed="false"><img src="space.webp" width="580" height="887" alt="" loading="lazy"><span><b>03</b> Hành lang</span></button>
+ </div>
+ <div class="shot-notes" aria-live="polite"><strong id="shot-name">Vệt son</strong><span id="shot-technical">Chân dung · 85 mm · f/2</span><p id="shot-note">Một nguồn cứng đánh chéo qua mặt, bóng rơi về phải. Lấy nét ở mắt gần máy; để phần vải chìm dần vào nền.</p></div>
+</section>
+<section class="lens" id="lens" aria-labelledby="l-title"><div class="shell bench">
+ <div class="bench-copy"><p class="eyebrow"><i></i> Bàn sáng · 03</p><h2 id="l-title">Khoảng nét<br>thay câu chuyện.</h2><p>Chọn 35 mm để giữ bối cảnh hoặc 85 mm để gần chủ thể hơn. Kéo đường chia để so một khung rộng với phần mô phỏng ống kính đã chọn.</p>
+ <fieldset><legend>Ống kính mô phỏng</legend><label><input type="radio" name="lens" value="35"><span>35 mm</span></label><label><input type="radio" name="lens" value="50"><span>50 mm</span></label><label><input type="radio" name="lens" value="85" checked><span>85 mm</span></label></fieldset>
+ <label for="blend">Đường chia trước / sau</label><input id="blend" type="range" min="7" max="93" value="53"><p class="fine" id="lens-note" aria-live="polite">85 mm · khuôn hình hẹp, bóc chủ thể khỏi bối cảnh.</p></div>
+ <figure class="compare" id="compare"><img class="raw" src="portrait.webp" alt="Khung rộng của ảnh đã chọn" width="580" height="887" loading="lazy"><div class="compare-effect"><img src="portrait.webp" alt="" width="580" height="887" loading="lazy"></div><span class="split-line" aria-hidden="true"></span><figcaption>Khung rộng <span id="label-mm">85 mm</span></figcaption></figure>
+ </div></section>
+<section class="session shell" id="session" aria-labelledby="book-title"><div class="rowhead"><div><p class="eyebrow"><i></i> Bản phác phiên · 04</p><h2 id="book-title">Lên một phiên.</h2></div><p>Thử chọn một hướng chụp và thời lượng để xem số set và khung giao dự kiến. Không phải bảng giá hay lịch đặt thật.</p></div>
+ <div class="session-grid"><div class="session-form"><label>Hướng chụp<select id="mode"><option value="0">Chân dung</option><option value="1">Tĩnh vật thương hiệu</option><option value="2">Không gian</option></select></label><label>Thời lượng mô phỏng<select id="time"><option value="1">60 phút</option><option value="2">120 phút</option><option value="3">180 phút</option></select></label><button class="btn white" type="button" id="shot-to-session">Dùng khung đang chọn</button></div>
+ <article class="session-slip" aria-live="polite"><p class="eyebrow">TÓM TẮT PHIÊN</p><h3 id="session-name">Chân dung · 60 phút</h3><dl><div><dt>Set ánh sáng</dt><dd id="session-sets">1</dd></div><div><dt>Khung giao dự kiến</dt><dd id="session-delivery">4 ảnh</dd></div><div><dt>Gợi ý</dt><dd id="session-hint">Một nền, một nguồn cứng</dd></div></dl><p class="fine">Chỉ là minh họa tại trình duyệt. Không đặt lịch, không thu thông tin.</p></article>
+ </div>
+</section>
+<section class="method shell" aria-labelledby="method-title"><div><p class="eyebrow"><i></i> Quy trình · 05</p><h2 id="method-title">Sau nút bấm.</h2></div><ol><li><b>Ánh sáng</b><p>Đặt hướng bóng trước khi chọn ống kính. Nền tối chỉ làm phần sáng rõ hơn, không thay cho khâu bố trí.</p></li><li><b>Chọn khung</b><p>So contact sheet để giữ cùng một sắc nét và hướng nhìn. Ba bộ trên là ảnh dựng, không phải dự án khách hàng.</p></li><li><b>Xuất ảnh</b><p>Giữ một bản rộng để lưu trữ, rồi cắt các tỉ lệ cần cho bài viết và màn hình.</p></li></ol></section>
+</main><footer><div class="shell"><a class="brand" href="./">PHIẾN<span> / </span>STUDIO</a><span>Portfolio giả lập · Ảnh tạo bằng AI</span><a href="../../#bo-suu-tap-moi">Về thư viện motion</a></div></footer></body></html>
+
