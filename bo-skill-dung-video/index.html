@@ -14,7 +14,7 @@
 
 
 
-<link rel="stylesheet" href="studio-landing.css?v=studio4-1">
+<link rel="stylesheet" href="studio-landing.css?v=studio4-1"><link rel="stylesheet" href="studio-editorial.css?v=2">
 <script defer src="../lynx-audio.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
@@ -38,9 +38,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../anh/lynx-touch-180.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="../anh/lynx-tab.svg">
 <link rel="preload" href="Jakarta.ttf" as="font" crossorigin>
-<script defer src="studio-landing.js?v=studio4-1"></script>
+<script defer src="studio-landing.js?v=editorial-1"></script>
 </head>
-<body id="top">
+<body id="top" class="studio-editorial">
 <a class="skip" href="#video-mau">Đến video mẫu</a>
 <svg aria-hidden="true" width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.6c0-1 1-1.6 1.8-1.1L20 10.9c.8.5.8 1.7 0 2.2L7.8 20.5c-.8.5-1.8-.1-1.8-1.1Z" stroke="none"/></symbol>
@@ -61,50 +61,48 @@
 <button class="icon mobile" aria-controls="links" aria-expanded="false" aria-label="Mở danh mục"><svg class="ico" aria-hidden="true"><use href="#menu"></use></svg></button>
 </div></header>
 
-<section class="spotlight wrap" aria-labelledby="h1" id="noi-dau">
- <div class="studio-pitch">
-  <span class="eyebrow">Lynx Studio Kit</span>
-  <h1 id="h1">Video dọc<br> từ kịch bản.</h1>
-  <p class="lede">Dùng Claude Code để ghép cảnh, thêm phụ đề và làm ảnh bìa ngay trên máy bạn.</p>
-  <a class="btn gold studio-cta" href="https://github.com/dacthinh05/lynxai-web/releases/download/bo-skill-v1/lynx-dung-video-mien-phi.zip"><svg class="ico" aria-hidden="true"><use href="#download"></use></svg> Tải miễn phí</a>
-  <p class="hint">ZIP 35 KB · 18 tệp <a href="#cai-dat">Cách cài</a></p>
+<section class="ed-hero wrap" aria-labelledby="h1" id="noi-dau">
+ <div class="ed-copy">
+  <p class="ed-overline"><i aria-hidden="true"></i> LYNX STUDIO KIT <span>CHO CLAUDE CODE</span></p>
+  <h1 id="h1">Một dàn ý.<br><em>Một video dọc.</em></h1>
+  <p class="ed-lede">Đưa dàn ý tiếng Việt vào Claude Code. Dựng video 9:16, phụ đề theo đoạn và ảnh bìa ngay trên máy bạn.</p>
+  <div class="ed-primary"><a class="btn gold ed-download" href="https://github.com/dacthinh05/lynxai-web/releases/download/bo-skill-v1/lynx-dung-video-mien-phi.zip"><svg class="ico" aria-hidden="true"><use href="#download"></use></svg> Tải bộ skill 0 đ</a><a class="ed-secondary" href="#cach-dung">Xem quy trình</a></div>
+  <p class="ed-file">ZIP 35 KB · 18 tệp · Không cần thẻ</p>
  </div>
- <div class="studio-showcase" aria-label="Xem thử Studio Kit">
-  <div class="studio-screen">
-   <div class="media-case">
-    <video id="featured-video" muted playsinline loop controls preload="metadata" src="../anh/b-bs-v-daily-vlog.mp4" poster="../anh/b-bs-p-daily-vlog.webp" aria-label="Video mẫu: Vlog buổi sáng"></video>
-   </div>
-   <div class="media-controls" hidden aria-label="Điều khiển video">
-    <button class="icon feature-play" aria-label="Phát video"><svg class="ico" aria-hidden="true"><use href="#play"></use></svg></button>
-    <input class="feature-slider" type="range" min="0" max="100" step=".1" value="0" aria-label="Tua video" aria-valuetext="0:00 / 0:14">
-    <output class="feature-time" aria-hidden="true">0:00</output>
-    <button class="icon feature-audio" aria-label="Bật tiếng video"><svg class="ico" aria-hidden="true"><use href="#mute"></use></svg></button>
-    <button class="icon feature-zoom" aria-label="Xem video lớn"><svg class="ico" aria-hidden="true"><use href="#zoom"></use></svg></button>
-   </div>
-  </div>
-  <div class="studio-samples">
-   <div class="studio-sample-head"><h2 id="showcase-title">Xem video mẫu</h2><span aria-hidden="true">04</span></div>
-   <div class="studio-options" role="group" aria-labelledby="showcase-title"></div>
-   <p class="studio-disclaimer">Mẫu để xem thử, không có trong gói tải miễn phí.</p>
-   <a class="studio-library" href="#video-mau">Thư viện 17 mẫu <svg class="ico" aria-hidden="true"><use href="#next"></use></svg></a>
-  </div>
+ <div class="ed-player" role="region" aria-label="Phòng chiếu mẫu">
+    <div class="ed-view">
+      <div class="ed-view-label"><b><i aria-hidden="true"></i> PHÒNG CHIẾU</b><span>9:16</span></div>
+      <div class="ed-video-wrap">
+        <video id="featured-video" muted playsinline controls preload="none" src="../anh/b-bs-v-pdf.mp4" poster="../anh/b-bs-p-pdf.webp" aria-label="Video mẫu: Quét PDF không dính logo"></video>
+        <button type="button" class="ed-cover-play" aria-label="Phát video mẫu trong phòng chiếu" hidden><svg class="ico" aria-hidden="true"><use href="#play"></use></svg></button>
+      </div>
+      <div class="media-controls" hidden aria-label="Điều khiển video">
+        <button type="button" class="icon feature-play" aria-label="Phát video"><svg class="ico" aria-hidden="true"><use href="#play"></use></svg></button>
+        <input class="feature-slider" type="range" min="0" max="100" step=".1" value="0" aria-label="Tua video" aria-valuetext="0:00 / 0:25">
+        <output class="feature-time" aria-hidden="true">0:00</output>
+        <button type="button" class="icon feature-audio" aria-label="Bật tiếng video"><svg class="ico" aria-hidden="true"><use href="#mute"></use></svg></button>
+        <button type="button" class="icon feature-zoom" aria-label="Xem video lớn"><svg class="ico" aria-hidden="true"><use href="#zoom"></use></svg></button>
+      </div>
+    </div>
+    <div class="ed-player-info">
+      <div class="ed-sample-label" data-feature-note>KÊNH LYNX AI · 0:25</div>
+      <h2 class="ed-sample-title" data-feature-title>Quét PDF không dính logo</h2>
+      <div class="studio-options ed-picker" role="group" aria-label="Đổi video đang xem"></div>
+      <a class="ed-library-link" href="#video-mau">Tìm trong 17 video mẫu <svg class="ico" aria-hidden="true"><use href="#next"></use></svg></a>
+      <p class="ed-media-note">Video để xem thử, không có trong gói 0 đ.</p>
+    </div>
  </div>
-</section></div>
-<section class="wrap section shelf" id="video-mau" aria-labelledby="library">
-<div class="topline"><div><div class="eyebrow">Thư viện</div><h2 id="library">Tìm mẫu theo kiểu dựng</h2></div>
-<div class="arrows"><button class="icon back" aria-label="Cuộn về trước"><svg class="ico" aria-hidden="true"><use href="#next"></use></svg></button><button class="icon forward" aria-label="Cuộn tiếp"><svg class="ico" aria-hidden="true"><use href="#next"></use></svg></button></div></div>
-<div class="filters" role="group" aria-label="Lọc video">
-<button aria-pressed="true" data-filter="all">Tất cả <span>17</span></button><button aria-pressed="false" data-filter="auto">Dựng tự động</button><button aria-pressed="false" data-filter="motion">Motion 60 fps</button><button aria-pressed="false" data-filter="slide">Carousel</button><button aria-pressed="false" data-filter="channel">Kênh Lynx AI</button>
-</div>
-<div id="grid" role="region" tabindex="0" aria-label="Các mẫu video, có thể cuộn ngang"></div>
-<noscript><a href="https://lynxai.vn/bo-skill-dung-video/#video-mau">Mở thư viện trên Lynx AI</a></noscript>
-<p class="fine">Các video chỉ để xem mẫu, không có trong <a href="#trong-goi">gói miễn phí</a>. Tư liệu: Typotheque / Shiva Nallaperumal và Min Garden (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>).</p>
 </section>
+<div class="ed-outcomes wrap" aria-label="Bộ skill giúp bạn làm">
+ <article><span>01</span><div><strong>Bản tin nhanh</strong><p>Câu mở, điểm chính và nguồn.</p></div></article>
+ <article><span>02</span><div><strong>Video hướng dẫn</strong><p>Chia thao tác thành từng cảnh.</p></div></article>
+ <article><span>03</span><div><strong>Hỏi đáp</strong><p>Một câu hỏi, một câu trả lời rõ.</p></div></article>
+</div></div>
 <div class="light">
-<section id="cach-dung" class="wrap section">
+<section id="cach-dung" class="wrap section ed-workflow">
 <div class="eyebrow">Quy trình · Video đã đăng</div>
-<h2>Từ một câu hỏi đến clip 25 giây</h2>
-<p class="workflow-note">Ví dụ: quét hồ sơ bằng OpenScan trên Android.</p>
+<h2>Từ câu hỏi đến clip 25 giây.</h2>
+<p class="workflow-note">Chọn từng bước để xem một câu hỏi về quét PDF được chuyển thành cảnh, phụ đề và clip đã đăng.</p>
 <div class="workflow">
 <div class="stages">
 <button class="step" aria-pressed="true" data-view="idea"><b>1</b><span><strong>Đặt câu hỏi</strong>Làm sao quét hồ sơ thành PDF mà không dính logo ứng dụng?</span></button>
@@ -122,6 +120,23 @@
 <div id="result" hidden><div class="result"><button class="poster" data-open="pdf" aria-label="Phát clip 25 giây"><img loading="lazy" alt="" src="../anh/b-bs-p-pdf.webp"><span><svg class="ico" aria-hidden="true"><use href="#play"></use></svg></span></button><div><h3>Quét PDF không dính logo</h3><p>Đây là clip đã đăng trên Lynx AI. Gói tải về không kèm video hay nhân vật Lynx.</p><button class="text" data-open="pdf">Phát video 0:25</button></div></div></div>
 </div></div>
 </section>
+</div>
+<section class="wrap section shelf ed-shelf" id="video-mau" aria-labelledby="library">
+ <div class="topline"><div><div class="eyebrow">THƯ VIỆN VIDEO</div><h2 id="library">Chọn kiểu dựng bạn muốn thử.</h2></div>
+ <p>Mẫu đứng yên đến khi bạn bấm. Có bản tin thật và ví dụ của Creator Pro.</p></div>
+ <div class="filters" role="group" aria-label="Lọc video">
+  <button type="button" aria-pressed="true" data-filter="all">Tất cả <span>17</span></button>
+  <button type="button" aria-pressed="false" data-filter="auto">Dựng tự động</button>
+  <button type="button" aria-pressed="false" data-filter="motion">Motion 60 fps</button>
+  <button type="button" aria-pressed="false" data-filter="slide">Carousel</button>
+  <button type="button" aria-pressed="false" data-filter="channel">Kênh Lynx AI</button>
+ </div>
+ <div id="grid" role="list" aria-label="Các video mẫu"></div>
+ <div class="ed-shelf-end"><p id="shelf-status" aria-live="polite" class="fine"></p><button type="button" id="shelf-more" class="btn outline" aria-controls="grid" aria-expanded="false" hidden>Xem thêm video</button></div>
+ <noscript><a href="../anh/b-bs-v-pdf.mp4">Mở trực tiếp video Quét PDF 25 giây</a></noscript>
+ <p class="fine ed-license">Các video chỉ để xem mẫu, không có trong <a href="#trong-goi">gói miễn phí</a>. Tư liệu: Typotheque / Shiva Nallaperumal và Min Garden (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>).</p>
+</section>
+<div class="light">
 <section id="cai-dat" class="wrap section setup">
 <div><div class="eyebrow">Bắt đầu với gói miễn phí</div>
 <h2>Dựng bản nháp <br>trên máy bạn</h2>
@@ -184,7 +199,7 @@ winget install Gyan.FFmpeg</code><button data-copy="install">Chép</button></div
 README.md
 NGUON-VA-GIAY-PHEP.md
 lam-ban-tin-video/SKILL.md
-lam-ban-tin-video/../anh/cau-hinh-khung.json
+lam-ban-tin-video/assets/cau-hinh-khung.json
 lam-ban-tin-video/fonts/doc-truoc.txt
 lam-ban-tin-video/references/ghi-nguon.md
 lam-ban-tin-video/references/hook-va-loi-doc.md
