@@ -2,14 +2,14 @@
 const $=(selector,parent=document)=>parent.querySelector(selector);
 const $$=(selector,parent=document)=>[...parent.querySelectorAll(selector)];
 const ui={library:$('#library'),view:$('#view'),cards:$('#cards'),filters:$('#filters'),search:$('#search'),favorites:$('#favorites'),count:$('#count')};
-const glyphs={play:'<path d="M6 3v18l14-9Z" fill="currentColor" stroke="none"/>',pause:'<path d="M8 5v14m8-14v14" stroke-width="3.5"/>',heart:'<path d="M12 21 4 13C-2 7 6-1 12 6 18-1 26 7 20 13Z"/>',close:'<path d="M5 5 19 19M19 5 5 19"/>'};
+const glyphs={open:'<path d="M5 15 15 5M7 5h8v8"/>',play:'<path d="M6 3v18l14-9Z" fill="currentColor" stroke="none"/>',pause:'<path d="M8 5v14m8-14v14" stroke-width="3.5"/>',heart:'<path d="M12 21 4 13C-2 7 6-1 12 6 18-1 26 7 20 13Z"/>',close:'<path d="M5 5 19 19M19 5 5 19"/>'};
 const signatures={forme:['Thử bộ phối','.outfit-lab'],bep:['Chọn món','.deep-bep'],gian:['Mở mặt bằng','.deep-gian'],vay:['Xem lịch trình','.story-offers'],'lua-bac':['Thử nhẫn','#nhan']};
 const icon=k=>'<svg '+(k==='heart'?'class="fav-icon" ':'')+'aria-hidden="true" viewBox="0 0 24 24">'+glyphs[k]+'</svg>';
 let picks=new Set();
 try{ picks=new Set(JSON.parse(localStorage.getItem('lynx-motion-picks-v1')||'[]').filter(k=>models.some(d=>d.id===k))); }catch{}
 const media=matchMedia('(prefers-reduced-motion: reduce)');
 let curationMounted=false;
-let manualPreview=null,archiveRequest=0;
+let manualPreview=null,archiveRequest=0,previewAttempt=0;
 const archivePreviewIds=new Set(['ram','chao','bobong','mono','ca-phe','apex','tulip','pace','lua','gom','cau','afterlight','stillwild','afterhours','relay']);
 const archiveSelected=new Set(),archiveStopped=new WeakSet(),archiveFailed=new WeakSet();
 const compactPreview=matchMedia('(max-width: 760px), (pointer: coarse)');
@@ -90,40 +90,59 @@ function queueArchive(){
   archiveRequest=requestAnimationFrame(()=>{archiveRequest=0;updateArchiveSelection();paintArchivePreviews();});
  }
 }
+function showCardPlayer(p,wantsPlay){
+ const card=p.closest('.card'),m=$('[data-play-teaser]',card),v=$('video',p);
+ if(!m)return;
+ const active=wantsPlay&&p.classList.contains('playing')&&!v.paused&&v.readyState>=2;
+ const pending=wantsPlay&&!active;
+ const label=active?'Dừng video':pending?'Đang tải':'Phát video';
+ const name=card.querySelector('.card-info h2').innerText;
+ if(m.textContent!==label)m.textContent=label;
+ m.setAttribute('aria-pressed',String(active));
+ m.setAttribute('aria-busy',String(pending));
+ m.setAttribute('aria-label',(pending?'Dừng tải video':label)+' '+name);
+ m.disabled=!allowMotion();
+}
 function refreshPoster(p){
- const v=$('video',p), card=p.closest('.card'), m=$('[data-play-teaser]',card);
+ const v=$('video',p),card=p.closest('.card');
  const archive=card.hasAttribute('data-archive-preview');
  const canShow=(archive?archiveSelected.has(p):p.classList.contains('visible'))&&allowMotion()&&!ui.library.hidden&&!card.hidden&&!document.hidden;
  if(manualPreview===p&&!canShow)manualPreview=null;
  const automatic=cat==='all'&&!ui.search.value.trim()&&!onlyPicks&&((collection==='featured'&&card.dataset.featured==='true')||(collection==='new'&&card.dataset.lead==='true'));
  const play=archive?canShow:canShow&&(automatic||manualPreview===p);
- if(m){const on=archive?play:manualPreview===p;const name=card.querySelector('.card-info h2').innerText,label=on?'Dừng video':'Phát video';if(m.textContent!==label)m.textContent=label;m.setAttribute('aria-pressed',String(on));m.setAttribute('aria-label',label+' '+name);m.disabled=!allowMotion();}
- const fallback=$('[data-retry]',p);
+ const fallback=$('[data-retry]',card);
+ showCardPlayer(p,play);
  p.classList.toggle('moving',play);
  if(!play){
+  delete p.dataset.attempt;
   if(v.getAttribute('src')){
    v.pause();
    if(archive){v.removeAttribute('src');v.load();}
   }
   p.classList.remove('playing');
-  fallback.hidden=true;
+  if(fallback)fallback.hidden=true;
   return;
  }
  v.muted=true;v.defaultMuted=true;v.playsInline=true;
  if(!v.hasAttribute('src'))v.src=v.dataset.src;
  if(v.paused&&!p.dataset.attempt){
-  p.dataset.attempt='yes';
+  const attempt=String(++previewAttempt);
+  p.dataset.attempt=attempt;
   v.play().catch(err=>{
+   if(p.dataset.attempt!==attempt||err.name==='AbortError')return;
    if(archive&&err.name==='NotAllowedError'){archiveFailed.add(p);queueArchive();}
-   else if(p.classList.contains('moving')&&err.name!=='AbortError')fallback.hidden=false;
-  }).finally(()=>{delete p.dataset.attempt});
- }else if(!v.paused&&v.readyState>=2){p.classList.add('playing');fallback.hidden=true;}
+   else if(p.classList.contains('moving')&&fallback)fallback.hidden=false;
+   else if(manualPreview===p){manualPreview=null;p.classList.remove('moving');showCardPlayer(p,false);}
+  }).finally(()=>{if(p.dataset.attempt===attempt)delete p.dataset.attempt});
+ }else if(!v.paused&&v.readyState>=2){
+  p.classList.add('playing');if(fallback)fallback.hidden=true;showCardPlayer(p,true);
+ }
 }
 const io='IntersectionObserver' in window?new IntersectionObserver(entries=>entries.forEach(e=>{
  e.target.classList.toggle('visible',e.isIntersecting);
  if(e.target.closest('.card').hasAttribute('data-archive-preview'))queueArchive();else refreshPoster(e.target);
 }),{threshold:0}):null;
-const approvedCameraTeasers=Object.freeze({"mono":{"poster":"pilot-media/mono-cam/poster.webp?v=mg-camera-1","clip":"pilot-media/mono-cam/clip.mp4?v=mg-camera-1"},"gom":{"poster":"pilot-media/gom-cam/poster.webp?v=mg-camera-1","clip":"pilot-media/gom-cam/clip.mp4?v=mg-camera-1"},"tulip":{"clip":"assets/clip-tulip.mp4?v=stage-depth-5"},"forme":{"clip":"assets/clip-forme.mp4?v=forme-physical-2"}});
+const approvedCameraTeasers=Object.freeze({"mono":{"poster":"pilot-media/mono-cam/poster.webp?v=mg-camera-1","clip":"pilot-media/mono-cam/clip.mp4?v=mg-camera-1"},"gom":{"poster":"pilot-media/gom-cam/poster.webp?v=mg-camera-1","clip":"pilot-media/gom-cam/clip.mp4?v=mg-camera-1"},"tulip":{"clip":"assets/clip-tulip.mp4?v=stage-depth-5"},"forme":{"clip":"assets/clip-forme.mp4?v=forme-physical-2"},"stillwild":{"poster":"assets/stillwild-cinematic-poster.webp?v=card-playback-1","clip":"assets/stillwild.mp4?v=physical-1"},"afterlight":{"poster":"assets/afterlight-cinematic-poster.webp?v=card-playback-1","clip":"assets/afterlight.mp4?v=physical-1"},"afterhours":{"poster":"assets/afterhours.webp?v=stage-depth-5","clip":"assets/afterhours.mp4?v=stage-depth-5"}});
 function gallery(){
  ui.filters.innerHTML=Object.entries(categories).map(([id,val])=>'<button data-cat="'+id+'" aria-pressed="'+(id==='all')+'">'+val+'</button>').join('');
  models.forEach(d=>{
@@ -131,16 +150,20 @@ function gallery(){
   if(d.batch){card.dataset.batch='yes';card.dataset.lead=String(Boolean(d.lead));}
   const url=d.path|| (d.character?'characters/'+d.id+'/index.html':d.archive?'./'+d.id+'/index.html':'#mau/'+d.id);
   const attrs='href="'+url+'" '+(d.archive&&!d.path?'target="_blank" rel="noopener"':(d.character||d.path)?'':'data-demo="'+d.id+'"');
-  card.innerHTML='<div class="poster"><a class="poster-target" '+attrs+' aria-label="Mở demo '+d.name+(d.archive&&!d.path?' (tab mới)':'')+'"><span class="hover-open">'+icon('play')+'Mở demo</span></a></div><div class="card-info"><div><h2><a '+attrs+'>'+d.name+'</a></h2><small>'+d.industry+'</small></div><div class="card-tools"><a class="detail" '+attrs+' aria-label="Xem '+d.name+(d.archive&&!d.path?' (tab mới)':'')+'">'+icon('play')+'Mở demo</a>'+star(d)+'</div></div>';
-  const poster=$('.poster',card);
-  if(archivePreviewIds.has(d.id)&&!d.batch){
-   card.dataset.archivePreview='yes';
-   const b=document.createElement('button');b.type='button';b.className='batch-play';b.setAttribute('data-play-teaser','');b.setAttribute('aria-pressed','false');b.textContent='Phát video';poster.append(b);
-  }
+  const archiveCard=archivePreviewIds.has(d.id)&&!d.batch, controls=archiveCard||!!(d.batch&&!d.lead);
+  if(archiveCard)card.dataset.archivePreview='yes';
+  card.classList.toggle('has-teaser-control',controls);
+  const hover=controls?'':'<span class="hover-open">'+icon('play')+'Mở demo</span>';
+  card.innerHTML='<div class="poster"><a class="poster-target" '+attrs+' aria-label="Mở demo '+d.name+(d.archive&&!d.path?' (tab mới)':'')+'">'+hover+'</a></div><div class="card-info"><div><h2><a '+attrs+'>'+d.name+'</a></h2><small>'+d.industry+'</small></div><div class="card-tools"><a class="detail" '+attrs+' aria-label="Xem '+d.name+(d.archive&&!d.path?' (tab mới)':'')+'">'+icon(controls?'open':'play')+'Mở demo</a>'+star(d)+'</div></div>';
+  const poster=$('.poster',card),tools=$('.card-tools',card);
+  const playback=document.createElement('button');
+  playback.type='button';playback.className='card-play';
+  if(controls){playback.setAttribute('data-play-teaser','');playback.setAttribute('aria-pressed','false');playback.textContent='Phát video';}
+  else{playback.setAttribute('data-retry','');playback.setAttribute('aria-label','Thử phát lại video '+d.name);playback.textContent='Thử phát lại';playback.hidden=true;}
+  tools.prepend(playback);
   if(d.batch){
-   const detail=$('.detail',card), button=document.createElement('button');
+   const detail=$('.detail',card);
    detail.textContent=d.cta;detail.setAttribute('aria-label',d.cta+' · '+d.name);
-   if(!d.lead){button.type='button';button.className='batch-play';button.setAttribute('data-play-teaser','');button.setAttribute('aria-pressed','false');button.textContent='Phát video';poster.append(button);}
    const row=document.createElement('p');row.className='batch-card-summary';row.textContent=d.hint;$('.card-info',card).after(row);
   }
   const signature=signatures[d.id];
@@ -157,17 +180,18 @@ function gallery(){
   }else if(d.archive||d.character||d.path||promo){
    poster.insertAdjacentHTML('afterbegin','<img class="still" '+(featured.includes(d.id)?'':'loading="lazy" ')+'decoding="async" width="896" height="504" alt="" src="assets/'+(promo||d.id)+(d.archive&&!d.path?'-poster':'')+'.webp'+journeyRev+'">');
   } else poster.prepend(stage(d,true));
-  poster.insertAdjacentHTML('beforeend','<video class="preview-video" muted playsinline loop aria-hidden="true" preload="none" tabindex="-1" data-src="assets/'+((d.archive||d.character||d.path)?d.id:'clip-'+d.id)+'.mp4'+journeyRev+'"></video><button class="retry-video" data-retry type="button" aria-label="Phát video xem trước '+d.name+'" hidden>'+icon('play')+'Phát video</button>');
+  poster.insertAdjacentHTML('beforeend','<video class="preview-video" muted playsinline loop aria-hidden="true" preload="none" tabindex="-1" data-src="assets/'+((d.archive||d.character||d.path)?d.id:'clip-'+d.id)+'.mp4'+journeyRev+'"></video>');
   const clip=$('video',poster);if(d.batch)clip.dataset.src=d.preview;else if(upgradedMedia?.clip)clip.dataset.src=upgradedMedia.clip;
   clip.addEventListener('playing',()=>{
    if(!poster.classList.contains('moving')){clip.pause();return}
-   poster.classList.add('playing');$('[data-retry]',poster).hidden=true;
+   poster.classList.add('playing');if(!controls)playback.hidden=true;showCardPlayer(poster,true);
   });
-  clip.addEventListener('pause',()=>poster.classList.remove('playing'));
+  clip.addEventListener('pause',()=>{poster.classList.remove('playing');showCardPlayer(poster,poster.classList.contains('moving'));});
   clip.addEventListener('error',()=>{
    poster.classList.remove('playing');
    if(card.hasAttribute('data-archive-preview')&&clip.getAttribute('src')){archiveFailed.add(poster);archiveSelected.delete(poster);queueArchive();}
-   else if(poster.classList.contains('moving'))$('[data-retry]',poster).hidden=false;
+   else if(!controls&&poster.classList.contains('moving'))playback.hidden=false;
+   else if(manualPreview===poster){manualPreview=null;poster.classList.remove('moving');showCardPlayer(poster,false);}
   });
   ui.cards.append(card);
   if(io)io.observe(poster);else poster.classList.add('visible');
@@ -315,15 +339,23 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('a,button');if(!t)return;
  if(t.matches('[data-motion]')&&!media.matches){paused=!paused;applyMotion()}
  if(t.hasAttribute('data-play-teaser')&&allowMotion()){
-  const poster=t.closest('.poster');
+  const poster=$('.poster',t.closest('.card'));
   if(poster.closest('.card').hasAttribute('data-archive-preview')){
    if(archiveSelected.has(poster)){archiveStopped.add(poster);if(manualPreview===poster)manualPreview=null;}
    else{archiveStopped.delete(poster);archiveFailed.delete(poster);manualPreview=poster;}
   }else manualPreview=manualPreview===poster?null:poster;
+  if(manualPreview===poster){
+   const rect=poster.getBoundingClientRect(),h=document.documentElement.clientHeight;
+   if(Math.min(h,rect.bottom)-Math.max(0,rect.top)<rect.height*.08){
+    poster.scrollIntoView({block:'nearest',behavior:'instant'});
+    poster.classList.toggle('visible',poster.getBoundingClientRect().bottom>0&&poster.getBoundingClientRect().top<h);
+   }
+   const video=$('video',poster);if(video.error&&video.hasAttribute('src'))video.load();
+  }
   syncPreviews();
  }
  if(t.hasAttribute('data-retry')){
-  const p=t.closest('.poster'),video=$('video',p);
+  const p=$('.poster',t.closest('.card')),video=$('video',p);
   if(allowMotion()&&p.classList.contains('moving')){
    video.muted=true;video.defaultMuted=true;
    if(video.error)video.load();
