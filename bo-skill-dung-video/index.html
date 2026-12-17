@@ -14,7 +14,7 @@
 
 
 
-<link rel="stylesheet" href="studio-landing.css">
+<link rel="stylesheet" href="studio-landing.css?v=studio4-1">
 <script defer src="../lynx-audio.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
@@ -38,7 +38,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../anh/lynx-touch-180.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="../anh/lynx-tab.svg">
 <link rel="preload" href="Jakarta.ttf" as="font" crossorigin>
-<script defer src="studio-landing.js"></script>
+<script defer src="studio-landing.js?v=studio4-1"></script>
 </head>
 <body id="top">
 <a class="skip" href="#video-mau">Đến video mẫu</a>
@@ -61,23 +61,34 @@
 <button class="icon mobile" aria-controls="links" aria-expanded="false" aria-label="Mở danh mục"><svg class="ico" aria-hidden="true"><use href="#menu"></use></svg></button>
 </div></header>
 
-<section class="intro-wide wrap" aria-labelledby="h1" id="noi-dau">
-<div><div class="eyebrow"><i class="meter" aria-hidden="true"></i>Lynx Studio Kit</div>
-<h1 id="h1">Từ kịch bản<br>đến <em>video dọc.</em></h1></div>
-<div class="pitch"><p class="lede">Dùng Claude Code để ghép cảnh, thêm phụ đề và làm ảnh bìa ngay trên máy bạn.</p>
-<div class="actions"><a class="btn gold" href="https://github.com/dacthinh05/lynxai-web/releases/download/bo-skill-v1/lynx-dung-video-mien-phi.zip"><svg class="ico" aria-hidden="true"><use href="#download"></use></svg> Tải miễn phí</a></div>
-<p class="hint">ZIP 35 KB · 18 tệp <a href="#cai-dat">Hướng dẫn cài đặt</a></p></div>
-</section>
-<section class="showreel" aria-labelledby="reel-title">
-<div class="reel-tools wrap"><h2 id="reel-title">11 video mẫu</h2>
-<div class="reel-controls" hidden>
-<button class="icon back reel-prev" aria-label="Lùi một mẫu"><svg class="ico" aria-hidden="true"><use href="#next"></use></svg></button>
-<button class="icon forward reel-next" aria-label="Tiến một mẫu"><svg class="ico" aria-hidden="true"><use href="#next"></use></svg></button>
-<button class="reel-toggle" aria-controls="reel-viewport"><svg class="ico" aria-hidden="true"><use href="#pause"></use></svg><span>Tạm dừng</span></button>
-</div></div>
-<div id="reel-viewport" class="reel-viewport" aria-label="Dải 11 video mẫu tự chạy tắt tiếng. Bấm mẫu để mở." role="region"><svg class="reel-stock" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="stock"><stop stop-color="#181c32"/><stop offset=".24" stop-color="#1a2442"/><stop offset=".72" stop-color="#19223a"/><stop offset="1" stop-color="#15192e"/></linearGradient><linearGradient id="edge-light"><stop stop-color="#405077"/><stop offset=".46" stop-color="#8884a4"/><stop offset="1" stop-color="#425676"/></linearGradient></defs><path class="base"/><path class="lip"/></svg><div class="reel-track"></div></div>
-<p class="reel-note wrap">Bấm vào khung phim để xem lớn và bật tiếng. Các clip chỉ để trình chiếu, không kèm trong gói miễn phí.</p>
-<noscript><p class="wrap">Bật JavaScript để xem video mẫu.</p></noscript>
+<section class="spotlight wrap" aria-labelledby="h1" id="noi-dau">
+ <div class="studio-pitch">
+  <span class="eyebrow">Lynx Studio Kit</span>
+  <h1 id="h1">Video dọc<br> từ kịch bản.</h1>
+  <p class="lede">Dùng Claude Code để ghép cảnh, thêm phụ đề và làm ảnh bìa ngay trên máy bạn.</p>
+  <a class="btn gold studio-cta" href="https://github.com/dacthinh05/lynxai-web/releases/download/bo-skill-v1/lynx-dung-video-mien-phi.zip"><svg class="ico" aria-hidden="true"><use href="#download"></use></svg> Tải miễn phí</a>
+  <p class="hint">ZIP 35 KB · 18 tệp <a href="#cai-dat">Cách cài</a></p>
+ </div>
+ <div class="studio-showcase" aria-label="Xem thử Studio Kit">
+  <div class="studio-screen">
+   <div class="media-case">
+    <video id="featured-video" muted playsinline loop controls preload="metadata" src="../anh/b-bs-v-daily-vlog.mp4" poster="../anh/b-bs-p-daily-vlog.webp" aria-label="Video mẫu: Vlog buổi sáng"></video>
+   </div>
+   <div class="media-controls" hidden aria-label="Điều khiển video">
+    <button class="icon feature-play" aria-label="Phát video"><svg class="ico" aria-hidden="true"><use href="#play"></use></svg></button>
+    <input class="feature-slider" type="range" min="0" max="100" step=".1" value="0" aria-label="Tua video" aria-valuetext="0:00 / 0:14">
+    <output class="feature-time" aria-hidden="true">0:00</output>
+    <button class="icon feature-audio" aria-label="Bật tiếng video"><svg class="ico" aria-hidden="true"><use href="#mute"></use></svg></button>
+    <button class="icon feature-zoom" aria-label="Xem video lớn"><svg class="ico" aria-hidden="true"><use href="#zoom"></use></svg></button>
+   </div>
+  </div>
+  <div class="studio-samples">
+   <div class="studio-sample-head"><h2 id="showcase-title">Xem video mẫu</h2><span aria-hidden="true">04</span></div>
+   <div class="studio-options" role="group" aria-labelledby="showcase-title"></div>
+   <p class="studio-disclaimer">Mẫu để xem thử, không có trong gói tải miễn phí.</p>
+   <a class="studio-library" href="#video-mau">Thư viện 11 mẫu <svg class="ico" aria-hidden="true"><use href="#next"></use></svg></a>
+  </div>
+ </div>
 </section></div>
 <section class="wrap section shelf" id="video-mau" aria-labelledby="library">
 <div class="topline"><div><div class="eyebrow">Thư viện</div><h2 id="library">Tìm mẫu theo kiểu dựng</h2></div>
