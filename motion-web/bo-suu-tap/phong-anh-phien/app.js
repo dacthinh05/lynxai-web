@@ -7,14 +7,13 @@ const data=[
 ];
 const clamp=(t)=>Math.max(0,Math.min(1,t)), smooth=(t)=>{t=clamp(t);return t*t*(3-2*t)};
 let ticking=0,last=-1,override=false,shot=0;
+const camera=window.LynxCameraPath?.(Q('#studio-camera'),Q('#studio-camera-still'),'camera/')||(()=>{});
 function frameAt(p){
- last=p;const light=smooth(p/.58), expose=smooth((p-.17)/.65),settle=smooth((p-.38)/.61);
- const style=optical.style;
- style.setProperty('--iris',(4+82*expose)+'%');style.setProperty('--beam',(12-25*light)+'deg');style.setProperty('--lamp',(14-28*light)+'deg');style.setProperty('--blur',(9*(1-settle))+'px');style.setProperty('--frame',.82+settle*.19);style.setProperty('--aim',(-9*(1-settle))+'%');style.setProperty('--expose',.62+.38*light);style.setProperty('--move',(31*(1-settle))+'px');style.setProperty('--treat',(27*(1-settle))+'px');
- Q('#status').textContent=p<.24?'01 · Dịch đèn vào set':p<.50?'02 · Mở khẩu, ngắm khung':p<.78?'03 · Dịch điểm nét':'04 · Chốt khung sáng';
+ last=p;const beat=p<.31?0:p<.70?1:2;camera(p,beat,!rm.matches);
+ Q('#status').textContent=p<.31?'01 · Nhìn qua chân đèn':p<.70?'02 · Đi ngang máy chụp':'03 · Nhìn từ phía hắt sáng';
  bar.setAttribute('aria-valuetext',Q('#status').textContent);bar.value=Math.round(100*p);
 }
-function tick() {ticking=0;const p=override?Number(bar.value)/100:rm.matches?1:clamp(-root.getBoundingClientRect().top/Math.max(1,root.offsetHeight-frame.offsetHeight));if(Math.abs(last-p)>.003) frameAt(p)}
+function tick() {ticking=0;const p=override?Number(bar.value)/100:rm.matches?0:clamp(-root.getBoundingClientRect().top/Math.max(1,root.offsetHeight-frame.offsetHeight));if(Math.abs(last-p)>.003) frameAt(p)}
 const queue=()=>{if(!ticking)ticking=requestAnimationFrame(tick)};
 addEventListener('scroll',()=>{if(!override)queue()},{passive:true});addEventListener('resize',queue,{passive:true});
 bar.addEventListener('input',()=>{override=true;follow.hidden=rm.matches;queue()});

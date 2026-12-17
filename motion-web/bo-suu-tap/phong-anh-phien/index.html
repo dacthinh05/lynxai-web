@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Phiến Studio — Ghi lại phần còn lại của ánh sáng</title><meta name="description" content="Studio nhiếp ảnh giả lập: từ ánh sáng trên set tới ảnh chọn, thử lens và dựng tóm tắt phiên."><link rel="stylesheet" href="style.css"><script src="app.js" defer></script><link rel="canonical" href="https://lynxai.vn/motion-web/bo-suu-tap/phong-anh-phien/">
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Phiến Studio — Ghi lại phần còn lại của ánh sáng</title><meta name="description" content="Studio nhiếp ảnh giả lập: từ ánh sáng trên set tới ảnh chọn, thử lens và dựng tóm tắt phiên."><link rel="stylesheet" href="style.css?v=camera-3d-1"><script defer src="camera-path.js?v=camera-3d-1"></script><script src="app.js?v=camera-3d-1" defer></script><link rel="canonical" href="https://lynxai.vn/motion-web/bo-suu-tap/phong-anh-phien/">
 </head><body>
 <a class="skip" href="#main">Bỏ qua điều hướng</a><header><div class="top shell"><a href="./" class="brand" aria-label="Phiến Studio, trang chủ">PHIẾN<span> / </span>STUDIO</a><nav aria-label="Điều hướng"><a href="#selected">Bộ ảnh</a><a href="#lens">Thử ống kính</a><a href="#session">Chọn phiên</a></nav><a href="../../#bo-suu-tap-moi" class="back">Thư viện motion</a></div></header>
 <main id="main">
@@ -9,13 +9,13 @@
  <div class="numberline caption"><span>01 / Người</span><span>02 / Vật</span><span>03 / Không gian</span></div>
 </section>
 <section id="exposure" class="exposure" aria-labelledby="ex-title"><div class="ex-view shell">
- <p class="eyebrow"><i></i> Phòng tối · 01</p><h2 id="ex-title">Từ một đốm sáng.</h2>
- <div class="optical" id="optical"><div class="beam" aria-hidden="true"></div><div class="stage-marks" aria-hidden="true"></div>
-  <div class="viewfinder"><div class="developed"><img src="portrait.webp" width="580" height="887" loading="lazy" alt=""></div><div class="focus"></div><span class="finder-id">FRAME 01</span><i class="iris"></i></div>
-  <div class="stand" aria-hidden="true"><span class="lightbox"></span><i></i><b></b></div>
-  <div class="opt-foot"><span>KEY LIGHT</span><span>Kính ngắm · điểm nét</span><span>Khung chọn</span></div>
+ <p class="eyebrow"><i></i> Hậu trường · 01</p><h2 id="ex-title">Từ một đốm sáng.</h2>
+ <div class="optical" id="optical" role="img" aria-label="Camera 3D đổi vị trí qua chân máy, hai đèn và phông chụp">
+  <img id="studio-camera-still" src="camera/still-0.webp" alt="" width="640" height="360" loading="lazy">
+  <canvas id="studio-camera" width="640" height="360" aria-hidden="true"></canvas>
+  <div class="opt-foot"><span>PHIẾN / HẬU TRƯỜNG 3D</span><span>Hai nguồn sáng, một góc chụp</span><span>Khung chọn</span></div>
  </div>
- <div class="ex-controls"><span id="status">01 · Dịch đèn vào set</span><label for="scrub">Tiến trình tạo ảnh</label><input type="range" id="scrub" min="0" max="100" value="0"><button type="button" id="follow" hidden>Theo cuộn</button></div>
+ <div class="ex-controls"><span id="status">01 · Nhìn qua chân đèn</span><label for="scrub">Vị trí camera</label><input type="range" id="scrub" min="0" max="100" value="0"><button type="button" id="follow" hidden>Theo cuộn</button></div>
  </div></section>
 <section class="contact shell" id="selected" aria-labelledby="s-title">
  <div class="rowhead"><div><p class="eyebrow"><i></i> Contact sheet · 02</p><h2 id="s-title">Ba khung đã chọn.</h2></div><p>Cùng một bảng màu son, thay đổi điểm nét và độ cứng của bóng. Chọn một khung để xem ghi chú.</p></div>
