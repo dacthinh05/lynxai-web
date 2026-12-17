@@ -26,7 +26,10 @@
     $("#price").textContent = fmt(model.price);
     $("#shop-note").textContent = "Bản demo, không thu tiền hay nhận đơn thật.";
   }
-  document.querySelectorAll(".shop input").forEach(el => el.addEventListener("change", product));
+  function cue(name){
+    window.dispatchEvent(new CustomEvent("lynx-cinematic-cue",{detail:{demo:"lua-bac",cue:name,source:"control",progress:1}}));
+  }
+  document.querySelectorAll(".shop input").forEach(el => el.addEventListener("change", () => {product();cue("ring-select");}));
   product();
   function sync() {
     try { sessionStorage.setItem(key, JSON.stringify(items)); } catch {}
@@ -71,7 +74,7 @@
   buy.addEventListener("click", () => {
     const next = {style:style(),size:size(),n:1};
     const i = items.find(x=>x.style===next.style && x.size===next.size);
-    if (i && i.n < 9) i.n++; else if (!i) items.push(next);
+    if (i && i.n < 9){i.n++;cue("ring-add");} else if (!i){items.push(next);cue("ring-add");}
     $("#shop-note").textContent = "Đã chọn " + models[next.style].name.toLowerCase() + ", cỡ " + next.size + ".";
     ordered = false; render(); carton.showModal();
   });
@@ -84,49 +87,4 @@
     }});
   });
   sync();
-  const motion = matchMedia("(prefers-reduced-motion: reduce)"), film = $("#film"), toggle = $("#toggle"), hero = $(".hero");
-  let movieWanted = !motion.matches, visible = true;
-  function display() {
-    toggle.innerHTML = movieWanted ? '<span aria-hidden="true">Ⅱ</span> Dừng phim' : '<span aria-hidden="true">▶</span> Phát phim';
-    toggle.setAttribute("aria-pressed", String(movieWanted));
-  }
-  function play() {
-    if (!visible || !movieWanted || document.hidden) { film.pause(); return; }
-    if (!film.getAttribute("src")) film.src = film.dataset.src;
-    film.muted = true;
-    film.play().catch(() => {
-      if (!movieWanted || !visible || document.hidden) return;
-      movieWanted = false; display();
-    });
-  }
-  toggle.hidden = false;
-  toggle.addEventListener("click", () => {movieWanted=!movieWanted;display();play();});
-  motion.addEventListener("change", e => {
-    movieWanted=!e.matches; if (e.matches) film.classList.remove("visible"); display(); play(); offsets();
-  });
-  film.addEventListener("playing",()=>film.classList.add("visible"));
-  film.addEventListener("error",()=>{movieWanted=false;display();film.classList.remove("visible");});
-  document.addEventListener("visibilitychange",play);
-  if ("IntersectionObserver" in window) new IntersectionObserver(([e])=>{visible=e.isIntersecting;play();}, {threshold:0.12}).observe(hero);
-  display(); play();
-  const look=$(".look"), stone=$(".detail-shot");
-  const clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
-  let ticking = false;
-  function offsets(){
-    ticking = false;
-    if (motion.matches) return;
-    const vh=window.innerHeight, s=window.scrollY, b=look.getBoundingClientRect(), c=stone.getBoundingClientRect();
-    if(s<vh) hero.style.setProperty("--hero",clamp(s*.13,0,64)+"px");
-    if(b.bottom>-80 && b.top<vh+80){
-      const p=clamp((vh-b.top)/(vh+b.height),0,1);
-      look.style.setProperty("--look-scale",1.015+0.125*p);
-      look.style.setProperty("--lift",((.52-p)*48)+"px");
-    }
-    if(c.bottom>0&&c.top<vh){
-      const p=clamp((vh-c.top)/(vh+c.height),0,1);
-      stone.style.setProperty("--stone",1.02+0.16*p);
-    }
-  }
-  const move = () => {if(!ticking){ticking=true;requestAnimationFrame(offsets);}};
-  addEventListener("scroll",move,{passive:true}); addEventListener("resize",move); offsets();
 })();

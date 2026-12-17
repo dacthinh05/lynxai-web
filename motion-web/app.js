@@ -82,10 +82,11 @@ function gallery(){
    detail.href=url+(d.path?signature[1]:'?thu=1');
   }
   const promo=featured.includes(d.id)?'feature-'+d.id:d.id==='pace'?'pace-tour':d.id==='forme'?'forme-lookbook':null;
+  const journeyRev=d.id==='gian'?'?v=walkthrough1':'';
   if(d.archive||d.character||d.path||promo){
-   poster.insertAdjacentHTML('afterbegin','<img class="still" '+(featured.includes(d.id)?'':'loading="lazy" ')+'decoding="async" width="896" height="504" alt="" src="assets/'+(promo||d.id)+(d.archive&&!d.path?'-poster':'')+'.webp">');
+   poster.insertAdjacentHTML('afterbegin','<img class="still" '+(featured.includes(d.id)?'':'loading="lazy" ')+'decoding="async" width="896" height="504" alt="" src="assets/'+(promo||d.id)+(d.archive&&!d.path?'-poster':'')+'.webp'+journeyRev+'">');
   } else poster.prepend(stage(d,true));
-  poster.insertAdjacentHTML('beforeend','<video class="preview-video" muted playsinline loop aria-hidden="true" preload="none" tabindex="-1" data-src="assets/'+((d.archive||d.character||d.path)?d.id:'clip-'+d.id)+'.mp4"></video><button class="retry-video" data-retry type="button" aria-label="Phát video xem trước '+d.name+'" hidden>'+icon('play')+'Phát video</button>');
+  poster.insertAdjacentHTML('beforeend','<video class="preview-video" muted playsinline loop aria-hidden="true" preload="none" tabindex="-1" data-src="assets/'+((d.archive||d.character||d.path)?d.id:'clip-'+d.id)+'.mp4'+journeyRev+'"></video><button class="retry-video" data-retry type="button" aria-label="Phát video xem trước '+d.name+'" hidden>'+icon('play')+'Phát video</button>');
   const clip=$('video',poster);
   clip.addEventListener('playing',()=>{
    if(!poster.classList.contains('moving')){clip.pause();return}
@@ -205,8 +206,9 @@ function route(){
  const stopStory=typeof setupStory==='function'?setupStory(d,ui.view):()=>{};
  const stopOutfit=typeof openOutfitLab==='function'?openOutfitLab(d,ui.view):null;
  const stopGym=typeof openGymTour==='function'?openGymTour(d,ui.view):()=>{};
+ const stopGian=typeof openGianCamera==='function'?openGianCamera(d,ui.view):()=>{};
  const stopDetails=stopOutfit||(typeof setupDetails==='function'?setupDetails(d,ui.view):()=>{});
- removeHandlers=()=>{stopDemo();stopStory();stopDetails();stopGym()};
+ removeHandlers=()=>{stopDemo();stopStory();stopDetails();stopGym();stopGian()};
  const signature=signatures[d.id], target=signature&&$(signature[1],ui.view);
  let shot;
  if(target){

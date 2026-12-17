@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#20271b"><link rel="canonical" href="https://lynxai.vn/motion-web/jewelry/lua-bac/"><meta name="description" content="Vòng Nước, nhẫn bạc 925 của thương hiệu giả định Lụa Bạc. Demo Motion Web của Lynx AI.">
 <title>Lụa Bạc · Nhẫn Vòng Nước</title>
-<link href="site.css" rel="stylesheet"><script defer src="shop.js"></script>
+<link href="site.css" rel="stylesheet"><link href="camera.css?v=orbit1" rel="stylesheet"><script defer src="shop.js?v=orbit1"></script><script defer src="camera.js?v=orbit1"></script><script defer src="../../assets/cinematic-sfx.js"></script>
 </head>
 <body id="top">
 <a href="#content" class="sr jump">Đến nội dung</a>
@@ -17,18 +17,45 @@
  </button>
 </div></header>
 <main id="content">
-<section class="hero" aria-labelledby="title">
- <div class="hero-media" aria-hidden="true"><img class="film-poster" src="../../assets/lua-bac.webp" alt="" width="768" height="432" fetchpriority="high">
- <video id="film" muted loop playsinline preload="none" data-src="../../assets/lua-bac.mp4" tabindex="-1" aria-hidden="true"></video></div>
- <div class="hero-overlay" aria-hidden="true"></div>
- <div class="inner stage">
-  <div class="hero-copy"><p class="eyebrow"><span class="dot"></span> DÒNG 01 / BẠC 925</p>
-  <h1 id="title">Vòng <i>Nước.</i></h1>
-  <p class="hero-desc">Một gợn nước nhỏ, đúc liền thành nhẫn bạc.</p>
-  <a href="#nhan" class="btn light">Chọn nhẫn <span aria-hidden="true">↗</span></a></div>
-  <div class="hero-meta"><span><small>01 — 03</small> Dáng sóng · Bạc đánh bóng</span><button type="button" id="toggle" class="film-toggle" aria-pressed="false" hidden><span aria-hidden="true">Ⅱ</span> Dừng phim</button></div>
+<section class="camera-run" id="xuong-bac" aria-labelledby="title">
+ <div class="camera-pin" data-cinematic-scope="lua-bac">
+  <div class="inner camera-grid">
+   <div class="camera-intro">
+    <p class="eyebrow"><span class="dot"></span> DÒNG 01 / BẠC 925</p>
+    <h1 id="title">Vòng <i>Nước.</i></h1>
+    <p class="camera-desc">Một gợn nước nhỏ, đúc liền thành nhẫn bạc.</p>
+    <a href="#nhan" class="btn light camera-cta">Chọn nhẫn <span aria-hidden="true">↗</span></a>
+   </div>
+   <figure class="camera-visual">
+    <div class="camera-image">
+     <img id="camera-poster" src="camera/still-00.webp" width="864" height="486" alt="Mô hình nhẫn bạc dáng sóng đứng trên nền xanh rêu" fetchpriority="high">
+     <canvas id="camera-canvas" width="864" height="486" aria-hidden="true"></canvas>
+     <div class="camera-index" aria-hidden="true"><span id="view-index">01</span><span class="slash"> / 03</span></div>
+     <div class="camera-meter" aria-hidden="true"><i id="camera-meter"></i></div>
+    </div>
+    <figcaption class="camera-caption"><span>VÒNG NƯỚC / XƯỞNG BẠC</span><span>DỰNG 3D</span></figcaption>
+   </figure>
+   <aside class="camera-field">
+    <p class="camera-detail" id="view-detail">Nhìn toàn vòng ở góc ba phần tư. Đường sóng chạy liền, không có mối nối nhìn thấy.</p>
+    <div class="camera-views" aria-label="Các góc xem" role="group">
+     <button type="button" aria-pressed="true" data-shot="0"><span>01</span> Toàn vòng</button>
+     <button type="button" aria-pressed="false" data-shot="1"><span>02</span> Mặt bạc</button>
+     <button type="button" aria-pressed="false" data-shot="2"><span>03</span> Lòng nhẫn</button>
+    </div>
+    <p class="camera-hint" id="camera-hint">Cuộn tới để xoay góc nhìn. Cuộn ngược để xem lại.</p>
+   </aside>
+   <div class="camera-controls">
+    <button type="button" class="camera-toggle" id="camera-toggle" hidden>Tạm dừng chuyển động</button>
+    <button type="button" class="camera-toggle" aria-pressed="false" data-cinematic-audio="lua-bac" hidden>Bật hiệu ứng âm thanh</button>
+    <details class="camera-volume" id="camera-volume" hidden><summary>Âm lượng</summary>
+     <label>Âm lượng hiệu ứng <input type="range" min="0" max="100" step="5" value="55" data-cinematic-volume="lua-bac"></label>
+    </details>
+    <a class="camera-next" href="#tren-tay">Tiếp: xem trên tay <span aria-hidden="true">↓</span></a>
+   </div>
+  </div>
  </div>
 </section>
+<div class="camera-end"><div class="inner"><span>01 / XƯỞNG BẠC</span><a href="#tren-tay">02 / Xem trên tay <span aria-hidden="true">↓</span></a></div></div>
 <section id="tren-tay" class="inner story" aria-labelledby="story-title">
  <div class="story-copy"><p class="eyebrow"><span class="dot"></span> 01 / TRÊN TAY</p>
  <h2 id="story-title">Một vệt bạc<br><i>trên tay.</i></h2>
@@ -42,7 +69,7 @@
 </section>
 <section class="inner shop" id="nhan" aria-labelledby="shop-title">
  <figure class="product"><div class="product-wrap"><img id="product-img" src="regular.webp" width="700" height="730" loading="lazy" alt="Mô hình nhẫn bạc Vòng Nước bản 4 mm, bề mặt bóng"><span class="pic-label" id="pic-label">4 MM / ĐÁNH BÓNG</span></div><figcaption><span>VÒNG NƯỚC / MẶT TRƯỚC</span><span>Kết xuất 3D</span></figcaption></figure>
- <div class="shop-copy">
+ <div class="shop-copy" data-cinematic-control-scope="lua-bac">
   <p class="eyebrow"><span class="dot"></span> 03 / CHỌN NHẪN</p>
   <h2 id="shop-title">Vòng <i>Nước</i></h2>
   <p class="shop-desc">Nhẫn bạc 925, bo lòng, không đính đá.</p>
