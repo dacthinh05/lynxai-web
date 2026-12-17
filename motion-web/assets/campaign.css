@@ -169,3 +169,22 @@
    mask-image:linear-gradient(180deg,transparent 8%,#000 18%,#000 57%,transparent 77%);
  }
 }
+
+/* Keep the cream hero typography and the amber silhouette in separate columns. */
+.site-product .visual h1{
+ max-width:43vw;font-size:clamp(4rem,9.1vw,10.1rem);
+ letter-spacing:-.055em;
+}
+.site-product .visual .lede{width:min(33ch,42vw)}
+@media(max-width:650px) and (orientation:portrait){
+ .site-product .stage .art{top:53px;height:calc(63% - 53px)}
+ .site-product .stage .plate{object-position:69% 41%;transform-origin:64% 45%}
+ .site-product .stage .shade{background:linear-gradient(180deg,#fbecd559,transparent 21%,transparent 43%,#f1e3cf60 55%,#eee1cf 65%,#eee1cf)}
+ .site-product .stage .visual{padding-bottom:clamp(98px,14svh,128px)}
+ .site-product .visual h1{font-size:clamp(3.5rem,12.1vw,5.4rem);max-width:none}
+ .site-product .visual .lede{width:auto;max-width:31ch;font-size:.88rem}
+}
+@media(orientation:landscape) and (max-height:515px){
+ .site-product .stage .visual{padding-left:clamp(18px,5vw,54px)}
+ .site-product .visual h1{font-size:clamp(3.1rem,7.1vw,6.2rem);max-width:41vw}
+}
