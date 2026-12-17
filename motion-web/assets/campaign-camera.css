@@ -1,0 +1,27 @@
+.stage .physical-camera{position:absolute;inset:0;width:100%;height:100%;z-index:-2;visibility:hidden;pointer-events:none}
+.stage .physical-camera.physical-camera-ready{visibility:visible}
+.physical-camera-journey .scene-lens{display:none}
+.physical-camera-journey .scene-status p{min-width:0;margin:0}
+.physical-camera-journey .camera-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 9px}
+.physical-camera-journey .camera-photo{min-height:44px;padding:0 13px;border:1px solid #ebce9d77;border-radius:999px;color:inherit;background:#272019b5;font-size:.8rem;cursor:pointer}
+.physical-camera-journey .camera-photo:hover{background:#51402b}
+.camera-detail-photo{display:block;max-width:980px;margin:clamp(24px,6vw,56px) 0 0;overflow:hidden;border:1px solid var(--rule);border-radius:3px}
+.camera-detail-photo img{aspect-ratio:2/1;object-fit:cover;object-position:50% 54%}
+.camera-detail-photo figcaption{font-size:.79rem;padding:9px 12px;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){
+ .physical-camera-journey{min-height:calc(100svh + clamp(390px,88svh,840px))}
+ .physical-camera-journey .stage{position:sticky;top:0}
+}
+@media(max-width:650px){
+ .physical-camera-journey .scene-bottom .site-wrap{grid-template-columns:1fr;gap:6px}
+ .physical-camera-journey .camera-actions{justify-content:flex-start}
+ .physical-camera-journey .stage .visual{padding-bottom:130px}
+}
+@media(max-height:460px){
+ .physical-camera-journey .stage .visual{padding-bottom:86px}
+ .physical-camera-journey .camera-photo{min-height:35px}
+}
+
+.site-product .physical-camera-journey .camera-photo{color:#fff2dc;background:#493424;border-color:#9d724f}
+.site-product .physical-camera-journey .camera-photo:hover,.site-product .physical-camera-journey .camera-photo:focus-visible{background:#33241b;color:#fff4e6}
+.site-hotel .physical-camera-journey .camera-photo{color:#fff4e6;background:#343525;border-color:#b2a88b}
