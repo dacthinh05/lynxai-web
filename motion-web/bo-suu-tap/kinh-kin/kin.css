@@ -5,3 +5,23 @@
 @media(max-width:800px){.wrap{width:min(100% - 36px,680px)}.nav{min-height:64px;gap:12px}.nav nav{gap:12px}.nav nav a,.back{font-size:12px}.brand{font-size:30px}.brand small{display:none}.hero{padding-top:26px;padding-bottom:40px;gap:18px}.hero h1{font-size:clamp(39px,7.3vw,65px)}.portrait img{height:470px}.hero .lead{font-size:16px}.sticky{gap:24px;min-height:90svh}.cut{height:48svh}.note h2{font-size:43px}.bench{grid-template-columns:1.1fr 1fr}.lab,.questions{padding-block:52px}.fit{padding-block:49px}}
 @media(max-width:530px){.wrap{width:calc(100% - 32px)}.nav nav{display:none}.hero{grid-template-columns:1fr;gap:18px;padding-top:23px}.intro{padding:0}.hero h1{font-size:clamp(48px,12vw,63px);margin:12px 0 15px}.intro .cta{margin-top:15px}.portrait img{height:clamp(250px,76vw,410px)}.portrait figcaption{font-size:12px;padding-top:8px}.story{min-height:160svh}.sticky{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;gap:13px;min-height:0;padding-block:16px 23px}.cut{height:32svh}.note h2{margin:7px 0 9px;font-size:35px}.note h2 br{display:none}.note li{padding:8px 0;gap:9px}.note li strong{font-size:14px}.note li p{font-size:12px;line-height:1.42}.note .kicker{font-size:10px}.story-line{margin-top:5px}.lab-head,.bench,.fitgrid{grid-template-columns:1fr;gap:14px}.lab-head h2,.fit h2,.questions h2{font-size:45px}.bench{gap:0;margin-top:14px}.display{padding:14px}.fitgrid p{margin-bottom:3px}.measure .micro{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.story{min-height:0}.sticky{position:static;min-height:0}.cut img{transform:none}.reticle{opacity:.5}.glasses{will-change:auto}}
+
+/* A fixed-size real 3D layer; reduce-motion uses the same stationary viewpoint or the poster. */
+.camera-surface{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;pointer-events:none}
+.camera-surface.camera-ready{opacity:1}
+.cut .studio-still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;transform:none;will-change:auto}
+.cut{background:#c9b29d;border:1px solid #ead4bd44}
+.cut .reticle{opacity:.26;pointer-events:none;filter:drop-shadow(0 1px 2px #492334)}
+.cut .count{color:#fff4e2;background:#321924;padding:5px 9px}
+.lens-stage{position:relative;aspect-ratio:1.76;overflow:hidden;perspective:none;border:1px solid #b79a85;background:#d5b39f}
+.lens-stage svg{position:absolute;inset:0;width:100%;height:100%;will-change:auto;transform:none}
+.lens-stage .camera-ready + svg{visibility:hidden}
+.camera-note{font-size:14px;margin:.55em 0;max-width:45ch}
+.shot-buttons{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.shot-buttons button{padding:7px 11px;min-height:41px;color:#fff1db;border:1px solid #9f6b6c;background:#472330;font:inherit;font-size:13px;cursor:pointer}
+.shot-buttons button[aria-pressed=true]{background:#eed6be;color:#432332;border-color:#eed6be}
+.shot-buttons button[hidden]{display:none}
+.shot-buttons button:focus-visible{outline:2px solid #efd1a2;outline-offset:2px}
+@media(max-width:640px){.story{min-height:185svh}.cut{height:30svh;min-height:186px}.story .reticle{max-height:70%;inset:auto;left:50%;top:50%;transform:translate(-50%,-50%)}.camera-note{font-size:13px}.shot-buttons{margin:7px 0}.shot-buttons button{padding-inline:8px;font-size:12px;min-height:40px}}
+@media(prefers-reduced-motion:reduce){.story{min-height:0}.camera-surface{transition:none}}
+

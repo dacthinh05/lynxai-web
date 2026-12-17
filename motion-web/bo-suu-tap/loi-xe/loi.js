@@ -41,36 +41,53 @@ function product(selected,tag){
  <text x="${(206+x)/2}" y="445" text-anchor="middle">${m.base.toLocaleString('vi-VN')} mm</text><text x="312" y="${seat+78}" text-anchor="end">${m.seat} mm</text></g>
  </g></svg>`;
 }
-const rig=$('#engineering-art'), drawing=$('#config-art'), eng=$('#xuong'), hero=$('.hero'), follow=$('#follow'), tabs=$$('[data-part]');
-function draw(){const rack=Boolean($('input[value="rack"]').checked), lock=Boolean($('input[value="lock"]').checked);rig.innerHTML=product(state,'rig');drawing.innerHTML=product({...state,rack,lock},'cfg');const m=scale[state.size];$('#live-frame').textContent='Cỡ '+state.size+' · '+colors[state.color][0];$('#seat').textContent=m.seat+' mm';$('#base').textContent=m.base.toLocaleString('vi-VN')+' mm';$('#capacity').textContent=state.battery+' Wh';$('#total').textContent=fmt(total());render();}
+const rig=$('#engineering-art'), drawing=$('#config-art'), eng=$('#xuong'), follow=$('#follow'), tabs=$$('[data-part]');
+const PC=window.ProductCamera, model=window.ProductModel, opts=model&&{floor:model.floor,background:model.background,halo:model.halo};
+const rig3D=PC&&PC.stage($('#engineering-camera'),opts), conf3D=PC&&PC.stage($('#config-camera'),opts);
+const rigOld=rig.querySelector('.camera-fallback'), confOld=drawing.querySelector('.camera-fallback');
+const angle=$('#bike-angle');let rigPending=false;
+function configCamera(){
+ const a=+angle.value;$('#bike-angle-out').value=(a>0?'+':'')+a+'°';angle.setAttribute('aria-valuetext',(a>0?'+':'')+a+' độ');
+ if(conf3D){const ok=conf3D.render({at:[-.016,.55,0],az:a*Math.PI/180,el:.235,dist:2.86,fov:.64},model.mats(state.color));if(ok)confOld.setAttribute('aria-hidden','true');}
+}
+angle.oninput=configCamera;
+function draw(){
+ const rack=Boolean($('input[value="rack"]').checked),lock=Boolean($('input[value="lock"]').checked),picked={...state,rack,lock};
+ rigOld.innerHTML=product(state,'rig');confOld.innerHTML=product(picked,'cfg');
+ if(rig3D)rigPending=true;if(conf3D)conf3D.set(model.mesh(picked));
+ const m=scale[state.size];$('#live-frame').textContent='Cỡ '+state.size+' · '+colors[state.color][0];$('#seat').textContent=m.seat+' mm';$('#base').textContent=m.base.toLocaleString('vi-VN')+' mm';$('#capacity').textContent=state.battery+' Wh';$('#total').textContent=fmt(total());last=-1;render();configCamera();
+}
 function total(){return 24900000+(state.battery==='480'?2400000:0)+($('input[value="rack"]').checked?720000:0)+($('input[value="lock"]').checked?450000:0);}
 const read=['Khung liền','Pin tách từ ống chéo','Moay-ơ sau và đĩa phanh'];
 function positionRig(t){
  const i=Math.min(2,Math.floor(t*3));
- const a=clamp((t-.27)*5.3)*(1-clamp((t-.69)*4.6));
- const z=clamp((t-.63)*3.5);
- const geom=rig.querySelector('.geometry'), cam=rig.querySelector('.camera');
- if(!cam)return;
- const b=rig.querySelector('.battery-part'), h=rig.querySelector('.hub-part'), f=rig.querySelector('.fork-part');
- b.setAttribute('transform','translate('+Math.round(a*38)+' '+Math.round(a*-61)+')');
- h.setAttribute('transform','translate('+Math.round(z*-38)+' '+Math.round(z*38)+')');
- f.setAttribute('transform','translate('+Math.round(z*16)+' '+Math.round(z*-7)+')');
- const q=rm.matches?0:Math.sin(t*Math.PI)*.104;
- cam.setAttribute('transform','translate('+(-q*315).toFixed(1)+' '+(-q*215).toFixed(1)+') scale('+(1+q).toFixed(4)+')');
- if(geom)geom.style.opacity=(1-.73*a-.8*z).toFixed(2);
+ let drawn=false;
+ if(rig3D){if(rigPending){rigPending=false;rig3D.set(model.mesh(state));}drawn=rig3D.render(model.shot(t),model.mats(state.color),model.shifts(t));}
+ if(drawn){rigOld.setAttribute('aria-hidden','true');}
+ else{
+  const a=clamp((t-.27)*5.3)*(1-clamp((t-.69)*4.6)),z=clamp((t-.63)*3.5);
+  const b=rigOld.querySelector('.battery-part'),h=rigOld.querySelector('.hub-part'),f=rigOld.querySelector('.fork-part');
+  if(b&&h&&f){b.setAttribute('transform','translate('+Math.round(a*38)+' '+Math.round(a*-61)+')');h.setAttribute('transform','translate('+Math.round(z*-38)+' '+Math.round(z*38)+')');f.setAttribute('transform','translate('+Math.round(z*16)+' '+Math.round(z*-7)+')');}
+ }
  if(i!==active){active=i;tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));}
  $('#station').textContent='0'+(i+1)+' / 03';$('#tech-readout').textContent=read[i]+' · Cỡ '+state.size;
  $('#scene-progress').value=Math.round(t*100);
 }
-let tick=false;function render(){tick=false;
- const h=hero.getBoundingClientRect();hero.style.setProperty('--p',rm.matches?'0':clamp(-h.top/Math.max(1,h.height)).toFixed(4));
- const d=eng.getBoundingClientRect(), denom=Math.max(400,eng.offsetHeight-$('.rig').offsetHeight-$( '.enghead').offsetHeight);
- const n=rm.matches?0:clamp(-d.top/denom);
- positionRig(forced===null?n:forced);}
-function req(){if(!tick){tick=true;requestAnimationFrame(render)}}
-addEventListener('scroll',req,{passive:true});addEventListener('resize',req);rm.addEventListener?.('change',req);
-tabs.forEach((b,i)=>b.onclick=()=>{forced=[0,.51,.99][i];follow.hidden=rm.matches;render();});
-follow.onclick=()=>{forced=null;follow.hidden=true;render();};
+let tick=false,last=-1;function render(){
+ tick=false;
+ const d=eng.getBoundingClientRect(),denom=Math.max(310,eng.offsetHeight-$('.rig').offsetHeight-$('.enghead').offsetHeight);
+ const n=rm.matches?0:clamp(-d.top/denom), t=forced===null?n:forced;
+ const rect=rig.getBoundingClientRect();
+ if((t!==last||rigPending)&&rect.bottom>=-180&&rect.top<=innerHeight+180){positionRig(t);last=t;}
+}
+function req(){if(!tick){tick=true;requestAnimationFrame(render);}}
+addEventListener('scroll',req,{passive:true});
+addEventListener('resize',()=>{last=-1;req();configCamera();});
+rm.addEventListener?.('change',()=>{follow.hidden=true;forced=null;last=-1;req();});
+if('ResizeObserver'in window){new ResizeObserver(()=>{last=-1;req();}).observe(rig);new ResizeObserver(configCamera).observe(drawing);}
+tabs.forEach((b,i)=>b.onclick=()=>{forced=[0,.50,.99][i];follow.hidden=rm.matches;last=-1;render();});
+follow.onclick=()=>{forced=null;follow.hidden=true;last=-1;render();};
+
 for(const key of ['size','color','battery'])$$('[data-'+key+']').forEach(b=>b.onclick=()=>{
   state[key]=b.dataset[key];
   $$('[data-'+key+']').forEach(item=>item.setAttribute('aria-pressed',String(item===b)));

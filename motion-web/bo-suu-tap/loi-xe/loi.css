@@ -9,3 +9,17 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.engineering{min-height:0;padding-bottom:16px}.rig{position:static}.hero-image{transform:none}.rig-note{position:static;margin-top:10px}}
 
 @media(max-width:580px){.hero{min-height:520px}.hero-image{height:295px;bottom:auto;object-position:center 52%;transform-origin:60% 0}.hero:after{background:linear-gradient(0deg,#09161d 0%,#09161d 49%,#09161d85 60%,transparent 77%)}.hero-copy{padding-bottom:40px}.hero h1{font-size:52px}.header .back{white-space:nowrap}}
+
+/* Perspective is computed from the product mesh; never scale the portrait as a camera. */
+.hero .hero-image{transform:none;will-change:auto}
+.camera-holder{position:relative;aspect-ratio:1.79;overflow:hidden;background:#263e3b}
+.camera-surface,.camera-fallback{position:absolute;inset:0;width:100%;height:100%;display:block}
+.camera-surface{opacity:0;pointer-events:none}
+.camera-surface.camera-ready{opacity:1}
+.camera-holder .camera-fallback svg{width:100%;height:100%;max-height:none}
+.camera-ready + .camera-fallback{visibility:hidden}
+.camera-orbit{padding:8px 17px 12px;color:#c6e6da;background:#17292c;border-top:1px solid #4c6964}
+.camera-orbit label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:#e5f6e8}
+.camera-orbit input{width:100%;accent-color:#a5e4ba;min-height:36px;display:block;margin:0}
+@media(max-width:640px){.camera-holder{aspect-ratio:1.65}.camera-orbit{padding-inline:11px}}
+
