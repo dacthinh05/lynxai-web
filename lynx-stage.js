@@ -465,3 +465,34 @@
   document.addEventListener('visibilitychange',syncSky);
   reduced.addEventListener('change',syncSky);
 })();
+
+/* A quick hello from each channel as its portrait reaches the constellation.
+   Unobserve immediately: an avatar gets one beat, never a looping card. */
+(() => {
+  const avatars = document.querySelectorAll('.kenh .av');
+  const quiet = matchMedia('(prefers-reduced-motion:reduce)');
+  if (!avatars.length || quiet.matches || !('IntersectionObserver' in window) || navigator.connection?.saveData) return;
+  const observer = new IntersectionObserver(entries => {
+    let next = 0;
+    for (const entry of entries) {
+      if (!entry.isIntersecting || entry.intersectionRatio < .56) continue;
+      const portrait = entry.target;
+      observer.unobserve(portrait);
+      if (quiet.matches || document.hidden) continue;
+      portrait.style.setProperty('--stagger', (next++ * 135) + 'ms');
+      portrait.classList.add('lx-awake');
+    }
+  }, {threshold:.56});
+  for (const [i, avatar] of avatars.entries()) {
+    const finish = e => {
+      if (e.animationName !== 'lx-ping') return;
+      avatar.classList.remove('lx-awake');
+      avatar.removeEventListener('animationend',finish);
+      avatar.removeEventListener('animationcancel',finish);
+    };
+    avatar.style.setProperty('--lean', i%2 ? '6deg' : '-6deg');
+    avatar.addEventListener('animationend',finish);
+    avatar.addEventListener('animationcancel',finish);
+    observer.observe(avatar);
+  }
+})();

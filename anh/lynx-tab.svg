@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="Lynx AI">
+<path d="M1 9C1 3.8 4.3 1 8 1q1.2 0 2 .3M15 9q0-1.6-.5-2.8" fill="none" stroke="#72e6fb" stroke-width="1.6" stroke-linecap="round"/>
+<path fill="#34b8ff" d="M8 3c3.3 0 5.3 3.2 5.3 6.3 0 3.2-2 5.4-5.3 5.4s-5.3-2.2-5.3-5.4C2.7 6.2 4.7 3 8 3Z"/>
+<rect width="2" height="3.4" x="5" y="7" rx="1" fill="#071947"/>
+<rect width="2" height="3.4" x="9" y="7" rx="1" fill="#071947"/>
+<path d="M6 11q2 1.1 4 0c-.2 2.7-3.8 2.7-4 0Z" fill="#071947"/>
+<path fill="#ffdc78" d="M13 .1q.6 2.2 2.95 2.9Q13.6 3.7 13 6q-.6-2.3-3-3 2.4-.7 3-2.9Z"/>
+<path d="M15 10q0 3-4 4" stroke="#94f8ff" stroke-width="1.35" fill="none"/>
+<path fill="#76ecff" d="M2 7.5Q0 7.5 0 9V10q0 1.65 2 1.65ZM14 7.5q2 0 2 1.5V10q0 1.65-2 1.65Z"/>
+<rect x="9" y="13" rx="1.2" width="3.5" height="2.25" fill="#ffdc78"/>
+</svg>

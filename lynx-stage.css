@@ -91,15 +91,6 @@
   font:800 25px/1 var(--sans);
   letter-spacing:-.07em;
 }
-.lx-stage .tem::before {
-  content:"";
-  width:38px;
-  height:38px;
-  margin-right:10px;
-  border-radius:50%;
-  background:url(anh/b-logo-192x192.png) center / cover;
-  box-shadow:0 0 0 1px #ffd6a866;
-}
 .lx-stage .tem span {color:var(--honey)}
 .lx-stage .thanh ul {align-items:center;gap:clamp(3px, 1vw, 22px);margin:0}
 .lx-stage .thanh li a {
@@ -294,7 +285,6 @@
   .lx-stage > .wrap {display:flex;flex-direction:column;justify-content:flex-start;min-height:100svh}
   .lx-stage .thanh {position:relative;flex-direction:column;padding:14px 0 0;width:100%;gap:5px}
   .lx-stage .tem {font-size:22px}
-  .lx-stage .tem::before {width:31px;height:31px;margin-right:7px}
   .lx-stage .thanh nav {width:100%;max-width:500px;flex-basis:auto}
   .lx-stage .thanh ul {gap:0;justify-content:space-between}
   .lx-stage .thanh li a,.lx-stage .thanh li:last-child a {
@@ -977,4 +967,55 @@ main:has(.lx-reel)+footer .nho {color:#d7e5ff}
     47% {opacity:.88;transform:scale(1.13)}
     71% {opacity:.43;transform:scale(.83)}
   }
+}
+
+/* Keep both the poster and every pose in the same light. This is a small
+   local sRGB grade, not a blur, a new video or a hue shift on the mascot. */
+.lx-stage .dau-anh {filter:url("#lx-stage-light")}
+.lx-shot .lx-halo {
+  background:
+    radial-gradient(ellipse 40% 47% at 56% 47%,#122253cc 30%,#2338724f 64%,transparent 94%),
+    radial-gradient(ellipse 37% 44% at 62% 46%,transparent 60%,#86edff7a 79%,transparent 98%),
+    radial-gradient(ellipse 33% 51% at 42% 45%,#947eff77,transparent 92%);
+}
+.lx-shot::before {
+  background:radial-gradient(ellipse 39% 5% at 55% 93%,#88dbff66,transparent),
+             radial-gradient(ellipse 51% 58% at 55% 49%,#16265fbb,transparent);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .lx-reel ~ .kenh-sec .kenh .av {
+    transition:translate .22s ease, border-color .22s ease;
+    transform-origin:50% 75%;
+  }
+  .lx-reel ~ .kenh-sec .kenh .av img {
+    transition:scale .26s ease, rotate .26s ease;
+  }
+  .lx-reel ~ .kenh-sec .kenh li:focus-within .av {
+    translate:0 -4px; border-color:#beffff;
+  }
+  .lx-reel ~ .kenh-sec .kenh li:focus-within .av img {
+    scale:1.09; rotate:-4deg;
+  }
+  @media (hover:hover) {
+    .lx-reel ~ .kenh-sec .kenh li:hover .av {
+      translate:0 -4px; border-color:#beffff;
+    }
+    .lx-reel ~ .kenh-sec .kenh li:hover .av img {
+      scale:1.09; rotate:-4deg;
+    }
+  }
+  .lx-reel ~ .kenh-sec .kenh .av.lx-awake {
+    animation:lx-ping .77s cubic-bezier(.18,.67,.26,1) var(--stagger) both;
+  }
+  @keyframes lx-ping {
+    0%,100% {transform:none}
+    38% {transform:translateY(-6px) rotate(var(--lean)) scale(1.09)}
+    72% {transform:translateY(1px) rotate(0) scale(.98)}
+  }
+  .lx-reel ~ .kenh-sec .kenh .av.lx-awake::after {
+    content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none;
+    box-shadow:inset 0 0 0 2px #d2faff,inset 0 0 10px 2px #54d7fe99;
+    animation:lx-beacon .74s ease-out var(--stagger) both;
+  }
+  @keyframes lx-beacon {0%,100%{opacity:0} 30%{opacity:1}}
 }

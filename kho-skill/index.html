@@ -10,8 +10,10 @@
 <meta name="description" content="Danh sách skill và công cụ miễn phí hữu ích, gom lại một nơi, mô tả ngắn gọn và nguồn gốc rõ ràng, dễ tìm dễ dùng.">
 <link rel="canonical" href="https://lynxai.vn/kho-skill/">
 <link rel="alternate" type="application/json" href="../du-lieu/skills.json">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="96x96" href="../anh/b-icon-96x96.png">
+<link rel="icon" type="image/x-icon" sizes="16x16 24x24 32x32 48x48 64x64" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="96x96" href="../anh/lynx-icon-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../anh/lynx-touch-180.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../anh/lynx-tab.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
@@ -37,31 +39,7 @@
 document.documentElement.dataset.xem=/[#&]ds=/.test(location.hash)?'chia':/[?&]xem=da-luu/.test(location.search)?'luu':/[?&](tim|nhom|chu-de|danh-cho|loai|giay-phep|sao|them|sap-xep)=./.test(location.search)?'phang':'';
 // kho.js hỏng giữa chừng thì bỏ lớp js, trang trở về dạng tắt JavaScript: đủ danh sách, không có nút nào bấm không chạy.
 document.addEventListener('DOMContentLoaded',function(){var h=document.documentElement;if(!h.classList.contains('san-sang'))h.classList.remove('js')});
-(function(){
-var a=window.navigation&&navigation.activation,ve=!!a&&a.navigationType==='traverse',khoa='cuon:'+location.pathname;
-function xet(kia){
-document.querySelectorAll('.cua,.dau').forEach(function(o){
-var r=(o.querySelector('.mc')||o).getBoundingClientRect();
-var khac=o.matches('.cua')&&kia&&kia.indexOf('/'+o.querySelector('.nut').getAttribute('href').split('/')[0]+'/')<0;
-o.classList.toggle('ngoai',khac||r.bottom<=0||r.top>=innerHeight);
-});
-}
-if(ve&&'onpagereveal' in window){
-var cho=document.createElement('link');
-cho.rel='expect';cho.setAttribute('href','#duoc-gi');cho.setAttribute('blocking','render');
-document.head.appendChild(cho);
-}
-addEventListener('pageswap',function(e){
-try{sessionStorage.setItem(khoa,scrollY)}catch(x){}
-if(e.viewTransition)xet(e.activation&&e.activation.entry&&e.activation.entry.url);
-});
-addEventListener('pagereveal',function(e){
-var b=window.navigation&&navigation.activation;
-if(ve)try{var y=+sessionStorage.getItem(khoa);if(y&&Math.abs(y-scrollY)>1)scrollTo({top:y,behavior:'instant'})}catch(x){}
-ve=false;
-if(e.viewTransition)xet(b&&b.from&&b.from.url);
-});
-})();
+
 </script>
 <style>
 :root {
@@ -505,15 +483,104 @@ footer p{max-width:44em;margin-inline:auto!important}
 }
 @media (min-width:900px){.nhom-dau h2,.tren h2{font-size:var(--co-6)}}
 </style>
+<link rel="stylesheet" href="../galaxy-portal.css">
+<style>
+:root {
+  background:#edf3ff;
+  --nen:#edf3ff;--nen-2:#e3edff;--the:#fbfdff;--chu:#16264b;--chu-2:#405478;
+  --ke:#cbd9f2;--vien:#8b9fc9;--den:#eef3ff;--lien:#2b4bab;
+  --nut:#3656bb;--nut-chu:#fff;--cam:#4b73d1;--canh:#8a3805;
+  --bong:0 1px 2px #26478613,0 7px 18px -10px #27408443;
+}
+.gp-page .dau.gp-stage {border-radius:0 0 clamp(20px,3vw,52px) clamp(20px,3vw,52px);padding:0 0 clamp(17px,3vw,32px);overflow:hidden;}
+.gp-page .dau.gp-stage .thanh {padding:12px 0;gap:0 16px}
+.gp-page .dau.gp-stage .thanh li a {font-size:clamp(.81rem,1.45vw,.98rem)}
+.gp-page .dau.gp-stage .thanh li a[aria-current] {text-decoration-color:var(--gp-accent)}
+.gp-page .dau.gp-stage .gp-scene {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,26%);grid-template-areas:"copy art";
+  gap:clamp(12px,3vw,46px);margin:0;padding:clamp(18px,3.7vw,53px) 0 clamp(15px,2.2vw,28px);
+  background:radial-gradient(ellipse 36% 74% at 83% 63%,#93affe31,transparent 73%);
+  align-items:center;
+}
+.gp-page .dau.gp-stage .gp-copy {grid-area:copy}
+.gp-page .dau.gp-stage .gp-workshop {
+  grid-area:art;justify-self:center;align-self:center;width:min(100%,224px);aspect-ratio:1.17;
+  background:
+   radial-gradient(circle at 5% 38%,#d4edff 0 1px,transparent 2px),
+   radial-gradient(circle at 87% 24%,#d4edff 0 1.8px,transparent 2.7px),
+   radial-gradient(circle at 96% 67%,#b8c6ff 0 1.4px,transparent 2px),
+   radial-gradient(circle at 13% 75%,#dcd2ff 0 2px,transparent 3px),
+   radial-gradient(circle at 88% 90%,#b8dcff 0 1px,transparent 2px);
+}
+.gp-page .dau.gp-stage .gp-workshop img {width:87%;filter:drop-shadow(0 8px 10px #141c4b75)}
+.gp-page .dau.gp-stage .gp-skill-kicker {
+  color:#9fdcfe;font-size:clamp(.74rem,1.25vw,.96rem);font-weight:700;margin:0 0 clamp(5px,1vw,12px);
+}
+.gp-page .dau.gp-stage h1 {
+  font:800 clamp(2rem,3.4vw,3.85rem)/1.07 var(--hien-thi);letter-spacing:-.025em;
+  max-width:16ch;margin:0;text-wrap:balance;
+}
+.gp-page .dau.gp-stage .gp-copy .dan {margin:clamp(7px,1.1vw,15px) 0 0;font-size:clamp(.9rem,1.5vw,1.12rem);max-width:45ch;}
+.gp-page .gp-stage .tim {margin:0}
+.gp-page .gp-stage .tim input {
+  width:100%;min-height:52px;border:1px solid #bfd6ff;border-radius:13px;
+  background:#f8fbff;color:#1b2c56;padding:7px 16px;
+}
+.gp-page .gp-stage .tim input::placeholder {color:#526994}
+.gp-page .gp-stage .tim input:hover {border-color:#b7e6ff}
+.gp-page .gp-routes {margin-top:12px}
+.gp-page .kho {padding-top:13px}
+.gp-page .tab {border-color:#bbcef1}
+.gp-page .tab a[aria-current] {border-color:#4d70d2;color:#2949aa}
+.gp-page .nhanh .vien>span,.gp-page .nut-phu,.gp-page .chon select {border-color:#b6c7ea}
+.gp-page .nhanh input:checked+span {background:#243f7b;border-color:#243f7b;color:#fff}
+.gp-page .nl[aria-pressed=true] {background:#dde9ff;color:#2c4aa3}
+.gp-page .nut-phu.chinh:hover {background:#28429e}
+.gp-page .dan-bs {background:#e3edff;border-color:#b8cbee}
+.gp-page #tb {background:#172852;color:#fff}
+.gp-page #tb button {background:#ffd78a;color:#292643}
+.gp-page footer .wl-fab {
+  position:static;margin:16px auto 0;justify-content:center;
+  --wl-fab-bg:#ffdb91;--wl-fab-hover:#ffe5ac;--wl-fab-fg:#282442;--wl-fab-bd:#dbb669;--wl-fab-shadow:none;
+}
+.gp-page .wl-pop-bg {
+  --wl-bg:#fbfdff;--wl-title:#16264b;--wl-text:#23345a;--wl-muted:#405478;
+  --wl-bd:#c2d2f5;--wl-badge-bg:#e3eeff;--wl-badge-bd:#bccdf5;--wl-badge-fg:#2d4a9a;
+  --wl-chip-bg:#f2f6ff;--wl-chip-bd:#c8d6ef;--wl-chip-fg:#213558;
+  --wl-chip-hover-bg:#e4edff;--wl-chip-hover-bd:#8da7dc;
+  --wl-chip-on-bg:#264884;--wl-chip-on-bd:#264884;--wl-dot-bd:#6d87bb;--wl-dot-on:#9bdcff;
+  --wl-in-bg:#fff;--wl-in-bd:#b8c9e8;--wl-in-fg:#14244c;--wl-in-ph:#536988;
+  --wl-btn-bg:#3455b5;--wl-btn-hover:#28439a;--wl-btn-fg:#fff;--wl-focus:#3756bc;
+}
+@media(max-width:540px) {
+  .gp-page .dau.gp-stage .thanh {padding:8px 0 6px;justify-content:space-between}
+  .gp-page .dau.gp-stage .thanh nav {flex-basis:100%}
+  .gp-page .dau.gp-stage .thanh ul {justify-content:space-between}
+  .gp-page .dau.gp-stage .thanh li a {padding-inline:5px}
+  .gp-page .dau.gp-stage .gp-scene {grid-template-columns:minmax(0,1fr) 92px;gap:7px}
+  .gp-page .dau.gp-stage h1 {font-size:clamp(1.52rem,5.9vw,2.1rem)}
+  .gp-page .dau.gp-stage .gp-workshop {width:80px;aspect-ratio:1}
+  .gp-page .dau.gp-stage .gp-workshop img {width:97%}
+  .gp-page .gp-stage .tim input {min-height:47px;font-size:clamp(.84rem,3.7vw,1rem)}
+}
+@media(max-width:359px) {
+  .gp-page .dau.gp-stage .gp-scene {grid-template-columns:minmax(0,1fr) 72px}
+  .gp-page .dau.gp-stage .gp-workshop {width:64px}
+  .gp-page .dau.gp-stage .thanh li a {min-width:0;font-size:.77rem}
+}
+</style>
+<script src="../galaxy-portal.js" defer></script>
+<link rel="stylesheet" href="../lynx-brand.css">
 </head>
-<body>
+<body class="gp-page" data-gp-realm="skill">
 <main>
-<section class="dau" aria-labelledby="tieu-de">
+<section class="dau gp-stage" aria-labelledby="tieu-de">
   <div class="wrap">
-    <div class="thanh"><a class="tem" href="../">Lynx&nbsp;<span>AI</span></a><nav aria-label="Các phần của trang"><ul><li><a href="../kho-repo/">Repo</a></li><li><a href="../kho-skill/" aria-current="page">Skill</a></li><li><a href="../tai-lieu/">Tài liệu</a></li><li><a href="../bai-viet/">Bài viết</a></li><li><a href="../bo-skill-dung-video/">Dựng video</a></li></ul></nav></div>
-    <div class="dau-hang">
-      <img class="mc" src="../anh/b-kho-skill-600x600.webp" srcset="../anh/b-kho-skill-240x240.webp 240w, ../anh/b-kho-skill-400x400.webp 400w, ../anh/b-kho-skill-600x600.webp 600w" sizes="(min-width:900px) 112px, 72px" width="600" height="600" alt="" fetchpriority="high">
-      <div>
+    <div class="thanh"><a class="tem lx-wordmark" href="../"><img width="36" height="36" alt="" src="../anh/lynx-ai.svg">Lynx&nbsp;<span>AI</span></a><nav aria-label="Các phần của trang"><ul><li><a href="../kho-repo/">Repo</a></li><li><a href="../kho-skill/" aria-current="page">Skill</a></li><li><a href="../tai-lieu/">Tài liệu</a></li><li><a href="../bai-viet/">Bài viết</a></li><li><a href="../bo-skill-dung-video/">Dựng video</a></li></ul></nav></div>
+    <div class="dau-hang gp-scene">
+      <div class="gp-art gp-workshop"><img class="mc" src="../anh/b-kho-skill-600x600.webp" srcset="../anh/b-kho-skill-240x240.webp 240w, ../anh/b-kho-skill-400x400.webp 400w, ../anh/b-kho-skill-600x600.webp 600w" sizes="(min-width:900px) 216px, 92px" width="600" height="600" alt="" fetchpriority="high"></div>
+      <div class="gp-copy">
+        <p class="gp-skill-kicker">Xưởng công cụ Lynx AI</p>
         <h1 id="tieu-de">Kho skill và công cụ miễn phí</h1>
         <p class="dan">39 mục đã kiểm nguồn và giấy phép, kèm cách dùng tiếng Việt.</p>
       </div>
@@ -523,6 +590,14 @@ footer p{max-width:44em;margin-inline:auto!important}
       <input id="tim" name="tim" type="search" placeholder="Bạn cần làm gì? Ví dụ: làm slide" enterkeyhint="search">
       <input type="hidden" name="loai"><input type="hidden" name="nhom">
     </form>
+    <nav class="gp-routes" aria-label="Hành trình Lynx AI">
+      <ol>
+        <li><a class="gp-door" data-gp-target="repo" href="../kho-repo/"><i class="gp-door-icon" aria-hidden="true"></i><span class="gp-door-text"><strong>Repo</strong><small>Kho mã nguồn</small></span></a></li>
+        <li><a class="gp-door" data-gp-target="skill" href="../kho-skill/" aria-current="page"><i class="gp-door-icon" aria-hidden="true"></i><span class="gp-door-text"><strong>Skill</strong><small>Xưởng công cụ</small></span></a></li>
+        <li><a class="gp-door" data-gp-target="docs" href="../tai-lieu/"><i class="gp-door-icon" aria-hidden="true"></i><span class="gp-door-text"><strong>Tài liệu</strong><small>Thư viện</small></span></a></li>
+        <li><a class="gp-door" data-gp-target="articles" href="../bai-viet/"><i class="gp-door-icon" aria-hidden="true"></i><span class="gp-door-text"><strong>Bài viết</strong><small>Trạm tin</small></span></a></li>
+      </ol>
+    </nav>
   </div>
 </section>
 
@@ -647,6 +722,7 @@ footer p{max-width:44em;margin-inline:auto!important}
     <img class="ca-nhom" src="../anh/b-ca-nhom-cui-chao-720x300.webp" srcset="../anh/b-ca-nhom-cui-chao-720x300.webp 720w, ../anh/b-ca-nhom-cui-chao-1200x500.webp 1200w" sizes="(min-width:900px) 360px, 80vw" width="1200" height="500" loading="lazy" decoding="async" alt="Mạch, Lynx, Chớp và Gấp đứng thành hàng cúi chào">
     <p>Số sao và giấy phép được ghi theo ngày kiểm trên từng thẻ. Repo và công cụ vẫn thuộc về tác giả của chúng.</p>
     <p class="nho">Cập nhật 17/12/2026. <a href="../du-lieu/skills.json">Tải danh sách dạng JSON</a></p>
+    <button type="button" class="wl-fab" id="wl-fab" aria-haspopup="dialog" aria-controls="wl-popup"><svg class="wl-fab-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg><span>Nhận Ebook miễn phí</span></button>
   </div>
 </footer>
 <div id="tb"><span role="status"></span><button type="button" hidden>Hoàn tác</button><i></i></div>
@@ -1104,7 +1180,7 @@ footer p{max-width:44em;margin-inline:auto!important}
   goc.classList.add('san-sang');
 })();
 </script>
-<button type="button" class="wl-fab" id="wl-fab" aria-haspopup="dialog" aria-controls="wl-popup"><svg class="wl-fab-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg><span>Nhận Ebook miễn phí</span></button><div class="wl-pop-bg" id="wl-popup" role="dialog" aria-modal="true" aria-labelledby="wl-pop-tieu-de" hidden><div class="wl-pop-hop"><button type="button" class="wl-pop-dong" aria-label="Đóng hộp thoại">&times;</button><p class="wl-nhan">Quà tặng &amp; Wishlist Pro</p><h2 id="wl-pop-tieu-de">Nhận Ebook miễn phí &amp; Vào Wishlist bản Pro</h2><p class="wl-dan">Để lại email để nhận Ebook hướng dẫn dùng Skill AI thực chiến và thông báo khi bản Pro mở.</p><form class="wl-form wl-pop-form" data-endpoint="https://script.google.com/macros/s/AKfycbynFg58SPreLsRgqLcJmdeeDVPxuo8WdLYphVkNs8OG_F7gxii6OOjv_mNBA9I7dH_JsQ/exec" data-nguon="popup-kho-skill" novalidate><fieldset class="wl-nhom"><legend>Bạn quan tâm nhất mục nào?</legend><div class="wl-chon"><label class="wl-chip"><input class="an" type="radio" name="interest" value="Studio Kit V2 / Channel OS" checked><span>Studio Kit V2 / Channel OS</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Ebook Thuế &amp; Hóa đơn SME 2027"><span>Ebook Thuế &amp; Hóa đơn SME 2027</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Ebook AI Văn Phòng 50 câu lệnh"><span>Ebook AI Văn Phòng 50 câu lệnh</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Công cụ kế toán mới"><span>Công cụ kế toán mới</span></label></div></fieldset><div class="wl-hp" aria-hidden="true"><label for="wl-pop-kho-skill-hp">Trang web</label><input id="wl-pop-kho-skill-hp" type="text" name="website" tabindex="-1" autocomplete="off"></div><div class="wl-hang"><div class="wl-o"><label for="wl-pop-kho-skill-email">Email nhận Ebook &amp; thông báo</label><input id="wl-pop-kho-skill-email" class="wl-in" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="Nhập email của bạn"></div><button class="wl-gui" type="submit">Đăng ký nhận ngay</button></div><p class="wl-tb" role="status" aria-live="polite" hidden></p><p class="nho wl-ghi">Không spam. Chỉ gửi Ebook miễn phí và thông báo khi bản Pro mở.</p></form></div></div>
+<div class="wl-pop-bg" id="wl-popup" role="dialog" aria-modal="true" aria-labelledby="wl-pop-tieu-de" hidden><div class="wl-pop-hop"><button type="button" class="wl-pop-dong" aria-label="Đóng hộp thoại">&times;</button><p class="wl-nhan">Quà tặng &amp; Wishlist Pro</p><h2 id="wl-pop-tieu-de">Nhận Ebook miễn phí &amp; Vào Wishlist bản Pro</h2><p class="wl-dan">Để lại email để nhận Ebook hướng dẫn dùng Skill AI thực chiến và thông báo khi bản Pro mở.</p><form class="wl-form wl-pop-form" data-endpoint="https://script.google.com/macros/s/AKfycbynFg58SPreLsRgqLcJmdeeDVPxuo8WdLYphVkNs8OG_F7gxii6OOjv_mNBA9I7dH_JsQ/exec" data-nguon="popup-kho-skill" novalidate><fieldset class="wl-nhom"><legend>Bạn quan tâm nhất mục nào?</legend><div class="wl-chon"><label class="wl-chip"><input class="an" type="radio" name="interest" value="Studio Kit V2 / Channel OS" checked><span>Studio Kit V2 / Channel OS</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Ebook Thuế &amp; Hóa đơn SME 2027"><span>Ebook Thuế &amp; Hóa đơn SME 2027</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Ebook AI Văn Phòng 50 câu lệnh"><span>Ebook AI Văn Phòng 50 câu lệnh</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Công cụ kế toán mới"><span>Công cụ kế toán mới</span></label></div></fieldset><div class="wl-hp" aria-hidden="true"><label for="wl-pop-kho-skill-hp">Trang web</label><input id="wl-pop-kho-skill-hp" type="text" name="website" tabindex="-1" autocomplete="off"></div><div class="wl-hang"><div class="wl-o"><label for="wl-pop-kho-skill-email">Email nhận Ebook &amp; thông báo</label><input id="wl-pop-kho-skill-email" class="wl-in" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="Nhập email của bạn"></div><button class="wl-gui" type="submit">Đăng ký nhận ngay</button></div><p class="wl-tb" role="status" aria-live="polite" hidden></p><p class="nho wl-ghi">Không spam. Chỉ gửi Ebook miễn phí và thông báo khi bản Pro mở.</p></form></div></div>
 <script>(function(){
 var KEY='lynxai_wl_hide_until',NGAY7=7*24*60*60*1000,re=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function luuAn(){try{localStorage.setItem(KEY,String(Date.now()+NGAY7))}catch(_){}}

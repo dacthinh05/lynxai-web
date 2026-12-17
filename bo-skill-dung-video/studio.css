@@ -24,7 +24,7 @@ ul,ol{padding:0;list-style:none}svg{flex:none}
 .thanh ul,.tem,.hero-nav,.hero-cta,.hero-nav a,.thanh li a,.nav-cta,.btn,.nut,.card-tags,.watch,.cmd-head,.bezel-top,.tabs,.foot,.foot-l,.foot-r{display:flex;align-items:center}
 .tem,.nav-cta,.thanh li a,.hero-nav a,.btn,.nut,.anchor-pill,.next{text-decoration:none;font-weight:700;min-height:44px}
 .tem{margin-right:auto;font-size:24px;font-weight:800;color:var(--paper);letter-spacing:-.05em}
-.tem span{color:var(--gold)}.tem img{border-radius:50%;margin-right:9px}
+.tem span{color:var(--gold)}.tem img{display:block;flex:none;margin-right:9px}
 .thanh ul{gap:clamp(16px,2.2vw,34px)}
 .thanh li a,.nav-cta{font-size:14px;color:var(--mid)}.thanh li a:hover,.thanh [aria-current]{color:var(--gold)}
 .nav-cta{border-radius:28px;padding:0 21px;border:1px solid #b5c5ff63;color:white;background:#99aeff0d}

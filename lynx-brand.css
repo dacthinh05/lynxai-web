@@ -1,0 +1,7 @@
+/* Brand kit header mark only; does not replace any content mascot. */
+.thanh .tem.lx-wordmark {display:inline-flex;align-items:center;white-space:nowrap;min-height:44px}
+.thanh .lx-wordmark>img {display:block;flex:none;width:32px;height:32px;margin-inline-end:7px}
+.lx-stage .lx-wordmark>img {width:38px;height:38px;margin-inline-end:10px}
+@media(max-width:899px){
+  .lx-stage .lx-wordmark>img {width:31px;height:31px;margin-inline-end:7px}
+}
