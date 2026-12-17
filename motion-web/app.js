@@ -123,6 +123,7 @@ const io='IntersectionObserver' in window?new IntersectionObserver(entries=>entr
  e.target.classList.toggle('visible',e.isIntersecting);
  if(e.target.closest('.card').hasAttribute('data-archive-preview'))queueArchive();else refreshPoster(e.target);
 }),{threshold:0}):null;
+const approvedCameraTeasers=Object.freeze({"mono":{"poster":"pilot-media/mono-cam/poster.webp?v=mg-camera-1","clip":"pilot-media/mono-cam/clip.mp4?v=mg-camera-1"},"gom":{"poster":"pilot-media/gom-cam/poster.webp?v=mg-camera-1","clip":"pilot-media/gom-cam/clip.mp4?v=mg-camera-1"},"tulip":{"clip":"assets/clip-tulip.mp4?v=stage-depth-5"},"forme":{"clip":"assets/clip-forme.mp4?v=forme-physical-2"}});
 function gallery(){
  ui.filters.innerHTML=Object.entries(categories).map(([id,val])=>'<button data-cat="'+id+'" aria-pressed="'+(id==='all')+'">'+val+'</button>').join('');
  models.forEach(d=>{
@@ -150,13 +151,14 @@ function gallery(){
   }
   const promo=featured.includes(d.id)?'feature-'+d.id:d.id==='pace'?'pace-tour':d.id==='forme'?'forme-lookbook':null;
   const journeyRev=d.id==='gian'?'?v=walkthrough1':'';
-  if(d.batch){
-   const still=document.createElement('img');still.className='still';still.alt='';still.decoding='async';still.loading='lazy';still.width=896;still.height=504;still.src=d.poster;poster.prepend(still);
+  const upgradedMedia=approvedCameraTeasers[d.id];
+  if(d.batch||upgradedMedia?.poster){
+   const still=document.createElement('img');still.className='still';still.alt='';still.decoding='async';still.loading='lazy';still.width=896;still.height=504;still.src=upgradedMedia?.poster||d.poster;poster.prepend(still);
   }else if(d.archive||d.character||d.path||promo){
    poster.insertAdjacentHTML('afterbegin','<img class="still" '+(featured.includes(d.id)?'':'loading="lazy" ')+'decoding="async" width="896" height="504" alt="" src="assets/'+(promo||d.id)+(d.archive&&!d.path?'-poster':'')+'.webp'+journeyRev+'">');
   } else poster.prepend(stage(d,true));
   poster.insertAdjacentHTML('beforeend','<video class="preview-video" muted playsinline loop aria-hidden="true" preload="none" tabindex="-1" data-src="assets/'+((d.archive||d.character||d.path)?d.id:'clip-'+d.id)+'.mp4'+journeyRev+'"></video><button class="retry-video" data-retry type="button" aria-label="Phát video xem trước '+d.name+'" hidden>'+icon('play')+'Phát video</button>');
-  const clip=$('video',poster);if(d.batch)clip.dataset.src=d.preview;
+  const clip=$('video',poster);if(d.batch)clip.dataset.src=d.preview;else if(upgradedMedia?.clip)clip.dataset.src=upgradedMedia.clip;
   clip.addEventListener('playing',()=>{
    if(!poster.classList.contains('moving')){clip.pause();return}
    poster.classList.add('playing');$('[data-retry]',poster).hidden=true;
