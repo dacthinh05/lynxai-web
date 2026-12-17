@@ -1,0 +1,41 @@
+Lynx AI Motion Web
+
+Ảnh minh họa: Unsplash · https://unsplash.com/license
+Không hàm ý cá nhân, nhãn hàng hay công trình thật có liên hệ với các thương hiệu hư cấu.
+
+travel0: https://images.unsplash.com/photo-1528127269322-539801943592
+travel1: https://images.unsplash.com/photo-1557750255-c76072a7aad1
+travel3: https://images.unsplash.com/photo-1509030450996-dd1a26dda07a
+house1: https://images.unsplash.com/photo-1613490493576-7fde63acd811
+house3: https://images.unsplash.com/photo-1600210492486-724fe5c67fb0
+house4: https://images.unsplash.com/photo-1600585154340-be6161a56a0c
+coffee0: https://images.unsplash.com/photo-1509042239860-f550ce710b93
+coffee1: https://images.unsplash.com/photo-1495474472287-4d71bcdd2085
+coffee3: https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd
+wear1: https://images.unsplash.com/photo-1539109136881-3be0616acf4b
+wear3: https://images.unsplash.com/photo-1529139574466-a303027c1d8b
+wear5: https://images.unsplash.com/photo-1515886657613-9f3515b0c78f
+sound3: https://images.unsplash.com/photo-1505740420928-5e560c06d30e
+gym0: https://images.unsplash.com/photo-1538805060514-97d9cc17730c
+gym2: https://images.unsplash.com/photo-1517836357463-d25dfeac3438
+gym3: https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b
+flower2: https://images.unsplash.com/photo-1526047932273-341f2a7631f9
+flower3: https://images.unsplash.com/photo-1561181286-d3fee7d55364
+flower4: https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11
+car0: https://images.unsplash.com/photo-1503376780353-7e6692767b70
+learn2: https://images.unsplash.com/photo-1513258496099-48168024aec0
+learn3: https://images.unsplash.com/photo-1523240795612-9a054b0db644
+food4: https://images.unsplash.com/photo-1546069901-ba9599a7e63c
+food2: https://images.unsplash.com/photo-1513104890138-7c749659a591
+food3: https://images.unsplash.com/photo-1551183053-bf91a1d81141
+spa3: https://images.unsplash.com/photo-1608571423902-eed4a5ad8108
+spa1: https://images.unsplash.com/photo-1570172619644-dfd03ed5d881
+spa4: https://images.unsplash.com/photo-1515377905703-c4788e51af15
+
+Lynx AI · https://lynxai.vn/anh/lynx-icon-96.png
+Các mẫu gốc do Lynx AI giới thiệu tại https://lynxai.vn/motion-web/
+Afterlight, Afterhours, Stillwild, Relay: poster và clip tại https://lynxai.vn/motion-web/assets/
+
+Phông chữ Be Vietnam Pro, Playfair Display và DM Sans từ Google Fonts, SIL Open Font License (xem các tệp OFL).
+
+Các clip-* là preview do Lynx AI thiết kế cho bản thử, dựng từ minh họa Unsplash đã ghi nguồn và đồ họa gốc; không có nhạc/giọng nói.
