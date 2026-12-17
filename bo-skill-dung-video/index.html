@@ -1,20 +1,18 @@
 <!doctype html>
 <html lang="vi">
 <head>
+<script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#FAF6EC">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101b40">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Bộ skill dựng video cho Claude | Lynx AI</title>
 <meta name="description" content="Bộ skill miễn phí giúp Claude dựng video dọc có phụ đề và ảnh bìa ngay trên máy bạn. Có video mẫu, cách cài từng bước và giới hạn của gói.">
 <link rel="canonical" href="https://lynxai.vn/bo-skill-dung-video/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="../anh/b-icon-96x96.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="studio.css">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="Lynx AI">
@@ -31,781 +29,56 @@
 <meta name="twitter:description" content="Bộ skill miễn phí giúp Claude dựng video dọc có phụ đề và ảnh bìa ngay trên máy bạn. Có video mẫu, cách cài từng bước và giới hạn của gói.">
 <meta name="twitter:image" content="https://lynxai.vn/anh/b-og-1200x630.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://lynxai.vn/bo-skill-dung-video/#trang","url":"https://lynxai.vn/bo-skill-dung-video/","name":"Bộ skill dựng video cho Claude","description":"Bộ skill miễn phí giúp Claude dựng video dọc có phụ đề và ảnh bìa ngay trên máy bạn. Có video mẫu, cách cài từng bước và giới hạn của gói.","inLanguage":"vi","isPartOf":{"@type":"WebSite","@id":"https://lynxai.vn/#site","name":"Lynx AI","url":"https://lynxai.vn/"},"mainEntity":{"@id":"https://lynxai.vn/bo-skill-dung-video/#app"}},{"@type":"SoftwareApplication","@id":"https://lynxai.vn/bo-skill-dung-video/#app","name":"Bộ skill dựng video cho Claude","description":"Bộ skill miễn phí giúp Claude dựng video dọc có phụ đề và ảnh bìa ngay trên máy bạn. Có video mẫu, cách cài từng bước và giới hạn của gói.","url":"https://lynxai.vn/bo-skill-dung-video/","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, macOS, Linux","inLanguage":"vi","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"VND"},"publisher":{"@type":"Organization","@id":"https://lynxai.vn/#org","name":"Lynx AI","url":"https://lynxai.vn/"},"downloadUrl":"https://github.com/dacthinh05/lynxai-web/releases/download/bo-skill-v1/lynx-dung-video-mien-phi.zip","fileSize":"35 KB"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lynx AI","item":"https://lynxai.vn/"},{"@type":"ListItem","position":2,"name":"Kho skill","item":"https://lynxai.vn/kho-skill/"},{"@type":"ListItem","position":3,"name":"Bộ skill dựng video cho Claude","item":"https://lynxai.vn/bo-skill-dung-video/"}]}]}</script>
-<style>
-:root {
---co-1: .75rem;
---co-2: .875rem;
---co-3: .9375rem;
---co-4: 1.0625rem;
---co-5: 1.25rem;
---co-6: 1.5rem;
---co-7: clamp(1.625rem, 1.2rem + 1.2vw, 2.25rem);
---co-8: clamp(2rem, 1.4rem + 1.8vw, 3rem);
---bo-1: 12px;
---bo-2: 20px;
---bo-3: 32px;
---bo-4: 56px;
-}
-/* Hướng B: sân khấu mascot. Nền mơ ấm (tối: nâu ca cao), đèn rọi vàng, mascot to và lệch. */
-:root{
-  --nen:#ffe8d2;--nen-2:#ffd9b8;--the:#fff7ee;--chu:#3a1a10;--chu-2:#6b4434;--ke:#f1c7a3;
-  --den:#fff4c9;--nut:#2340c8;--nut-chu:#fff;--lien:#2340c8;
-  --nhip:#2340c8;--mach:#7a5cc9;--chop:#d9750f;--gap:#4fae84;
-  --tron:999px;--bo:var(--bo-3);--vach:color-mix(in oklab,var(--ke) 65%,transparent);
-  --bong:0 2px 4px rgb(90 40 10/.08),0 18px 40px -16px rgb(90 40 10/.35);
-  --hien-thi:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;
-  --sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  /* Cỡ chữ và bo góc lấy từ token-chung.css. Chỉ --co-9 là riêng của Lynx AI: tiêu đề sân khấu, 36 tới 72px. */
-  --co-9:clamp(2.25rem,1.5rem + 3.3vw,4.5rem);
-  --c1:var(--co-2);--c2:var(--co-4);--c3:var(--co-4);--c4:var(--co-7);
-  --k1:8px;--k2:16px;--k3:24px;--k4:40px;--k5:72px;--k6:120px;
-  --gut:20px;--max:1180px;--td:260ms;--em:cubic-bezier(.34,1.4,.5,1);
-}
-@media (min-width:900px){:root{--c4:var(--co-8)}}
-@media (prefers-color-scheme:dark){:root{
-  --nen:#24120d;--nen-2:#311a12;--the:#3b2219;--chu:#fff1e4;--chu-2:#e6c6b0;--ke:#5a3526;
-  --den:rgb(255 176 96/.26);--nut:#a9b8ff;--nut-chu:#1d0f0a;--lien:#b6c3ff;
-  --nhip:#93a7ff;--mach:#c4b0ff;--chop:#ffb25c;--gap:#86d6b1;
-  --bong:0 2px 4px rgb(0 0 0/.3),0 18px 40px -16px rgb(0 0 0/.7);
-}}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--nen);color:var(--chu);font:400 var(--c2)/1.65 var(--sans);overflow-x:hidden}
-img{max-width:100%;height:auto;display:block}
-a{color:var(--lien);text-underline-offset:3px;overflow-wrap:anywhere}
-a:focus-visible,summary:focus-visible{outline:3px solid var(--lien);outline-offset:3px;border-radius:var(--bo-1)}
-h1,h2,h3{font-family:var(--hien-thi);font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
-h3{font-weight:700;line-height:1.2}
-p,li{text-wrap:pretty}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
-small{font-size:var(--c1)}
-.nho{font-size:var(--c1);color:var(--chu-2);margin:0}
-section{padding:var(--k5) 0;position:relative}
-h2{font-size:var(--c4)}
-.bong-thoai{position:relative;background:var(--the);color:var(--chu);border-radius:var(--bo);padding:var(--k2) var(--k3);box-shadow:var(--bong)}
-.bong-thoai p{margin:0;font-size:var(--c3);line-height:1.55}
-.bong-thoai::after{content:"";position:absolute;width:28px;height:28px;background:inherit;clip-path:polygon(0 0,100% 0,30% 100%)}
-
-/* Đầu trang: sân khấu. Ảnh sân khấu luôn tối nên khối này giữ màu tối ở cả hai chế độ. */
-.dau{--chu:#fff1e4;--the:#fff7ee;--nhip:#a9b8ff;--chop:#ffb25c;--nut:#ffc46b;--nut-chu:#2a1208;--lien:#ffd28f;
-  background:radial-gradient(ellipse at 70% 0%,rgb(255 170 80/.22),transparent 60%),#1d0e18;color:var(--chu);border-radius:0 0 var(--bo-4) var(--bo-4);padding:0 0 var(--k5);overflow:hidden}
-.thanh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px var(--k3);padding:var(--k3) 0 var(--k1)}
-.tem{flex:none;margin:0;text-decoration:none;padding:6px 18px;border-radius:var(--tron);background:var(--chu);color:#1d0e18;font:800 var(--co-5)/1.3 var(--hien-thi);rotate:-3deg}
-.tem span{color:#c4570f}
-.thanh ul{list-style:none;margin:0 -10px;padding:0;display:flex;flex-wrap:wrap}
-/* Ở khoảng 412-440px logo và menu vừa khít một hàng hay không tùy phông nào về trước, nên cả trang giật 42px. Dưới 450px menu luôn ở hàng riêng. */
-@media (max-width:449px){.thanh nav{flex-basis:100%}}
-.thanh li a{display:flex;align-items:center;min-height:44px;padding:0 10px;color:var(--chu);font-weight:600;font-size:var(--co-3);text-decoration:none;white-space:nowrap}
-.thanh li a:hover,.thanh li a[aria-current]{color:var(--chop);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
-.nut{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;margin-top:var(--k3);border-radius:var(--tron);background:var(--nut);color:var(--nut-chu);font:800 var(--co-4)/1 var(--hien-thi);text-decoration:none;box-shadow:0 10px 30px -8px rgb(255 170 80/.6);transition:transform var(--td) var(--em)}
-.nut:hover{transform:translateY(-3px) rotate(-1deg)}
-.nut:active{transform:scale(.97)}
-.mo{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--lien);font-weight:600;font-size:var(--co-3);text-decoration:none}
-.mo::after{content:"";width:9px;height:9px;background:currentColor;clip-path:polygon(15% 0,100% 0,100% 85%,78% 85%,78% 38%,16% 100%,0 84%,62% 22%,15% 22%)}
-.mo:hover{text-decoration:underline;text-underline-offset:4px}
-.m-nhip{--m:var(--nhip)}.m-mach{--m:var(--mach)}.m-chop{--m:var(--chop)}.m-gap{--m:var(--gap)}.m-kt{--m:var(--gap)}
-[hidden]{display:none!important}
-.an{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-footer{padding:var(--k5) 0 var(--k6);text-align:center}
-.ca-nhom{width:min(90vw,480px);margin:0 auto var(--k3);filter:drop-shadow(0 14px 14px rgb(80 30 10/.25))}
-footer p{margin:0 0 4px}
-
-/* Chuyển trang giữa trang chủ và hai kho: mascot và màu của cửa trượt thành đầu trang kho, quay về thì ngược lại.
-   Trình duyệt chưa hỗ trợ thì bỏ qua cả khối này và chuyển trang như thường. */
-@media (prefers-reduced-motion:no-preference){
-  @view-transition{navigation:auto}
-  ::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,0,.15,1)}
-  ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
-  ::view-transition-old(.nen),::view-transition-new(.nen){height:100%;object-fit:cover;object-position:0 0;overflow:clip;border-radius:var(--bo-3);mix-blend-mode:normal}
-  ::view-transition-old(.nen){animation:none}
-  ::view-transition-new(.nen){animation:vt-vao .25s .14s ease-out both}
-  ::view-transition-old(.nen):only-child,::view-transition-old(.chu){animation:vt-ra .14s ease-in both}
-  ::view-transition-new(.chu){animation:vt-vao .2s .25s ease-out both}
-}
-@keyframes vt-vao{from{opacity:0}}
-@keyframes vt-ra{to{opacity:0}}
-/* Phần nằm ngoài màn hình thì không trượt, để không có gì bay ngang cả trang. */
-.ngoai,.ngoai *{view-transition-name:none!important}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
-
-/* Khối Wishlist & Popup thông minh: tông nâu ấm - vàng kem đồng bộ lynxai.vn, sáng/tối hài hòa, vùng chạm >= 44px. */
-.wl-sec,.wl-pop-bg,.wl-fab{
-  --wl-bg:#fffdf9;
-  --wl-bd:rgba(116,66,34,.18);
-  --wl-shadow:0 18px 44px -18px rgba(68,34,14,.22),0 2px 6px rgba(68,34,14,.06);
-  --wl-title:#2a150c;
-  --wl-text:#3a1a10;
-  --wl-muted:#6e4b3a;
-  --wl-badge-bg:#ffebc4;
-  --wl-badge-fg:#3a1c0d;
-  --wl-badge-bd:rgba(186,118,32,.28);
-  --wl-chip-bg:#fbf5ec;
-  --wl-chip-bd:rgba(116,66,34,.2);
-  --wl-chip-fg:#3a1a10;
-  --wl-chip-hover-bg:#f6ead9;
-  --wl-chip-hover-bd:#9a5b25;
-  --wl-chip-on-bg:#2e1a11;
-  --wl-chip-on-bd:#2e1a11;
-  --wl-chip-on-fg:#fffdf9;
-  --wl-dot-bd:rgba(116,66,34,.35);
-  --wl-dot-on:#f5c26b;
-  --wl-in-bg:#ffffff;
-  --wl-in-bd:rgba(116,66,34,.24);
-  --wl-in-fg:#2a150c;
-  --wl-in-ph:#8b6957;
-  --wl-btn-bg:#2e1a11;
-  --wl-btn-hover:#432619;
-  --wl-btn-fg:#fffdf9;
-  --wl-btn-shadow:0 10px 22px -10px rgba(46,26,17,.55);
-  --wl-focus:#c77c24;
-  --wl-close-bg:#f7efe4;
-  --wl-close-bd:rgba(116,66,34,.2);
-  --wl-close-fg:#3a1a10;
-  --wl-fab-bg:#2e1a11;
-  --wl-fab-hover:#432619;
-  --wl-fab-fg:#fffdf9;
-  --wl-fab-bd:#f5c26b;
-  --wl-fab-shadow:0 12px 28px -8px rgba(42,21,12,.5);
-}
-@media (prefers-color-scheme:dark){
-  .wl-sec,.wl-pop-bg,.wl-fab{
-    --wl-bg:#241914;
-    --wl-bd:rgba(255,224,178,.16);
-    --wl-shadow:0 28px 64px -16px rgba(0,0,0,.78),0 2px 10px rgba(0,0,0,.4);
-    --wl-title:#fff4e6;
-    --wl-text:#f6e5d5;
-    --wl-muted:#cfb39e;
-    --wl-badge-bg:#f5c26b;
-    --wl-badge-fg:#23140d;
-    --wl-badge-bd:rgba(255,228,181,.45);
-    --wl-chip-bg:#2f211a;
-    --wl-chip-bd:rgba(255,224,178,.16);
-    --wl-chip-fg:#f4e2d2;
-    --wl-chip-hover-bg:#3b2a21;
-    --wl-chip-hover-bd:rgba(245,194,107,.5);
-    --wl-chip-on-bg:#f5c26b;
-    --wl-chip-on-bd:#f5c26b;
-    --wl-chip-on-fg:#23140d;
-    --wl-dot-bd:rgba(255,224,178,.36);
-    --wl-dot-on:#23140d;
-    --wl-in-bg:#1a110d;
-    --wl-in-bd:rgba(255,224,178,.2);
-    --wl-in-fg:#fff4e6;
-    --wl-in-ph:#a98b77;
-    --wl-btn-bg:#f5c26b;
-    --wl-btn-hover:#ffe4b5;
-    --wl-btn-fg:#23140d;
-    --wl-btn-shadow:0 10px 24px -10px rgba(245,194,107,.45);
-    --wl-focus:#ffe4b5;
-    --wl-close-bg:#31221b;
-    --wl-close-bd:rgba(255,224,178,.18);
-    --wl-close-fg:#f6e5d5;
-    --wl-fab-bg:#f5c26b;
-    --wl-fab-hover:#ffe4b5;
-    --wl-fab-fg:#23140d;
-    --wl-fab-bd:rgba(255,228,181,.7);
-    --wl-fab-shadow:0 14px 32px -8px rgba(0,0,0,.68);
-  }
-}
-.wl-sec{padding:var(--k4) 0}
-.wl-nen2{background:var(--nen-2)}
-.wl-the{position:relative;padding:28px 24px;border-radius:var(--bo-2);background:var(--wl-bg);color:var(--wl-text);border:1.5px solid var(--wl-bd);box-shadow:var(--wl-shadow)}
-.wl-bai .wl-the{max-width:720px;margin-inline:auto}
-.wl-nhan{display:inline-flex;align-items:center;margin:0 0 12px;padding:5px 14px;border-radius:var(--tron);background:var(--wl-badge-bg);color:var(--wl-badge-fg);border:1px solid var(--wl-badge-bd);font:700 var(--co-2)/1.35 var(--sans);letter-spacing:.01em}
-.wl-the h2,.wl-pop-hop h2{font-size:var(--co-7);line-height:1.18;color:var(--wl-title)}
-.wl-dan{margin:10px 0 0;font-size:var(--co-4);line-height:1.55;color:var(--wl-muted);max-width:44em}
-.wl-form{margin-top:22px;display:grid;gap:18px}
-.wl-nhom{margin:0;padding:0;border:0}
-.wl-nhom legend{padding:0;margin-bottom:10px;font:600 var(--co-3)/1.4 var(--sans);color:var(--wl-title)}
-.wl-chon{display:grid;grid-template-columns:1fr;gap:10px}
-.wl-chip{position:relative;display:flex;width:100%;cursor:pointer;margin:0}
-.wl-chip span{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:10px 14px;border-radius:var(--bo-1);border:1.5px solid var(--wl-chip-bd);background:var(--wl-chip-bg);color:var(--wl-chip-fg);font:600 var(--co-2)/1.35 var(--sans);transition:background var(--td) var(--em),border-color var(--td) var(--em),color var(--td) var(--em),transform var(--td) var(--em)}
-.wl-chip span::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--wl-dot-bd);background:transparent;transition:border-color var(--td) var(--em),background var(--td) var(--em)}
-.wl-chip:hover span{border-color:var(--wl-chip-hover-bd);background:var(--wl-chip-hover-bg)}
-.wl-chip input:checked+span{background:var(--wl-chip-on-bg);border-color:var(--wl-chip-on-bd);color:var(--wl-chip-on-fg)}
-.wl-chip input:checked+span::before{border-color:var(--wl-dot-on);background:var(--wl-dot-on);box-shadow:inset 0 0 0 2.5px var(--wl-chip-on-bg)}
-.wl-chip input:focus-visible+span{outline:3px solid var(--wl-focus);outline-offset:2px}
-.wl-hang{display:grid;gap:12px}
-.wl-o{display:grid;gap:8px;min-width:0}
-.wl-o label{font:600 var(--co-3)/1.4 var(--sans);color:var(--wl-title)}
-.wl-in{width:100%;height:46px;min-height:46px;padding:0 16px;border-radius:var(--bo-1);border:1.5px solid var(--wl-in-bd);background:var(--wl-in-bg);color:var(--wl-in-fg);font:400 var(--co-3)/1.4 var(--sans);transition:border-color var(--td) var(--em),box-shadow var(--td) var(--em)}
-.wl-in::placeholder{color:var(--wl-in-ph);opacity:1}
-.wl-in:focus-visible{outline:none;border-color:var(--wl-focus);box-shadow:0 0 0 3px color-mix(in oklab,var(--wl-focus) 28%,transparent)}
-.wl-gui{display:inline-flex;align-items:center;justify-content:center;height:46px;min-height:46px;padding:0 22px;border:0;border-radius:var(--bo-1);background:var(--wl-btn-bg);color:var(--wl-btn-fg);font:800 var(--co-3)/1 var(--hien-thi);cursor:pointer;white-space:nowrap;box-shadow:var(--wl-btn-shadow);transition:transform var(--td) var(--em),background var(--td) var(--em)}
-.wl-gui:hover{background:var(--wl-btn-hover);transform:translateY(-1px)}
-.wl-gui:active{transform:scale(.98)}
-.wl-gui:focus-visible{outline:3px solid var(--wl-focus);outline-offset:3px}
-.wl-gui:disabled{opacity:.7;cursor:wait;transform:none}
-.wl-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
-.wl-tb{margin:0;padding:12px 16px;border-radius:var(--bo-1);font:600 var(--co-3)/1.5 var(--sans)}
-.wl-tb.wl-ok{background:color-mix(in oklab,var(--gap) 18%,var(--wl-bg));color:var(--wl-title);border:1px solid var(--gap)}
-.wl-tb.wl-loi{background:color-mix(in oklab,var(--chop) 18%,var(--wl-bg));color:var(--wl-title);border:1px solid var(--chop)}
-.wl-ghi{margin-top:0;color:var(--wl-muted)}
-/* Nút nổi góc dưới phải: đồng bộ tông nâu ấm / vàng kem, vùng chạm >= 44px, không đè thanh điều hướng. */
-.wl-fab{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:90;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border:1.5px solid var(--wl-fab-bd);border-radius:var(--tron);background:var(--wl-fab-bg);color:var(--wl-fab-fg);font:700 var(--co-3)/1 var(--hien-thi);cursor:pointer;box-shadow:var(--wl-fab-shadow);transition:transform var(--td) var(--em),background var(--td) var(--em),box-shadow var(--td) var(--em)}
-.wl-fab:hover{background:var(--wl-fab-hover);transform:translateY(-2px)}
-.wl-fab:active{transform:scale(.97)}
-.wl-fab:focus-visible{outline:3px solid var(--wl-focus);outline-offset:3px}
-.wl-fab-ic{flex:none;display:block}
-/* Hộp thoại Popup: căn giữa, thoáng, 4 chip lưới 2x2 đều tăm tắp, không tràn ngang. */
-html.wl-khoa,html.wl-khoa body{overflow:hidden}
-.wl-pop-bg{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:16px;background:rgba(16,9,6,.68);backdrop-filter:blur(6px)}
-.wl-pop-hop{position:relative;width:min(100%,540px);max-height:calc(100dvh - 32px);overflow-y:auto;padding:28px 22px 24px;border-radius:var(--bo-2);background:var(--wl-bg);color:var(--wl-text);border:1px solid var(--wl-bd);box-shadow:var(--wl-shadow)}
-.wl-pop-hop h2{font-size:var(--co-6);line-height:1.2;padding-right:48px}
-.wl-pop-hop .wl-dan{font-size:var(--co-3)}
-.wl-pop-hop .wl-form{margin-top:20px;gap:16px}
-.wl-pop-dong{position:absolute;top:16px;right:16px;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--wl-close-bd);border-radius:var(--tron);background:var(--wl-close-bg);color:var(--wl-close-fg);font:700 var(--co-5)/1 var(--sans);cursor:pointer;transition:background var(--td) var(--em),border-color var(--td) var(--em),color var(--td) var(--em)}
-.wl-pop-dong:hover{border-color:var(--wl-chip-hover-bd);background:var(--wl-chip-hover-bg)}
-.wl-pop-dong:focus-visible{outline:3px solid var(--wl-focus);outline-offset:2px}
-@media (min-width:480px){
-  .wl-chon{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (min-width:560px){
-  .wl-hang{grid-template-columns:minmax(0,1fr) auto;align-items:end}
-}
-@media (min-width:640px){
-  .wl-pop-hop{padding:34px 34px 30px}
-  .wl-pop-hop h2{font-size:var(--co-7)}
-  .wl-fab{right:24px;bottom:24px;min-height:48px;padding:0 20px;font-size:var(--co-4)}
-}
-@media (min-width:900px){
-  .wl-the{padding:36px 44px}
-  .wl-bai .wl-the{padding:34px 36px}
-}
-
-html,body{background:#FAF6EC}
-html{scroll-padding-top:16px}
-/* Trang bộ skill: nền kem, xanh ngọc. Mọi luật nằm trong .ms để không đụng CSS chung của site. */
-.ms{background-color: #FAF6EC; color: #0F172A; margin: 0; padding: 0;}
-.ms{--bg: #0F172A; --s1: #161618; --s2: #1C1C1F; --ink: #FAFAFA; --mid: #A1A1AA; --low: #71717A; --line: rgba(255,255,255,0.09); --line-hi: rgba(255,255,255,0.22); --violet: #9B8AFB; --ember: #E8400D; --grad: linear-gradient(95deg, #FFD8BE 0%, #F5C2E7 48%, #C4B5FD 100%); --pearl: linear-gradient(135deg, #FFFFFF 0%, #E0E7FF 100%); --sans: 'Plus Jakarta Sans', -apple-system, 'Segoe UI', sans-serif; --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace; --ease: cubic-bezier(0.22, 1, 0.36, 1);}
-.ms *, .ms *::before, .ms *::after{box-sizing: border-box;}
-.ms{scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-padding-top: 90px;}
-.ms{font-family: var(--sans); font-size: var(--co-4); line-height: 1.55; overflow-x: clip; -webkit-font-smoothing: antialiased; padding-bottom: 76px;}
-.ms h1, .ms h2, .ms h3, .ms h4, .ms p, .ms figure{margin: 0;}
-.ms a{color: inherit;}
-.ms code{font-family: var(--mono); font-size: 0.9em;}
-.ms :focus-visible{outline: 2px solid #C4B5FD; outline-offset: 3px; border-radius: var(--bo-1);}
-.ms .sr-only{position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;}
-.ms .mw{width: min(100% - 48px, 1392px); margin-inline: auto;}
-.ms::after{content: ""; position: fixed; inset: 0; z-index: 300; pointer-events: none; opacity: 0.035; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
-.ms .ribbon{background: var(--violet); color: #15102B; font-size: var(--co-2); font-weight: 600; text-align: center; padding: 8px 16px; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; line-height: 1.35;}
-.ms .ribbon-pill{background: #15102B; color: #E9E4FF; border-radius: 999px; padding: 2px 10px; font-size: var(--co-1); font-weight: 800; letter-spacing: 0.04em;}
-.ms .ribbon a{font-weight: 800; text-underline-offset: 3px;}
-.ms .nav{position: sticky; top: 0; z-index: 90; background: rgba(15,15,15,0.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.05);}
-.ms .nav-in{height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px;}
-.ms .brand{display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: var(--co-5); letter-spacing: -0.03em; white-space: nowrap;}
-.ms .nav-links{display: flex; align-items: center; gap: 30px; list-style: none; margin: 0; padding: 0; white-space: nowrap;}
-.ms .nav-links a{text-decoration: none; color: var(--mid); font-size: var(--co-2); font-weight: 500; display: inline-flex; align-items: center; gap: 6px; transition: color .18s;}
-.ms .nav-links a:hover{color: var(--ink);}
-.ms .tag{font-size: var(--co-1); font-weight: 800; letter-spacing: 0.06em; padding: 2px 6px; border-radius: var(--bo-1); background: rgba(255,255,255,0.09); color: var(--mid);}
-.ms .tag.new{background: rgba(155,138,251,0.2); color: #C9BFFF;}
-.ms .nav-act{display: flex; gap: 8px; align-items: center;}
-.ms .btn{display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; font: 700 var(--co-2)/1 var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; border: 1px solid transparent; transition: transform .18s var(--ease), border-color .18s, box-shadow .18s, background .18s;}
-.ms .btn:hover{transform: translateY(-1px);}
-.ms .btn-glass{background: var(--s2); border-color: var(--line); color: var(--ink);}
-.ms .btn-glass:hover{border-color: var(--line-hi);}
-.ms .btn-pearl{background: var(--pearl); color: #0F172A; font-weight: 800; box-shadow: 0 8px 30px -8px rgba(160,170,255,0.45);}
-.ms .btn-pearl:hover{box-shadow: 0 10px 38px -6px rgba(180,190,255,0.65);}
-.ms .hero{text-align: center; padding: 20px 0 4px;}
-.ms .eyebrow{display: inline-block; font-size: var(--co-1); font-weight: 700; letter-spacing: 0.08em; padding: 5px 12px; border: 1px solid var(--ember); border-radius: 999px; color: #FFD9C7; background: rgba(232,64,13,0.07);}
-.ms .h1{margin-top: 12px; font-size: var(--co-9); line-height: 1.04; letter-spacing: -0.04em; font-weight: 800; text-transform: uppercase;}
-.ms .h1 em{font-style: italic; letter-spacing: -0.02em; padding: 0 0.05em;}
-.ms .h1 .l2{display: block; margin-top: 0.26em;}
-.ms .h1 .glow{background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 22px rgba(255,190,160,0.38)); padding-right: 0.04em;}
-.ms .sub{margin: 14px auto 0; max-width: 780px; color: var(--mid); font-size: var(--co-4); line-height: 1.55; font-weight: 500;}
-.ms .hero-cta{margin-top: 18px; display: flex; justify-content: center; align-items: center; gap: 22px; flex-wrap: wrap;}
-.ms .hero-cta .btn-pearl{min-height: 54px; padding: 0 34px; font-size: var(--co-4);}
-.ms .link-quiet{color: var(--mid); font-size: var(--co-2); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 2px;}
-.ms .link-quiet:hover{color: var(--ink); border-color: var(--ink);}
-.ms .bar{display: flex; align-items: center; gap: 12px; margin-top: 10px;}
-.ms .pillgroup{display: flex; align-items: center; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,0.02); min-width: 0;}
-.ms .cats-wrap{flex: 1 1 auto; min-width: 0; overflow: hidden;}
-.ms .cats{overflow-x: auto; scrollbar-width: none;}
-.ms .cats::-webkit-scrollbar{display: none;}
-.ms .pill{flex: none; border: 0; background: transparent; color: var(--mid); font: 600 var(--co-2)/1 var(--sans); padding: 12px 16px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: color .18s, background .18s; min-height: 40px;}
-.ms .pill:hover{color: var(--ink);}
-.ms .pill[aria-pressed="true"]{background: #2A2A2E; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line);}
-.ms .anchor-pill{flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--s2); color: var(--mid); font: 600 var(--co-2)/1 var(--sans); text-decoration: none;}
-.ms .anchor-pill:hover{color: var(--ink); border-color: var(--line-hi);}
-.ms .grid{list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px;}
-.ms .card{position: relative; display: flex; flex-direction: column; gap: 12px;}
-.ms .card[hidden]{display: none;}
-.ms .media{position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: var(--bo-1); overflow: hidden; background: var(--s1); aspect-ratio: 9 / 13; cursor: pointer; transition: border-color .2s, transform .3s var(--ease), box-shadow .3s; color: inherit;}
-.ms .card:hover .media{border-color: var(--line-hi); transform: translateY(-3px); box-shadow: 0 22px 50px -24px rgba(0,0,0,0.9);}
-.ms .media video, .ms .media img.poster{position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: var(--s1);}
-.ms .media::after{display: none;}
-.ms .play-hover{position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%,-50%) scale(0.92); width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: rgba(15,23,42,0.58); border: 1.5px solid rgba(255,255,255,0.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .22s var(--ease);}
-.ms .card:hover .play-hover, .ms .media:focus-visible .play-hover{opacity: 1; transform: translate(-50%,-50%) scale(1);}
-.ms .slides-toggle{position: absolute; z-index: 4; right: 10px; top: 10px; min-height: 30px; padding: 0 11px; border-radius: 999px; background: rgba(15,15,15,0.66); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.18); color: #fff; font: 700 var(--co-1)/1 var(--sans); cursor: pointer;}
-.ms .slides-toggle:hover{border-color: rgba(255,255,255,0.5);}
-.ms .slide-strip{position: absolute; z-index: 3; inset: 0; display: none; overflow-x: auto; scroll-snap-type: x mandatory; background: #0B0B0C; border-radius: var(--bo-1); scrollbar-width: none;}
-.ms .slide-strip::-webkit-scrollbar{display: none;}
-.ms .card.show-slides .slide-strip{display: flex;}
-.ms .slide-strip img{flex: none; width: 100%; height: 100%; object-fit: contain; scroll-snap-align: center;}
-.ms .card-meta{display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 2px 2px 0;}
-.ms .card-tags{display: flex; align-items: center; justify-content: space-between; gap: 8px;}
-.ms .card-badge{display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; background: var(--jade-bg); color: var(--jade); border: 1px solid rgba(11,94,70,0.18); font-size: var(--co-1); font-weight: 700; line-height: 1.25; white-space: nowrap;}
-.ms .card-badge svg{flex: none;}
-.ms .card-badge.is-real{background: #FEF3C7; color: #92400E; border-color: rgba(180,83,9,0.22);}
-.ms .card-dur{display: inline-flex; align-items: center; gap: 4px; font: 600 var(--co-1)/1 var(--mono); color: var(--low); white-space: nowrap; flex: none;}
-.ms .card-title{font-size: var(--co-3); font-weight: 700; letter-spacing: -0.01em; color: var(--ink); line-height: 1.32; background: none; border: 0; padding: 4px 0; font-family: var(--sans); text-align: left; cursor: pointer; width: 100%;}
-.ms .lynx-tag{display: inline-block; margin-left: 6px; font-size: var(--co-1); font-weight: 800; letter-spacing: 0.05em; padding: 2px 6px; border-radius: var(--bo-1); background: rgba(232,64,13,0.14); color: #FFB899; vertical-align: 1px;}
-.ms section.s{padding: 104px 0 0;}
-.ms .s-head{text-align: center; max-width: 760px; margin: 0 auto;}
-.ms .s-eyebrow{font-size: var(--co-1); font-weight: 700; letter-spacing: 0.1em; color: var(--mid); text-transform: uppercase;}
-.ms .s-title{margin-top: 12px; font-size: var(--co-8); line-height: 1.18; letter-spacing: -0.035em; font-weight: 800;}
-.ms .s-title em{font-style: italic; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;}
-.ms .s-desc{margin-top: 14px; color: var(--mid); font-size: var(--co-4);}
-.ms .s-desc code{color: var(--ink); background: var(--s2); border: 1px solid var(--line); padding: 1px 7px; border-radius: var(--bo-1);}
-.ms .nle{margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 20px; align-items: stretch;}
-.ms .bezel{border: 1px solid var(--line); border-radius: var(--bo-2); background: var(--s1); overflow: hidden; display: flex; flex-direction: column;}
-.ms .bezel-top{display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--s2);}
-.ms .dots{display: flex; gap: 6px;}
-.ms .dots i{width: 10px; height: 10px; border-radius: 50%; background: #3A3A3F;}
-.ms .tabs{display: flex; gap: 4px; margin-left: auto; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: #121214;}
-.ms .bezel-url{font: 500 var(--co-1) var(--mono); color: var(--low); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;}
-.ms .bezel-img{position: relative; background: #0B0B0C;}
-.ms .bezel-img img{display: block; width: 100%; height: auto;}
-.ms .bezel-img img[hidden]{display: none;}
-.ms .bezel-cap{padding: 14px 18px; font-size: var(--co-2); color: var(--mid); border-top: 1px solid var(--line);}
-.ms .bezel-cap strong{color: var(--ink); font-weight: 700;}
-.ms .panel{border: 1px solid var(--line); border-radius: var(--bo-2); background: var(--s1); padding: 26px; display: flex; flex-direction: column; gap: 18px;}
-.ms .panel h3{font-size: var(--co-5); letter-spacing: -0.02em; font-weight: 800;}
-.ms .checks{list-style: none; margin: 0; padding: 0; display: grid; gap: 14px;}
-.ms .checks li{display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; color: var(--mid); font-size: var(--co-3);}
-.ms .checks li svg{margin-top: 2px;}
-.ms .checks strong{color: var(--ink); font-weight: 700;}
-.ms .cmd{border: 1px solid var(--line); border-radius: var(--bo-1); background: #0F0F10; overflow: hidden;}
-.ms .cmd-head{display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 14px; border-bottom: 1px solid var(--line); font-size: var(--co-1); color: var(--mid);}
-.ms .cmd pre{margin: 0; padding: 12px 14px; overflow-x: auto; font: 500 var(--co-2)/1.5 var(--mono); color: #E4E4E7;}
-.ms .cmd .hash{word-break: break-all; white-space: normal; font-size: var(--co-1); color: #D4D4D8;}
-.ms .copy{flex: none; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--s2); color: var(--ink); font: 700 var(--co-1)/1 var(--sans); cursor: pointer;}
-.ms .copy:hover{border-color: var(--line-hi);}
-.ms .cmp{margin-top: 44px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;}
-.ms .cmp-card{border: 1px solid var(--line); border-radius: var(--bo-2); background: var(--s1); padding: 30px;}
-.ms .cmp-card.with{background: linear-gradient(180deg, #1B1A22 0%, #161618 100%); border-color: rgba(196,181,253,0.34);}
-.ms .cmp-top{display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--line);}
-.ms .cmp-top h3{font-size: var(--co-5); font-weight: 800; letter-spacing: -0.02em;}
-.ms .chip{font-size: var(--co-1); font-weight: 700; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,0.07); color: var(--mid); white-space: nowrap;}
-.ms .with .chip{background: var(--pearl); color: #0F172A;}
-.ms .rows{list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 22px;}
-.ms .rows li{display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px;}
-.ms .ico{width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,0.06); color: var(--low); margin-top: 2px;}
-.ms .with .ico{background: rgba(196,181,253,0.16); color: #C4B5FD;}
-.ms .rk{font-size: var(--co-1); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--low);}
-.ms .with .rk{color: #C4B5FD;}
-.ms .rt{margin-top: 2px; font-size: var(--co-4); font-weight: 700; letter-spacing: -0.01em;}
-.ms .rb{margin-top: 4px; font-size: var(--co-2); color: var(--mid);}
-.ms .tiers{margin-top: 44px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch;}
-.ms .tier{position: relative; border: 1px solid var(--line); border-radius: var(--bo-2); background: var(--s1); padding: 30px 28px; display: flex; flex-direction: column; gap: 14px;}
-.ms .tier.feat{border: 1px solid transparent; background: linear-gradient(#17171A, #17171A) padding-box, var(--grad) border-box; box-shadow: 0 30px 80px -40px rgba(245,194,231,0.35);}
-.ms .tier-tag{align-self: flex-start; font-size: var(--co-1); font-weight: 700; padding: 4px 11px; border-radius: 999px; background: rgba(255,255,255,0.07); color: var(--mid);}
-.ms .feat .tier-tag{background: var(--pearl); color: #0F172A;}
-.ms .tier h3{font-size: var(--co-3); font-weight: 700; color: var(--mid);}
-.ms .price{font-size: var(--co-8); line-height: 1; font-weight: 800; letter-spacing: -0.04em;}
-.ms .feat .price{background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;}
-.ms .tnote{font-size: var(--co-2); color: var(--mid);}
-.ms .tnote strong{color: var(--ink);}
-.ms .tsum{font-size: var(--co-2); color: var(--mid); padding-bottom: 14px; border-bottom: 1px solid var(--line);}
-.ms .tlist{list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; flex: 1;}
-.ms .tlist li{display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; font-size: var(--co-2); color: #D4D4D8;}
-.ms .tlist li svg{margin-top: 3px;}
-.ms .tlist li.dim{color: var(--low);}
-.ms .tier .btn{width: 100%; margin-top: 6px;}
-.ms .boundary{margin-top: 20px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px;}
-.ms .note-card{border: 1px solid var(--line); border-radius: var(--bo-2); background: var(--s1); padding: 26px; display: flex; flex-direction: column; gap: 14px;}
-.ms .note-card h3{font-size: var(--co-4); font-weight: 800; letter-spacing: -0.02em;}
-.ms .note-card p{font-size: var(--co-3); color: var(--mid);}
-.ms .excl{display: flex; flex-wrap: wrap; gap: 8px;}
-.ms .excl span{font-size: var(--co-1); font-weight: 600; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--s2); color: #D4D4D8; text-decoration: line-through; text-decoration-color: rgba(232,64,13,0.8);}
-.ms table{width: 100%; border-collapse: collapse; font-size: var(--co-2);}
-.ms th, .ms td{text-align: left; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top;}
-.ms thead th{color: var(--low); font-size: var(--co-1); letter-spacing: 0.06em; text-transform: uppercase;}
-.ms tbody th{color: var(--ink); font-weight: 600; white-space: nowrap; padding-right: 14px;}
-.ms td{color: var(--mid);}
-.ms tr:last-child th, .ms tr:last-child td{border-bottom: 0;}
-.ms .faq{max-width: 860px; margin: 40px auto 0; display: grid; gap: 10px;}
-.ms .faq details{border: 1px solid var(--line); border-radius: var(--bo-1); background: var(--s1); transition: border-color .2s;}
-.ms .faq details[open], .ms .faq details:hover{border-color: var(--line-hi);}
-.ms .faq summary{list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; cursor: pointer; padding: 18px 22px; font-weight: 700; font-size: var(--co-4); letter-spacing: -0.01em; min-height: 56px;}
-.ms .faq summary::-webkit-details-marker{display: none;}
-.ms .faq summary svg{flex: none; transition: transform .25s var(--ease); color: var(--mid);}
-.ms .faq details[open] summary svg{transform: rotate(180deg);}
-.ms .faq .ans{padding: 0 22px 20px; color: var(--mid); font-size: var(--co-3);}
-.ms .faq .ans code{color: var(--ink); background: var(--s2); padding: 1px 6px; border-radius: var(--bo-1);}
-.ms footer{margin-top: 110px; border-top: 1px solid var(--line); padding: 32px 0; color: var(--low); font-size: var(--co-2);}
-.ms .foot{display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;}
-.ms .foot-l{display: flex; align-items: center; gap: 10px; color: var(--mid); font-weight: 600;}
-.ms .foot-r{display: flex; gap: 20px; flex-wrap: wrap;}
-.ms .foot-r a{color: var(--mid); text-decoration: none;}
-.ms .foot-r a:hover{color: var(--ink);}
-.ms .launch{position: fixed; z-index: 120; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 14px 56px 14px 20px; background: linear-gradient(90deg, #0E0E1A 0%, #1B1840 50%, #0E0E1A 100%); border-top: 1px solid rgba(155,138,251,0.28); font-size: var(--co-3);}
-.ms .launch[hidden]{display: none;}
-.ms .launch .lp{background: var(--violet); color: #15102B; font-size: var(--co-1); font-weight: 800; letter-spacing: 0.05em; padding: 4px 10px; border-radius: var(--bo-1); white-space: nowrap;}
-.ms .launch .lt{font-weight: 700;}
-.ms .launch .lt b{background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; font-weight: 800;}
-.ms .launch .btn{min-height: 40px; padding: 0 18px; background: #fff; color: #0F172A; font-weight: 800;}
-.ms .launch-x{position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--mid); cursor: pointer; display: grid; place-items: center;}
-.ms .launch-x:hover{color: var(--ink); background: rgba(255,255,255,0.08);}
-.ms dialog.cinema{width: min(1040px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 1px solid var(--line-hi); border-radius: var(--bo-2); background: #121214; color: var(--ink); overflow: hidden;}
-.ms dialog.cinema::backdrop{background: rgba(0,0,0,0.82); backdrop-filter: blur(6px);}
-.ms .cin{display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); max-height: calc(100vh - 34px);}
-.ms .cin-video{background: #000; display: grid; place-items: center; min-height: 0;}
-.ms .cin-video video{display: block; width: 100%; height: auto; max-height: calc(100vh - 34px); aspect-ratio: 9 / 16; background: #000;}
-.ms .cin-side{padding: 28px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto;}
-.ms .cin-side h3{font-size: var(--co-6); line-height: 1.22; letter-spacing: -0.03em; font-weight: 800;}
-.ms .cin-side .cm{color: var(--mid); font-size: var(--co-2);}
-.ms .cin-x{position: absolute; right: 14px; top: 14px; z-index: 5; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: rgba(15,15,15,0.7); color: var(--ink); cursor: pointer; display: grid; place-items: center;}
-.ms .cin-x:hover{border-color: var(--line-hi);}
-.ms .cin-lbl{font-size: var(--co-1); font-weight: 700; letter-spacing: 0.08em; color: var(--low); text-transform: uppercase;}
-.ms .rv{opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease);}
-.ms .rv.in{opacity: 1; transform: none;}
-.ms .st1{transition-delay: .06s;}
-.ms .st2{transition-delay: .12s;}
-.ms .st3{transition-delay: .18s;}
-@media (max-width: 1180px){
-.ms .grid{grid-template-columns: repeat(2, minmax(0, 1fr));}
-.ms .nav-links{gap: 20px;}
-.ms .nle{grid-template-columns: 1fr;}
-}
-@media (max-width: 960px){
-.ms .nav-links{display: none;}
-.ms .tiers{grid-template-columns: 1fr;}
-.ms .boundary, .ms .cmp{grid-template-columns: 1fr;}
-.ms .bar{flex-wrap: wrap;}
-.ms .bar .cats-wrap{order: 3; flex: 1 1 100%;}
-.ms .bar .sorts{flex: 1 1 auto; overflow-x: auto; scrollbar-width: none;}
-}
-@media (max-width: 640px){
-.ms .ribbon .ribbon-pill, .ms .ribbon a{display: none;}
-.ms .ribbon{font-size: var(--co-1); padding: 7px 14px;}
-.ms .bar .sorts{order: 1; flex: 1 1 0;}
-.ms .bar .anchor-pill{order: 2;}
-.ms .bar .cats-wrap{order: 3;}
-.ms .launch{flex-wrap: nowrap; justify-content: flex-start;}
-.ms .launch .lt{font-size: var(--co-2); line-height: 1.25;}
-.ms .mw{width: min(100% - 28px, 1392px);}
-.ms .grid{grid-template-columns: minmax(0, 1fr);}
-.ms .hero{padding: 28px 0 20px;}
-.ms .h1{font-size: var(--co-8);}
-.ms .sub{font-size: var(--co-3);}
-.ms .nav-in{height: 58px;}
-.ms .nav-act .btn-pearl{display: none;}
-.ms .anchor-pill{min-height: 44px; padding: 0 14px;}
-.ms .pill{padding: 12px 11px; font-size: var(--co-2);}
-.ms section.s{padding-top: 76px;}
-.ms .cin{grid-template-columns: 1fr; overflow-y: auto;}
-.ms .cin-video video{max-height: 56vh;}
-.ms .launch{gap: 10px; padding: 12px 52px 12px 14px; font-size: var(--co-2);}
-.ms .launch .lp{display: none;}
-.ms .launch .btn{min-height: 40px; padding: 0 14px; font-size: var(--co-2);}
-.ms{padding-bottom: 92px;}
-}
-@media (prefers-reduced-motion: reduce){
-.ms *{transition: none !important; animation: none !important; scroll-behavior: auto !important;}
-.ms .rv{opacity: 1; transform: none;}
-}
-.ms .micro{margin-top: 10px; font-size: var(--co-2); color: var(--low); font-weight: 500;}
-.ms .micro span + span::before{content: "·"; margin: 0 8px; color: #3F3F46;}
-.ms .arch{position: relative; width: 100%; margin-top: 10px;}
-.ms .arch-viewport{position: relative; width: 100%; height: clamp(280px, 23.6vw, 460px); overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;}
-.ms .arch-viewport.is-dragging{cursor: grabbing;}
-.ms .arch-viewport::before, .ms .arch-viewport::after{content: ""; position: absolute; top: 0; bottom: 0; width: 13%; z-index: 6; pointer-events: none;}
-.ms .arch-viewport::before{left: 0; background: linear-gradient(90deg, #0F172A 6%, rgba(15,15,15,0));}
-.ms .arch-viewport::after{right: 0; background: linear-gradient(270deg, #0F172A 6%, rgba(15,15,15,0));}
-.ms .arch-card{position: absolute; left: 0; top: 0; overflow: hidden; background: #161618; will-change: transform, width, height, clip-path; cursor: pointer; outline-offset: -3px;}
-.ms .arch-card-inner{position: relative; width: 100%; height: 100%;}
-.ms .arch-poster, .ms .arch-video{position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;}
-.ms .arch-video{opacity: 0; transition: opacity .3s ease;}
-.ms .arch-video.is-ready{opacity: 1;}
-.ms .arch-scrim{position: absolute; inset: auto 0 0 0; height: 36%; background: linear-gradient(180deg, rgba(15,23,42,0) 0%, rgba(15,23,42,0.74) 100%); pointer-events: none; opacity: 0; transition: opacity .22s ease;}
-.ms .arch-meta{position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 8px; pointer-events: none; opacity: 0; transition: opacity .22s ease;}
-.ms .arch-card:hover .arch-scrim, .ms .arch-card:hover .arch-meta, .ms .arch-card:focus-visible .arch-scrim, .ms .arch-card:focus-visible .arch-meta{opacity: 1;}
-.ms .frosted-play{width: 30px; height: 30px; flex: none; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(15,15,15,0.55); border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);}
-.ms .arch-label{font: 700 var(--co-1)/1.2 var(--sans); color: #FAFAFA; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
-.ms .arch-hint{margin-top: 6px; text-align: center; font-size: var(--co-1); color: var(--low); font-weight: 500;}
-.ms .gal-note{margin-top: 18px; text-align: center; font-size: var(--co-2); color: var(--low);}
-.ms .gal-note b{color: var(--mid); font-weight: 600;}
-.ms .card-meta{flex-direction: column;}
-.ms .card-title{flex: none;}
-.ms .grid{align-items: start;}
-.ms .bundle{margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; text-align: left; max-width: 520px; margin-inline: auto;}
-.ms .bundle li{display: grid; grid-template-columns: 20px minmax(0,1fr); gap: 10px; font-size: var(--co-3); color: #D4D4D8;}
-.ms .bundle li svg{margin-top: 3px;}
-@media (max-width: 820px){
-.ms .arch-viewport{height: 270px;}
-.ms .arch-viewport::before, .ms .arch-viewport::after{width: 9%;}
-.ms .micro{font-size: var(--co-1); margin-top: 8px;}
-.ms .micro span + span::before{margin: 0 5px;}
-.ms .eyebrow{font-size: var(--co-1); letter-spacing: 0.04em; padding: 5px 10px;}
-.ms .hero{padding-top: 14px;}
-.ms .hero-cta{gap: 10px; margin-top: 14px;}
-.ms .arch-hint{padding: 0 20px;}
-}
-.ms{--bg: #FAF6EC; --s1: #FFFFFF; --s2: #FFFFFF; --ink: #0F172A; --mid: #475569; --low: #64748B; --line: rgba(15,23,42,0.08); --line-hi: rgba(11,94,70,0.38); --jade: #0B5E46; --jade-h: #084735; --jade-bg: #E3F3EC; --cream: #FAF6EC; --cream2: #FEF8EC; --mint: #E6F2EE; --pale: #F2F8F5; --shadow: 0 18px 40px -24px rgba(15,23,42,0.14), 0 2px 6px rgba(15,23,42,0.04);}
-.ms :focus-visible{outline-color: var(--jade);}
-.ms::after{opacity: 0.025;}
-.ms .band{background: var(--b); box-shadow: 0 0 0 100vmax var(--b); clip-path: inset(0 -100vmax);}
-.ms .band-cream{--b: #FAF6EC;}
-.ms .band-mint{--b: #E6F2EE;}
-.ms .band-pale{--b: #F2F8F5;}
-.ms section.s{padding: 84px 0;}
-.ms footer{margin-top: 0; background: #FAF6EC; box-shadow: 0 0 0 100vmax #FAF6EC; clip-path: inset(0 -100vmax); border-top: 1px solid var(--line); color: var(--low);}
-.ms .foot-l{color: var(--mid);}
-.ms .foot-r a{color: var(--mid);}
-.ms .foot-r a:hover{color: var(--ink);}
-.ms .ribbon{background: var(--jade-bg); color: #084735; border-bottom: 1px solid rgba(11,94,70,0.12);}
-.ms .ribbon-pill{background: var(--jade); color: #fff;}
-.ms .nav{background: rgba(250,246,236,0.88); border-bottom: 1px solid var(--line);}
-.ms .nav-links a{color: var(--mid);}
-.ms .nav-links a:hover{color: var(--ink);}
-.ms .tag{background: rgba(15,23,42,0.07); color: var(--mid);}
-.ms .tag.new{background: var(--jade-bg); color: var(--jade);}
-.ms .btn-glass{background: #fff; border-color: rgba(15,23,42,0.12); color: var(--ink);}
-.ms .btn-glass:hover{border-color: var(--line-hi);}
-.ms .btn-pearl{background: var(--jade); color: #fff; box-shadow: 0 10px 24px -10px rgba(11,94,70,0.55); border-color: transparent;}
-.ms .btn-pearl:hover{background: var(--jade-h); box-shadow: 0 12px 28px -10px rgba(11,94,70,0.65);}
-.ms .hero{padding: 18px 0 0;}
-.ms .eyebrow{color: var(--jade); border: 1px solid rgba(11,94,70,0.32); background: var(--jade-bg); white-space: nowrap;}
-.ms .h1{text-transform: none; font-size: var(--co-9); line-height: 1.12; letter-spacing: -0.035em; color: var(--ink);}
-.ms .h1 .l2{margin-top: 0.1em;}
-.ms .h1 .hl{color: var(--jade);}
-.ms .h1, .ms .h1 .l2{text-wrap: balance;}
-.ms .sub{color: var(--mid); max-width: 840px; font-size: var(--co-4);}
-.ms .link-quiet{color: var(--mid); border-bottom-color: rgba(15,23,42,0.25);}
-.ms .link-quiet:hover{color: var(--ink); border-color: var(--ink);}
-.ms .micro{color: var(--low);}
-.ms .micro span + span::before{color: #CBD5E1;}
-.ms .arch-viewport::before{background: linear-gradient(90deg, #FAF6EC 6%, rgba(250,246,236,0));}
-.ms .arch-viewport::after{background: linear-gradient(270deg, #FAF6EC 6%, rgba(250,246,236,0));}
-.ms .arch-card{overflow: visible; background: transparent; filter: drop-shadow(0 14px 16px rgba(15,23,42,0.20)) drop-shadow(0 2px 3px rgba(15,23,42,0.10)); outline-offset: 4px;}
-.ms .arch-card-inner{background: var(--jade-bg); overflow: hidden;}
-.ms .arch-scrim{height: 36%; background: linear-gradient(180deg, rgba(15,23,42,0) 0%, rgba(15,23,42,0.74) 100%);}
-.ms .frosted-play{background: rgba(15,23,42,0.5); border-color: rgba(255,255,255,0.3);}
-.ms .arch-label{color: #fff;}
-.ms .arch-hint{color: var(--low);}
-.ms .s-eyebrow{color: var(--jade);}
-.ms .s-title em{background: none; -webkit-text-fill-color: var(--jade); color: var(--jade);}
-.ms .s-desc{color: var(--mid);}
-.ms .s-desc code{background: rgba(15,23,42,0.06); border-color: transparent; color: var(--ink);}
-.ms .pains{list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 20px;}
-.ms .pain, .ms .panel, .ms .note-card, .ms .tier, .ms .cmp-card, .ms .faq details, .ms .steps li{background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: var(--bo-2);}
-.ms .pain{padding: 26px 24px 28px; display: flex; flex-direction: column; gap: 12px;}
-.ms .pain-ico{width: 44px; height: 44px; border-radius: var(--bo-1); display: grid; place-items: center; background: #FEF2F2;}
-.ms .pain h3{font-size: var(--co-4); line-height: 1.25; letter-spacing: -0.02em; font-weight: 800; color: var(--ink);}
-.ms .pain p{font-size: var(--co-3); color: var(--mid); line-height: 1.55;}
-.ms .bridge{max-width: 820px; margin: 0 auto 28px; text-align: center; font-size: var(--co-4); font-weight: 600; color: var(--ink); letter-spacing: -0.01em;}
-.ms .steps{list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px;}
-.ms .steps li{padding: 26px 26px 28px; position: relative;}
-.ms .step-n{width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--jade); color: #fff; font: 800 var(--co-4) var(--sans); margin-bottom: 14px;}
-.ms .steps h3{font-size: var(--co-4); line-height: 1.25; letter-spacing: -0.02em; font-weight: 800;}
-.ms .steps p{margin-top: 6px; font-size: var(--co-3); color: var(--mid);}
-.ms .pillgroup{border-color: var(--line); background: rgba(255,255,255,0.7);}
-.ms .pill{color: var(--mid);}
-.ms .pill:hover{color: var(--ink);}
-.ms .pill[aria-pressed="true"]{background: var(--jade-bg); color: var(--jade); box-shadow: inset 0 0 0 1px rgba(11,94,70,0.22);}
-.ms .anchor-pill{background: #fff; border-color: var(--line); color: var(--mid);}
-.ms .anchor-pill:hover{color: var(--ink); border-color: var(--line-hi);}
-.ms .media{background: var(--jade-bg); border-color: var(--line); box-shadow: var(--shadow);}
-.ms .card:hover .media{border-color: var(--line-hi); box-shadow: 0 24px 46px -24px rgba(15,23,42,0.28);}
-.ms .media video, .ms .media img.poster{background: var(--jade-bg);}
-.ms .card-title{color: var(--ink);}
-.ms .lynx-tag{background: var(--jade-bg); color: var(--jade);}
-.ms .gal-note{color: var(--low);}
-.ms .gal-note b{color: var(--mid);}
-.ms .slide-strip{background: var(--pale);}
-.ms .bezel{background: #fff; border-color: var(--line); box-shadow: var(--shadow); border-radius: var(--bo-2);}
-.ms .bezel-top{background: #F1F5F3; border-bottom-color: var(--line);}
-.ms .dots i{background: #CBD5E1;}
-.ms .bezel-url{color: var(--low);}
-.ms .tabs{background: #fff; border-color: var(--line);}
-.ms .bezel-cap{color: var(--mid); border-top-color: var(--line);}
-.ms .bezel-cap strong{color: var(--ink);}
-.ms .panel{padding: 28px;}
-.ms .checks li{color: var(--mid);}
-.ms .checks strong{color: var(--ink);}
-.ms .cmd{background: #0F172A; border-color: #0F172A;}
-.ms .cmd-head{color: #94A3B8; border-bottom-color: rgba(255,255,255,0.1);}
-.ms .cmd pre, .ms .cmd .hash{color: #E2E8F0;}
-.ms .cmd code{color: inherit;}
-.ms .copy{background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.16); color: #E2E8F0;}
-.ms .copy:hover{border-color: rgba(255,255,255,0.4);}
-.ms .cmp-card{padding: 30px;}
-.ms .cmp-card.with{background: linear-gradient(180deg, #fff 0%, #F2F8F5 100%); border: 1.5px solid rgba(11,94,70,0.4);}
-.ms .cmp-top{border-bottom-color: var(--line);}
-.ms .chip{background: #F1F5F9; color: var(--mid);}
-.ms .with .chip{background: var(--jade); color: #fff;}
-.ms .ico{background: #F1F5F9; color: #64748B;}
-.ms .with .ico{background: var(--jade-bg); color: var(--jade);}
-.ms .rk{color: var(--low);}
-.ms .with .rk{color: var(--jade);}
-.ms .rt{color: var(--ink);}
-.ms .rb{color: var(--mid);}
-.ms .tier.feat{background: #fff; border: 2px solid var(--jade); box-shadow: 0 30px 60px -34px rgba(11,94,70,0.45), 0 2px 6px rgba(15,23,42,0.05);}
-.ms .tier-tag{background: #F1F5F9; color: var(--mid);}
-.ms .feat .tier-tag{background: var(--jade); color: #fff;}
-.ms .tier h3{color: var(--mid);}
-.ms .feat .price{background: none; -webkit-text-fill-color: var(--jade); color: var(--jade);}
-.ms .tnote{color: var(--mid);}
-.ms .tnote strong{color: var(--ink);}
-.ms .tsum{color: var(--mid); border-bottom-color: var(--line);}
-.ms .tlist li{color: #334155;}
-.ms .tlist li.dim{color: var(--low);}
-.ms .excl span{background: #fff; border-color: rgba(220,38,38,0.25); color: #334155; text-decoration-color: rgba(220,38,38,0.7);}
-.ms th, .ms td{border-bottom-color: var(--line);}
-.ms thead th{color: var(--low);}
-.ms tbody th{color: var(--ink);}
-.ms td{color: var(--mid);}
-.ms .note-card p{color: var(--mid);}
-.ms .faq details{border-radius: var(--bo-2);}
-.ms .faq details[open], .ms .faq details:hover{border-color: var(--line-hi);}
-.ms .faq .ans{color: var(--mid);}
-.ms .faq .ans code{background: rgba(15,23,42,0.06); color: var(--ink);}
-.ms .faq summary svg{color: var(--mid);}
-.ms .bundle li{color: #334155;}
-.ms .launch{background: rgba(255,255,255,0.94); border-top: 1px solid var(--line); box-shadow: 0 -10px 30px -18px rgba(15,23,42,0.25); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);}
-.ms .launch .lp{background: var(--jade); color: #fff;}
-.ms .launch .lt b{background: none; -webkit-text-fill-color: var(--jade); color: var(--jade);}
-.ms .launch .btn{background: var(--jade); color: #fff;}
-.ms .launch .btn:hover{background: var(--jade-h);}
-.ms .launch-x{color: var(--low);}
-.ms .launch-x:hover{color: var(--ink); background: rgba(15,23,42,0.06);}
-.ms dialog.cinema{background: #fff; color: var(--ink); border-color: var(--line);}
-.ms dialog.cinema::backdrop{background: rgba(15,23,42,0.72);}
-.ms .cin-x{background: #fff; border-color: var(--line); color: var(--ink);}
-.ms .cin-side .cm{color: var(--mid);}
-.ms .cin-lbl{color: var(--jade);}
-@media (max-width: 1180px){
-.ms .pains{grid-template-columns: repeat(2, minmax(0,1fr));}
-}
-@media (max-width: 960px){
-.ms .steps{grid-template-columns: 1fr;}
-}
-@media (max-width: 640px){
-.ms .pains{grid-template-columns: 1fr;}
-.ms section.s{padding: 60px 0;}
-.ms .h1{font-size: var(--co-7);}
-.ms .sub{font-size: var(--co-3);}
-.ms .eyebrow{font-size: var(--co-1); letter-spacing: 0.02em; padding: 5px 9px;}
-.ms .bridge{font-size: var(--co-3); text-align: left;}
-}
-/* ---- ghép vào khung CSS chung của lynxai.vn ---- */
-.ms{font-family:var(--sans);color:var(--ink);background:#FAF6EC;padding-bottom:0;overflow-x:clip}
-.ms section{padding:0}
-.ms section.s{padding:84px 0}
-.ms h1,.ms h2,.ms h3,.ms h4{font-family:inherit;text-wrap:balance}
-.ms img{max-width:100%}
-.ms a{overflow-wrap:normal}
-.ms .tem{color:#1d0e18}
-.ms .tem{display:inline-flex;align-items:center;min-height:44px;padding-block:0}
-.ms .link-quiet{display:inline-flex;align-items:center;min-height:44px;border-bottom:0;text-decoration:underline;text-decoration-color:rgba(15,23,42,.3);text-underline-offset:5px}
-.ms .pill{min-height:44px}
-.ms .copy{min-height:44px;padding:0 16px}
-.ms .card-title{min-height:44px;display:inline-flex;align-items:flex-start}
-.ms .slides-toggle{position:static;align-self:flex-start;min-height:44px;padding:0 16px;background:#fff;color:var(--jade);border:1px solid rgba(11,94,70,.3);backdrop-filter:none;-webkit-backdrop-filter:none;font-size:var(--co-2)}
-.ms .slides-toggle:hover{border-color:var(--jade)}
-.ms .foot-r a{display:inline-flex;align-items:center;min-height:44px}
-.ms .launch .btn{min-height:44px}
-.ms .launch-x{width:44px;height:44px}
-.ms .cin-x{width:44px;height:44px}
-.ms .note-card th a{display:inline-flex;align-items:center;min-height:44px}
-@media (max-width:640px){.ms .anchor-pill{display:none}.ms .bar .sorts{flex:1 1 100%}}.ms .tlist{align-content:start}
-.ms .micro span{white-space:nowrap}
-.ms .ms-nav.dau{padding:0 0 6px;border-radius:0 0 var(--bo-3) var(--bo-3);overflow:visible}
-.ms .ms-nav .thanh{padding:14px 0 6px}
-.ms .ms-nav .wrap{max-width:1392px}
-.ms .nut{margin-top:0;min-height:48px;padding:0 26px;background:var(--jade);color:#fff;font:800 var(--co-3)/1 var(--sans);box-shadow:0 10px 24px -10px rgba(11,94,70,.55)}
-.ms .nut:hover{background:var(--jade-h);transform:translateY(-1px)}
-.ms .nut.khoa{background:#fff;color:var(--mid);border:1.5px dashed rgba(15,23,42,.25);box-shadow:none;cursor:not-allowed}
-.ms .goi-tai{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:8px}
-.ms .tep{margin:0;font-size:var(--co-2);color:var(--low)}
-.ms .hai-cot{margin-top:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
-.ms .co{margin:14px 0 0}
-.ms .co div{padding:12px 0;border-top:1px solid var(--line)}
-.ms .co dt{font:800 var(--co-4)/1.3 var(--sans);color:var(--ink)}
-.ms .co dd{margin:2px 0 0;font-size:var(--co-3);color:var(--mid)}
-.ms .ds-tep{margin-top:12px}
-.ms .ds-tep summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--jade-bg);color:var(--jade);font-weight:700;font-size:var(--co-2)}
-.ms .ds-tep ul{margin:12px 0 0;padding-left:1.2em;font-size:var(--co-2);color:var(--mid);display:grid;gap:4px}
-.ms .gach{margin:14px 0 0;padding-left:1.2em;display:grid;gap:10px;color:var(--mid);font-size:var(--co-3)}
-.ms .buoc{list-style:none;counter-reset:b;margin:40px auto 0;padding:0;display:grid;gap:24px;max-width:860px}
-.ms .buoc>li{counter-increment:b;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 16px;background:#fff;border:1px solid var(--line);border-radius:var(--bo-2);box-shadow:var(--shadow);padding:22px 24px}
-.ms .buoc>li::before{content:counter(b);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--jade);color:#fff;font:800 var(--co-4)/1 var(--sans)}
-.ms .buoc>li>div{min-width:0}
-.ms .buoc h3{font-size:var(--co-4);line-height:1.3;letter-spacing:-.02em;font-weight:800;padding-top:7px}
-.ms .buoc p{margin:10px 0 0;font-size:var(--co-3);color:var(--mid)}
-.ms .buoc .may{font-weight:700;color:var(--ink)}
-.ms .buoc pre{margin:6px 0 0;padding:12px 16px;border-radius:var(--bo-1);background:#0F172A;color:#E2E8F0;overflow-x:auto;font:500 var(--co-2)/1.6 var(--mono)}
-.ms .buoc pre code{white-space:pre;overflow-wrap:normal;font-size:inherit}
-.ms .buoc p code{background:rgba(15,23,42,.06);padding:1px 6px;border-radius:var(--bo-1);color:var(--ink);overflow-wrap:anywhere}
-.ms .note-card .may{font-weight:700}
-.ms .dk{margin:6px 0 0;padding-left:1.2em;display:grid;gap:6px;font-size:var(--co-3);color:var(--mid)}
-.ms .note-card h3{margin-top:6px}
-.ms .note-card h3:first-child{margin-top:0}
-.ms .note-card table+p,.ms .note-card table+h3{margin-top:14px}
-.ms .wl-hook{max-width:760px;margin:0 auto;text-align:center}
-.ms .wl-hook .bundle{margin-top:24px}
-.ms .wl-cta{margin-top:26px}
-.ms .ms-chan{margin:0;padding:34px 0 120px;background:#FAF6EC;border-top:1px solid var(--line);text-align:left;color:var(--low)}
-.ms .ms-chan p{margin:0}
-.ms .foot-l{font-weight:600}
-.ms .launch{display:none}
-.ms .launch.on{display:flex}
-.ms .wl-fab{display:none!important}
-@media (max-width:640px){.ms .launch{padding-right:68px}}
-.ms .wl-sec,.ms .wl-pop-bg,.ms .wl-fab{--wl-bg:#fff;--wl-bd:rgba(15,23,42,.1);--wl-shadow:0 18px 40px -24px rgba(15,23,42,.18),0 2px 6px rgba(15,23,42,.05);--wl-title:#0F172A;--wl-text:#334155;--wl-muted:#475569;--wl-badge-bg:#E3F3EC;--wl-badge-fg:#0B5E46;--wl-badge-bd:rgba(11,94,70,.25);--wl-chip-bg:#F2F8F5;--wl-chip-bd:rgba(15,23,42,.12);--wl-chip-fg:#0F172A;--wl-chip-hover-bg:#E3F3EC;--wl-chip-hover-bd:#0B5E46;--wl-chip-on-bg:#0B5E46;--wl-chip-on-bd:#0B5E46;--wl-chip-on-fg:#fff;--wl-dot-bd:rgba(15,23,42,.3);--wl-dot-on:#fff;--wl-in-bg:#fff;--wl-in-bd:rgba(15,23,42,.18);--wl-in-fg:#0F172A;--wl-in-ph:#64748B;--wl-btn-bg:#0B5E46;--wl-btn-hover:#084735;--wl-btn-fg:#fff;--wl-btn-shadow:0 10px 24px -10px rgba(11,94,70,.55);--wl-focus:#0B5E46;--wl-close-bg:#F1F5F9;--wl-close-bd:rgba(15,23,42,.12);--wl-close-fg:#0F172A;--wl-fab-bg:#0B5E46;--wl-fab-hover:#084735;--wl-fab-fg:#fff;--wl-fab-bd:#fff;--wl-fab-shadow:0 12px 28px -8px rgba(11,94,70,.55)}
-.ms .wl-sec{padding:84px 0}
-.ms .wl-nen2{background:#F2F8F5;box-shadow:0 0 0 100vmax #F2F8F5;clip-path:inset(0 -100vmax)}
-@media (max-width:960px){.ms .hai-cot{grid-template-columns:1fr}}
-@media (max-width:640px){.ms .buoc>li{grid-template-columns:1fr;gap:10px}.ms .ms-chan{padding-bottom:140px}.ms .wl-sec{padding:60px 0}}
-
-
-</style>
 </head>
 <body>
 <div class="ms">
-<div class="ribbon" id="ribbon">
-  <span class="ribbon-pill">MỞ BÁN ĐỢT ĐẦU</span>
-  <span>Tải gói 0đ dựng thử ngay. Creator Pro từ 499k, mua một lần.</span>
-  <a href="#bang-gia">Xem bảng giá</a>
-</div>
-<header class="dau ms-nav"><div class="wrap"><div class="thanh"><a class="tem" href="../">Lynx&nbsp;<span>AI</span></a><nav aria-label="Các phần của trang"><ul><li><a href="../kho-repo/">Repo</a></li><li><a href="../kho-skill/">Skill</a></li><li><a href="../tai-lieu/">Tài liệu</a></li><li><a href="../bai-viet/">Bài viết</a></li><li><a href="../bo-skill-dung-video/" aria-current="page">Dựng video</a></li></ul></nav></div></div></header>
+<header class="dau ms-nav"><div class="wrap"><div class="thanh"><a class="tem" href="../"><img width="36" height="36" alt="" src="../anh/b-icon-96x96.png">Lynx&nbsp;<span>AI</span></a><nav id="links" aria-label="Các phần của trang"><ul><li><a href="../kho-repo/">Repo</a></li><li><a href="../kho-skill/">Skill</a></li><li><a href="../tai-lieu/">Tài liệu</a></li><li><a href="../bai-viet/">Bài viết</a></li><li><a href="../bo-skill-dung-video/" aria-current="page">Dựng video</a></li></ul></nav><a class="nav-cta" href="#bang-gia">Bảng giá ↗</a><button class="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Mở trình đơn">☰</button></div></div></header>
+
 <main id="top">
-  <section class="hero mw" aria-labelledby="h1">
-    <span class="eyebrow">NGÁN CẮT CLIP CẢ TỐI &amp; ĐÓNG PHÍ TOOL MỖI THÁNG?</span>
-    <h1 class="h1" id="h1">Ngồi cả tối mới ra 1 clip dọc?<span class="l2">Để 1 lệnh dựng đủ <span class="hl">30 video/tháng</span></span></h1>
-    <p class="sub">Quay thô hoặc ném kịch bản vào Claude Code, Codex, Cursor hay Antigravity — máy tự cắt khoảng ậm ừ, khóa phụ đề karaoke chuẩn dấu Việt và xuất 60fps. 0đ phí SaaS, dữ liệu ở yên trên máy bạn.</p>
-    <div class="hero-cta">
-      <a class="btn btn-pearl" href="https://github.com/dacthinh05/lynxai-web/releases/download/bo-skill-v1/lynx-dung-video-mien-phi.zip">Tải gói 0đ dựng thử ngay <span aria-hidden="true">→</span></a>
-      <a class="link-quiet" href="#bang-gia">Xem bảng giá</a>
+<section class="hero mw" aria-labelledby="h1">
+  <div class="hero-text">
+    <div class="tag"><span aria-hidden="true"></span> LYNX STUDIO KIT <b> / </b> SKILL CHO CLAUDE</div>
+    <h1 id="h1">Một ý tưởng.<br><em>Một video dọc.</em></h1>
+    <p class="sub">Bắt đầu từ vài dòng tiếng Việt. Dùng Claude và bộ skill của Lynx AI để dựng video dọc có phụ đề và ảnh bìa ngay trên máy bạn.</p>
+    <div class="hero-cta"><a class="btn btn-pearl" href="https://github.com/dacthinh05/lynxai-web/releases/download/bo-skill-v1/lynx-dung-video-mien-phi.zip">Tải bộ skill 0đ <span aria-hidden="true">↓</span></a><a class="btn btn-glass" href="#cach-dung"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M7 4.5a1 1 0 0 1 1.5-.85L21 11a1.2 1.2 0 0 1 0 2L8.5 20.35A1 1 0 0 1 7 19.5z"/></svg> Xem cách dựng</a></div>
+    <p class="micro">ZIP · 35 KB <span>✦</span> Không cần thẻ <span>✦</span> Không watermark</p>
+    <p class="hero-nav"><a href="#video-mau">8 video mẫu</a><i></i><a href="#bang-gia">So sánh các gói</a><i></i><a href="#cai-dat">Cách cài</a></p>
+  </div>
+  <div class="theater" aria-label="Phát video thật của Lynx AI">
+    <div class="cosmos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="reel">
+      <button class="still left" data-film="sheet" aria-label="Xem mẫu số liệu 15 giây"><img src="../anh/b-bs-p-sheet.webp" alt=""></button>
+      <button class="still right" data-film="tin" aria-label="Xem mẫu tin AI 28 giây"><img src="../anh/b-bs-p-tin.webp" alt=""></button>
+      <button class="still front" data-film="pdf" aria-label="Phát video hướng dẫn quét PDF, 25 giây"><img src="../anh/b-bs-p-pdf.webp" alt=""><span class="watch"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M7 4.5a1 1 0 0 1 1.5-.85L21 11a1.2 1.2 0 0 1 0 2L8.5 20.35A1 1 0 0 1 7 19.5z"/></svg> Phát mẫu <b>0:25</b></span></button>
     </div>
-    <p class="micro"><span>Chạy trên laptop 8 GB RAM</span><span>Không cần thẻ</span><span>Không watermark</span></p>
-  </section>
-
-  <section class="arch" aria-label="Dải video chạy thật">
-    <div class="arch-viewport" id="arch-viewport" role="region" aria-label="Vòng cung 10 thẻ video chạy thật, kéo ngang để xoay, bấm thẻ để mở có tiếng"></div>
-    <p class="arch-hint">Kéo ngang để xoay vòng · Bấm thẻ bất kỳ để mở full âm thanh gốc</p>
-  </section>
-
-  <section class="s mw band band-mint" id="noi-dau" aria-labelledby="t-pain">
-    <div class="s-head rv">
-      <p class="s-eyebrow">Nghe có quen không?</p>
-      <h2 class="s-title" id="t-pain">Muốn ra video đều mỗi ngày, nhưng kẹt đúng <em>4 chỗ này</em></h2>
-    </div>
-    <ul class="pains rv st1">
-      <li class="pain"><span class="pain-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Mất cả tối cho 1 clip 30 giây.</h3><p>Quay 5 phút nhưng cắt từng chỗ ậm ừ, sửa phụ đề tiếng Việt nhảy sai dấu, né nút che TikTok. Làm vài hôm là nản bỏ kênh.</p></li>
-      <li class="pain"><span class="pain-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg></span><h3>Đóng phí SaaS mỗi tháng vẫn bị trói.</h3><p>CapCut Pro, web tạo phụ đề, app AI... tháng bận không làm vẫn trừ tiền. Ngừng gia hạn là khóa xuất file hoặc dính watermark.</p></li>
-      <li class="pain"><span class="pain-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></span><h3>Đổi 1 câu mở đầu phải dựng lại từ đầu.</h3><p>Kéo thả tay quá lâu. Thuê ngoài thì mỗi lần sửa nhỏ phải chờ nhắn qua nhắn lại, trễ mất trend trong ngày.</p></li>
-      <li class="pain"><span class="pain-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h3>Sợ lộ clip thô khi đẩy lên web ngoài.</h3><p>Tài liệu nội bộ, số liệu kinh doanh hay clip quay mặt chưa cắt ghép đều phải upload lên máy chủ bên thứ ba mới xử lý được.</p></li>
-    </ul>
-  </section>
-
-  <section class="s mw band band-cream" id="video-mau" aria-label="Thư viện video mẫu">
-    <p class="bridge rv">Chuyển toàn bộ khâu dựng về ngay ổ cứng của bạn — xem 8 mẫu dựng thật bằng Lynx Studio Kit bên dưới (rê chuột để xem động, bấm để nghe tiếng gốc):</p>
+    <div class="wave" aria-hidden="true"><i style="--h:12%"></i><i style="--h:20%"></i><i style="--h:45%"></i><i style="--h:40%"></i><i style="--h:34%"></i><i style="--h:70%"></i><i style="--h:87%"></i><i style="--h:20%"></i><i style="--h:35%"></i><i style="--h:22%"></i><i style="--h:45%"></i><i style="--h:89%"></i><i style="--h:63%"></i><i style="--h:76%"></i><i style="--h:38%"></i><i style="--h:43%"></i><i style="--h:53%"></i><i style="--h:30%"></i><i style="--h:68%"></i><i style="--h:88%"></i><i style="--h:63%"></i><i style="--h:47%"></i><i style="--h:81%"></i><i style="--h:28%"></i><i style="--h:16%"></i><i style="--h:32%"></i><i style="--h:36%"></i><i style="--h:49%"></i><i style="--h:65%"></i><i style="--h:54%"></i><i style="--h:43%"></i><i style="--h:95%"></i><i style="--h:65%"></i><i style="--h:37%"></i><i style="--h:47%"></i><i style="--h:29%"></i><i style="--h:11%"></i><i style="--h:18%"></i><i style="--h:29%"></i><i style="--h:15%"></i></div>
+  </div>
+</section>
+<section id="cach-dung" class="s mw" aria-labelledby="t-steps">
+  <div class="s-head"><p class="s-eyebrow">Bàn dựng tương tác</p><h2 class="s-title" id="t-steps">Một mẹo quét PDF <em>trong 25 giây.</em></h2><p class="s-desc">Chọn từng bước để xem cách kể chuyện. Hai bước đầu minh họa quy trình, video cuối là bản đã đăng trên kênh Lynx AI.</p></div>
+  <div class="lab">
+   <div class="rail" role="tablist" aria-label="Quy trình dựng thử">
+    <button id="r1" type="button" role="tab" aria-selected="true" aria-controls="s1" data-step="1"><span>01</span> Ý tưởng</button>
+    <button id="r2" type="button" role="tab" aria-selected="false" aria-controls="s2" data-step="2"><span>02</span> Kịch bản</button>
+    <button id="r3" type="button" role="tab" aria-selected="false" aria-controls="s3" data-step="3"><span>03</span> Video</button>
+   </div>
+   <div class="line" aria-hidden="true"><i></i></div>
+   <div id="s1" class="scene active" role="tabpanel" aria-labelledby="r1">
+    <div class="copyblock"><p class="chapter">01 / Lời nhờ Claude</p><h3>Từ một câu hỏi thường gặp.</h3><p>“Làm thế nào để quét hồ sơ thành PDF mà không bị dính logo ứng dụng?”</p><button class="next" data-go="2">Chia thành 3 cảnh →</button></div>
+    <div class="prompt"><span>Ví dụ câu lệnh</span><p id="sample">Viết kịch bản video dọc 25 giây về cách quét hồ sơ bằng OpenScan trên Android. Mở đầu bằng một tình huống gấp, minh họa thao tác và nhắc người xem kiểm tra quyền riêng tư.</p><button class="copy" data-copy-from="sample">Chép câu lệnh</button></div>
+   </div>
+   <div id="s2" class="scene" role="tabpanel" aria-labelledby="r2">
+    <div class="copyblock"><p class="chapter">02 / Kịch bản minh họa</p><h3>Mỗi cảnh làm rõ một việc.</h3><p>Mở bằng chuyện hồ sơ sắp đến hạn. Cho thấy cách nắn thẳng giấy. Kết lại bằng bản PDF không dính logo.</p><button class="next" data-go="3">Xem thành phẩm →</button></div>
+    <div class="storyboard"><figure><img src="shot-4.webp" alt="Mở đầu" loading="lazy"><figcaption>00:04 · Mở đầu</figcaption></figure><figure><img src="shot-12.webp" alt="Thao tác" loading="lazy"><figcaption>00:12 · Thao tác</figcaption></figure><figure><img src="shot-21.webp" alt="Kết quả" loading="lazy"><figcaption>00:21 · Kết quả</figcaption></figure></div>
+   </div>
+   <div id="s3" class="scene" role="tabpanel" aria-labelledby="r3">
+    <div class="copyblock"><p class="chapter">03 / Bản đã đăng</p><h3>Quét xong, PDF sạch logo.</h3><p>Đây là video thật của kênh Lynx AI, không phải kết quả tạo trực tiếp trên trang. Video mẫu và mascot không nằm trong gói tải về.</p><button class="btn btn-pearl" data-film="pdf"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M7 4.5a1 1 0 0 1 1.5-.85L21 11a1.2 1.2 0 0 1 0 2L8.5 20.35A1 1 0 0 1 7 19.5z"/></svg> Phát video 25 giây</button></div>
+    <button class="final" data-film="pdf" aria-label="Phát video hoàn chỉnh"><img src="../anh/b-bs-p-pdf.webp" alt=""><span><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M7 4.5a1 1 0 0 1 1.5-.85L21 11a1.2 1.2 0 0 1 0 2L8.5 20.35A1 1 0 0 1 7 19.5z"/></svg></span></button>
+   </div>
+   <p class="lab-note">Gói 0đ dựng video dọc 1080 × 1920, có phụ đề theo đoạn. Bạn tự thêm giọng đọc. <a href="#trong-goi">Xem giới hạn của gói</a></p>
+  </div>
+</section>  <section class="s mw band band-cream" id="video-mau" aria-label="Thư viện video mẫu">
+    <div class="s-head"><p class="s-eyebrow">Thư viện video</p><h2 class="s-title">Tám cách đưa ý tưởng <em>lên màn hình.</em></h2><p class="s-desc">Chọn một mẫu để mở trình phát. Video chỉ chạy khi bạn bấm.</p></div>
     <div class="bar">
       <div class="pillgroup sorts" role="group" aria-label="Sắp xếp">
         <button class="pill" type="button" data-sort="featured" aria-pressed="true">Nổi bật</button>
@@ -813,7 +86,7 @@ html{scroll-padding-top:16px}
         <button class="pill" type="button" data-sort="real" aria-pressed="false">Kênh thật</button>
       </div>
       <div class="cats-wrap">
-        <div class="pillgroup cats" role="toolbar" aria-label="Lọc theo nhóm">
+        <div class="pillgroup cats" role="group" aria-label="Lọc theo nhóm">
           <button class="pill" type="button" data-filter="all" aria-pressed="true">Tất cả (8)</button>
           <button class="pill" type="button" data-filter="explainer" aria-pressed="false">Explainer</button>
           <button class="pill" type="button" data-filter="so-lieu" aria-pressed="false">Số liệu</button>
@@ -831,13 +104,13 @@ html{scroll-padding-top:16px}
     <ul class="grid" id="grid">
       <li class="card" data-cat="explainer motion" data-order="1" data-motion="1" data-real="9">
         <button type="button" class="media" data-open aria-label="Mở video Video giới thiệu chuẩn Studio (46s)"
-          data-src="../anh/b-bs-v-hero.mp4" data-title="Video giới thiệu chuẩn Studio (46s)" data-meta="46s · 1080×1920 · 60fps · -15.0 LUFS · Video mở đầu, chỉ để trình chiếu trên trang này">
-          <video muted loop playsinline preload="none" poster="../anh/b-bs-p-hero.webp" src="../anh/b-bs-v-hero.mp4" aria-hidden="true"></video>
+          data-src="../anh/b-bs-v-hero.mp4" data-title="Video giới thiệu chuẩn Studio (46s)" data-meta="46s · Bản xem 720×1280 · 60fps · -15.0 LUFS · Video mở đầu, chỉ để trình chiếu trên trang này">
+          <img class="poster" loading="lazy" src="../anh/b-bs-p-hero.webp" alt="">
           <span class="play-hover" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         </button>
         <div class="card-meta">
           <div class="card-tags">
-            <span class="card-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>MIT · Nổi bật</span>
+            <span class="card-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>Giới thiệu</span>
             <span class="card-dur"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>0:46</span>
           </div>
           <button type="button" class="card-title" data-open-proxy>Video giới thiệu chuẩn Studio (46s)</button>
@@ -845,8 +118,8 @@ html{scroll-padding-top:16px}
       </li>
       <li class="card" data-cat="explainer motion" data-order="2" data-motion="2" data-real="9">
         <button type="button" class="media" data-open aria-label="Mở video Giải thích quy trình động 60fps"
-          data-src="../anh/b-bs-v-exp.mp4" data-title="Giải thích quy trình động 60fps" data-meta="16.2s · 1080×1920 · 60fps · Phụ đề khớp giọng ≤15ms · MIT">
-          <video muted loop playsinline preload="none" poster="../anh/b-bs-p-exp.webp" src="../anh/b-bs-v-exp.mp4" aria-hidden="true"></video>
+          data-src="../anh/b-bs-v-exp.mp4" data-title="Giải thích quy trình động 60fps" data-meta="16.2s · Bản xem 720×1280 · 60fps · Phụ đề khớp giọng ≤15ms · MIT">
+          <img class="poster" loading="lazy" src="../anh/b-bs-p-exp.webp" alt="">
           <span class="play-hover" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         </button>
         <div class="card-meta">
@@ -859,8 +132,8 @@ html{scroll-padding-top:16px}
       </li>
       <li class="card" data-cat="so-lieu motion" data-order="3" data-motion="3" data-real="9">
         <button type="button" class="media" data-open aria-label="Mở video Soi số liệu &amp; bảng tính nhảy số"
-          data-src="../anh/b-bs-v-sheet.mp4" data-title="Soi số liệu &amp; bảng tính nhảy số" data-meta="15.4s · 1080×1920 · 60fps · Bảng tính biến hình, số cuộn như đồng hồ cơ · MIT">
-          <video muted loop playsinline preload="none" poster="../anh/b-bs-p-sheet.webp" src="../anh/b-bs-v-sheet.mp4" aria-hidden="true"></video>
+          data-src="../anh/b-bs-v-sheet.mp4" data-title="Soi số liệu &amp; bảng tính nhảy số" data-meta="15.4s · Bản xem 720×1280 · 60fps · Bảng tính biến hình, số cuộn như đồng hồ cơ · MIT">
+          <img class="poster" loading="lazy" src="../anh/b-bs-p-sheet.webp" alt="">
           <span class="play-hover" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         </button>
         <div class="card-meta">
@@ -873,8 +146,8 @@ html{scroll-padding-top:16px}
       </li>
       <li class="card" data-cat="phap-ly motion" data-order="4" data-motion="4" data-real="9">
         <button type="button" class="media" data-open aria-label="Mở video Cảnh báo luật &amp; tin nóng giữ chân"
-          data-src="../anh/b-bs-v-alert.mp4" data-title="Cảnh báo luật &amp; tin nóng giữ chân" data-meta="15.3s · 1080×1920 · 60fps · Thẻ cảnh báo bật lò xo vật lý · MIT">
-          <video muted loop playsinline preload="none" poster="../anh/b-bs-p-alert.webp" src="../anh/b-bs-v-alert.mp4" aria-hidden="true"></video>
+          data-src="../anh/b-bs-v-alert.mp4" data-title="Cảnh báo luật &amp; tin nóng giữ chân" data-meta="15.3s · Bản xem 720×1280 · 60fps · Thẻ cảnh báo bật lò xo vật lý · MIT">
+          <img class="poster" loading="lazy" src="../anh/b-bs-p-alert.webp" alt="">
           <span class="play-hover" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         </button>
         <div class="card-meta">
@@ -887,8 +160,8 @@ html{scroll-padding-top:16px}
       </li>
       <li class="card" data-cat="app motion" data-order="5" data-motion="5" data-real="9">
         <button type="button" class="media" data-open aria-label="Mở video Quảng cáo App bằng đồ vật thật"
-          data-src="../anh/b-bs-v-app.mp4" data-title="Quảng cáo App bằng đồ vật thật" data-meta="19.5s · 1080×1920 · 60fps · Vật thể thật + Foley MIT · Không giọng đọc">
-          <video muted loop playsinline preload="none" poster="../anh/b-bs-p-app.webp" src="../anh/b-bs-v-app.mp4" aria-hidden="true"></video>
+          data-src="../anh/b-bs-v-app.mp4" data-title="Quảng cáo App bằng đồ vật thật" data-meta="19.5s · Bản xem 720×1280 · 60fps · Vật thể thật + Foley MIT · Không giọng đọc">
+          <img class="poster" loading="lazy" src="../anh/b-bs-p-app.webp" alt="">
           <span class="play-hover" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         </button>
         <div class="card-meta">
@@ -901,8 +174,8 @@ html{scroll-padding-top:16px}
       </li>
       <li class="card" data-cat="carousel motion" data-order="6" data-motion="6" data-real="9">
         <button type="button" class="media" data-open aria-label="Mở video Bộ 5 slide Carousel kéo Save"
-          data-src="../anh/b-bs-v-car.mp4" data-title="Bộ 5 slide Carousel kéo Save" data-meta="5 PNG 1080×1350 + MP4 1080×1920 · 60fps · Có trong Creator Pro">
-          <video muted loop playsinline preload="none" poster="../anh/b-bs-p-car.webp" src="../anh/b-bs-v-car.mp4" aria-hidden="true"></video>
+          data-src="../anh/b-bs-v-car.mp4" data-title="Bộ 5 slide Carousel kéo Save" data-meta="5 PNG 1080×1350 + MP4 Bản xem 720×1280 · 60fps · Có trong Creator Pro">
+          <img class="poster" loading="lazy" src="../anh/b-bs-p-car.webp" alt="">
           <span class="play-hover" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         </button>
         <div class="slide-strip" aria-label="5 slide Carousel 4:5"><img src="../anh/b-bs-slide-1.webp" alt="Slide 01 Carousel 4:5" width="540" height="675" loading="lazy"><img src="../anh/b-bs-slide-2.webp" alt="Slide 02 Carousel 4:5" width="540" height="675" loading="lazy"><img src="../anh/b-bs-slide-3.webp" alt="Slide 03 Carousel 4:5" width="540" height="675" loading="lazy"><img src="../anh/b-bs-slide-4.webp" alt="Slide 04 Carousel 4:5" width="540" height="675" loading="lazy"><img src="../anh/b-bs-slide-5.webp" alt="Slide 05 Carousel 4:5" width="540" height="675" loading="lazy"></div>
@@ -916,55 +189,40 @@ html{scroll-padding-top:16px}
         <button type="button" class="slides-toggle" data-slides-toggle aria-pressed="false">Xem 5 slide</button>
       </li>
       <li class="card" data-cat="kenh" data-order="7" data-motion="9" data-real="1">
-        <button type="button" class="media" data-open aria-label="Mở video Bản tin AI 28s — Chạy thật trên Lynx AI"
-          data-src="../anh/b-bs-v-tin.mp4" data-title="Bản tin AI 28s — Chạy thật trên Lynx AI" data-meta="28s · Video thật từ kênh Lynx AI, chỉ để trình chiếu, không nằm trong gói tải về. Gói tải về dùng logo riêng của bạn.">
-          <video muted loop playsinline preload="none" poster="../anh/b-bs-p-tin.webp" src="../anh/b-bs-v-tin.mp4" aria-hidden="true"></video>
+        <button type="button" class="media" data-open aria-label="Mở video Bản tin AI: sửa riêng một món"
+          data-src="../anh/b-bs-v-tin.mp4" data-title="Bản tin AI: sửa riêng một món" data-meta="28s · Video thật từ kênh Lynx AI, chỉ để trình chiếu, không nằm trong gói tải về. Gói tải về dùng logo riêng của bạn.">
+          <img class="poster" loading="lazy" src="../anh/b-bs-p-tin.webp" alt="">
           <span class="play-hover" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         </button>
         <div class="card-meta">
           <div class="card-tags">
-            <span class="card-badge is-real"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h11l5 5v9H4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Chạy thật · Lynx AI</span>
+            <span class="card-badge is-real"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h11l5 5v9H4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Kênh Lynx AI</span>
             <span class="card-dur"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>0:28</span>
           </div>
-          <button type="button" class="card-title" data-open-proxy>Bản tin AI 28s — Chạy thật trên Lynx AI</button>
+          <button type="button" class="card-title" data-open-proxy>Bản tin AI: sửa riêng một món</button>
         </div>
       </li>
       <li class="card" data-cat="kenh" data-order="8" data-motion="9" data-real="2">
-        <button type="button" class="media" data-open aria-label="Mở video Hướng dẫn từng bước 25s — Chạy thật trên Lynx AI"
-          data-src="../anh/b-bs-v-pdf.mp4" data-title="Hướng dẫn từng bước 25s — Chạy thật trên Lynx AI" data-meta="25s · Video thật từ kênh Lynx AI, chỉ để trình chiếu, không nằm trong gói tải về. Gói tải về dùng thương hiệu riêng của bạn.">
-          <video muted loop playsinline preload="none" poster="../anh/b-bs-p-pdf.webp" src="../anh/b-bs-v-pdf.mp4" aria-hidden="true"></video>
+        <button type="button" class="media" data-open aria-label="Mở video Quét PDF không dính logo"
+          data-src="../anh/b-bs-v-pdf.mp4" data-title="Quét PDF không dính logo" data-meta="25s · Video thật từ kênh Lynx AI, chỉ để trình chiếu, không nằm trong gói tải về. Gói tải về dùng thương hiệu riêng của bạn.">
+          <img class="poster" loading="lazy" src="../anh/b-bs-p-pdf.webp" alt="">
           <span class="play-hover" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         </button>
         <div class="card-meta">
           <div class="card-tags">
-            <span class="card-badge is-real"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h11l5 5v9H4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Chạy thật · Lynx AI</span>
+            <span class="card-badge is-real"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h11l5 5v9H4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Kênh Lynx AI</span>
             <span class="card-dur"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>0:25</span>
           </div>
-          <button type="button" class="card-title" data-open-proxy>Hướng dẫn từng bước 25s — Chạy thật trên Lynx AI</button>
+          <button type="button" class="card-title" data-open-proxy>Quét PDF không dính logo</button>
         </div>
       </li>
     </ul>
-    <p class="gal-note"><b>6 mẫu Motion và Carousel là mẫu của gói Creator Pro.</b> 2 mẫu gắn nhãn Kênh Lynx AI là video thật đã đăng trên kênh. Cả 8 video chỉ để trình chiếu, không nằm trong gói 0đ.</p>
-  </section>
-
-  <section class="s mw band band-pale" id="cach-dung" aria-labelledby="t-steps">
+    <p class="gal-note"><b>Motion và Carousel thuộc Creator Pro.</b> 2 mẫu gắn nhãn Kênh Lynx AI là video thật đã đăng trên kênh. Cả 8 video chỉ để trình chiếu, không nằm trong gói 0đ.</p>
+  </section>  <section class="s mw band band-mint" id="freecut-nle" aria-labelledby="t-nle">
     <div class="s-head rv">
-      <p class="s-eyebrow">Cách dùng</p>
-      <h2 class="s-title" id="t-steps">3 bước từ clip thô đến <em>MP4 60fps</em></h2>
-    </div>
-    <ol class="steps rv st1">
-      <li><span class="step-n">1</span><h3>Ném kịch bản hoặc clip quay thô</h3><p>vào thư mục dự án trên máy bạn</p></li>
-      <li><span class="step-n">2</span><h3>Gõ 1 câu yêu cầu bằng tiếng Việt</h3><p>trong Claude Code, Codex, Cursor hoặc Antigravity</p></li>
-      <li><span class="step-n">3</span><h3>Nhận MP4 60fps + Bìa + Carousel 4:5</h3><p>đạt -15.0 LUFS, chỉnh thêm trên FreeCut nếu muốn</p></li>
-    </ol>
-  </section>
-
-  <!-- FreeCut -->
-  <section class="s mw band band-mint" id="freecut-nle" aria-labelledby="t-nle">
-    <div class="s-head rv">
-      <p class="s-eyebrow">FreeCut · dựng tay ngay trên máy</p>
-      <h2 class="s-title" id="t-nle">AI lo hết khâu dựng thô &amp; phụ đề. Muốn <em>chỉnh từng khung</em> thì kéo thả ngay trên máy</h2>
-      <p class="s-desc">FreeCut là trình dựng timeline chạy trong trình duyệt tại <code>127.0.0.1:3838</code>. Clip thô nằm yên trên ổ cứng của bạn, không file nào lên mạng.</p>
+      <p class="s-eyebrow">Creator Pro · FreeCut</p>
+      <h2 class="s-title" id="t-nle">Muốn đổi một câu? <em>Sửa trên timeline.</em></h2>
+      <p class="s-desc">FreeCut là trình dựng timeline chạy trong trình duyệt tại <code>127.0.0.1:3838</code>. Xem hai màn hình thật của trình dựng bên dưới.</p>
     </div>
     <div class="nle rv st1">
       <figure class="bezel">
@@ -995,10 +253,65 @@ html{scroll-padding-top:16px}
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- Compare -->
-  <section class="s mw band band-cream" id="truoc-sau" aria-labelledby="t-cmp">
+  </section>  <section class="s mw band band-pale" id="bang-gia" aria-labelledby="t-price">
+    <div class="s-head rv">
+      <p class="s-eyebrow">Bảng giá</p>
+      <h2 class="s-title" id="t-price">Dựng thử trước. <em>Chọn gói sau.</em></h2>
+      <p class="s-desc">Gói 0đ có thể tải ngay. Creator Pro đang nhận đăng ký sớm, chưa phát hành.</p>
+    </div>
+    <div class="tiers rv st1">
+      <article class="tier">
+        <span class="tier-tag">Hợp với bạn muốn thử trước</span>
+        <h3>Miễn phí</h3>
+        <p class="price">0đ</p>
+        <p class="tnote">Gói <code>lynx-dung-video-mien-phi.zip</code> (35 KB, 18 tệp) · dùng miễn phí theo điều khoản ở mục Minh bạch</p>
+        <p class="tsum">Tải về chạy thử trên laptop của bạn. Thấy hợp thì hẵng nâng cấp.</p>
+        <ul class="tlist"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Hướng dẫn cho Claude.</strong> Một skill tên lam-ban-tin-video, chỉ Claude làm từng bước từ tin tới video.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Khuôn dựng hình.</strong> Vẽ thẻ chữ, phụ đề, ảnh bìa rồi xuất video dọc 1080x1920.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Trộn tiếng.</strong> Ghép giọng và nhạc của bạn, chỉnh âm lượng về quanh mức -14 LUFS.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Chống rớt dòng và kiểm bản cuối.</strong> Dò chữ quá dài, dòng xuống xấu và lỗi của video trước khi bạn đăng.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Quy tắc viết.</strong> Cách viết câu mở, cách ghi nguồn và danh sách cần soát lại.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Ba ví dụ.</strong> Bản tin, từng bước và hỏi đáp. Chép ra rồi sửa lời là dùng được.</span></li>
+          <li class="dim"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="#94A3B8"/></svg><span>Chưa có Talking-Head Karaoke, Motion 60fps, Carousel 4:5 và FreeCut. Các phần này nằm ở Creator Pro.</span></li>
+        </ul>
+        <a class="btn btn-glass" href="https://github.com/dacthinh05/lynxai-web/releases/download/bo-skill-v1/lynx-dung-video-mien-phi.zip">Tải gói 0đ dựng thử</a>
+      </article>
+      <article class="tier feat">
+        <span class="tier-tag">Hợp với người tự làm kênh</span>
+        <h3>Creator Pro</h3>
+        <p class="price">499k – 699k</p>
+        <p class="tnote">Mua 1 lần, dùng vĩnh viễn · Updates tùy chọn: <strong>99k/tháng</strong> hoặc <strong>799k/năm</strong></p>
+        <p class="tsum">Dành cho người làm kênh muốn thêm chuyển động, phụ đề theo từng từ và trình dựng FreeCut.</p>
+        <ul class="tlist">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Đủ bộ skill Talking-Head Karaoke Auto-Edit, Motion 60fps và Editorial Carousel 4:5.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Có sẵn <strong>FreeCut + Studio Kit</strong> để kéo thả, và cổng QA tự động (-15.0 LUFS, vùng an toàn 10–90%).</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Kho vật thể thật Top-Down, sơ đồ khối 3D, thư viện nhạc và hiệu ứng âm thanh sạch 100% MIT.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cài 1 lệnh trên Windows và macOS. Không gia hạn Updates vẫn dùng bản đã mua mãi mãi.</span></li>
+        </ul>
+        <a class="btn btn-pearl" href="#wishlist">Đăng ký sớm Creator Pro</a>
+      </article>
+      <article class="tier">
+        <span class="tier-tag">Hợp với shop và agency nhỏ</span>
+        <h3>Setup trọn gói</h3>
+        <p class="price">2 – 5 triệu</p>
+        <p class="tnote">Tính theo quy mô đội ngũ, kèm gói bảo trì định kỳ nếu bạn cần</p>
+        <p class="tsum">Cài tận máy cho cả nhóm, đóng sẵn màu thương hiệu và giọng đọc riêng. Nhân sự chỉ việc gõ lệnh.</p>
+        <ul class="tlist">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Toàn bộ mã nguồn, scene 60fps và quyền thương mại MIT của Creator Pro.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Brand Kit kênh</strong> làm riêng: bảng màu, phông chữ, bố cục khung, từ điển tên sản phẩm.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Giọng đọc riêng cho chủ shop hoặc host, cài tận máy Windows/Mac cho cả nhóm.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bàn giao quy trình 30 video/tháng, hỗ trợ thêm mẫu theo từng chiến dịch bán hàng.</span></li>
+        </ul>
+        <a class="btn btn-glass" href="#wishlist">Đăng ký tư vấn Setup</a>
+      </article>
+    </div>
+  </section><details class="extra mw"><summary>Cắt tay hay dùng bộ skill? Xem so sánh</summary>  <section class="s mw band band-mint" id="noi-dau" aria-labelledby="t-pain">
+    <div class="s-head rv">
+      <p class="s-eyebrow">Nghe có quen không?</p>
+      <h2 class="s-title" id="t-pain">Muốn ra video đều mỗi ngày, nhưng kẹt đúng <em>4 chỗ này</em></h2>
+    </div>
+    <ul class="pains rv st1">
+      <li class="pain"><span class="pain-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Mất cả tối cho 1 clip 30 giây.</h3><p>Quay 5 phút nhưng cắt từng chỗ ậm ừ, sửa phụ đề tiếng Việt nhảy sai dấu, né nút che TikTok. Làm vài hôm là nản bỏ kênh.</p></li>
+      <li class="pain"><span class="pain-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg></span><h3>Đóng phí SaaS mỗi tháng vẫn bị trói.</h3><p>CapCut Pro, web tạo phụ đề, app AI... tháng bận không làm vẫn trừ tiền. Ngừng gia hạn là khóa xuất file hoặc dính watermark.</p></li>
+      <li class="pain"><span class="pain-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></span><h3>Đổi 1 câu mở đầu phải dựng lại từ đầu.</h3><p>Kéo thả tay quá lâu. Thuê ngoài thì mỗi lần sửa nhỏ phải chờ nhắn qua nhắn lại, trễ mất trend trong ngày.</p></li>
+      <li class="pain"><span class="pain-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h3>Sợ lộ clip thô khi đẩy lên web ngoài.</h3><p>Tài liệu nội bộ, số liệu kinh doanh hay clip quay mặt chưa cắt ghép đều phải upload lên máy chủ bên thứ ba mới xử lý được.</p></li>
+    </ul>
+  </section>  <section class="s mw band band-cream" id="truoc-sau" aria-labelledby="t-cmp">
     <div class="s-head rv">
       <p class="s-eyebrow">Trước / Sau</p>
       <h2 class="s-title" id="t-cmp">Cắt tay và đóng phí thuê tool, hay <em>giữ cả dây chuyền</em> trên máy bạn</h2>
@@ -1022,64 +335,12 @@ html{scroll-padding-top:16px}
         </ul>
       </article>
     </div>
-  </section>
-
-  
-  <section class="s mw band band-pale" id="bang-gia" aria-labelledby="t-price">
-    <div class="s-head rv">
-      <p class="s-eyebrow">Bảng giá</p>
-      <h2 class="s-title" id="t-price">Thử bản 0đ trước, <em>hợp rồi</em> mới xuống tiền</h2>
-      <p class="s-desc">Tải bản 0đ chạy thử trên máy trước. Mua Creator Pro 1 lần giữ trọn mã nguồn MIT dùng mãi mãi.</p>
-    </div>
-    <div class="tiers rv st1">
-      <article class="tier">
-        <span class="tier-tag">Hợp với bạn muốn thử trước</span>
-        <h3>Miễn phí</h3>
-        <p class="price">0đ</p>
-        <p class="tnote">Gói <code>lynx-dung-video-mien-phi.zip</code> (35 KB, 18 tệp) · dùng miễn phí theo điều khoản ở mục Minh bạch</p>
-        <p class="tsum">Tải về chạy thử trên laptop của bạn. Thấy hợp thì hẵng nâng cấp.</p>
-        <ul class="tlist"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Hướng dẫn cho Claude.</strong> Một skill tên lam-ban-tin-video, chỉ Claude làm từng bước từ tin tới video.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Khuôn dựng hình.</strong> Vẽ thẻ chữ, phụ đề, ảnh bìa rồi xuất video dọc 1080x1920.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Trộn tiếng.</strong> Ghép giọng và nhạc của bạn, chỉnh âm lượng về quanh mức -14 LUFS.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Chống rớt dòng và kiểm bản cuối.</strong> Dò chữ quá dài, dòng xuống xấu và lỗi của video trước khi bạn đăng.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Quy tắc viết.</strong> Cách viết câu mở, cách ghi nguồn và danh sách cần soát lại.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Ba ví dụ.</strong> Bản tin, từng bước và hỏi đáp. Chép ra rồi sửa lời là dùng được.</span></li>
-          <li class="dim"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="#94A3B8"/></svg><span>Chưa có Talking-Head Karaoke, Motion 60fps, Carousel 4:5 và FreeCut. Các phần này nằm ở Creator Pro.</span></li>
-        </ul>
-        <a class="btn btn-glass" href="https://github.com/dacthinh05/lynxai-web/releases/download/bo-skill-v1/lynx-dung-video-mien-phi.zip">Tải gói 0đ dựng thử</a>
-      </article>
-      <article class="tier feat">
-        <span class="tier-tag">Hợp với người tự làm kênh</span>
-        <h3>Creator Pro</h3>
-        <p class="price">499k – 699k</p>
-        <p class="tnote">Mua 1 lần, dùng vĩnh viễn · Updates tùy chọn: <strong>99k/tháng</strong> hoặc <strong>799k/năm</strong></p>
-        <p class="tsum">Một người, một laptop, đủ đồ nghề để ra đều 30 video dọc mỗi tháng. Đang nhận đăng ký sớm, chưa phát hành.</p>
-        <ul class="tlist">
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Đủ bộ skill Talking-Head Karaoke Auto-Edit, Motion 60fps và Editorial Carousel 4:5.</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Có sẵn <strong>FreeCut + Studio Kit</strong> để kéo thả, và cổng QA tự động (-15.0 LUFS, vùng an toàn 10–90%).</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Kho vật thể thật Top-Down, sơ đồ khối 3D, thư viện nhạc và hiệu ứng âm thanh sạch 100% MIT.</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cài 1 lệnh trên Windows và macOS. Không gia hạn Updates vẫn dùng bản đã mua mãi mãi.</span></li>
-        </ul>
-        <a class="btn btn-pearl" href="#wishlist">Giữ suất giá Creator Pro</a>
-      </article>
-      <article class="tier">
-        <span class="tier-tag">Hợp với shop và agency nhỏ</span>
-        <h3>Setup trọn gói</h3>
-        <p class="price">2 – 5 triệu</p>
-        <p class="tnote">Tính theo quy mô đội ngũ, kèm gói bảo trì định kỳ nếu bạn cần</p>
-        <p class="tsum">Cài tận máy cho cả nhóm, đóng sẵn màu thương hiệu và giọng đọc riêng. Nhân sự chỉ việc gõ lệnh.</p>
-        <ul class="tlist">
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Toàn bộ mã nguồn, scene 60fps và quyền thương mại MIT của Creator Pro.</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Brand Kit kênh</strong> làm riêng: bảng màu, phông chữ, bố cục khung, từ điển tên sản phẩm.</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Giọng đọc riêng cho chủ shop hoặc host, cài tận máy Windows/Mac cho cả nhóm.</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bàn giao quy trình 30 video/tháng, hỗ trợ thêm mẫu theo từng chiến dịch bán hàng.</span></li>
-        </ul>
-        <a class="btn btn-glass" href="#wishlist">Đặt lịch tư vấn Setup</a>
-      </article>
-    </div>
-  </section>
-  
-  <section class="s mw band band-cream" id="trong-goi" aria-labelledby="t-goi">
+  </section></details>  <section class="s mw band band-cream" id="trong-goi" aria-labelledby="t-goi">
     <div class="s-head rv">
       <p class="s-eyebrow">Gói 0đ</p>
       <h2 class="s-title" id="t-goi">Trong gói 0đ có gì, và <em>chưa làm được gì</em></h2>
       <p class="s-desc">Gói này do Lynx AI tự viết, có ví dụ dựng thử ngay trên máy bạn.</p>
-      <div class="goi-tai"><a class="nut" href="https://github.com/dacthinh05/lynxai-web/releases/download/bo-skill-v1/lynx-dung-video-mien-phi.zip">Tải gói zip miễn phí</a><p class="tep">35 KB, 18 tệp. Đã tải 14 lượt.</p></div>
+      <div class="goi-tai"><a class="nut" href="https://github.com/dacthinh05/lynxai-web/releases/download/bo-skill-v1/lynx-dung-video-mien-phi.zip">Tải gói zip miễn phí</a><p class="tep">35 KB, 18 tệp.</p></div>
     </div>
     <div class="hai-cot rv st1">
       <div class="note-card">
@@ -1098,9 +359,7 @@ html{scroll-padding-top:16px}
         </ul>
       </div>
     </div>
-  </section>
-
-  <section class="s mw band band-pale" id="cai-dat" aria-labelledby="t-cai">
+  </section>  <section class="s mw band band-pale" id="cai-dat" aria-labelledby="t-cai">
     <div class="s-head rv">
       <p class="s-eyebrow">Cài đặt</p>
       <h2 class="s-title" id="t-cai">Cài và <em>dựng thử</em></h2>
@@ -1147,9 +406,7 @@ winget install Gyan.FFmpeg</code></pre>
         <p>Claude có thể viết sai, nên bạn xem kỹ video và kiểm lại số liệu trước khi đăng. Cách thêm giọng có trong README của gói.</p>
       </div></li>
     </ol>
-  </section>
-
-  <section class="s mw band band-cream" id="minh-bach" aria-labelledby="t-mb">
+  </section>  <section class="s mw band band-cream" id="minh-bach" aria-labelledby="t-mb">
     <div class="s-head rv">
       <p class="s-eyebrow">Minh bạch</p>
       <h2 class="s-title" id="t-mb">Minh bạch <em>trước khi tải</em></h2>
@@ -1195,9 +452,7 @@ winget install Gyan.FFmpeg</code></pre>
         </table>
       </div>
     </div>
-  </section>
-  <!-- FAQ -->
-  <section class="s mw band band-cream" id="hoi-dap" aria-labelledby="t-faq">
+  </section>  <section class="s mw band band-cream" id="hoi-dap" aria-labelledby="t-faq">
     <div class="s-head rv">
       <p class="s-eyebrow">Hỏi đáp</p>
       <h2 class="s-title" id="t-faq">6 câu bạn hay hỏi <em>trước khi cài</em></h2>
@@ -1210,57 +465,32 @@ winget install Gyan.FFmpeg</code></pre>
       <details><summary>Clip quay mặt của tôi có phải đưa lên mạng không?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="ans">Không file nào rời khỏi máy bạn. Cắt khoảng lặng, tách phụ đề từng từ, kiểm phát âm thuật ngữ tiếng Anh và chuẩn hóa -15.0 LUFS đều chạy offline, nên tài liệu nội bộ của doanh nghiệp cũng xử lý được.</div></details>
       <details><summary>Video đầu trang và 2 mẫu kênh Lynx AI có nằm trong file ZIP không?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="ans">Không. Video 46 giây và 2 mẫu thật từ kênh Lynx AI (Bản tin 08/12, Scan PDF 08/12) chỉ để trình chiếu trên trang. ZIP gồm mã nguồn MIT, mẫu Motion 60fps, preset Carousel 4:5, kho vật thể Top-Down và kho âm thanh MIT, không kèm mascot Lynx để bạn gắn logo riêng.</div></details>
     </div>
-  </section>
-
-  <section class="s mw band band-mint" id="hook-cuoi" aria-labelledby="t-wl">
-    <div class="wl-hook rv">
-      <p class="s-eyebrow">Gói 0đ · Suất giá đợt đầu</p>
-      <h2 class="s-title" id="t-wl">Ngừng đốt tối cắt clip — <em>tải gói 0đ dựng thử ngay hôm nay</em></h2>
-      <ul class="bundle">
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Link tải bản <strong>Miễn phí V2 (0đ)</strong></span></li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tài liệu quy trình dựng 30 video/tháng</span></li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0B5E46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Suất giá đợt đầu 499k cho <strong>Creator Pro</strong></span></li>
-      </ul>
-      <p class="wl-cta"><a class="btn btn-pearl" href="https://github.com/dacthinh05/lynxai-web/releases/download/bo-skill-v1/lynx-dung-video-mien-phi.zip">Tải gói 0đ dựng thử ngay <span aria-hidden="true">→</span></a></p>
-    </div>
-  </section>
-
-  <section class="wl-sec wl-nen2" id="wishlist" aria-labelledby="wl-tieu-de"><div class="wrap"><div class="wl-the"><p class="wl-nhan">Quà tặng &amp; Wishlist Pro</p><h2 id="wl-tieu-de">Nhận Ebook miễn phí &amp; Vào Wishlist bản Pro</h2><p class="wl-dan">Đăng ký sớm để nhận Ebook thực hành và suất ưu tiên khi bộ công cụ dựng video bản Pro phát hành.</p><form class="wl-form" data-endpoint="https://script.google.com/macros/s/AKfycbynFg58SPreLsRgqLcJmdeeDVPxuo8WdLYphVkNs8OG_F7gxii6OOjv_mNBA9I7dH_JsQ/exec" data-nguon="bo-skill" novalidate><fieldset class="wl-nhom"><legend>Bạn quan tâm nhất mục nào?</legend><div class="wl-chon"><label class="wl-chip"><input class="an" type="radio" name="interest" value="Studio Kit V2 / Channel OS" checked><span>Studio Kit V2 / Channel OS</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Ebook Thuế &amp; Hóa đơn SME 2027"><span>Ebook Thuế &amp; Hóa đơn SME 2027</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Ebook AI Văn Phòng 50 câu lệnh"><span>Ebook AI Văn Phòng 50 câu lệnh</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Công cụ kế toán mới"><span>Công cụ kế toán mới</span></label></div></fieldset><div class="wl-hp" aria-hidden="true"><label for="wl-bo-skill-hp">Trang web</label><input id="wl-bo-skill-hp" type="text" name="website" tabindex="-1" autocomplete="off"></div><div class="wl-hang"><div class="wl-o"><label for="wl-bo-skill-email">Email nhận Ebook &amp; thông báo</label><input id="wl-bo-skill-email" class="wl-in" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="Nhập email của bạn"></div><button class="wl-gui" type="submit">Đăng ký nhận ngay</button></div><p class="wl-tb" role="status" aria-live="polite" hidden></p><p class="nho wl-ghi">Không spam. Chỉ gửi Ebook miễn phí và thông báo khi bản Pro mở.</p></form></div></div></section>
-
-  <section class="s mw band band-cream" id="lien-he" aria-labelledby="t-lh">
+  </section><section class="mw" id="hook-cuoi"><h2 id="t-wl">Tự dựng video đầu tiên.</h2><a class="btn btn-pearl" href="https://github.com/dacthinh05/lynxai-web/releases/download/bo-skill-v1/lynx-dung-video-mien-phi.zip">Tải bộ skill miễn phí ↓</a></section>  <section class="wl-sec wl-nen2" id="wishlist" aria-labelledby="wl-tieu-de"><div class="wrap"><div class="wl-the"><p class="wl-nhan">Quà tặng &amp; Wishlist Pro</p><h2 id="wl-tieu-de">Nhận Ebook miễn phí &amp; Vào Wishlist bản Pro</h2><p class="wl-dan">Đăng ký sớm để nhận Ebook thực hành và suất ưu tiên khi bộ công cụ dựng video bản Pro phát hành.</p><form class="wl-form" data-endpoint="https://script.google.com/macros/s/AKfycbynFg58SPreLsRgqLcJmdeeDVPxuo8WdLYphVkNs8OG_F7gxii6OOjv_mNBA9I7dH_JsQ/exec" data-nguon="bo-skill" novalidate><fieldset class="wl-nhom"><legend>Bạn quan tâm nhất mục nào?</legend><div class="wl-chon"><label class="wl-chip"><input class="an" type="radio" name="interest" value="Studio Kit V2 / Channel OS" checked><span>Studio Kit V2 / Channel OS</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Ebook Thuế &amp; Hóa đơn SME 2027"><span>Ebook Thuế &amp; Hóa đơn SME 2027</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Ebook AI Văn Phòng 50 câu lệnh"><span>Ebook AI Văn Phòng 50 câu lệnh</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Công cụ kế toán mới"><span>Công cụ kế toán mới</span></label></div></fieldset><div class="wl-hp" aria-hidden="true"><label for="wl-bo-skill-hp">Trang web</label><input id="wl-bo-skill-hp" type="text" name="website" tabindex="-1" autocomplete="off"></div><div class="wl-hang"><div class="wl-o"><label for="wl-bo-skill-email">Email nhận Ebook &amp; thông báo</label><input id="wl-bo-skill-email" class="wl-in" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="Nhập email của bạn"></div><button class="wl-gui" type="submit">Đăng ký nhận ngay</button></div><p class="wl-tb" role="status" aria-live="polite" hidden></p><p class="nho wl-ghi">Không spam. Chỉ gửi Ebook miễn phí và thông báo khi bản Pro mở.</p></form><button type="button" class="wl-fab" id="wl-fab" aria-haspopup="dialog" aria-controls="wl-popup">Mở hộp đăng ký riêng ↗</button></div></div></section>  <section class="s mw band band-cream" id="lien-he" aria-labelledby="t-lh">
     <div class="wl-hook rv">
       <h2 class="s-title" id="t-lh">Vướng chỗ nào thì <em>nhắn mình</em></h2>
-      <p class="s-desc">Bạn nhắn qua Trang Facebook Lynx AI. Sẽ có bản nâng cao, khi nào xong mình cũng báo ở đó.</p>
+      <p class="s-desc">Cần hỗ trợ cài đặt hay tư vấn gói cho nhóm? Nhắn Lynx AI trên Facebook.</p>
       <p class="wl-cta"><a class="btn btn-glass" href="https://www.facebook.com/people/Lynx-AI/61596954824546/" target="_blank" rel="noopener">Nhắn Trang Lynx AI</a></p>
     </div>
-  </section>
-</main>
-<footer class="ms-chan">
+  </section></main><footer class="ms-chan">
   <div class="mw foot">
     <div class="foot-l">
       <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="4" y="5" width="9" height="22" rx="3.5" fill="#0B5E46"/><rect x="17" y="10" width="9" height="12" rx="3.5" fill="#2F9E7C" opacity=".8"/></svg>
       <span>Lynx AI, mẹo, công cụ và tin AI bằng tiếng Việt, có kiểm nguồn.</span>
     </div>
     <div class="foot-r">
-      <a href="#video-mau">8 video 60fps</a>
+      <a href="#video-mau">8 video mẫu</a>
       <a href="#freecut-nle">FreeCut</a>
       <a href="#minh-bach">Minh bạch</a>
       <a href="https://www.facebook.com/people/Lynx-AI/61596954824546/" target="_blank" rel="noopener">Facebook Lynx AI</a>
-    </div>
+    <a href="https://github.com/dacthinh05/lynxai-web/releases/download/bo-skill-v1/lynx-dung-video-mien-phi.zip">Tải gói 0đ</a></div>
   </div>
 </footer>
-<div class="launch" id="launch" role="region" aria-label="Thông báo mở bán">
-  <span class="lp">MỞ BÁN ĐỢT ĐẦU</span>
-  <span class="lt"><b>Bản 0đ + Creator Pro từ 499k</b></span>
-  <a class="btn" href="https://github.com/dacthinh05/lynxai-web/releases/download/bo-skill-v1/lynx-dung-video-mien-phi.zip">Nhận bản 0đ <span aria-hidden="true">→</span></a>
-  <button type="button" class="launch-x" id="launch-x" aria-label="Đóng thanh thông báo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
-</div>
 <dialog class="cinema" id="cinema" aria-labelledby="cin-title">
   <button type="button" class="cin-x" id="cin-x" aria-label="Đóng"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
   <div class="cin">
     <div class="cin-video"><video id="cin-video" controls playsinline preload="none"></video></div>
     <div class="cin-side">
-      <p class="cin-lbl">Xem đủ tiếng · 60fps</p>
+      <p class="cin-lbl">Lynx Studio Kit · 9:16</p>
       <h3 id="cin-title">Video mẫu</h3>
       <p class="cm" id="cin-meta"></p>
       <p class="cm">Video chỉ để trình chiếu trên trang này, không nằm trong gói 0đ.</p>
@@ -1269,300 +499,6 @@ winget install Gyan.FFmpeg</code></pre>
     </div>
   </div>
 </dialog>
-<script>
-(function () {
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-
-  /* filters + sort */
-  var cards = $$('#grid .card');
-  var state = { cat: 'all', sort: 'featured' };
-  function apply() {
-    cards.forEach(function (c) {
-      var show = state.cat === 'all' || c.dataset.cat.split(' ').indexOf(state.cat) > -1;
-      c.hidden = !show;
-      var o = c.dataset.order;
-      if (state.sort === 'motion') o = c.dataset.motion;
-      if (state.sort === 'real') o = c.dataset.real === '9' ? Number(c.dataset.order) + 20 : c.dataset.real;
-      c.style.order = o;
-    });
-  }
-  $$('[data-filter]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      state.cat = b.dataset.filter;
-      $$('[data-filter]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      apply();
-    });
-  });
-  $$('[data-sort]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      state.sort = b.dataset.sort;
-      $$('[data-sort]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      apply();
-    });
-  });
-
-  /* hover play */
-  var canHover = window.matchMedia('(hover: hover)').matches;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cn = navigator.connection || {};
-  var lite = reduce || cn.saveData === true || /(^|-)(2g|3g)$/.test(cn.effectiveType || '');
-  cards.forEach(function (c) {
-    var v = $('video', c);
-    if (!v || !canHover || lite) return;
-    var m = $('.media', c);
-    function on() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-    function off() { v.pause(); try { v.currentTime = 0; } catch (e) {} }
-    m.addEventListener('mouseenter', on); m.addEventListener('mouseleave', off);
-    m.addEventListener('focus', on); m.addEventListener('blur', off);
-  });
-
-  /* slides toggle */
-  $$('[data-slides-toggle]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var c = b.closest('.card');
-      var on = c.classList.toggle('show-slides');
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.textContent = on ? 'Xem video' : 'Xem 5 slide';
-    });
-  });
-
-  /* cinema lightbox */
-  var dlg = $('#cinema'), cv = $('#cin-video');
-  function openRaw(srcU, title, meta) {
-    $('#cin-title').textContent = title;
-    $('#cin-meta').textContent = meta;
-    $('#cin-direct').href = srcU;
-    cv.src = srcU; cv.muted = false;
-    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
-    var p = cv.play(); if (p && p.catch) p.catch(function () {});
-  }
-  function openCinema(m) { openRaw(m.dataset.src, m.dataset.title, m.dataset.meta); }
-  window.__openCinema = openRaw;
-  function closeCinema() { cv.pause(); cv.removeAttribute('src'); cv.load(); if (dlg.open) dlg.close(); }
-  $$('[data-open]').forEach(function (m) { m.addEventListener('click', function () { openCinema(m); }); });
-  $$('[data-open-proxy]').forEach(function (t) { t.addEventListener('click', function () { openCinema($('[data-open]', t.closest('.card'))); }); });
-  $('#cin-x').addEventListener('click', closeCinema);
-  dlg.addEventListener('click', function (e) { if (e.target === dlg) closeCinema(); });
-  dlg.addEventListener('cancel', function () { cv.pause(); });
-  dlg.addEventListener('close', function () { cv.pause(); });
-  $('#cin-cta').addEventListener('click', closeCinema);
-
-
-  /* ===== 3D cylindrical video arch (auto-drift + inertia drag) ===== */
-  (function () {
-    var SLOTS = [{"label": "Giới thiệu chuẩn Studio", "title": "Video giới thiệu chuẩn Studio (46s)", "meta": "46s · 1080×1920 · 60fps · -15.0 LUFS · Video mở đầu, chỉ để trình chiếu trên trang này", "src": "../anh/b-bs-v-hero.mp4", "poster": "../anh/b-bs-p-hero.webp"}, {"label": "Giải thích quy trình", "title": "Giải thích quy trình động 60fps", "meta": "16.2s · 1080×1920 · 60fps · Phụ đề khớp giọng ≤15ms · MIT", "src": "../anh/b-bs-v-exp.mp4", "poster": "../anh/b-bs-p-exp.webp"}, {"label": "Bản tin AI 28s", "title": "Bản tin AI 28s — Chạy thật trên Lynx AI", "meta": "28s · Video thật từ kênh Lynx AI, chỉ để trình chiếu, không nằm trong gói tải về. Gói tải về dùng logo riêng của bạn.", "src": "../anh/b-bs-v-tin.mp4", "poster": "../anh/b-bs-p-tin.webp"}, {"label": "Quảng cáo App đồ vật thật", "title": "Quảng cáo App bằng đồ vật thật", "meta": "19.5s · 1080×1920 · 60fps · Vật thể thật + Foley MIT · Không giọng đọc", "src": "../anh/b-bs-v-app.mp4", "poster": "../anh/b-bs-p-app.webp"}, {"label": "Soi số liệu bảng tính", "title": "Soi số liệu & bảng tính nhảy số", "meta": "15.4s · 1080×1920 · 60fps · Bảng tính biến hình, số cuộn như đồng hồ cơ · MIT", "src": "../anh/b-bs-v-sheet.mp4", "poster": "../anh/b-bs-p-sheet.webp"}, {"label": "Hướng dẫn 25s", "title": "Hướng dẫn từng bước 25s — Chạy thật trên Lynx AI", "meta": "25s · Video thật từ kênh Lynx AI, chỉ để trình chiếu, không nằm trong gói tải về. Gói tải về dùng thương hiệu riêng của bạn.", "src": "../anh/b-bs-v-pdf.mp4", "poster": "../anh/b-bs-p-pdf.webp"}, {"label": "Cảnh báo luật, tin nóng", "title": "Cảnh báo luật & tin nóng giữ chân", "meta": "15.3s · 1080×1920 · 60fps · Thẻ cảnh báo bật lò xo vật lý · MIT", "src": "../anh/b-bs-v-alert.mp4", "poster": "../anh/b-bs-p-alert.webp"}, {"label": "Carousel 5 slide", "title": "Bộ 5 slide Carousel kéo Save", "meta": "5 PNG 1080×1350 + MP4 1080×1920 · 60fps · Có trong Bản 0đ và Pro", "src": "../anh/b-bs-v-car.mp4", "poster": "../anh/b-bs-p-car.webp"}, {"label": "Giải thích quy trình", "title": "Giải thích quy trình động 60fps", "meta": "16.2s · 1080×1920 · 60fps · Phụ đề khớp giọng ≤15ms · MIT", "src": "../anh/b-bs-v-exp.mp4", "poster": "../anh/b-bs-p-exp.webp"}, {"label": "Bản tin AI 28s", "title": "Bản tin AI 28s — Chạy thật trên Lynx AI", "meta": "28s · Video thật từ kênh Lynx AI, chỉ để trình chiếu, không nằm trong gói tải về. Gói tải về dùng logo riêng của bạn.", "src": "../anh/b-bs-v-tin.mp4", "poster": "../anh/b-bs-p-tin.webp"}];
-    var vp = document.getElementById('arch-viewport');
-    if (!vp) return;
-    var nodes = [], N = SLOTS.length, PITCH = 196, LOOP = N * PITCH;
-    SLOTS.forEach(function (s, idx) {
-      var c = document.createElement('div');
-      c.className = 'arch-card'; c.tabIndex = 0;
-      c.setAttribute('aria-label', 'Mở video có âm thanh: ' + s.title);
-      var vid = lite ? '' : '<video class="arch-video" muted loop playsinline preload="none" poster="' + s.poster + '" data-src="' + s.src + '"></video>';
-      c.innerHTML = '<div class="arch-card-inner"><img class="arch-poster" src="' + s.poster + '" alt="" width="360" height="640">' + vid +
-        '<div class="arch-scrim"></div><div class="arch-meta"><span class="frosted-play" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></span><span class="arch-label"></span></div></div>';
-      c.querySelector('.arch-label').textContent = s.label;
-      var v = c.querySelector('video');
-      if (v) {
-        var ready = function () { v.classList.add('is-ready'); };
-        v.addEventListener('loadeddata', ready, { once: true });
-        v.addEventListener('playing', ready, { once: true });
-        if (idx > 7) v.addEventListener('loadedmetadata', function () { if (v.duration > 6) { try { v.currentTime = (idx * 2.7) % (v.duration - 2); } catch (e) {} } }, { once: true });
-      }
-      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.__openCinema(s.src, s.title, s.meta); } });
-      vp.appendChild(c);
-      nodes.push({ el: c, inner: c.firstChild, slot: s, vid: v, shown: false });
-    });
-    function qpath(p0, p1, p2, p3, r) {
-      var pts = [p0, p1, p2, p3], d = '';
-      for (var i = 0; i < 4; i++) {
-        var pr = pts[(i + 3) % 4], cu = pts[i], nx = pts[(i + 1) % 4];
-        var x1 = pr[0] - cu[0], y1 = pr[1] - cu[1], l1 = Math.hypot(x1, y1) || 1;
-        var x2 = nx[0] - cu[0], y2 = nx[1] - cu[1], l2 = Math.hypot(x2, y2) || 1;
-        var rr = Math.min(r, l1 * 0.35, l2 * 0.35);
-        d += (i ? ' L ' : 'M ') + (cu[0] + x1 / l1 * rr).toFixed(1) + ' ' + (cu[1] + y1 / l1 * rr).toFixed(1) +
-          ' Q ' + cu[0].toFixed(1) + ' ' + cu[1].toFixed(1) + ' ' + (cu[0] + x2 / l2 * rr).toFixed(1) + ' ' + (cu[1] + y2 / l2 * rr).toFixed(1);
-      }
-      return d + ' Z';
-    }
-    var started = false;
-    addEventListener('load', function () { setTimeout(function () { started = true; }, 900); });
-    var scrollU = 0, vel = 0, dragging = false, pid = null, lastX = 0, lastT = 0, travel = 0, pressed = null;
-    function params() {
-      var vw = vp.clientWidth || innerWidth, vh = vp.clientHeight || 320, mob = vw <= 820;
-      return { vw: vw, vh: vh, u: mob ? vw / 520 : Math.min(vw / 1440, 1.36), half: mob ? 375 : 706, baseH: mob ? 290 : 250, grow: mob ? 70 : 56 };
-    }
-    function layout() {
-      var p = params(), cx0 = p.vw / 2, midY = p.vh * 0.5, R = 15 * p.u;
-      for (var i = 0; i < N; i++) {
-        var t = (i * PITCH - scrollU) % LOOP; if (t < 0) t += LOOP; if (t >= LOOP / 2) t -= LOOP;
-        var nt = t / p.half, pu = t * (1 + 0.083 * nt * nt), cx = cx0 + pu * p.u;
-        var d = Math.min(1.36, Math.abs(pu) / p.half), wU = 170 + 48 * d * d, w = wU * p.u;
-        var n = nodes[i], el = n.el;
-        var off = cx + w / 2 < -40 || cx - w / 2 > p.vw + 40;
-        if (off) {
-          if (n.shown) { el.style.display = 'none'; n.shown = false; if (n.vid) { n.vid.pause(); n.playing = false; } }
-          continue;
-        }
-        if (!n.shown) { el.style.display = 'block'; n.shown = true; }
-        if (n.vid) {
-          var near = Math.abs(cx - cx0) < p.vw * 0.36 && started;
-          if (near && !n.playing) { n.playing = true; if (!n.vid.src) n.vid.src = n.vid.getAttribute('data-src'); var pr = n.vid.play(); if (pr && pr.catch) pr.catch(function () {}); }
-          else if (!near && n.playing) { n.playing = false; n.vid.pause(); }
-        }
-        var qL = Math.min(1.36, Math.abs(pu - wU / 2) / p.half), qR = Math.min(1.36, Math.abs(pu + wU / 2) / p.half);
-        var hL = (p.baseH + p.grow * Math.pow(qL, 2.6)) * p.u, hR = (p.baseH + p.grow * Math.pow(qR, 2.6)) * p.u, bh = Math.max(hL, hR);
-        var cy = midY - 10 * d * d * p.u, left = cx - w / 2, top = cy - bh / 2;
-        var clip = "path('" + qpath([0, (bh - hL) / 2], [w, (bh - hR) / 2], [w, (bh + hR) / 2], [0, (bh + hL) / 2], R) + "')";
-        el.style.width = w.toFixed(1) + 'px'; el.style.height = bh.toFixed(1) + 'px';
-        el.style.transform = 'translate3d(' + left.toFixed(1) + 'px,' + top.toFixed(1) + 'px,0)';
-        n.inner.style.clipPath = clip; n.inner.style.webkitClipPath = clip;
-      }
-    }
-    vp.addEventListener('pointerdown', function (e) {
-      if (e.button !== undefined && e.button !== 0) return;
-      dragging = true; pid = e.pointerId; lastX = e.clientX; lastT = performance.now(); travel = 0; vel = 0;
-      pressed = e.target.closest ? e.target.closest('.arch-card') : null;
-      vp.classList.add('is-dragging');
-      try { vp.setPointerCapture(e.pointerId); } catch (x) {}
-    });
-    vp.addEventListener('pointermove', function (e) {
-      if (!dragging || e.pointerId !== pid) return;
-      var now = performance.now(), dx = e.clientX - lastX, dt = Math.max(0.004, (now - lastT) / 1000);
-      travel += Math.abs(dx);
-      var du = -dx / (params().u || 1);
-      scrollU = (scrollU + du) % LOOP; vel = 0.72 * vel + 0.28 * (du / dt);
-      lastX = e.clientX; lastT = now; layout();
-    });
-    function end(e) {
-      if (!dragging || (e && e.pointerId !== undefined && e.pointerId !== pid)) return;
-      dragging = false; vp.classList.remove('is-dragging');
-      if (travel < 7 && pressed) {
-        var f = nodes.filter(function (n) { return n.el === pressed; })[0];
-        if (f) window.__openCinema(f.slot.src, f.slot.title, f.slot.meta);
-      }
-      pressed = null;
-    }
-    vp.addEventListener('pointerup', end); vp.addEventListener('pointercancel', end);
-    var prev = performance.now();
-    layout(); addEventListener('resize', layout);
-    function tick(now) {
-      var dt = Math.min(0.064, Math.max(0, (now - prev) / 1000)); prev = now;
-      if (!dragging && !dlg.open) {
-        if (Math.abs(vel) > 1.5) { scrollU = (scrollU + vel * dt) % LOOP; vel *= Math.exp(-3 * dt); }
-        else if (!reduce) scrollU = (scrollU + 46 * dt) % LOOP;
-        layout();
-      }
-      requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  })();
-
-  /* tabs */
-  var caps = {
-    editor: 'Giao diện thật 1440×900. Cột trái có sẵn <strong>Talking-Head</strong>, <strong>Video 9:16</strong> và <strong>Carousel 4:5</strong>. Dựng xong là thả thẳng xuống timeline để chỉnh.',
-    projects: 'Màn hình quản lý dự án chạy trên máy bạn, có sẵn giao diện <strong>Tiếng Việt</strong> và <strong>Tiếng Anh</strong>.'
-  };
-  $$('[data-tab]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var k = b.dataset.tab;
-      $$('[data-tab]').forEach(function (x) { var on = x === b; x.setAttribute('aria-pressed', on); x.setAttribute('aria-selected', on); });
-      $('#tab-editor').hidden = k !== 'editor'; $('#tab-projects').hidden = k !== 'projects';
-      $('#nle-cap').innerHTML = caps[k];
-    });
-  });
-
-  /* copy */
-  $$('[data-copy],[data-copy-from]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var t = b.dataset.copy || (document.getElementById(b.dataset.copyFrom) || {}).textContent || '', old = b.textContent;
-      var done = function () { b.textContent = 'Đã chép'; setTimeout(function () { b.textContent = old; }, 1400); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, done); else done();
-    });
-  });
-
-  /* launch bar */
-  var lb = $('#launch');
-  function bat() { if (!lb || lb.hidden) return; var on = window.scrollY > 520; lb.classList.toggle('on', on); document.body.classList.toggle('co-thanh-ban', on); }
-  addEventListener('scroll', bat, { passive: true }); bat();
-  if (lb) try { if (sessionStorage.getItem('lsk-launch-x') === '1') { document.body.classList.remove('co-thanh-ban'); lb.hidden = true; document.body.style.paddingBottom = '0'; } } catch (e) {}
-  if (lb) $('#launch-x').addEventListener('click', function () { document.body.classList.remove('co-thanh-ban'); lb.hidden = true; document.body.style.paddingBottom = '0'; try { sessionStorage.setItem('lsk-launch-x', '1'); } catch (e) {} });
-
-  /* reveal */
-  var rv = $$('.rv');
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-    rv.forEach(function (n) { io.observe(n); });
-  } else rv.forEach(function (n) { n.classList.add('in'); });
-
-  apply();
-})();
-</script>
-<button type="button" class="wl-fab" id="wl-fab" aria-haspopup="dialog" aria-controls="wl-popup"><svg class="wl-fab-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg><span>Nhận Ebook miễn phí</span></button><div class="wl-pop-bg" id="wl-popup" role="dialog" aria-modal="true" aria-labelledby="wl-pop-tieu-de" hidden><div class="wl-pop-hop"><button type="button" class="wl-pop-dong" aria-label="Đóng hộp thoại">&times;</button><p class="wl-nhan">Quà tặng &amp; Wishlist Pro</p><h2 id="wl-pop-tieu-de">Nhận Ebook miễn phí &amp; Vào Wishlist bản Pro</h2><p class="wl-dan">Đăng ký sớm để nhận Ebook thực hành và suất ưu tiên khi bộ công cụ dựng video bản Pro phát hành.</p><form class="wl-form wl-pop-form" data-endpoint="https://script.google.com/macros/s/AKfycbynFg58SPreLsRgqLcJmdeeDVPxuo8WdLYphVkNs8OG_F7gxii6OOjv_mNBA9I7dH_JsQ/exec" data-nguon="popup-bo-skill" novalidate><fieldset class="wl-nhom"><legend>Bạn quan tâm nhất mục nào?</legend><div class="wl-chon"><label class="wl-chip"><input class="an" type="radio" name="interest" value="Studio Kit V2 / Channel OS" checked><span>Studio Kit V2 / Channel OS</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Ebook Thuế &amp; Hóa đơn SME 2027"><span>Ebook Thuế &amp; Hóa đơn SME 2027</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Ebook AI Văn Phòng 50 câu lệnh"><span>Ebook AI Văn Phòng 50 câu lệnh</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Công cụ kế toán mới"><span>Công cụ kế toán mới</span></label></div></fieldset><div class="wl-hp" aria-hidden="true"><label for="wl-pop-bo-skill-hp">Trang web</label><input id="wl-pop-bo-skill-hp" type="text" name="website" tabindex="-1" autocomplete="off"></div><div class="wl-hang"><div class="wl-o"><label for="wl-pop-bo-skill-email">Email nhận Ebook &amp; thông báo</label><input id="wl-pop-bo-skill-email" class="wl-in" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="Nhập email của bạn"></div><button class="wl-gui" type="submit">Đăng ký nhận ngay</button></div><p class="wl-tb" role="status" aria-live="polite" hidden></p><p class="nho wl-ghi">Không spam. Chỉ gửi Ebook miễn phí và thông báo khi bản Pro mở.</p></form></div></div>
+<div class="wl-pop-bg" id="wl-popup" role="dialog" aria-modal="true" aria-labelledby="wl-pop-tieu-de" hidden><div class="wl-pop-hop"><button type="button" class="wl-pop-dong" aria-label="Đóng hộp thoại">&times;</button><p class="wl-nhan">Quà tặng &amp; Wishlist Pro</p><h2 id="wl-pop-tieu-de">Nhận Ebook miễn phí &amp; Vào Wishlist bản Pro</h2><p class="wl-dan">Đăng ký sớm để nhận Ebook thực hành và suất ưu tiên khi bộ công cụ dựng video bản Pro phát hành.</p><form class="wl-form wl-pop-form" data-endpoint="https://script.google.com/macros/s/AKfycbynFg58SPreLsRgqLcJmdeeDVPxuo8WdLYphVkNs8OG_F7gxii6OOjv_mNBA9I7dH_JsQ/exec" data-nguon="popup-bo-skill" novalidate><fieldset class="wl-nhom"><legend>Bạn quan tâm nhất mục nào?</legend><div class="wl-chon"><label class="wl-chip"><input class="an" type="radio" name="interest" value="Studio Kit V2 / Channel OS" checked><span>Studio Kit V2 / Channel OS</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Ebook Thuế &amp; Hóa đơn SME 2027"><span>Ebook Thuế &amp; Hóa đơn SME 2027</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Ebook AI Văn Phòng 50 câu lệnh"><span>Ebook AI Văn Phòng 50 câu lệnh</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Công cụ kế toán mới"><span>Công cụ kế toán mới</span></label></div></fieldset><div class="wl-hp" aria-hidden="true"><label for="wl-pop-bo-skill-hp">Trang web</label><input id="wl-pop-bo-skill-hp" type="text" name="website" tabindex="-1" autocomplete="off"></div><div class="wl-hang"><div class="wl-o"><label for="wl-pop-bo-skill-email">Email nhận Ebook &amp; thông báo</label><input id="wl-pop-bo-skill-email" class="wl-in" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="Nhập email của bạn"></div><button class="wl-gui" type="submit">Đăng ký nhận ngay</button></div><p class="wl-tb" role="status" aria-live="polite" hidden></p><p class="nho wl-ghi">Không spam. Chỉ gửi Ebook miễn phí và thông báo khi bản Pro mở.</p></form></div></div>
 </div>
-<script>(function(){
-var KEY='lynxai_wl_hide_until',NGAY7=7*24*60*60*1000,re=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-function luuAn(){try{localStorage.setItem(KEY,String(Date.now()+NGAY7))}catch(_){}}
-function conAn(){try{return Number(localStorage.getItem(KEY)||0)>Date.now()}catch(_){return false}}
-
-var ds=document.querySelectorAll('.wl-form');
-ds.forEach(function(f){
-  f.addEventListener('submit',function(ev){
-    ev.preventDefault();
-    var em=f.querySelector('input[name="email"]'),hp=f.querySelector('input[name="website"]'),
-        ch=f.querySelector('input[name="interest"]:checked'),nut=f.querySelector('.wl-gui'),tb=f.querySelector('.wl-tb');
-    var bao=function(loai,chu){tb.textContent=chu;tb.className='wl-tb '+loai;tb.hidden=false};
-    var mail=(em&&em.value||'').trim();
-    if(!re.test(mail)){bao('wl-loi','Bạn nhập đúng địa chỉ email nhé.');if(em)em.focus();return}
-    if(hp&&hp.value){bao('wl-ok','Đã ghi nhận đăng ký của bạn. Cảm ơn bạn đã quan tâm!');f.reset();luuAn();return}
-    var url=(f.getAttribute('data-endpoint')||'').trim();
-    if(!url){bao('wl-ok','Cổng nhận Wishlist đang hoàn thiện và sẽ mở sớm. Cảm ơn bạn đã quan tâm, hẹn bạn quay lại sau ít ngày nhé!');return}
-    var goc=nut.textContent;nut.disabled=true;nut.textContent='Đang gửi...';tb.hidden=true;
-    var p=new URLSearchParams();
-    p.set('email',mail);
-    p.set('interest',ch?ch.value:'');
-    p.set('source_page',(location&&location.pathname)||f.getAttribute('data-nguon')||'/');
-    p.set('timestamp',new Date().toISOString());
-    fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:p.toString()})
-      .then(function(){luuAn();bao('wl-ok','Đã ghi nhận! Lynx AI sẽ gửi Ebook và thông báo bản Pro sớm nhất qua email của bạn.');if(em)em.value=''})
-      .catch(function(){bao('wl-loi','Chưa gửi được lúc này, bạn kiểm tra mạng rồi thử lại nhé.')})
-      .finally(function(){nut.disabled=false;nut.textContent=goc});
-  });
-});
-
-var pop=document.getElementById('wl-popup'),fab=document.getElementById('wl-fab');
-if(!pop)return;
-var dongNut=pop.querySelector('.wl-pop-dong'),hen=0,daTuMo=false;
-function huyTuMo(){if(hen){clearTimeout(hen);hen=0}window.removeEventListener('scroll',khiCuon)}
-function mo(chuDong){
-  huyTuMo();
-  if(!chuDong&&(daTuMo||conAn()||!pop.hidden))return;
-  if(!chuDong)daTuMo=true;
-  pop.hidden=false;
-  document.documentElement.classList.add('wl-khoa');
-  var o=pop.querySelector('input[name="email"]');
-  if(o)setTimeout(function(){o.focus()},40);
-}
-function dong(traFocus){
-  if(pop.hidden)return;
-  pop.hidden=true;
-  document.documentElement.classList.remove('wl-khoa');
-  luuAn();
-  if(traFocus&&fab)fab.focus();
-}
-function khiCuon(){
-  var cao=document.documentElement.scrollHeight-window.innerHeight;
-  if(cao>0&&(window.scrollY/cao)>=0.45)mo(false);
-}
-if(fab)fab.addEventListener('click',function(){mo(true)});
-if(dongNut)dongNut.addEventListener('click',function(){dong(true)});
-pop.addEventListener('click',function(ev){if(ev.target===pop)dong(false)});
-document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!pop.hidden)dong(true)});
-if(!conAn()){
-  hen=setTimeout(function(){mo(false)},15000);
-  window.addEventListener('scroll',khiCuon,{passive:true});
-}
-})();</script>
-</body>
-</html>
+<script src="studio.js"></script></body></html>

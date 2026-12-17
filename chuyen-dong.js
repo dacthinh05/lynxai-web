@@ -93,6 +93,7 @@
     // Lynx vẫy chào một lần mỗi lượt ghé; quay lại từ kho thì thôi, tải lại trang thì vẫy lại.
     function chao(){
       var o=document.querySelector('.dau-anh'),loai=(performance.getEntriesByType('navigation')[0]||{}).type;
+      if(!o||o.hasAttribute('data-lx-film'))return;
       try{
         if(loai!=='reload'&&sessionStorage.getItem('da-chao'))return;
         sessionStorage.setItem('da-chao','1');
@@ -103,8 +104,7 @@
     }
     // Tải trước các dáng mascot nhỏ (vài KB mỗi ảnh), để cuộn tới nơi là có ngay, không phải chữ ra trước rồi mascot mới hiện.
     function taiTruoc(){
-      if(!o)taoNhip();
-      $('.cua .mc,.bang img,.loi-tat img,.kenh-dau img,.kenh img,.nhip-noi img').forEach(function(im){im.loading='eager'});
+        $('.cua .mc,.bang img,.loi-tat img,.kenh-dau img,.kenh img,.nhip-noi img').forEach(function(im){im.loading='eager'});
     }
     // Chờ trang yên hẳn hơn một giây mới tải clip, để clip không giành đường truyền với ảnh đầu trang.
     function hen(){setTimeout(function(){(window.requestIdleCallback||setTimeout)(function(){chao();taiTruoc()})},1200)}
@@ -114,86 +114,5 @@
       phat(o,'anh/b-ca-nhom-cui-chao.webm',true,.7);
     });
 
-    // Lynx dẫn đường. Mỗi lúc chỉ có một Lynx trên màn hình: khối nào đã có Lynx của nó (ảnh đầu trang, Bạn được gì, kênh, Đã đăng gì, cuối trang) thì Lynx này lui đi.
-    var DANG={vay:'anh/b-dang-ngoi-vay-300x360.webp',bao:'anh/b-tin-tuan-240x240.webp'};
-    var CHANG=[['.vao-kho','#vao-kho','vay'],['.rh-sec','#repo-hay','vay'],['#tin','#tin-ai','bao'],['.cg-sec','#ten-chuyen-gia','vay'],['.kt-sec','.kt','vay']];
-    var le=matchMedia('(min-width:1430px)'),nhipKhac=new Set(),chang=null,dangO=null,o=null,luot=0,dangLui=false,dangNhay=false;
-
-    function taoNhip(){
-      o=document.createElement('span');o.className='dan-duong';o.setAttribute('aria-hidden','true');
-      Object.keys(DANG).forEach(function(k){
-        var im=new Image();im.alt='';im.src=DANG[k];im.dataset.dang=k;o.appendChild(im);
-      });
-    }
-    function doiDang(dang){[].forEach.call(o.children,function(im){im.classList.toggle('dang',im.dataset.dang===dang)})}
-    // Đứng ngay sau chữ của tiêu đề; chữ dài hết dòng thì đứng lên trên dòng chữ, chỗ đó vốn là khoảng trống giữa hai khối.
-    function canhChu(h){
-      var r=document.createRange(),b=h.getBoundingClientRect();
-      r.setStart(h,0);r.setEndBefore(o);
-      var phai=Math.max.apply(0,[].map.call(r.getClientRects(),function(c){return c.right}))-b.left+14;
-      var vua=phai+o.offsetWidth<=b.width;
-      o.classList.toggle('tren',!vua);
-      o.style.left=vua?phai+'px':'';
-    }
-    function dungVao(c){
-      var cho=document.querySelector(c[1]);
-      o.remove();o.style.left='';o.className='dan-duong';
-      o.classList.toggle('le',le.matches);
-      doiDang(c[2]);
-      if(le.matches)document.body.appendChild(o);
-      else{
-        cho.classList.add('cho-dung');cho.appendChild(o);
-        if(!cho.matches('.kt'))canhChu(cho);
-      }
-      o.classList.add('co');
-    }
-    function buocRa(){
-      dungVao(dangO);
-      o.animate([{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'translateY(-6%) scale(1.03,1.06)',offset:.6},{transform:'none'}],{duration:420,easing:'ease-out'});
-    }
-    // Đợi người xem dừng ở một khối rồi mới bước ra, cuộn vù qua thì không hiện rồi biến liên tục.
-    function henRa(){
-      var n=++luot;
-      if(dangO)setTimeout(function(){
-        if(n!==luot)return;
-        if(tocDo>1&&performance.now()-tCu<150)return henRa();
-        o.querySelector('[data-dang='+dangO[2]+']').decode().then(function(){if(n===luot)buocRa()},function(){});
-      },140);
-    }
-    function capNhat(){
-      var toi=nhipKhac.size?null:chang;
-      if(toi===dangO)return;
-      if(!o)taoNhip();
-      dangO=toi;
-      if(dangLui)return; // đang lui: lui xong sẽ tự theo khối mới nhất
-      if(!o.classList.contains('co'))return henRa();
-      if(toi&&le.matches&&o.classList.contains('le')){
-        // Ở lề: nhún nhảy một cái, tới đỉnh thì sang dáng mới. Đang nhảy dở mà qua khối nữa thì đổi dáng luôn trong cú nhảy đó.
-        if(dangNhay)return;
-        if(o.querySelector('.dang').dataset.dang===toi[2])return;
-        dangNhay=true;
-        o.animate([{transform:'none'},{transform:'scale(1.06,.92)',offset:.2},{transform:'translateY(-20%) scale(.96,1.05)',offset:.5},{transform:'scale(1.04,.95)',offset:.82},{transform:'none'}],{duration:560,easing:'ease-in-out'});
-        setTimeout(function(){if(dangO)doiDang(dangO[2])},270);
-        setTimeout(function(){dangNhay=false;if(dangO)doiDang(dangO[2])},560);
-        return;
-      }
-      // Ẩn hẳn rồi mới gỡ hiệu ứng lui, không thì Lynx hiện lại một khung ở chỗ cũ.
-      dangLui=true;
-      var lui=o.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.5)'}],{duration:180,easing:'ease-in',fill:'forwards'});
-      setTimeout(function(){o.classList.remove('co');lui.cancel();dangLui=false;henRa()},180);
-    }
-    var ioNhip=new IntersectionObserver(function(es){
-      es.forEach(function(e){nhipKhac[e.isIntersecting?'add':'delete'](e.target)});capNhat();
-    });
-    $('.dau-anh,.bang li:first-child,.kenh-dau img,.nhip-noi,.nhom-o').forEach(function(el){ioNhip.observe(el)});
-    var ioChang=new IntersectionObserver(function(es){
-      es.forEach(function(e){if(e.isIntersecting)chang=CHANG.filter(function(c){var h=document.querySelector(c[1]);return e.target.matches(c[0])&&h&&h.getClientRects().length&&!h.closest('details:not([open])')})[0]||null});capNhat(); // tiêu đề đang ẩn (hàng thu gọn trên điện thoại) thì không có chỗ đứng
-    },{rootMargin:'-58% 0px -42% 0px'});
-    $('main>section,footer').forEach(function(el){ioChang.observe(el)});
-    // Đổi cỡ cửa sổ, xoay máy hoặc phông chữ về muộn làm tiêu đề dài ngắn khác đi: đứng lại cho đúng chỗ, không diễn lại.
-    var rong=innerWidth;
-    function dungLai(){if(o&&dangO&&!dangLui&&o.classList.contains('co'))dungVao(dangO)}
-    addEventListener('resize',function(){if(innerWidth!==rong){rong=innerWidth;dungLai()}});
-    if(document.fonts)document.fonts.addEventListener('loadingdone',dungLai);
   }
 })();
