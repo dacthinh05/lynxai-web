@@ -6,6 +6,7 @@
   if (!reel || !CSS.supports('height:100svh') || !CSS.supports('position:sticky')) return;
   const get = selector => reel.querySelector(selector);
   const stage = get('.lx-stage'), subject = get('.lx-shot'), image = get('.dau-anh');
+  const poster = image.querySelector('picture img');
   const story = get('.lx-story'), nav = get('.thanh'), cue = get('.lx-cue');
   const neon = get('.lx-arc'), sign = get('.lx-sign'), line = get('.lx-timeline i');
   const atmosphere=get('.lx-nebula');
@@ -18,7 +19,8 @@
   const animations = [];
   let height, distance, start, shift, focusY, phone, active = false;
   let resizeRAF = 0, priorWidth, priorHeight, native = false, previous = -1;
-  let film = null, cache = null;
+  let film = null, cache = null, paintReady = false, filmIdle = 0;
+  let filmIdleNative = false;
 
   // A short greeting separated by a real resting interval. No animation
   // frames are queued during the pause, away from the stage or in a hidden tab.
@@ -46,9 +48,11 @@
     f.tick=requestAnimationFrame(wave);
   }
   document.addEventListener('visibilitychange',()=>{
-    if (!film?.ready) return;
-    if (document.hidden) stopGreeting(film);
-    else welcome(film,(film.origin+1)%1);
+    if (document.hidden) {
+      cancelFilmIdle();
+      if (film?.ready) stopGreeting(film);
+    } else if (film?.ready) welcome(film,(film.origin+1)%1);
+    else planFilm();
   });
   // Atlas cells are sampled in order from the site's original greeting clips.
   // Always draw the current pose, not a queue of intermediate poses. An
@@ -95,11 +99,53 @@
       f.context.drawImage(f.sheet,sx+mid,sy+y,right-mid,h,mid-delta,y,right-mid+delta,h);
     }
   }
+  function cancelFilmIdle() {
+    if (!filmIdle) return;
+    if (filmIdleNative) window.cancelIdleCallback(filmIdle);
+    else clearTimeout(filmIdle);
+    filmIdle=0;
+  }
+  function canLoadFilm() {
+    if (!active || film || document.hidden || still.matches || navigator.connection?.saveData) return false;
+    const box=reel.getBoundingClientRect();
+    return box.bottom>0 && box.top<innerHeight && progress()<1;
+  }
+  function planFilm(urgent=false) {
+    if (film || !paintReady || !canLoadFilm()) return;
+    if (urgent) {cancelFilmIdle();mountFilm();return}
+    if (filmIdle) return;
+    function ready() {
+      filmIdle=0;
+      if (canLoadFilm()) mountFilm();
+    }
+    if (typeof window.requestIdleCallback==='function') {
+      filmIdleNative=true;
+      filmIdle=window.requestIdleCallback(ready,{timeout:1250});
+    } else {
+      filmIdleNative=false;
+      filmIdle=setTimeout(ready,450);
+    }
+  }
+  // Keep the greeting from competing with the actual poster and first paint.
+  // Idle starts only after the initial load and selected poster's decode.
+  function afterPoster() {
+    let wait;
+    try {wait=poster?.decode?.()} catch (_) {}
+    Promise.resolve(wait).catch(()=>{}).then(()=>{
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        paintReady=true;
+        planFilm();
+      }));
+    });
+  }
+  if (document.readyState==='complete') afterPoster();
+  else addEventListener('load',afterPoster,{once:true});
   function mountFilm() {
     // Keep one decoded sheet, even while fonts and viewport dimensions settle.
     if (!cache || cache.phone !== phone) {
       const sheet = new Image();
       sheet.decoding = 'async';
+      sheet.fetchPriority = 'low';
       sheet.src = phone ? 'anh/lx-frames-doc.webp' : 'anh/lx-frames-nhip.webp';
       cache = { phone, sheet };
     }
@@ -183,8 +229,10 @@
     toggle(story,p>=.41); toggle(nav,p>=.5); toggle(cue,p>=.22);
     showPose(p);
     previous=p;
+    if (!film && p>0 && p<1) planFilm(true);
   }
   function clear() {
+    cancelFilmIdle();
     active=false; previous=-1;
     animations.splice(0).forEach(a=>a.cancel());
     if (film) {stopGreeting(film);film.canvas.remove();film=null;}
@@ -212,7 +260,7 @@
     active=true;
     image.setAttribute('data-lx-film','');
     native=bindTimeline();
-    mountFilm();
+    planFilm();
     render();
   }
   function scheduleLayout() {

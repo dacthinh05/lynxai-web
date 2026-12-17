@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;600&display=swap"></noscript>
-<link rel="preload" as="image" imagesrcset="anh/b-hero-doc-600x800.webp 600w, anh/b-hero-doc-780x1040.webp 780w, anh/b-hero-doc-900x1200.webp 900w" imagesizes="100vw" media="(max-width:899px)" fetchpriority="high">
-<link rel="preload" as="image" imagesrcset="anh/b-hero-nhip-600x700.webp 600w, anh/b-hero-nhip-1200x1400.webp 1200w" imagesizes="540px" media="(min-width:900px)" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="anh/b-hero-doc-600x800.webp 600w, anh/b-hero-doc-780x1040.webp 780w, anh/b-hero-doc-900x1200.webp 900w" imagesizes="(max-width:569px) and (max-height:760px) 33svh, (min-width:570px) min(49svh,364px), min(74vw,50svh,440px)" media="(max-width:899px)" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="anh/b-hero-nhip-600x700.webp 600w, anh/b-hero-nhip-1200x1400.webp 1200w" imagesizes="min(40vw, 63svh, 665px)" media="(min-width:900px)" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="Lynx AI">
@@ -610,11 +610,12 @@ footer{padding:32px 0 48px}
 .cg-sec{padding-bottom:10px}
 }
 </style>
-<link rel="preload" href="fonts/Lora-Italic.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/Lora-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="lynx-stage.css">
 <script src="lynx-stage.js" defer></script>
 <link rel="stylesheet" href="lynx-brand.css">
 <link rel="stylesheet" href="motion-nav.css">
+<script defer src="lynx-audio.js"></script>
 </head>
 <body>
 <main>
@@ -676,8 +677,8 @@ footer{padding:32px 0 48px}
       </svg>
     <div class="lx-shot">
     <div class="dau-anh"><picture>
-      <source media="(min-width:900px)" srcset="anh/b-hero-nhip-600x700.webp 600w, anh/b-hero-nhip-1200x1400.webp 1200w" sizes="540px" width="1200" height="1400">
-      <img src="anh/b-hero-doc-900x1200.webp" srcset="anh/b-hero-doc-600x800.webp 600w, anh/b-hero-doc-780x1040.webp 780w, anh/b-hero-doc-900x1200.webp 900w" sizes="100vw" width="900" height="1200" alt="Lynx đeo tai nghe, đưa tay chào giữa dải thiên hà" fetchpriority="high">
+      <source media="(min-width:900px)" srcset="anh/b-hero-nhip-600x700.webp 600w, anh/b-hero-nhip-1200x1400.webp 1200w" sizes="min(40vw, 63svh, 665px)" width="1200" height="1400">
+      <img src="anh/b-hero-doc-900x1200.webp" srcset="anh/b-hero-doc-600x800.webp 600w, anh/b-hero-doc-780x1040.webp 780w, anh/b-hero-doc-900x1200.webp 900w" sizes="(max-width:569px) and (max-height:760px) 33svh, (min-width:570px) min(49svh,364px), min(74vw,50svh,440px)" width="900" height="1200" alt="Lynx đeo tai nghe, đưa tay chào giữa dải thiên hà" fetchpriority="high">
     </picture><div class="lop-clip"></div></div>
     <svg aria-hidden="true" class="lx-arc" viewBox="0 0 800 800" fill="none">
       <defs>

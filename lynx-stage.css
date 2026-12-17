@@ -2,7 +2,7 @@
    The same file covers the full Vietnamese line, including U+1EC3 and U+1ED3. */
 @font-face {
   font-family:'Lynx Editorial';
-  src:url("fonts/Lora-Italic.ttf") format('truetype');
+  src:url("fonts/Lora-Italic.woff2") format('woff2'),url("fonts/Lora-Italic.ttf") format('truetype');
   font-weight:400;
   font-style:italic;
   font-display:swap;

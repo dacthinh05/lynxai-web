@@ -102,12 +102,11 @@
       var go=phat(o,rong.matches?'anh/b-hero-nhip-vay.mp4':'anh/b-hero-doc-vay.mp4',false,.5);
       if(rong.addEventListener)rong.addEventListener('change',go);
     }
-    // Tải trước các dáng mascot nhỏ (vài KB mỗi ảnh), để cuộn tới nơi là có ngay, không phải chữ ra trước rồi mascot mới hiện.
-    function taiTruoc(){
-        $('.cua .mc,.bang img,.loi-tat img,.kenh-dau img,.kenh img,.nhip-noi img').forEach(function(im){im.loading='eager'});
-    }
-    // Chờ trang yên hẳn hơn một giây mới tải clip, để clip không giành đường truyền với ảnh đầu trang.
-    function hen(){setTimeout(function(){(window.requestIdleCallback||setTimeout)(function(){chao();taiTruoc()})},1200)}
+    // Ưu tiên ảnh đầu trang. Các ảnh bên dưới giữ tải lười gốc của trình duyệt.
+    function hen(){setTimeout(function(){(window.requestIdleCallback||setTimeout)(function(){
+      var hero=document.querySelector('.dau-anh'),box=hero&&hero.getBoundingClientRect();
+      if(box&&box.bottom>0&&box.top<innerHeight&&!document.hidden)chao();
+    })},1200)}
     if(document.readyState==='complete')hen();else addEventListener('load',hen);
 
     khiThay(document.querySelectorAll('.nhom-o'),{rootMargin:'0px 0px 500px 0px'},function(o){
