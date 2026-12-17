@@ -76,13 +76,62 @@ media.forEach(o=>{set.append(o.card);copy.append(o.twin)});
 track.append(set,copy);controls.hidden=false;
 const still=()=>!optedIn&&(reduce.matches||lowData);
 const canRun=()=>inView&&!stopped&&!still()&&!keyboard&&!drag&&!dlg.open&&!document.hidden;
+let cardHeight=0, lanePad=0;
+const stock=$('.reel-stock'), stockBase=$('.base',stock), stockLip=$('.lip',stock);
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+const small=()=>windowWidth<740;
+function bendAt(x){
+  const center=x/windowWidth, u=(center-.5)*2;
+  const strength=clamp((Math.abs(u)-.56)/.61,0,1);
+  const curled=Math.sin(strength*Math.PI/2);
+  const shift=-u*(small()?7:Math.min(43,windowWidth*.031));
+  const tail=curled*curled*(small()?10:20);
+  const twist=curled*(small()?16:33);
+  return {
+    y:shift+tail,
+    z: -(small()?2.4:4.2) + Math.sign(u)*curled*curled*(small()?4:8),
+    turn:Math.sign(u)*-twist,
+    scale:1-curled*curled*(small()?.09:.16),
+    light:1-curled*(small()?.13:.29)
+  };
+}
+function drawStock(){
+  if(!windowWidth||!cardHeight)return;
+  const length=viewport.clientHeight, half=cardHeight/2;
+  const rails=parseFloat(getComputedStyle(viewport).getPropertyValue('--perforation'))||13;
+  const segments=Array.from({length:35},(_,i)=>-1+(windowWidth+2)*i/34);
+  const coord=(x,sign)=>{
+    const b=bendAt(x);
+    return x.toFixed(1)+','+(lanePad+half+b.y+sign*b.scale*(half+rails)).toFixed(1);
+  };
+  const up=segments.map(x=>coord(x,-1)).join('L');
+  const down=[...segments].reverse().map(x=>coord(x,1)).join('L');
+  stock.setAttribute('viewBox','0 0 '+windowWidth+' '+length);
+  stockBase.setAttribute('d','M'+up+'L'+down+'Z');
+  stockLip.setAttribute('d','M'+up+' M'+down);
+}
+function shape(){
+  if(!windowWidth||still())return;
+  for(let i=0;i<media.length;i++){
+    const o=media[i],center=i*pitch-offset+o.card.offsetWidth/2;
+    [o.card,o.twin].forEach((card,copyIndex)=>{
+      const x=center+copyIndex*width;
+      if(x<-pitch||x>windowWidth+pitch)return;
+      const b=bendAt(x);
+      card.style.transform='translate3d(0,'+b.y.toFixed(2)+'px,0) perspective(760px) rotateY('+b.turn.toFixed(2)+'deg) rotateZ('+b.z.toFixed(2)+'deg) scale('+b.scale.toFixed(4)+')';
+      card.style.filter='brightness('+b.light.toFixed(3)+')';
+    });
+  }
+}
+
 function size(){
   windowWidth=viewport.clientWidth;
   width=set.getBoundingClientRect().width;
-  pitch=media[1].card.getBoundingClientRect().left-media[0].card.getBoundingClientRect().left;
+  pitch=parseFloat(getComputedStyle(media[0].card).width)+parseFloat(getComputedStyle(set).columnGap);
+  cardHeight=media[0].card.offsetHeight;lanePad=parseFloat(getComputedStyle(viewport).paddingTop);drawStock();
 }
 function norm(x){return width?((x%width)+width)%width:0}
-function draw(){track.style.transform='translate3d('+(-offset)+'px,0,0)'}
+function draw(){track.style.transform='translate3d('+(-offset)+'px,0,0)';shape()}
 function silence(){
   for(const {v} of media){if(!v.paused)v.pause()}
 }
