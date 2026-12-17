@@ -61,29 +61,26 @@
 <button class="icon mobile" aria-controls="links" aria-expanded="false" aria-label="Mở danh mục"><svg class="ico" aria-hidden="true"><use href="#menu"></use></svg></button>
 </div></header>
 
-<section class="hero wrap" aria-labelledby="h1">
-<div class="intro">
-<div class="eyebrow"><i class="meter" aria-hidden="true"></i>Lynx Studio Kit</div>
-<h1 id="h1">Từ kịch bản<br>đến <em>video dọc.</em></h1>
-<p class="lede">Đưa nội dung cho Claude Code. Bộ skill của Lynx AI ghép cảnh, thêm phụ đề và làm ảnh bìa ngay trên máy bạn.</p>
-<div class="actions"><a class="btn gold" href="https://github.com/dacthinh05/lynxai-web/releases/download/bo-skill-v1/lynx-dung-video-mien-phi.zip"><svg class="ico" aria-hidden="true"><use href="#download"></use></svg> Tải bộ skill miễn phí</a><a class="btn outline" href="#video-mau"><svg class="ico" aria-hidden="true"><use href="#play"></use></svg> Xem 11 mẫu</a></div>
-<p class="hint">ZIP 35 KB · 18 tệp <a href="#cai-dat">Hướng dẫn cài đặt</a></p>
-</div>
-<div class="theater" id="noi-dau" aria-label="Xem trước video">
-<div class="stack">
-<button class="wing left" data-pick="talking-head" aria-label="Xem mẫu nói trước ống kính"><img alt="" width="360" height="640" src="../anh/b-bs-p-talking-head.webp"></button>
-<button class="wing right" data-pick="beauty-spa" aria-label="Xem mẫu làm đẹp"><img alt="" width="360" height="640" src="../anh/b-bs-p-beauty-spa.webp"></button>
-<div class="monitor">
-<video id="sample" muted playsinline loop preload="metadata" controls poster="../anh/b-bs-p-daily-vlog.webp" src="../anh/b-bs-v-daily-vlog.mp4" aria-label="Mẫu Creator Pro: Vlog buổi sáng"></video>
-<button class="screen" aria-label="Phát hoặc tạm dừng" hidden><span><svg class="ico" aria-hidden="true"><use href="#play"></use></svg></span></button>
+<section class="intro-wide wrap" aria-labelledby="h1" id="noi-dau">
+<div><div class="eyebrow"><i class="meter" aria-hidden="true"></i>Lynx Studio Kit</div>
+<h1 id="h1">Từ kịch bản<br>đến <em>video dọc.</em></h1></div>
+<div class="pitch"><p class="lede">Đưa nội dung cho Claude Code. Bộ skill của Lynx AI ghép cảnh, thêm phụ đề và làm ảnh bìa ngay trên máy bạn.</p>
+<div class="actions"><a class="btn gold" href="https://github.com/dacthinh05/lynxai-web/releases/download/bo-skill-v1/lynx-dung-video-mien-phi.zip"><svg class="ico" aria-hidden="true"><use href="#download"></use></svg> Tải bộ skill miễn phí</a><a class="btn outline" href="#video-mau">Xem thư viện</a></div>
+<p class="hint">ZIP 35 KB · 18 tệp <a href="#cai-dat">Hướng dẫn cài đặt</a></p></div>
+</section>
+<section class="showreel" aria-labelledby="reel-title">
+<div class="reel-tools wrap"><h2 id="reel-title">11 video mẫu</h2>
+<div class="reel-controls" hidden>
+<button class="icon back reel-prev" aria-label="Lùi một mẫu"><svg class="ico" aria-hidden="true"><use href="#next"></use></svg></button>
+<button class="icon forward reel-next" aria-label="Tiến một mẫu"><svg class="ico" aria-hidden="true"><use href="#next"></use></svg></button>
+<button class="reel-toggle" aria-controls="reel-viewport"><svg class="ico" aria-hidden="true"><use href="#pause"></use></svg><span>Tạm dừng</span></button>
 </div></div>
-<div class="deck">
-<div class="track"><button class="icon toggle" aria-label="Phát"><svg class="ico" aria-hidden="true"><use href="#play"></use></svg></button><span class="clock">0:00</span><input type="range" min="0" max="100" step=".1" value="0" aria-label="Vị trí phát"><span class="end">0:14</span><button class="icon sound" aria-label="Bật tiếng"><svg class="ico" aria-hidden="true"><use href="#mute"></use></svg></button><button class="icon zoom" aria-label="Mở trình phát lớn"><svg class="ico" aria-hidden="true"><use href="#zoom"></use></svg></button></div>
-<div class="now" aria-live="polite"><b>Vlog buổi sáng</b> <span>Creator Pro</span></div>
-</div></div>
+<div id="reel-viewport" class="reel-viewport" aria-label="Dải 11 video mẫu tự chạy tắt tiếng. Bấm mẫu để mở." role="region"><div class="reel-track"></div></div>
+<p class="reel-note wrap">Bấm vào clip để xem lớn và bật tiếng. Video chỉ để trình chiếu, không nằm trong gói miễn phí.</p>
+<noscript><p class="wrap">Bật JavaScript để xem video mẫu.</p></noscript>
 </section></div>
 <section class="wrap section shelf" id="video-mau" aria-labelledby="library">
-<div class="topline"><div><div class="eyebrow">Thư viện</div><h2 id="library">Video mẫu</h2></div>
+<div class="topline"><div><div class="eyebrow">Thư viện</div><h2 id="library">Tìm mẫu theo kiểu dựng</h2></div>
 <div class="arrows"><button class="icon back" aria-label="Cuộn về trước"><svg class="ico" aria-hidden="true"><use href="#next"></use></svg></button><button class="icon forward" aria-label="Cuộn tiếp"><svg class="ico" aria-hidden="true"><use href="#next"></use></svg></button></div></div>
 <div class="filters" role="group" aria-label="Lọc video">
 <button aria-pressed="true" data-filter="all">Tất cả <span>11</span></button><button aria-pressed="false" data-filter="auto">Dựng tự động</button><button aria-pressed="false" data-filter="motion">Motion 60 fps</button><button aria-pressed="false" data-filter="slide">Carousel</button><button aria-pressed="false" data-filter="channel">Kênh Lynx AI</button>
@@ -94,8 +91,9 @@
 </section>
 <div class="light">
 <section id="cach-dung" class="wrap section">
-<div class="eyebrow">Một ví dụ trên kênh Lynx AI</div>
+<div class="eyebrow">Quy trình · Video đã đăng</div>
 <h2>Từ một câu hỏi đến clip 25 giây</h2>
+<p class="workflow-note">Ví dụ: quét hồ sơ bằng OpenScan trên Android.</p>
 <div class="workflow">
 <div class="stages">
 <button class="step" aria-pressed="true" data-view="idea"><b>1</b><span><strong>Đặt câu hỏi</strong>Làm sao quét hồ sơ thành PDF mà không dính logo ứng dụng?</span></button>
@@ -116,9 +114,9 @@
 <section id="cai-dat" class="wrap section setup">
 <div><div class="eyebrow">Bắt đầu với gói miễn phí</div>
 <h2>Dựng bản nháp <br>trên máy bạn</h2>
-<p>Máy cần RAM từ 8 GB, không cần card đồ họa rời. Bản nháp đầu tiên chưa có tiếng để bạn dễ kiểm tra từng cảnh.</p>
+<p>Máy cần RAM từ 8 GB, không cần card đồ họa rời. Xuất bản nháp không tiếng để kiểm tra hình và phụ đề trước khi thêm giọng đọc.</p>
 <a class="btn ink" href="https://github.com/dacthinh05/lynxai-web/releases/download/bo-skill-v1/lynx-dung-video-mien-phi.zip"><svg class="ico" aria-hidden="true"><use href="#download"></use></svg> Tải gói ZIP · 35 KB</a>
-<p class="fine">Lynx AI đã thử trên Windows có sẵn công cụ, chưa kiểm tra trên máy mới, macOS hoặc Linux.</p></div>
+<p class="fine">Đã thử trên máy Windows có sẵn công cụ. Chưa thử cài từ đầu trên Windows, macOS hoặc Linux.</p></div>
 <div class="guide">
 <details open><summary>1. Cài công cụ dựng video</summary>
 <p>Chọn hệ điều hành rồi chạy lệnh trong PowerShell hoặc Terminal.</p>
@@ -154,15 +152,16 @@ winget install Gyan.FFmpeg</code><button data-copy="install">Chép</button></div
 <div class="light">
 <section class="wrap section" id="bang-gia">
 <div class="eyebrow">Bảng giá</div>
-<h2>Chọn bộ công cụ</h2>
+<h2>Gói miễn phí và Creator Pro</h2>
+<p class="plans-note">Gói miễn phí tải được ngay. Bản Pro đang nhận đăng ký sớm.</p>
 <div class="plans" id="truoc-sau">
-<article id="trong-goi"><small>Tải ngay</small><h3>Miễn phí</h3><b>0 đ</b><p>Một skill cho Claude Code. Có sẵn ví dụ bản tin, hướng dẫn và hỏi đáp.</p>
+<article id="trong-goi"><small class="plan-status">Tải ngay</small><h3>Miễn phí</h3><b>0 đ</b><p>Một skill cho Claude Code. Có sẵn ví dụ bản tin, hướng dẫn và hỏi đáp.</p>
 <ul><li>Video dọc 1080 × 1920, phụ đề theo đoạn và ảnh bìa.</li><li>Ghép giọng và nhạc bạn tự chuẩn bị.</li><li>Kiểm tra xuống dòng, độ dài chữ và video trước khi đăng.</li></ul>
 <a class="btn ink" href="https://github.com/dacthinh05/lynxai-web/releases/download/bo-skill-v1/lynx-dung-video-mien-phi.zip">Tải bản miễn phí</a></article>
-<article><small>Đăng ký sớm · Chưa phát hành</small><h3>Creator Pro</h3><b>499k – 699k</b><p>Mua một lần, dùng vĩnh viễn. Cập nhật tùy chọn: 99k/tháng hoặc 799k/năm.</p>
+<article class="pro"><small class="plan-status">Chưa phát hành</small><h3>Creator Pro</h3><b>499k – 699k</b><p>Mua một lần, dùng vĩnh viễn. Cập nhật tùy chọn: 99k/tháng hoặc 799k/năm.</p>
 <ul><li>Tự cắt đoạn nói vấp, chạy chữ cho vlog và so sánh trước/sau.</li><li>Phụ đề từng từ, motion 60 fps, carousel 4:5 và FreeCut.</li><li>Kho hình khối, nhạc và hiệu ứng âm thanh đi kèm.</li></ul>
 <a class="btn gold" href="#wishlist">Đăng ký sớm Creator Pro</a></article>
-<article><small>Cho cửa hàng và đội nhóm</small><h3>Setup trọn gói</h3><b>2 – 5 triệu</b><p>Chi phí tùy quy mô nhóm. Có thể thêm bảo trì định kỳ.</p>
+<article class="plan-service"><div><small>Cho cửa hàng và đội nhóm</small><h3>Setup trọn gói</h3><b>2 – 5 triệu</b><p>Chi phí tùy quy mô nhóm. Có thể thêm bảo trì định kỳ.</p></div>
 <ul><li>Gồm bộ Creator Pro.</li><li>Thiết lập phông chữ, màu, khung hình và giọng đọc theo thương hiệu.</li><li>Cài đặt trên máy Windows hoặc Mac, bàn giao quy trình cho nhóm.</li></ul>
 <a class="btn ink" href="#wishlist">Đăng ký tư vấn Setup</a></article></div>
 </section>
