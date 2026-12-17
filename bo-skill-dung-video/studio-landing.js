@@ -12,6 +12,12 @@ const clips = [
   ['talking-head','Nói trước ống kính',18,'auto','Cắt đoạn nói vấp, bỏ phần lặp và chèn cảnh minh họa. Phụ đề nằm dưới cằm.\nTư liệu: Typotheque / Shiva Nallaperumal (CC BY 3.0).'],
   ['daily-vlog','Vlog buổi sáng',14,'auto','Ba kiểu phụ đề xen kẽ, giữ lại âm thanh xung quanh và thêm hiệu ứng theo từng cảnh.'],
   ['beauty-spa','Làm đẹp: trước và sau',15,'auto','Phóng to từng vùng môi, mày, mắt và da để đối chiếu hai ảnh.\nTư liệu: Min Garden (CC BY 3.0).'],
+  ['check-var','Check Var: bóc phốt số thật',16,'motion','Đối chiếu tuyên bố quảng cáo với số đo thực tế, đóng dấu kết luận rõ nét.'],
+  ['product-review','Review đồ vật & thông số',16,'motion','Ảnh sản phẩm thật, thẻ thông số mockup nổi và bảng chấm điểm 4 tiêu chí.\nTư liệu: Escapement Time Pilot Flieger Chronograph (CC0).'],
+  ['versus-ab','So sánh A vs B',16,'motion','Kèo đối đầu 2 cột trực diện, chấm 3 vòng tự động bật dấu bên thắng.'],
+  ['top-ranking','Top 3 xếp hạng',16,'motion','Đếm ngược 3 -> 2 -> 1 trồi thẻ theo nhịp, chốt huy hiệu Quán quân.'],
+  ['myth-fact','Lật tẩy lầm tưởng',16,'motion','Gạch bỏ tin đồn phổ biến và bật bảng số liệu chứng minh sự thật.'],
+  ['podcast-clip','Cắt clip Podcast 9:16',16,'auto','Khung dọc tràn viền, tiêu đề nằm trên trán kèm sóng âm và phụ đề chạy chữ.\nTư liệu: Typotheque / Shiva Nallaperumal (CC BY 3.0).','60 fps'],
   ['exp','Kể một quy trình',16,'motion','Hình minh họa và đồng hồ chuyển động theo lời giải thích.'],
   ['sheet','Đọc nhanh bảng tính',15,'motion','Làm nổi bật ô cần xem và cuộn số đến kết quả đối chiếu.'],
   ['alert','Cảnh báo pháp lý',15,'motion','Thẻ cảnh báo bật lên theo nhịp. Tình huống trong video chỉ dùng minh họa cách dựng.'],
@@ -20,9 +26,9 @@ const clips = [
   ['hero','Giới thiệu Studio Kit',46,'motion','Video giới thiệu bộ công cụ. Bản xem này chỉ để trình chiếu, không kèm trong gói tải.'],
   ['tin','Bản tin: sửa riêng một món',28,'channel','Clip đã đăng trên kênh Lynx AI về cách sửa một chi tiết trong ảnh. Không có trong gói tải.'],
   ['pdf','Quét PDF không dính logo',25,'channel','Cách dùng OpenScan để quét tài liệu trên Android. Đây là clip trên kênh Lynx AI, không có trong gói tải.']
-].map(([id,title,length,category,info])=>({id,title,length,category,info,
+].map(([id,title,length,category,info,rate])=>({id,title,length,category,info,
   label:category==='channel'?'Kênh Lynx AI':'Creator Pro',
-  rate:category==='auto'?'30 fps':category==='channel'?'':'60 fps'}));
+  rate:rate??(category==='auto'?'30 fps':category==='channel'?'':'60 fps')}));
 const lookup=id=>clips.find(c=>c.id===id);
 const menu=$('.mobile'), nav=$('#links');
 function navigation(open) {
