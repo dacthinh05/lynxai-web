@@ -568,6 +568,118 @@ footer p{max-width:44em;margin-inline:auto!important}
   .gp-page .dau.gp-stage .gp-workshop {width:64px}
   .gp-page .dau.gp-stage .thanh li a {min-width:0;font-size:.77rem}
 }
+/* Chi tiết Kho Skill: tăng cường dần; không JS vẫn dùng <details>. */
+:root.skd-open { overflow-y:hidden; }
+@supports(scrollbar-gutter:stable) {
+  :root:has(.skd) { scrollbar-gutter:stable; }
+}
+.chan .skd-trigger {
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  min-height:44px; margin-left:auto; padding:0 1px 0 10px;
+  color:var(--lien); border:0; background:none; border-radius:7px;
+  font:700 var(--c2)/1.25 var(--sans); cursor:pointer;
+}
+.chan .skd-trigger:hover { text-decoration:underline; text-underline-offset:4px; }
+.skd-trigger svg { width:14px; height:14px; flex:none; }
+.skd {
+  --skd-pad:clamp(18px,3vw,34px);
+  color:var(--chu); background:#fbfdff; border:1px solid #bacaf0; border-radius:24px;
+  margin:auto; padding:0; box-sizing:border-box; width:min(790px,calc(100% - 48px));
+  max-width:none; max-height:calc(100vh - 48px); max-height:calc(100dvh - 48px);
+  box-shadow:0 20px 90px #0714315c; overflow:hidden;
+}
+.skd[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+.skd::backdrop { background:#0c1836ba; }
+.skd-head {
+  position:relative; isolation:isolate; padding:clamp(17px,2.4vw,25px) var(--skd-pad);
+  color:#f4f8ff; background:
+    radial-gradient(ellipse at 100% 0%,#657dcd55,transparent 73%),#1b2d5b;
+  border-bottom:1px solid #9eb5ee; min-width:0;
+}
+.skd-meta { display:flex; flex-wrap:wrap; gap:6px 11px; align-items:center; margin:0 50px 8px 0; }
+.skd-type {
+  padding:2px 9px; border-radius:30px; font-size:.78rem; font-weight:700;
+  border:1px solid #accaf788; color:#cbe4ff;
+}
+.skd-kicker { font-size:.77rem; font-weight:700; letter-spacing:.05em; color:#f9d796; }
+.skd h2 {
+  margin:0 42px 7px 0; font:800 clamp(1.32rem,3vw,2.11rem)/1.16 var(--sans);
+  color:#fff; overflow-wrap:anywhere;
+}
+.skd-intro {
+  margin:0; color:#e0ebff; font:400 clamp(.82rem,1.5vw,.94rem)/1.48 var(--sans);
+  max-width:62ch;
+}
+.skd-x {
+  position:absolute; inset:clamp(12px,2vw,18px) clamp(13px,2.3vw,24px) auto auto;
+  width:44px; height:44px; border:1px solid #bdcffb9c; border-radius:50%;
+  color:#fff; background:#2f4682;
+  display:grid; place-items:center; padding:0; cursor:pointer;
+}
+.skd-x svg { width:20px; height:20px; }
+.skd-x:hover { background:#4561a6; }
+.skd .skd-x:focus-visible {outline-color:#ffdc9d}
+.skd-main {
+  min-width:0; min-height:0; overflow:auto; overscroll-behavior:contain;
+  padding:clamp(14px,2.6vw,25px) var(--skd-pad) 19px;
+  scroll-padding:14px var(--skd-pad);
+}
+.skd-main .cd {
+  border:0; padding:0; font:400 .92rem/1.55 var(--sans);
+  gap:10px; min-width:0;
+}
+.skd-main .cd h4 {color:var(--chu); font:800 clamp(1rem,1.6vw,1.1rem)/1.26 var(--sans); }
+.skd-main .cd p {margin:0; overflow-wrap:anywhere;}
+.skd-main .chep-o {padding:6px 6px 6px 12px; min-width:0; background:#f1f6ff; }
+.skd-main .chep-o:has(code) {background:#eaf1ff; border-color:#c6d7f3; }
+.skd-main .chep-o code {
+  display:block; flex:1; min-width:0; white-space:pre; overflow:auto;
+  padding:9px 2px 9px 0; color:#142d62; scrollbar-width:thin;
+  font:500 clamp(.77rem,1.38vw,.89rem)/1.55 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;
+}
+.skd-main .chep-o q {padding:5px 3px 5px 0; overflow-wrap:anywhere; }
+.skd-main .chep {
+  padding:0 11px; min-width:94px; border-radius:9px; line-height:1.2;
+  border-color:#9eb6e5; color:#213e8a;
+}
+.skd-main .chep:hover,.skd-main .chep:focus-visible {background:#e1edff;border-color:#5880c3}
+.skd-main .cd dl {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;
+  margin:4px 0 0; padding:12px; border:1px solid #d1dcf2; border-radius:12px; background:#f4f8ff;
+}
+.skd-main .cd dl>div {margin:0; padding:0; }
+.skd-main .cd dl>div:is(.phi,:first-child) {grid-column:1/-1;}
+.skd-main .cd dt {font-weight:700;color:#263c72;}
+.skd-main .cd dd {margin:2px 0 0; overflow-wrap:anywhere; }
+.skd-foot {
+  display:flex; align-items:center; justify-content:space-between; gap:8px 16px;
+  flex-wrap:wrap; padding:8px var(--skd-pad) max(8px,env(safe-area-inset-bottom));
+  background:#fff; border-top:1px solid #d4def3;
+}
+.skd-foot .mo,.skd-foot .nut-phu {color:#2949a3;min-height:44px; }
+.skd-status {margin:0; flex:1; font-size:.8rem; color:#334d7c; line-height:1.35; }
+.skd-status:not(:empty) {min-width:150px;}
+@media (max-width:580px) {
+  .skd {--skd-pad:16px; inset:auto 0 0; margin:0 auto; width:100%;
+    max-height:calc(100vh - 14px);max-height:calc(100dvh - max(14px,env(safe-area-inset-top)));
+    border-radius:20px 20px 0 0;
+  }
+  .skd-main {padding-block:14px;}
+  .skd-main .chep-o:has(code) {display:grid;grid-template-columns:minmax(0,1fr); gap:0; padding:5px 7px 6px 12px;}
+  .skd-main .chep-o:has(code) .chep {justify-self:end;}
+  .skd-main .chep-o code {width:100%; padding-block:6px;}
+  .skd-foot .skd-status:not(:empty) {flex:0 0 100%;order:4;min-width:0;}
+}
+@media(max-height:500px) {
+  .skd {max-height:calc(100dvh - 12px)}
+  .skd-head {padding-block:9px;}
+  .skd-intro {display:none;}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .skd[open] {animation:skd-in .22s cubic-bezier(.2,.72,.27,1) both;}
+  @keyframes skd-in {from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+
 </style>
 <script src="../galaxy-portal.js" defer></script>
 <link rel="stylesheet" href="../lynx-brand.css">
@@ -1054,7 +1166,7 @@ footer p{max-width:44em;margin-inline:auto!important}
       var x = tao('textarea'), truoc = document.activeElement, ok = false;
       x.value = chu;
       x.style.cssText = 'position:fixed;top:0;opacity:0';
-      document.body.append(x);
+      (truoc && truoc.closest('dialog[open]') || document.body).append(x);
       x.select();
       try { ok = document.execCommand('copy'); } catch (loi) { /* báo ở dưới */ }
       x.remove();
@@ -1069,11 +1181,17 @@ footer p{max-width:44em;margin-inline:auto!important}
     var nl = ev.target.closest('.nl'), nut = ev.target.closest('.chep'), a = ev.target.closest('a[data-tab],a[data-nhom]');
     if (nl) bamLuu(nl);
     if (nut) {
-      var nguon = nut.previousElementSibling;
+      var nguon = nut.previousElementSibling, hop = nut.closest('.skd[open]');
       chep(nguon.textContent, function (ok) {
+        if (hop && !nut.isConnected) return;
         if (!ok) getSelection().selectAllChildren(nguon);
         nut.textContent = ok ? 'Đã chép' : 'Sao chép';
-        baoTin(ok ? 'Đã sao chép.' : 'Trình duyệt không cho sao chép. Đoạn chữ đã được bôi sẵn, bạn nhấn giữ hoặc bấm Ctrl+C.');
+        var tin = ok ? 'Đã sao chép.' : 'Không tự sao chép được. Đoạn chữ đã được chọn, bạn có thể chép thủ công.';
+        if (hop) {
+          var status = hop.querySelector('.skd-status');
+          status.textContent = tin;
+          setTimeout(function () { if (nut.isConnected && status.textContent === tin) status.textContent = ''; }, 4200);
+        } else baoTin(tin);
         setTimeout(function () { nut.textContent = 'Sao chép'; }, 2500);
       });
     }
@@ -1180,6 +1298,85 @@ footer p{max-width:44em;margin-inline:auto!important}
   var hang = document.querySelector('.nhanh'), nhan = hang.querySelector(':checked').parentNode;
   if (nhan.previousElementSibling.matches('label')) hang.scrollLeft = nhan.offsetLeft - hang.offsetLeft - 60;
   goc.classList.add('san-sang');
+
+  // Hộp thoại dùng nội dung sẵn có. Bản gốc ở thẻ để tìm kiếm và làm phương án khi không có JS.
+  function nangCapChiTiet() {
+    if (!window.HTMLDialogElement || typeof HTMLDialogElement.prototype.showModal !== 'function') return;
+    var dialog = tao('dialog', 'skd');
+    dialog.id = 'skill-detail-dialog';
+    dialog.setAttribute('aria-labelledby', 'skd-title');
+    dialog.innerHTML = '<div class="skd-head"><p class="skd-meta"><span class="skd-type"></span><span class="skd-kicker">HƯỚNG DẪN</span></p><h2 id="skd-title"></h2><p class="skd-intro"></p><button type="button" class="skd-x" aria-label="Đóng chi tiết" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg></button></div><div class="skd-main"></div><div class="skd-foot"><span class="skd-link"></span><p class="skd-status" role="status" aria-atomic="true"></p><button type="button" class="nut-phu skd-dong">Đóng</button></div>';
+    document.body.append(dialog);
+    var noi = dialog.querySelector('.skd-main'), link = dialog.querySelector('.skd-link');
+    var tb = dialog.querySelector('.skd-status'), close = dialog.querySelector('.skd-x'), nguon = null, ngoai = false;
+    function namNgoai(ev) {
+      var r = dialog.getBoundingClientRect();
+      return ev.target === dialog && (ev.clientX < r.left || ev.clientX >= r.right || ev.clientY < r.top || ev.clientY >= r.bottom);
+    }
+    dialog.addEventListener('pointerdown', function (ev) { ngoai = namNgoai(ev); });
+    dialog.addEventListener('pointercancel', function () { ngoai = false; });
+    dialog.addEventListener('click', function (ev) {
+      if ((ngoai && namNgoai(ev)) || ev.target.closest('.skd-x,.skd-dong')) dialog.close();
+      ngoai = false;
+    });
+    dialog.addEventListener('close', function () {
+      goc.classList.remove('skd-open');
+      var daMo = nguon;
+      nguon = null;
+      noi.replaceChildren();
+      link.replaceChildren();
+      tb.textContent = '';
+      var troLai = daMo && daMo.isConnected && daMo.getClientRects().length ? daMo : (document.querySelector('.tab a[aria-current]') || $('tim'));
+      if (troLai) troLai.focus({preventScroll:true});
+    });
+    // Trở lui trong trình duyệt trả lại trạng thái lọc như trước, không thêm mốc lịch sử khi mở.
+    addEventListener('popstate', function () { if (dialog.open) dialog.close(); });
+    the.forEach(function (el) {
+      var details = el.querySelector('.chan details'), content = details && details.querySelector('.cd');
+      if (!content) return;
+      var nut = tao('button','skd-trigger','Cách dùng');
+      nut.type = 'button';
+      nut.setAttribute('aria-label', 'Cách dùng ' + ten(el));
+      nut.setAttribute('aria-haspopup','dialog');
+      nut.setAttribute('aria-controls',dialog.id);
+      nut.insertAdjacentHTML('beforeend','<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>');
+      nut.addEventListener('click', function () {
+        if (dialog.open) return;
+        nguon = nut;
+        var ban = content.cloneNode(true), mo = ban.querySelector('.mo');
+        dialog.querySelector('#skd-title').textContent = ten(el);
+        var loai = el.querySelector('.pl b');
+        dialog.querySelector('.skd-type').textContent = loai ? loai.textContent : 'Kho Skill';
+        dialog.querySelector('.skd-intro').textContent = (el.querySelector('.mt') || {textContent:''}).textContent;
+        link.replaceChildren();
+        if (mo) link.append(mo);
+        noi.replaceChildren(ban);
+        tb.textContent = '';
+        goc.classList.add('skd-open');
+        dialog.showModal();
+        noi.scrollTop = 0;
+        close.focus({preventScroll:true});
+        // Lệnh dài cuộn ngang, chép nguyên văn; chỉ thêm điểm tab nếu có chữ vượt khung.
+        function soatLenh() {
+          if (!dialog.open || !ban.isConnected) return;
+          tatCa('code', ban).forEach(function (code) {
+            if (code.scrollWidth > code.clientWidth + 1) {
+              code.tabIndex = 0;
+              code.setAttribute('aria-label', 'Lệnh; có thể cuộn ngang');
+            } else {
+              code.removeAttribute('tabindex');
+              code.removeAttribute('aria-label');
+            }
+          });
+        }
+        soatLenh();
+      });
+      details.before(nut);
+      details.hidden = true;
+    });
+  }
+  nangCapChiTiet();
+
 })();
 </script>
 <div class="wl-pop-bg" id="wl-popup" role="dialog" aria-modal="true" aria-labelledby="wl-pop-tieu-de" hidden><div class="wl-pop-hop"><button type="button" class="wl-pop-dong" aria-label="Đóng hộp thoại">&times;</button><p class="wl-nhan">Quà tặng &amp; Wishlist Pro</p><h2 id="wl-pop-tieu-de">Nhận Ebook miễn phí &amp; Vào Wishlist bản Pro</h2><p class="wl-dan">Để lại email để nhận Ebook hướng dẫn dùng Skill AI thực chiến và thông báo khi bản Pro mở.</p><form class="wl-form wl-pop-form" data-endpoint="https://script.google.com/macros/s/AKfycbynFg58SPreLsRgqLcJmdeeDVPxuo8WdLYphVkNs8OG_F7gxii6OOjv_mNBA9I7dH_JsQ/exec" data-nguon="popup-kho-skill" novalidate><fieldset class="wl-nhom"><legend>Bạn quan tâm nhất mục nào?</legend><div class="wl-chon"><label class="wl-chip"><input class="an" type="radio" name="interest" value="Studio Kit V2 / Channel OS" checked><span>Studio Kit V2 / Channel OS</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Ebook Thuế &amp; Hóa đơn SME 2027"><span>Ebook Thuế &amp; Hóa đơn SME 2027</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Ebook AI Văn Phòng 50 câu lệnh"><span>Ebook AI Văn Phòng 50 câu lệnh</span></label><label class="wl-chip"><input class="an" type="radio" name="interest" value="Công cụ kế toán mới"><span>Công cụ kế toán mới</span></label></div></fieldset><div class="wl-hp" aria-hidden="true"><label for="wl-pop-kho-skill-hp">Trang web</label><input id="wl-pop-kho-skill-hp" type="text" name="website" tabindex="-1" autocomplete="off"></div><div class="wl-hang"><div class="wl-o"><label for="wl-pop-kho-skill-email">Email nhận Ebook &amp; thông báo</label><input id="wl-pop-kho-skill-email" class="wl-in" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="Nhập email của bạn"></div><button class="wl-gui" type="submit">Đăng ký nhận ngay</button></div><p class="wl-tb" role="status" aria-live="polite" hidden></p><p class="nho wl-ghi">Không spam. Chỉ gửi Ebook miễn phí và thông báo khi bản Pro mở.</p></form></div></div>
@@ -1219,7 +1416,7 @@ var dongNut=pop.querySelector('.wl-pop-dong'),hen=0,daTuMo=false;
 function huyTuMo(){if(hen){clearTimeout(hen);hen=0}window.removeEventListener('scroll',khiCuon)}
 function mo(chuDong){
   huyTuMo();
-  if(!chuDong&&(daTuMo||conAn()||!pop.hidden))return;
+  if(!chuDong&&(daTuMo||conAn()||!pop.hidden||document.querySelector('#skill-detail-dialog[open]')))return;
   if(!chuDong)daTuMo=true;
   pop.hidden=false;
   document.documentElement.classList.add('wl-khoa');

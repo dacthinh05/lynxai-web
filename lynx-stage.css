@@ -1070,3 +1070,23 @@ html:has(#ho-tro-zalo:target) {scroll-behavior:auto}
     margin-bottom:max(-13.8svh,-13.8vw);
   }
 }
+
+/* Make only the three compact home-resource rows match the galaxy section. */
+@media (max-width:639px) {
+  .lx-reel ~ .vao-kho .dan-tl:is([aria-labelledby="dan-tl"],[aria-labelledby="dan-nhom"],[aria-labelledby="dan-bv"]) {
+    color:#f3f8ff;
+    background:linear-gradient(111deg,#22345b,#263e68);
+    border:1px solid #8db3ee52;
+    box-shadow:0 6px 16px #101b453d;
+  }
+  .lx-reel ~ .vao-kho .dan-tl:is([aria-labelledby="dan-tl"],[aria-labelledby="dan-nhom"],[aria-labelledby="dan-bv"]) p {
+    color:#dbe8ff;
+  }
+  .lx-reel ~ .vao-kho .dan-tl:is([aria-labelledby="dan-tl"],[aria-labelledby="dan-nhom"],[aria-labelledby="dan-bv"])::after {
+    border-color:#c6ddff;
+  }
+  .lx-reel ~ .vao-kho .dan-tl:is([aria-labelledby="dan-tl"],[aria-labelledby="dan-nhom"],[aria-labelledby="dan-bv"]) .nut:focus-visible {
+    outline:2px solid #ffe0a0;
+    outline-offset:3px;
+  }
+}

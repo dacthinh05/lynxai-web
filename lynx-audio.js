@@ -57,6 +57,7 @@
 
   const mark=document.querySelector('.thanh .tem,.mw-top .mw-brand');
   if(!mark)return; // Demos open within the session; only Lynx headers show this control.
+  const home=!!mark.closest('.lx-reel .lx-stage');
   const file=location.protocol==='file:';
   let enabled=false,wanted=false,visibilityPaused=false,initialised=false,lastSave=0,playAttempt=0;
   let frame=null,waiting=null,originScroll=0,session=0;
@@ -69,9 +70,6 @@
   audio.volume=volume;
   audio.setAttribute('aria-hidden','true');
   audio.className='lynx-sound-media';
-  const group=document.createElement('div');
-  group.className='lynx-brand-with-audio';
-  mark.before(group);group.append(mark);
   const host=document.createElement('div');
   host.className='lynx-sound-host';
   const dock=document.createElement('div');
@@ -91,11 +89,27 @@
     b.addEventListener('click',toggle);
     return b;
   }
-  const headerButton=makeControl(),dockButton=makeControl();
-  group.append(headerButton);
+  const dockButton=makeControl();
+  let headerButton=null;
+  if(home){
+    host.classList.add('lynx-sound-home');
+    document.documentElement.classList.add('lynx-home-audio');
+    const caption=document.createElement('span');
+    caption.className='lynx-sound-caption';
+    caption.setAttribute('aria-hidden','true');
+    caption.textContent='Nhạc nền';
+    dockButton.append(caption);
+  }else{
+    const group=document.createElement('div');
+    group.className='lynx-brand-with-audio';
+    headerButton=makeControl();
+    mark.before(group);group.append(mark,headerButton);
+  }
   dock.append(dockButton,dockTitle,status);
   host.append(audio,dock);
-  document.body.append(host);
+  // The floating control is near the start of the keyboard order, not behind the footer.
+  if(home)document.body.prepend(host);
+  else document.body.append(host);
   const css=document.createElement('style');
   css.textContent=`
     .lynx-brand-with-audio{display:inline-flex;align-items:center;gap:8px;flex:none}
@@ -118,12 +132,43 @@
     .lynx-sound-name{white-space:nowrap}
     .lynx-sound-status{font-size:.75rem;color:#c8ddf1}
     @media(max-width:430px){.lynx-brand-with-audio{gap:4px}}
+
+    /* Homepage only. Keep the existing full-width dock while framed across sections. */
+    .lynx-sound-home:not(.is-framed) .lynx-sound-dock{
+      position:fixed;z-index:80;display:flex;align-items:center;gap:0;
+      right:max(16px,calc(env(safe-area-inset-right) + 10px));
+      bottom:max(16px,calc(env(safe-area-inset-bottom) + 10px));
+    }
+    .lynx-sound-home:not(.is-framed) .lynx-sound-button{
+      display:inline-flex;gap:8px;align-items:center;justify-content:center;
+      width:auto;min-width:46px;height:46px;padding:0 14px;
+      border:1px solid #b2c6f193;border-radius:999px;
+      background:#16274bea;color:#f5f8ff;box-shadow:0 5px 20px #09152f48;
+      font:650 .82rem/1.1 system-ui,sans-serif;white-space:nowrap;
+    }
+    .lynx-sound-home:not(.is-framed) .lynx-sound-button:hover{background:#263e71;border-color:#d6e6ff}
+    .lynx-sound-home:not(.is-framed) .lynx-sound-button[aria-pressed=true]{color:#ffe4aa;border-color:#edce89;background:#273b67}
+    .lynx-sound-home:not(.is-framed) .lynx-sound-button[aria-busy=true]{border-style:dashed}
+    .lynx-sound-home:not(.is-framed) .lynx-sound-name,.lynx-sound-home.is-framed .lynx-sound-caption{display:none}
+    .lynx-sound-home:not(.is-framed) .lynx-sound-status{
+      position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%);
+    }
+    html.wl-khoa .lynx-sound-home:not(.is-framed) .lynx-sound-dock{visibility:hidden}
+    html.lynx-home-audio{scroll-padding-block-end:76px}
+    @media(max-width:500px){
+      .lynx-sound-home:not(.is-framed) .lynx-sound-dock{
+        right:max(12px,calc(env(safe-area-inset-right) + 8px));
+        bottom:max(12px,calc(env(safe-area-inset-bottom) + 8px));
+      }
+      .lynx-sound-home:not(.is-framed) .lynx-sound-button{width:46px;padding:0}
+      .lynx-sound-home:not(.is-framed) .lynx-sound-caption{display:none}
+    }
   `;
   document.head.append(css);
 
   function update(message=''){
     const starting=wanted&&!enabled;
-    for(const b of [headerButton,dockButton]){
+    for(const b of (headerButton?[headerButton,dockButton]:[dockButton])){
       b.setAttribute('aria-pressed',String(enabled));
       b.setAttribute('aria-busy',String(starting));
       b.title=starting?'Đang tải nhạc nền · Bấm để hủy':enabled?'Tắt nhạc nền':'Bật nhạc nền';
@@ -189,7 +234,12 @@
       visibilityPaused=false;audio.play().catch(failed);
     }
   });
-  if(get('localStorage',opt)==='on')headerButton.title='Bật lại nhạc nền';
+  dockButton.title='Bật nhạc nền';
+  if(headerButton)headerButton.title=dockButton.title;
+  if(get('localStorage',opt)==='on'){
+    dockButton.title='Bật lại nhạc nền';
+    if(headerButton)headerButton.title=dockButton.title;
+  }
   watchVideo(adjust);
 
   function cancelPending(){
