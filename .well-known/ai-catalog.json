@@ -1,0 +1,26 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Lynx AI",
+    "documentationUrl": "https://lynxai.vn/cho-agent/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:lynxai.vn:lynxai-public-catalog:skill",
+      "type": "application/agent-skills+md",
+      "displayName": "Tra cứu Kho Lynx AI",
+      "description": "Tra cứu skill, công cụ và repo trong hai danh sách công khai của Lynx AI; trả link nguồn và ghi rõ ngày kiểm. Chỉ đọc, không cài hay chạy công cụ.",
+      "url": "https://lynxai.vn/.well-known/agent-skills/lynxai-public-catalog/SKILL.txt",
+      "representativeQueries": [
+        "Tìm skill kế toán để đối chiếu sao kê",
+        "Tìm repo nguồn mở để soát tệp Excel",
+        "Lấy link nguồn và ngày kiểm của skill trong kho Lynx AI"
+      ],
+      "tags": [
+        "catalog",
+        "Vietnamese",
+        "read-only"
+      ]
+    }
+  ]
+}

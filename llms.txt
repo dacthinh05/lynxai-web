@@ -2,14 +2,20 @@
 
 > Mẹo dùng AI miễn phí, công cụ, repo GitHub hay và tin AI 7 ngày gần nhất, viết bằng tiếng Việt, có link nguồn.
 
-Trang lynxai.vn cập nhật mỗi ngày (lần gần nhất 17/12/2026): danh sách tin AI 7 ngày gần nhất, góc nhìn chuyên gia và văn bản kế toán, thuế mới có link nguồn chính thức.
+Lynx AI đăng tin AI, góc nhìn chuyên gia và hướng dẫn kế toán có link nguồn. Xem ngày đăng từng bài hoặc trường cap_nhat trong danh sách JSON.
+
+## Dữ liệu công khai
+- [Trang dữ liệu](https://lynxai.vn/cho-agent/): đường dẫn cho người đọc và trợ lý AI.
+- [Hướng dẫn Markdown](https://lynxai.vn/cho-agent/huong-dan.md): trường dữ liệu, link nguồn và giới hạn.
+- [Danh mục ARD](https://lynxai.vn/.well-known/ai-catalog.json): skill tra cứu do Lynx AI soạn; không phải máy chủ MCP.
+- [Chỉ mục Agent Skills](https://lynxai.vn/.well-known/agent-skills/index.json): link và SHA-256 của skill Lynx AI.
 
 ## Trang
 - [Lynx AI](https://lynxai.vn/): tin AI 7 ngày, văn bản kế toán mới, link các kênh
-- [Kho repo hay](https://lynxai.vn/kho-repo/): 224 mục, Repo GitHub được Lynx AI chọn lọc, lọc theo chủ đề, ngày thêm, sao và giấy phép, có đánh dấu dùng được cho nội dung và kế toán.
-- [Dữ liệu repos.json](https://lynxai.vn/du-lieu/repos.json): cùng danh sách đó ở dạng JSON, cập nhật 17/12/2026
-- [Kho skill và công cụ miễn phí](https://lynxai.vn/kho-skill/): 39 mục, Danh sách skill và công cụ miễn phí hữu ích, gom lại một nơi, mô tả ngắn gọn và nguồn gốc rõ ràng, dễ tìm dễ dùng.
-- [Dữ liệu skills.json](https://lynxai.vn/du-lieu/skills.json): cùng danh sách đó ở dạng JSON, cập nhật 17/12/2026
+- [Kho repo hay](https://lynxai.vn/kho-repo/): repo GitHub được Lynx AI chọn lọc, lọc theo chủ đề, ngày thêm, sao và giấy phép, có đánh dấu dùng được cho nội dung và kế toán.
+- [Dữ liệu repos.json](https://lynxai.vn/du-lieu/repos.json): danh sách repo công khai, xem trường cap_nhat và tong.
+- [Kho skill và công cụ miễn phí](https://lynxai.vn/kho-skill/): danh sách skill và công cụ miễn phí hữu ích, gom lại một nơi, mô tả ngắn gọn và nguồn gốc rõ ràng, dễ tìm dễ dùng.
+- [Dữ liệu skills.json](https://lynxai.vn/du-lieu/skills.json): danh sách skill và công cụ công khai, xem trường cap_nhat và tong.
 - [Bộ skill dựng video cho Claude](https://lynxai.vn/bo-skill-dung-video/): Bộ skill miễn phí giúp Claude dựng video dọc có phụ đề và ảnh bìa ngay trên máy bạn. Có video mẫu, cách cài từng bước và giới hạn của gói.
 - [Tài liệu miễn phí](https://lynxai.vn/tai-lieu/): Ebook Sổ tay Thuế & Hóa đơn SME 2027, bộ checklist kế toán, câu lệnh AI văn phòng và mẫu Excel công nợ do Lynx AI và Lynx Kế Toán tự soạn. Tải PDF miễn phí, không cần đăng nhập.
 - [Bài viết](https://lynxai.vn/bai-viet/): Bài viết hướng dẫn dùng công cụ AI miễn phí, cài repo mã nguồn mở offline, tin AI và quy định kế toán, thuế mới nhất bằng tiếng Việt, có link nguồn.
