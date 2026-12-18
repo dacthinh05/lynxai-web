@@ -57,80 +57,66 @@
   }
   picks.sort((a,b) => (a.section?sections.indexOf(a.section):-1) - (b.section?sections.indexOf(b.section):-1));
 
-  const words = value => value.match(/[\p{L}\p{N}]+(?:[/-][\p{L}\p{N}]+)*/gu) || [];
-  const stop = new Set('ai cái các có cho không của và hay với khi ở về là tại trong trên theo đến từ để sau trước thành một một số nhiều rồi này đó như cách dùng biết làm nên những mình bằng qua cần được chưa phải nhất tại liệu bài viết phần công điểm bước sau có nên nhanh miễn phí người bạn việt nam nào sao gì thì rất lại chỉ ra áp dụng thể hơn lên ví dụ lưu ý bao gồm tại'.split(/\s+/));
-  const terms = new Map();
-  function offer(value, score) {
-    const name=tidy(value).replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,'');
-    if (name.length<3 || name.length>46) return;
-    const k=key(name), ws=words(k);
-    if (!ws.length || ws.length>6 || !ws.some(t=>/\p{L}/u.test(t)&&!stop.has(t))) return;
-    const entry=terms.get(k) || {name,score:0};
-    entry.score+=score;
-    terms.set(k,entry);
-  }
-  const library = ['Google AI Studio','Google Sheets','Anthropic Academy','Elements of AI','Claude Duet',
-    'Stirling-PDF','AnythingLLM','Napkin AI','InvoiceDesk','TaxInsight','Power Query','Ollama','RAG',
-    'Whisper','MCP','EBITDA','Phụ lục 05','Nghị định 132','Nghị định 20/2025','USB Token',
-    'hóa đơn điện tử','giao dịch liên kết','chi phí lãi vay','tuổi nợ','dòng tiền','tờ khai thuế','PDF','XML','Excel'];
-  for (const name of library) offer(name,8);
-  const nominated=(body.dataset.readingKeywords||'').split('|').map(tidy).filter(Boolean);
-  const chosenKeys=new Set(nominated.map(key));
-  nominated.forEach(name=>offer(name,30));
-  function addHeading(value, weight) {
-    const ws=words(value);
-    for (let i=0;i<ws.length;i++) for (let n=1;n<=4 && i+n<=ws.length;n++) {
-      const slice=ws.slice(i,i+n);
-      if (stop.has(key(slice[0])) || stop.has(key(slice.at(-1)))) continue;
-      if (n===1 && !/^[A-Z][\p{L}\p{N}-]{2,}$/u.test(slice[0])) continue;
-      offer(slice.join(' '),weight+(n===2||n===3?1:0));
-    }
-  }
-  addHeading(title,5);
-  headings.forEach(h=>addHeading(h.textContent,h.matches('h2')?2:1));
-  for (const el of body.querySelectorAll('strong,b,dfn,abbr,em,i')) {
-    if (!el.closest(excluded+',a,code')) offer(el.textContent,3);
-  }
-  const escapeRx=text=>text.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-  const plain=anchors.map(({el})=>unitText(el)).join('\n');
-  const candidates=[];
-  for (const entry of terms.values()) {
-    const search = new RegExp('(?<![\\p{L}\\p{N}])'+escapeRx(entry.name)+'(?![\\p{L}\\p{N}])','giu');
-    const count=(plain.match(search)||[]).length;
-    if (count>=2 || (count && chosenKeys.has(key(entry.name)))) candidates.push({...entry,rank:entry.score+Math.min(5,Math.log2(count)*2)});
-  }
-  candidates.sort((a,b)=>b.rank-a.rank || b.name.length-a.name.length);
-  const selected=[];
-  for (const item of candidates) {
-    const term=key(item.name);
-    if (selected.some(x=>key(x).includes(term)||term.includes(key(x)))) continue;
-    selected.push(item.name);
-    if (selected.length===8) break;
-  }
-  const used=new Set();
-  if (selected.length) {
-    const rx=new RegExp('(?<![\\p{L}\\p{N}])(?:'+selected.sort((a,b)=>b.length-a.length).map(escapeRx).join('|')+')(?![\\p{L}\\p{N}])','giu');
-    // Chỉ thay đúng nút chữ trong đoạn gốc: không chạm vào link, mã mẫu, bảng hoặc thuộc tính.
-    const walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT);
-    const nodes=[];
-    while (walker.nextNode()) {
-      const node=walker.currentNode,parent=node.parentElement;
-      if (parent.closest('p,li')&&!parent.closest(excluded+',a,code,mark,button')) nodes.push(node);
-    }
-    for (const node of nodes) {
-      if (used.size>=selected.length) break;
-      const original=node.data, matches=Array.from(original.matchAll(rx));
-      if (!matches.length) continue;
-      const frag=document.createDocumentFragment();
-      let last=0;
-      for (const m of matches) {
-        const term=key(m[0]);
-        if (used.has(term)) continue;
-        frag.append(original.slice(last,m.index),make('mark','tn-keyword',m[0]));
-        used.add(term);last=m.index+m[0].length;
+  // Ưu tiên câu đã biên tập. Với bài chưa đánh dấu, chỉ chọn đoạn ngắn
+  // có hành động và điều kiện, rủi ro hoặc căn cứ cụ thể.
+  const safePoint = el => !el.closest(excluded+',aside,footer,a,code,mark,button') &&
+    !el.querySelector('a,code,mark,button,br,img,input,small');
+  const editorial = [...body.querySelectorAll('[data-reading-point]')].filter(el => el.closest('p,li') && safePoint(el)).map(el=>({el}));
+  const points = editorial.slice(0,5);
+  if (!points.length) {
+    const all=[];
+    const action=/(?:^|\s)(?:đối chiếu|kiểm tra|xác minh|xác định|rà soát|lưu lại|giữ nguyên|so với|ghi lại|tách riêng|không nên|không được|đừng|tránh|cần|chỉ nên|hãy|nên|bắt buộc|yêu cầu|chọn|lưu|kiểm|tải|nhập)(?=\s|[,:.])/iu;
+    const condition=/(?:^|\s)(?:nếu|trừ khi|thay vì|trước khi|chỉ khi|chỉ cần|không được|không nên|đừng|tránh|để tránh|riêng tư|bảo mật|chênh lệch|nhầm kỳ|bỏ sót|dữ liệu nhạy cảm|chứng từ gốc|không tải|giới hạn|bắt buộc|thiếu|mất|phải|theo dõi|để không|sai|bị)(?=\s|[,:.;])/iu;
+    const fact=/(?:\d[\d.,]*(?:\s*(?:%|ngày|tháng|đồng|giờ|phút|GB))|\b\d{1,2}\/\d{1,2}(?:\/\d{4})?\b)/iu;
+    function sentenceRanges(el) {
+      if (el.closest('aside,footer')||el.querySelector('br,input,button,img,[hidden],[aria-hidden="true"]')) return [];
+      const raw=el.textContent;
+      const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), positions=[];
+      let offset=0;
+      while(w.nextNode()){
+        const node=w.currentNode;
+        if (!node.length) continue;
+        positions.push({node,start:offset,end:offset+node.length});
+        offset+=node.length;
       }
-      if (last) {frag.append(original.slice(last));node.replaceWith(frag);}
+      const items=sent?Array.from(sent.segment(raw)):Array.from(raw.matchAll(/[^.!?]+(?:[.!?]+|$)/gu),m=>({segment:m[0],index:m.index}));
+      const guards=[...el.querySelectorAll('a,code,mark,small')];
+      const ranges=[];
+      for(const {segment,index} of items){
+        const start=index+(segment.length-segment.trimStart().length);
+        const end=index+segment.trimEnd().length;
+        const value=tidy(segment);
+        if (value.length<52||value.length>185||!/[.!]$/u.test(value)||
+            /^(?:ví dụ|xem thêm|nguồn|ảnh|chú thích)[:\s]/iu.test(value)||!action.test(value)) continue;
+        const conditional=condition.test(value), numeric=fact.test(value);
+        if (!conditional&&!numeric) continue;
+        const first=positions.find(p=>p.start<=start&&start<p.end);
+        const last=positions.find(p=>p.start<end&&end<=p.end);
+        if (!first||!last) continue;
+        const range=document.createRange();
+        range.setStart(first.node,start-first.start);range.setEnd(last.node,end-last.start);
+        if(guards.some(node=>range.intersectsNode(node))) continue;
+        ranges.push({value,range,score:(conditional?4:0)+(numeric?2:0)+(/đối chiếu|kiểm tra|không nên|đừng|tránh/iu.test(value)?1:0)});
+      }
+      return ranges;
     }
+    let part=null;
+    for (const el of content) {
+      if (el.matches('h2,h3')) {part=el;continue;}
+      if (!part || /^(?:câu hỏi thường gặp|nguồn|tham khảo|đọc thêm)/iu.test(tidy(part.textContent))) continue;
+      all.push(...sentenceRanges(el).map(value=>({...value,el,part})));
+    }
+    const sectionsUsed=new Set(), textsUsed=new Set(), elementsUsed=new Set();
+    for (const point of all.sort((a,b)=>b.score-a.score)) {
+      if (sectionsUsed.has(point.part)||textsUsed.has(key(point.value))||elementsUsed.has(point.el)) continue;
+      sectionsUsed.add(point.part);textsUsed.add(key(point.value));elementsUsed.add(point.el);points.push(point);
+      if (points.length===4) break;
+    }
+  }
+  for (const {el,range} of points) {
+    const mark=make('mark','tn-reading-point');
+    if (range) {mark.append(range.extractContents());range.insertNode(mark);}
+    else {mark.append(...Array.from(el.childNodes));el.append(mark);}
   }
 
   const panel=make('section','tn-reading-tools');
@@ -138,8 +124,8 @@
   const actions=make('div','tn-read-actions');
   const status=make('p','tn-read-status');
   status.setAttribute('role','status');
-  const highlight=button('Tô sáng từ khóa','tn-read-button');
-  if (used.size) {
+  const highlight=button('Tô sáng ý chính','tn-read-button');
+  if (points.length) {
     let enabled=true;
     try {enabled=localStorage.getItem('lynx-article-keywords')!=='off';} catch {}
     const draw=()=>{
@@ -197,7 +183,7 @@
     const synth=window.speechSynthesis;
     actions.append(main);
     if (picks.length) actions.append(digest);
-    if (used.size) actions.append(highlight);
+    if (points.length) actions.append(highlight);
     if (!synth || typeof SpeechSynthesisUtterance!=='function') {
       main.disabled=true;digest.disabled=true;
       status.textContent='Trình duyệt này chưa hỗ trợ đọc thành tiếng. Bạn vẫn có thể mở bản tóm tắt và mục lục.';

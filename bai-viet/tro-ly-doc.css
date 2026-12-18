@@ -43,13 +43,14 @@
 .tn-reading-tools .tn-toc-list a {display:inline-block;padding:.32rem 0;}
 .tn-reading-tools .tn-summary-source {font-size:.8125rem;display:inline-block;}
 .tn-page .chu-bai :is(h2,h3)[id] {scroll-margin-top:5rem;}
-.tn-page .chu-bai mark.tn-keyword {
+.tn-page .chu-bai mark.tn-reading-point {
   background:#ffdf7f;
   color:#292015;
   border-radius:.2em;
-  padding-block:.04em;
+  padding:.04em .14em;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
 }
-.tn-page .chu-bai.tn-keywords-off mark.tn-keyword {background:transparent;color:inherit;padding:0;}
+.tn-page .chu-bai.tn-keywords-off mark.tn-reading-point {background:transparent;color:inherit;}
 @media(max-width:650px) {
   .tn-reading-tools .tn-toc-list a {display:flex;align-items:center;min-height:44px;}
   .tn-read-speed select {font-size:1rem;}
