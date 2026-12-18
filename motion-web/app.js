@@ -8,7 +8,11 @@ const icon=k=>'<svg '+(k==='heart'?'class="fav-icon" ':'')+'aria-hidden="true" v
 let picks=new Set();
 try{ picks=new Set(JSON.parse(localStorage.getItem('lynx-motion-picks-v1')||'[]').filter(k=>models.some(d=>d.id===k))); }catch{}
 const media=matchMedia('(prefers-reduced-motion: reduce)');
-const shelfOrder=['bao-tang-anh-sang','kinh-kin','nep-noi-that','ca-phe'];
+const shelfOrder=[
+ 'bao-tang-anh-sang','kinh-kin','nep-noi-that','ca-phe',
+ 'loi-xe','phong-anh-phien','gom-moc','mai-nang',
+ 'nha-thu-cung','hat-dam','tuyen-hang'
+];
 const shelf=shelfOrder.map(id=>models.find(d=>d.id===id)).filter(Boolean);
 const shelfIds=new Set(shelfOrder);
 let previewTarget=null,preferredPreview=null,previewRAF=0,previewSerial=0;
