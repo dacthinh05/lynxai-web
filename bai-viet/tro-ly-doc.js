@@ -74,6 +74,9 @@
     'Whisper','MCP','EBITDA','Phụ lục 05','Nghị định 132','Nghị định 20/2025','USB Token',
     'hóa đơn điện tử','giao dịch liên kết','chi phí lãi vay','tuổi nợ','dòng tiền','tờ khai thuế','PDF','XML','Excel'];
   for (const name of library) offer(name,8);
+  const nominated=(body.dataset.readingKeywords||'').split('|').map(tidy).filter(Boolean);
+  const chosenKeys=new Set(nominated.map(key));
+  nominated.forEach(name=>offer(name,30));
   function addHeading(value, weight) {
     const ws=words(value);
     for (let i=0;i<ws.length;i++) for (let n=1;n<=4 && i+n<=ws.length;n++) {
@@ -94,7 +97,7 @@
   for (const entry of terms.values()) {
     const search = new RegExp('(?<![\\p{L}\\p{N}])'+escapeRx(entry.name)+'(?![\\p{L}\\p{N}])','giu');
     const count=(plain.match(search)||[]).length;
-    if (count>=2) candidates.push({...entry,rank:entry.score+Math.min(5,Math.log2(count)*2)});
+    if (count>=2 || (count && chosenKeys.has(key(entry.name)))) candidates.push({...entry,rank:entry.score+Math.min(5,Math.log2(count)*2)});
   }
   candidates.sort((a,b)=>b.rank-a.rank || b.name.length-a.name.length);
   const selected=[];

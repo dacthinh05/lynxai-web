@@ -329,7 +329,8 @@ footer{padding-top:var(--k5)}
 <link rel="stylesheet" href="../../lynx-brand.css">
 <link rel="stylesheet" href="../../motion-nav.css">
 <link rel="stylesheet" href="../tro-ly-doc.css?v=1">
-<script src="../tro-ly-doc.js?v=1" defer></script>
+<script src="../tro-ly-doc.js?v=2" defer></script>
+<link rel="stylesheet" href="../minh-hoa.css?v=1">
 </head>
 <body class="bai gp-page tn-page" data-gp-realm="articles">
 <a class="tn-skip" href="#tn-doc">Đến nội dung</a>
@@ -347,6 +348,7 @@ footer{padding-top:var(--k5)}
 </header>
 <article class="wrap tn-reader" id="tn-doc" aria-labelledby="tieu-de" tabindex="-1"><div class="chu-bai">
 <p>Trước mỗi kỳ quyết toán thuế cuối năm hoặc khi tiếp nhận bàn giao sổ sách từ kế toán cũ, việc đầu tiên phải làm là tải toàn bộ hóa đơn mua vào và bán ra cả năm từ cổng <a href="https://hoadondientu.gdt.gov.vn/" target="_blank" rel="noopener">hoadondientu.gdt.gov.vn</a> về đối chiếu. Vướng mắc lớn nhất là cổng hóa đơn điện tử chỉ cho phép lọc tối đa khoảng thời gian <b>1 tháng</b> cho mỗi lần tra cứu.</p>
+<figure class="tn-visual"><figcaption><span>Sơ đồ minh họa</span><strong>Một năm hóa đơn trong một bảng làm việc</strong></figcaption><ol><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><strong>Tải đúng kỳ</strong><span>Tách nguồn đầu vào và đầu ra.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4M8.5 11h4M10.5 9v4"/></svg><strong>Gộp cùng mẫu cột</strong><span>Giữ nguyên mã số thuế, số hóa đơn và trạng thái.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 2.5 2.5L16 9"/></svg><strong>Rà trước khi dùng</strong><span>Coi riêng hóa đơn hủy, thay thế và điều chỉnh.</span></li></ol></figure>
 <p>Để gom đủ 12 tháng, kế toán phải tải riêng từng tháng cho cả hóa đơn bán ra, hóa đơn mua vào thường và hóa đơn từ máy tính tiền. Nếu mở từng file rồi copy-paste thủ công, rất dễ sót tháng, lệch cột tiền thuế hoặc mất số 0 ở đầu mã số thuế. Bài viết này hướng dẫn cách xuất đủ dữ liệu từ cổng thuế, gom toàn bộ file trong 5 phút bằng Power Query và lọc sạch hóa đơn hủy, thay thế trước khi đối chiếu sổ sách.</p>
 <h2>3 cách gom hóa đơn điện tử cả năm ra Excel phổ biến</h2>
 <p>Tùy vào số lượng hóa đơn phát sinh trong năm (vài trăm hay vài chục nghìn hóa đơn) và việc bạn có cần đọc chi tiết từng dòng hàng hóa trong file XML hay không, bạn chọn một trong 3 phương án dưới đây:</p>

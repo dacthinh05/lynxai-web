@@ -329,7 +329,8 @@ footer{padding-top:var(--k5)}
 <link rel="stylesheet" href="../../lynx-brand.css">
 <link rel="stylesheet" href="../../motion-nav.css">
 <link rel="stylesheet" href="../tro-ly-doc.css?v=1">
-<script src="../tro-ly-doc.js?v=1" defer></script>
+<script src="../tro-ly-doc.js?v=2" defer></script>
+<link rel="stylesheet" href="../minh-hoa.css?v=1">
 </head>
 <body class="bai gp-page tn-page" data-gp-realm="articles">
 <a class="tn-skip" href="#tn-doc">Đến nội dung</a>
@@ -347,6 +348,7 @@ footer{padding-top:var(--k5)}
 </header>
 <article class="wrap tn-reader" id="tn-doc" aria-labelledby="tieu-de" tabindex="-1"><div class="chu-bai">
 <p>Nhiều nhân viên văn phòng thử dùng ChatGPT, Claude hoặc Gemini để soạn thảo công việc nhưng sớm bỏ cuộc vì câu trả lời nhận về quá chung chung, sáo rỗng hoặc sai định dạng bảng tính. Kết quả thường lan man vì yêu cầu thiếu bối cảnh, vai trò cụ thể và mẫu đầu ra rõ ràng. Khi cung cấp đủ dữ kiện đầu vào cùng cấu trúc mẫu cụ thể, bộ câu lệnh AI cho dân văn phòng có thể rút ngắn thời gian xử lý email, biên tập báo cáo và viết hàm Excel từ hàng giờ xuống còn vài phút mỗi ngày.</p>
+<figure class="tn-visual"><figcaption><span>Sơ đồ minh họa</span><strong>Một câu lệnh có ba phần</strong></figcaption><ol><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><strong>Ngữ cảnh</strong><span>Nêu người đọc, mục đích và dữ liệu mẫu.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4M8.5 11h4M10.5 9v4"/></svg><strong>Việc cần làm</strong><span>Ví dụ: nhắc lịch sự, theo dõi ba đầu việc.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 2.5 2.5L16 9"/></svg><strong>Đầu ra</strong><span>Nêu độ dài, định dạng và yêu cầu không bịa số.</span></li></ol></figure>
 <h2>Công thức 4 thành phần giúp AI trả lời đúng ý ngay lần đầu</h2>
 <p>Thay vì gõ những yêu cầu ngắn ngủn như "viết giúp tôi email xin nghỉ phép" hay "sửa công thức Excel này", người dùng nên áp dụng khung cấu trúc 4 lớp để khóa chặt phạm vi xử lý của mô hình:</p>
 <ol><li><b>Vai trò (Role):</b> Xác định vị trí công việc cụ thể của người gửi (ví dụ: chuyên viên mua hàng, trưởng nhóm kinh doanh, kế toán tổng hợp).</li><li><b>Bối cảnh (Context):</b> Nêu rõ người nhận là ai, mối quan hệ công việc ra sao, sự việc gì vừa xảy ra và mục tiêu cuối cùng cần đạt được là gì.</li><li><b>Dữ liệu thô (Input):</b> Dán trực tiếp các gạch đầu dòng nháp, số liệu bảng tính hoặc đoạn văn bản gốc cần xử lý.</li><li><b>Định dạng đầu ra (Output Format):</b> Quy định độ dài tối đa, giọng văn (trang trọng, thẳng thắn, mềm mỏng), hoặc cấu trúc cột của bảng kết quả.</li></ol>
