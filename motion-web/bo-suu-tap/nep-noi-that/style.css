@@ -7,3 +7,45 @@
 @media(max-width:414px){.hero-photo{min-height:318px}.hero h1{font-size:clamp(3rem,13.5vw,4rem)}.legend li{grid-template-columns:17px 80px 1fr}.tour-phase{width:100%}.tour-foot .scrub{width:75%}.scrub input{max-width:100%;flex:1}}
 @media(prefers-reduced-motion:reduce){.tour{min-height:0}.tour-frame{position:relative;min-height:0}.tour-top>p{display:none}} 
 
+
+/* Nếp only: shared room photo, original rendered assembly, and builder form. */
+.hero-actions,.story-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hero .secondary{display:inline-flex;min-height:46px;align-items:center;padding:8px 12px;border:1px solid #747b66;font-weight:700;font-size:.85rem}
+.hero .secondary:hover{background:#e4e7d8}
+.hero-copy>p:not(.eyebrow){max-width:32ch}
+.hero-photo{background:#b5a78c}
+.hero-photo img{object-position:60% 58%}
+.tour{min-height:242vh;background:#202d24}
+.tour [hidden]{display:none!important}
+.tour-frame{grid-template-rows:auto minmax(0,1fr) auto;gap:10px;min-height:min(100svh,940px);padding-block:clamp(17px,3vh,29px) 15px}
+.tour-top{padding-bottom:6px}.tour-top h2{letter-spacing:-.068em}
+.native-room.world{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:0;padding:0;align-self:center;max-width:min(100%,1080px);width:100%;margin-inline:auto;border:1px solid #8799827a;background:#342c1f;overflow:hidden;border-radius:12px;min-height:0}
+.native-room :is(img,canvas,video){grid-area:1/1;max-width:100%;width:100%;aspect-ratio:16/9;height:auto;max-height:62svh;object-fit:contain;object-position:center}
+.native-room figcaption{grid-row:2;color:#eee8d6;background:#2a3326;width:100%;padding:7px 12px;font-size:.78rem}
+.room-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:1px 0 8px}
+.room-steps button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;color:#f9f3e7;background:transparent;border:1px solid #8b9c80;min-height:46px;font-size:.9rem;border-radius:8px;padding:6px;cursor:pointer}
+.room-steps button[aria-pressed=true]{color:#202d24;background:#d9e6bf;border-color:#d9e6bf;font-weight:750}
+.room-steps button span{font-size:.69em;opacity:.88;letter-spacing:.05em}
+.tour-foot{row-gap:3px}.tour-foot button{min-height:44px;border-radius:7px}.tour-foot .tour-phase span{font-weight:550}
+.scrub{flex-wrap:wrap}
+@media(max-width:760px){
+ .hero{gap:23px;padding:26px var(--edge) 30px}
+ .hero-copy{gap:13px}
+ .hero-photo{min-height:0;aspect-ratio:1.24;background:#afa689}
+ .hero-photo img{object-position:61% 61%}
+ .hero-index{padding-top:8px}
+ .tour{min-height:0}.tour-frame{position:relative;top:auto;min-height:0;grid-template-rows:auto auto auto;padding-block:27px 23px}
+ .tour-top{gap:6px}.tour-top .story-help{font-size:.86rem}
+ .native-room :is(img,canvas,video){max-height:none}
+ .tour-foot .tour-phase{width:100%;min-height:40px}
+ .tour-foot .scrub{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);font-size:.85rem}
+ .scrub input{width:100%}
+ .room-steps button{font-size:.76rem}
+ .story-actions{margin-top:4px}
+}
+@media(prefers-reduced-motion:reduce){
+ .tour{min-height:0}.tour-frame{position:relative;min-height:0;grid-template-rows:auto auto auto}
+ .tour-top .story-help{display:block}
+}
+/* Preserve contrast even during the last sticky hand-off to the cream materials section. */
+.tour-frame{background:#202d24}

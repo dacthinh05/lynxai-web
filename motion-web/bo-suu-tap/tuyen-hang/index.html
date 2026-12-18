@@ -1,17 +1,27 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Tuyến Hàng là bản demo vận tải B2B. Thử dựng chuyến hàng và xem lộ trình tại một bãi trung chuyển mô phỏng."><title>Tuyến Hàng · Vận tải từ bãi đến kho</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script><link rel="canonical" href="https://lynxai.vn/motion-web/bo-suu-tap/tuyen-hang/">
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Tuyến Hàng là bản demo vận tải B2B. Thử dựng chuyến hàng và xem lộ trình tại một bãi trung chuyển mô phỏng."><title>Tuyến Hàng · Vận tải từ bãi đến kho</title><link rel="stylesheet" href="style.css?v=systems-readability-1"><script src="app.js?v=systems-readability-1" defer></script><link rel="canonical" href="https://lynxai.vn/motion-web/bo-suu-tap/tuyen-hang/">
 </head>
 <body><a href="#main" class="skip">Đến nội dung</a>
 <header class="top"><a class="mark" href="#main" aria-label="Tuyến Hàng đầu trang"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 24h11l9-16h-5l-9 16H4Zm10 0h5l9-16h-5l-9 16Z" fill="currentColor"/><path d="M4 7h12v3H4Z" fill="currentColor"/></svg><b>TUYẾN<br>HÀNG</b></a><nav aria-label="Nội dung"><a href="#hanh-trinh">Hành trình</a><a href="#theo-doi">Theo dõi</a><a href="../../#bo-suu-tap-moi">Bộ sưu tập</a></nav><a class="pill" href="#du-toan">Dự toán thử</a></header>
 <main id="main">
-<section class="hero" aria-labelledby="head">
- <div class="hero-media" aria-hidden="true"><img src="poster.webp" fetchpriority="high" alt=""><video id="intro-video" src="preview.mp4" poster="poster.webp" preload="none" playsinline muted loop></video></div>
- <div class="hero-inner"><p class="cap"><span></span> BÃI TRUNG CHUYỂN / VẬN TẢI B2B</p><h1 id="head">HÀNG ĐI.<br><i>RÕ ĐƯỜNG.</i></h1><p>Gom hàng lẻ, kéo nguyên xe hoặc nhận theo khung giờ kho. Biết hàng đang ở đâu trước khi hỏi.</p><div class="hero-actions"><a class="pill" href="#du-toan">Dự toán chuyến hàng</a><a class="jump" href="#hanh-trinh">Xem bãi trung chuyển</a></div></div>
- <button type="button" class="motion" id="motion" aria-pressed="false">Dừng chuyển động</button>
- <div class="status-strip"><span><i></i> KHU A · CỔNG NHẬN</span><span>TH–029 / MÔ PHỎNG</span></div>
+<section class="hero systems-hero dispatch-hero" aria-labelledby="head">
+ <div class="systems-hero-inner">
+  <div class="systems-copy"><p class="systems-kicker">01 / VẬN TẢI B2B</p><h1 id="head">Biết hàng<br>đang <i>ở đâu.</i></h1><p>Từ Bắc Ninh đến Hải Phòng, xem một lô hàng đi qua cổng nhận, dãy trung chuyển và cửa bàn giao.</p><div class="hero-actions"><a class="pill" href="#du-toan">Dự toán chuyến hàng</a><a class="jump" href="#hanh-trinh">Xem bãi hàng 3D</a></div></div>
+  <div class="dispatch-panel" id="dispatch-panel" data-beat="0">
+   <div class="dispatch-panel-top"><span>PHIẾU HÀNH TRÌNH</span><span class="dispatch-demo"><i></i> MÔ PHỎNG</span></div>
+   <div class="dispatch-id"><strong>TH–029</strong><div><span>TUYẾN ĐƯỜNG</span><b>Bắc Ninh <span aria-hidden="true">→</span> Hải Phòng</b></div></div>
+   <div class="dispatch-track" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+   <div class="dispatch-stages" role="group" aria-label="Các mốc của lô TH–029">
+    <button type="button" data-phase="0" aria-pressed="true"><small>07:20</small><b>Cổng nhận</b></button>
+    <button type="button" data-phase="1" aria-pressed="false"><small>09:05</small><b>Dãy B</b></button>
+    <button type="button" data-phase="2" aria-pressed="false"><small>11:40</small><b>Bàn giao</b></button>
+   </div>
+   <div class="dispatch-reading" id="dispatch-reading"><b>Đã xác nhận</b><span>Đối chiếu lệnh kho và niêm phong tại cổng.</span></div>
+  </div>
+ </div>
 </section>
 <section class="facts" aria-label="Phạm vi dịch vụ"><div><b>01</b><span>Gom pallet &amp; kéo nguyên xe</span></div><div><b>02</b><span>Chốt giờ nhận trước khi vào bãi</span></div><div><b>03</b><span>Đối chiếu biên bản tại kho</span></div></section>
 <section id="hanh-trinh" class="tour wrap" aria-labelledby="path-h">
- <header class="section-head"><p class="label">BÃI VẬN HÀNH / TH–029</p><h2 id="path-h">TỪ CỔNG<br>ĐẾN <i>TAY KHO.</i></h2><p>Cuộn dọc hoặc chọn một chặng. Góc nhìn dịch từ đầu kéo qua thân container tới dãy lưu bãi; cuộn ngược để xem lại.</p></header>
+ <header class="section-head"><p class="label">BÃI VẬN HÀNH / TH–029</p><h2 id="path-h">TỪ CỔNG<br>ĐẾN <i>TAY KHO.</i></h2><p>Cuộn dọc hoặc chọn một chặng. Góc nhìn dịch từ đầu kéo qua thân container tới dãy lưu bãi. Bấm từng chặng để so với phiếu theo dõi ở trên.</p><button class="systems-motion" aria-pressed="false" type="button" id="motion">Tắt đổi góc khi cuộn</button></header>
  <div class="tour-layout" id="scroll-world">
   <figure class="scene" aria-label="Bãi hàng 3D chuyển góc theo cuộn"><div class="scene-visual"><img src="yard-00.webp" alt="Xe đầu kéo màu xanh và container vàng trong bãi chuyển hàng" width="768" height="432" loading="lazy" id="proof-img"></div>
   <figcaption><span id="proof-id">A / CỔNG NHẬN</span><span id="proof-details">Đối chiếu lệnh kho &amp; niêm phong.</span></figcaption>

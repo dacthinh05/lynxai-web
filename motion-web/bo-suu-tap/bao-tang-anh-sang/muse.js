@@ -1,32 +1,17 @@
 (()=>{'use strict';
-const by=id=>document.getElementById(id),hall=by('hall'),scope=by('tour'),display=by('scene'),pause=by('motion');if(!hall||!window.QuangScene)return;
-const mq=matchMedia('(prefers-reduced-motion: reduce)'), buttons=[...document.querySelectorAll('[data-stop]')],labels=[['01 · ĐỒNG','Quầng đồng'],['02 · KÍNH MỜ','Màn kính'],['03 · LĂNG KÍNH','Vệt sáng tách màu']];
-let disabled=mq.matches,j=-1,last=-1,frame=0,pin=null;
-const clamp=n=>Math.max(0,Math.min(1,n));
-function paint(t){
- t=clamp(t);const i=t<.34?0:t<.68?1:2,at=Math.round((.075+t*.784)*180);
- if(at!==last){last=at;display.innerHTML=window.QuangScene.frame(at/180,1024,580).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ');}
- if(i!==j){
-  j=i;by('counter').textContent='0'+(i+1)+' / 03';by('material').textContent=labels[i][0];by('room').textContent=labels[i][1];
-  buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
- }
- hall.style.setProperty('--pc',String(t));
+const by=id=>document.getElementById(id), model=by('room-simulation'), hall=by('hall'), display=by('scene');
+const buttons=[...document.querySelectorAll('[data-stop]')],labels=[['01 · ĐỒNG','Quầng đồng'],['02 · KÍNH MỜ','Màn kính'],['03 · LĂNG KÍNH','Vệt sáng tách màu']];
+const angles=[.26,.56,.825];let last=-1;
+function paint(at,i){
+ if(!model.open||!window.QuangScene)return;
+ if(at!==last){last=at;display.innerHTML=window.QuangScene.frame(at/230,1024,580).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ');}
+ by('counter').textContent=i<0?'Ngưỡng cửa':'Phòng '+(i+1)+' / 3';
+ by('material').textContent=i<0?'MÔ PHỎNG PHỐI CẢNH':labels[i][0];by('room').textContent=i<0?'Trước khi vào':labels[i][1];
+ buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+ hall.dataset.frame=String(at);hall.dataset.room=i<0?'threshold':String(i+1);hall.classList.add('ready','enabled');by('room-window').hidden=false;
 }
-function update(){
- frame=0;if(disabled||pin!==null&&Math.abs(scrollY-pin)<7)return;pin=null;
- const r=scope.getBoundingClientRect();const travel=Math.max(1,r.height-hall.offsetHeight);
- paint(clamp(-r.top/travel));
-}
-function queue(){if(!frame)frame=requestAnimationFrame(update);}
-function set(v){disabled=v;pause.setAttribute('aria-pressed',String(v));pause.textContent=v?'Bật cảnh cuộn':'Tạm dừng cảnh cuộn';if(!v){pin=null;queue();}}
-pause.addEventListener('click',()=>set(!disabled));
-buttons.forEach(b=>b.addEventListener('click',()=>{
- const i=Number(b.dataset.stop),p=[.19,.50,.92][i];paint(p);
- if(!disabled){const r=scope.getBoundingClientRect();scrollTo({top:scrollY+r.top+p*Math.max(1,r.height-hall.offsetHeight),behavior:'instant'});}
- pin=scrollY;
-}));
-mq.addEventListener('change',e=>set(e.matches));
-addEventListener('resize',queue);addEventListener('scroll',queue,{passive:true});hall.classList.add('ready');set(disabled);paint(0);
+model.addEventListener('toggle',()=>{if(model.open&&last<0)paint(0,-1)});
+buttons.forEach((button,i)=>button.addEventListener('click',()=>paint(Math.round(angles[i]*230),i)));
 const works=[['01 / DÂY ĐỒNG','Quầng Đồng','15 vòng dây căng lệch nhau. Dưới ánh sáng xiên, từng vòng hiện thành một nét mảnh.','Dây đồng · đường kính mô hình 130 cm'],
 ['02 / KÍNH MỜ','Màn kính','Khi quay về phía hẹp của kính, khoảng cách giữa sáu cạnh dần hiện rõ. Từ mặt trước, các lớp gần như nhập làm một.','Kính nhám · 96 × 30 × 165 cm'],
 ['03 / KHỐI LĂNG KÍNH','Vệt sáng tách màu','Xoay khối để thấy hai mặt phản xạ đổi vị trí. Chú ý màu ở cạnh dưới trước khi nhìn vệt sáng trên sàn.','Nhựa trong · 115 × 61 × 160 cm']];

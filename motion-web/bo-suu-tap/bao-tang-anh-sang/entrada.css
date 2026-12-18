@@ -1,0 +1,64 @@
+/* Editorial entrance: real scoped perspective stage; controls are outside the artwork. */
+:root{background:#151717;--gold:#e9b786}
+body{background:radial-gradient(ellipse 80% 40% at 64% 2%,#29231f,#151717 67%);}
+.intro.entrada-copy{align-items:end;padding:clamp(24px,5.6vh,57px) 0 clamp(17px,3.7vh,36px);gap:24px;grid-template-columns:minmax(0,1.58fr) minmax(240px,.78fr)}
+.intro.entrada-copy h1{font-size:clamp(4rem,7.4vw,7.45rem);max-width:none;line-height:.86;letter-spacing:-.062em;text-wrap:balance}
+.entrada-copy>div:last-child{max-width:34ch}.entrada-copy p:not(.eyebrow){font-size:clamp(.94rem,1.25vw,1.09rem);margin-bottom:12px;line-height:1.45}
+.entrada-copy .line-cta{background:var(--gold);border-radius:2px}
+.tour{display:grid;grid-template-columns:minmax(0,1fr) minmax(225px,.30fr);gap:22px;align-items:start;width:min(100% - 70px,1210px)}
+.tour .hall{top:10px;border:1px solid #726254;border-radius:1px;min-height:0;height:auto;background:#211e1c;overflow:hidden}
+.hall::after{content:none}
+.hall .entrada-window{position:relative;aspect-ratio:1.77;min-width:0;background:#191618;isolation:isolate}
+.hall #scene,.hall #static-art{inset:0;height:100%;width:100%;position:absolute;}
+.hall #scene{visibility:hidden}.hall.ready #scene{visibility:visible}.hall #static-art{object-fit:cover}
+.hall .console{position:static;display:flex;align-items:center;padding:13px 15px 12px;gap:12px;border-top:1px solid #66584d;}
+.hall .console h2{font-size:clamp(27px,3.5vw,50px);max-width:100%;line-height:.95}
+.hall .console .eyebrow{margin-bottom:4px}
+.hall.enabled .controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.hall .controls button{min-height:44px;border-radius:1px;padding:7px 10px}
+.hall .controls button:disabled{opacity:.65;cursor:default}
+.hall .meter{position:relative;height:2px}
+.entrada-status{display:flex;justify-content:space-between;gap:12px;color:#d5c8bb;margin:0;padding:6px 15px;font-size:.77rem}
+.tour .walk{z-index:0;padding:0;pointer-events:auto;}
+.tour .walk .mark{min-height:42svh;justify-content:start;align-items:center;padding:10px 0}
+.tour .walk .mark>div{border:0;border-top:1px solid #7a6b5c;border-radius:0;background:none;padding:14px 0;box-shadow:none;max-width:none}
+.tour .walk .mark span{color:#c88e65}
+.hall[data-static=true]{position:relative;top:0}
+.tour:has(.hall[data-static=true]) .walk .mark{min-height:auto}
+@media(max-width:760px){
+ .tour{width:calc(100% - 32px);display:block}
+ .intro.entrada-copy{padding:25px 0 16px}
+ .intro.entrada-copy h1{max-width:none;font-size:clamp(3.3rem,14vw,5rem);margin-bottom:12px}
+ .entrada-copy>div:last-child{max-width:32ch}
+ .hall .entrada-window{aspect-ratio:1.7}
+ .tour .hall{top:0;z-index:2}
+ .hall .console{align-items:start;flex-direction:column;padding:9px;}
+ .hall .console h2{font-size:1.9rem}
+ .hall.enabled .controls{width:100%;justify-content:space-between;gap:5px}
+ .hall .controls button{padding-inline:6px;font-size:.76rem}
+ .entrada-status{padding:6px 9px;font-size:.72rem}
+ .tour .walk .mark{min-height:60svh;align-items:end;padding:6px 0 13px}
+ .tour .walk .mark>div{max-width:100%;border-top:1px solid #5e5147}
+}
+@media(prefers-reduced-motion:reduce){
+ .tour .hall{position:relative;top:0}.tour .walk .mark{min-height:auto}
+}
+.tour .hall:not(.enabled){position:relative;top:0}
+.tour:has(.hall:not(.enabled)) .walk .mark{min-height:auto}
+
+/* Exhibition art stays visible throughout. The diagram has no scroll/animation coupling. */
+.quang-cover{margin-block:0 20px;border:1px solid #766355;background:#211d1a}
+.quang-cover img{display:block;width:100%;height:auto;max-height:min(62svh,670px);object-fit:cover;object-position:center 44%;aspect-ratio:2/1}
+.quang-cover figcaption{padding:10px 14px;display:flex;justify-content:space-between;gap:8px;color:#e4d4c4;font-size:.77rem;letter-spacing:.035em}
+.tour{display:block}
+.tour-disclosure{border-block:1px solid #6e594b;background:#211d1b}
+.tour-disclosure summary{padding:14px 16px;color:#f2c498;font-weight:750;min-height:51px;cursor:pointer}
+.tour-disclosure[open] summary{border-bottom:1px solid #6e594b}
+.tour .hall,.tour .hall:not(.enabled){position:relative;top:auto;margin:0 8px 8px;max-width:900px}
+.tour .walk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.tour .walk .mark,.tour:has(.hall[data-static=true]) .walk .mark,.tour:has(.hall:not(.enabled)) .walk .mark{min-height:0;display:block;padding:0}
+@media(max-width:760px){
+ .quang-cover img{aspect-ratio:1.42;max-height:52svh}
+ .quang-cover figcaption{padding:8px 9px;font-size:.72rem}
+ .tour .walk{grid-template-columns:1fr;gap:0;margin-top:14px}
+}

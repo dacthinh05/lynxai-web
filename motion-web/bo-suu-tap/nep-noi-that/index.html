@@ -1,18 +1,36 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>NẾP — Không gian theo nếp riêng</title><meta name="description" content="Showroom nội thất mô-đun thử nghiệm. Lắp ghế, chọn vải và xem kích thước mô phỏng."><link rel="stylesheet" href="style.css"><script src="app.js" defer></script><link rel="canonical" href="https://lynxai.vn/motion-web/bo-suu-tap/nep-noi-that/">
-</head><body>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>NẾP — Không gian theo nếp riêng</title><meta name="description" content="Showroom nội thất mô-đun thử nghiệm. Lắp ghế, chọn vải và xem kích thước mô phỏng."><link rel="stylesheet" href="style.css?v=room-native-1"><script src="app.js?v=room-native-1" defer></script><script src="room-story.js?v=1" defer></script>
+<link rel="canonical" href="https://lynxai.vn/motion-web/bo-suu-tap/nep-noi-that/"></head><body>
 <a class="skip" href="#main">Bỏ qua điều hướng</a><header><div class="top wrap"><a class="wordmark" href="./" aria-label="Nếp, trang chủ">NẾP<span>.</span></a><nav aria-label="Điều hướng"><a href="#tour">Xem lắp ghép</a><a href="#compose">Tùy biến</a></nav><a class="return" href="../../#bo-suu-tap-moi">Thư viện motion</a></div></header>
 <main id="main">
 <section class="hero wrap" aria-labelledby="intro">
- <div class="hero-copy"><p class="eyebrow"><i></i> Xưởng nội thất mô-đun</p><h1 id="intro">Sống theo<br>nếp riêng<span>.</span></h1><p>Từ một ghế đơn đến góc dài cho cả nhà. Xoay, ghép, đổi vải: căn phòng đổi theo cách bạn muốn sống.</p>
- <a class="primary" href="#compose">Tạo bố cục <span aria-hidden="true">↘</span></a>
+ <div class="hero-copy"><p class="eyebrow"><i></i> Xưởng nội thất mô-đun</p><h1 id="intro">Sống theo<br>nếp riêng<span>.</span></h1><p>Ba mô-đun thành một góc ngồi. Xem cách chúng ráp vào nhau, rồi thử dáng ghế và vải cho phòng bạn.</p>
+ <div class="hero-actions"><a class="primary" href="#tour">Xem ghế lắp thế nào</a><a class="secondary" href="#compose">Tạo bố cục</a></div>
  <div class="hero-index"><span>Hệ ghế 01 · Rêu</span><span>Khung gỗ · Vỏ tháo rời</span></div></div>
  <figure class="hero-photo"><img src="./room.webp" alt="Ghế mô-đun màu rêu, tay vịn tròn và ghế dài bên phải trong phòng tông ấm" width="960" height="576" fetchpriority="high"><figcaption><b>01</b> Phòng khách · ánh sáng chiều</figcaption></figure>
 </section>
 <section class="tour" id="tour" aria-labelledby="tour-title">
  <div class="tour-frame">
-   <div class="tour-top"><div><p class="eyebrow"><i></i> Từ chi tiết đến căn phòng</p><h2 id="tour-title">Một hệ, nhiều nếp.</h2></div><p>Cuộn xuống để ghép.<br>Cuộn lên để tách lại.</p></div>
-   <figure class="world"><canvas id="orbit" width="920" height="510" role="img" aria-label="Camera lần lượt nhìn mặt vải, đệm xếp vào đế, nối các mô-đun rồi nhìn toàn bộ góc ghế"></canvas><img class="fallback" src="room.webp" alt=""></figure>
-   <div class="tour-foot"><div class="tour-phase"><strong id="phase-number">01</strong><span id="phase-caption">Xem thớ vải và đường may</span></div><div class="scrub"><label for="scrub">Vị trí camera</label><input type="range" id="scrub" min="0" max="100" value="0" step="1"></div><button id="follow" type="button" hidden>Theo cuộn</button></div>
+  <div class="tour-top"><div><p class="eyebrow">Từ đường may đến góc phòng</p><h2 id="tour-title">Ghép ba, thành một.</h2></div><p class="story-help">Cuộn để tiến hoặc lùi.<br>Cũng có thể chọn từng bước.</p></div>
+  <figure class="world native-room">
+    <img class="room-frame" id="room-photo" width="576" height="324" src="room-poses/key-0.webp" alt="Cận mép đệm ghế Nếp bằng vải rêu" loading="lazy">
+    <canvas id="orbit" width="576" height="324" aria-hidden="true" hidden></canvas>
+    <video id="room-film" muted playsinline preload="none" width="576" height="324" hidden aria-label="Bản dựng 3D ghế Nếp, từ mép vải tới toàn cảnh"></video>
+    <figcaption>Bản dựng 3D của cùng hệ ghế ở đầu trang</figcaption>
+  </figure>
+  <div class="tour-controls" id="room-controls" hidden>
+    <div class="room-steps" role="group" aria-label="Bốn bước lắp ghế">
+      <button type="button" data-step="0" aria-pressed="true"><span>01</span> Đường may</button>
+      <button type="button" data-step="1" aria-pressed="false"><span>02</span> Hạ đệm</button>
+      <button type="button" data-step="2" aria-pressed="false"><span>03</span> Nối ghế</button>
+      <button type="button" data-step="3" aria-pressed="false"><span>04</span> Toàn cảnh</button>
+    </div>
+    <div class="tour-foot">
+      <div id="room-note" class="tour-phase"><strong id="phase-number">01</strong><span id="phase-caption">Mép bo giữ chỉ ở mặt ngoài đệm.</span></div>
+      <div class="scrub"><label for="scrub">Vị trí camera</label><input type="range" id="scrub" min="0" max="59" value="0" step="1"></div>
+      <div class="story-actions"><button id="room-play" type="button">Phát cảnh lắp</button><button id="follow" type="button" hidden>Theo cuộn</button></div>
+    </div>
+  </div>
+  <noscript><p>Bốn bước: xem đường may, hạ đệm, nối ba mô-đun rồi xem cả góc phòng. Bật JavaScript để điều khiển cảnh.</p></noscript>
  </div>
 </section>
 <section class="material wrap" id="materials" aria-labelledby="m-title">

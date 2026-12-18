@@ -1,16 +1,13 @@
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const video=$('#intro-video'),pref=matchMedia('(prefers-reduced-motion: reduce)'),stop=$('#motion'),proof=$('#scroll-world'),img=$('#proof-img');
-let stopped=pref.matches,inView=true,manualDetails=false,preloaded=false,pending=0,currentFrame=-1,currentBeat=-1;
+const pref=matchMedia('(prefers-reduced-motion: reduce)'),stop=$('#motion'),proof=$('#scroll-world'),img=$('#proof-img');
+let stopped=pref.matches,manualDetails=false,preloaded=false,pending=0,currentFrame=-1,currentBeat=-1;
 const phases=[['A / CỔNG NHẬN','Đối chiếu lệnh kho & niêm phong.'],['B / DÃY LƯU BÃI','Phân lô ghép theo một lệnh vận chuyển.'],['C / BÀN GIAO','Rời bãi theo giờ kho đã chốt.']];
 function playable(){
- stop.disabled=pref.matches;stop.textContent=pref.matches?'Giảm chuyển động đang bật':stopped?'Phát chuyển động':'Dừng chuyển động';
+ stop.disabled=pref.matches;stop.textContent=pref.matches?'Giảm chuyển động đang bật':stopped?'Bật đổi góc khi cuộn':'Tắt đổi góc khi cuộn';
  stop.setAttribute('aria-pressed',String(stopped));
- if(stopped||!inView||document.hidden)video.pause();
- else video.play().catch(()=>{});
+
 }
-video.addEventListener('playing',()=>video.classList.add('playing'));
-video.addEventListener('error',()=>video.classList.remove('playing'));
 stop.addEventListener('click',()=>{stopped=!stopped;playable();if(!stopped){manualDetails=false;warm();schedule();}});
 pref.addEventListener('change',()=>{stopped=pref.matches;playable();if(!stopped){warm();schedule();}});
 document.addEventListener('visibilitychange',playable);
@@ -21,12 +18,17 @@ function warm(){
  for(let k=0;k<17;k++){let i=new Image();i.decoding='async';i.src=file(k);shotCache.push(i);}
 }
 if('IntersectionObserver' in window){
- new IntersectionObserver(es=>{inView=es[0].isIntersecting;playable();},{threshold:.10}).observe($('.hero'));
  new IntersectionObserver(es=>{if(es[0].isIntersecting)warm();},{rootMargin:'150px 0px'}).observe(proof);
-}else{playable();warm();}
+}else warm();
+playable();
+const dispatch=[
+ ['Đã xác nhận','Đối chiếu lệnh kho và niêm phong tại cổng.'],
+ ['Đang trung chuyển','Lô hàng ghép đã vào dãy B, chờ chuyển sang chuyến đi Hải Phòng.'],
+ ['Dự kiến bàn giao','11:40 là giờ dự kiến tại Hải Phòng, chưa phải trạng thái đã giao.']
+];
 function frame(f,b){
  if(f!==currentFrame){img.src=file(f);currentFrame=f;}
- if(b!==currentBeat){currentBeat=b;$('#proof-id').textContent=phases[b][0];$('#proof-details').textContent=phases[b][1];$$('[data-phase]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.phase)===b)));}
+ if(b!==currentBeat){currentBeat=b;const [label,copy]=dispatch[b];$('#dispatch-panel').dataset.beat=String(b);$('#dispatch-reading b').textContent=label;$('#dispatch-reading span').textContent=copy;$('#proof-id').textContent=phases[b][0];$('#proof-details').textContent=phases[b][1];$$('[data-phase]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.phase)===b)));}
 }
 function schedule(){if(pending)return;pending=requestAnimationFrame(()=>{pending=0;if(stopped)return;const r=proof.getBoundingClientRect();
  if(r.bottom<0||r.top>innerHeight)return;
@@ -39,6 +41,7 @@ document.addEventListener('touchmove',()=>{if(manualDetails)manualDetails=false;
 $$('[data-phase]').forEach(b=>b.addEventListener('click',()=>{manualDetails=true;const i=Number(b.dataset.phase);frame([0,8,16][i],i);}));
 document.addEventListener('keydown',e=>{if(!e.target.matches('input,select,textarea,button')&&['PageDown','PageUp','ArrowDown','ArrowUp','Home','End',' '].includes(e.key)) manualDetails=false;});
 addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});
+frame(0,0);
 const routes={bn:{n:'Bắc Ninh → Hải Phòng',dist:120},bd:{n:'TP.HCM → Bình Dương',dist:45},ct:{n:'TP.HCM → Cần Thơ',dist:175}};
 const quote=$('#quote'),pallet=$('#pallet'),route=$('#route'),slot=$('#slot'),group=$('input[value="group"]'),direct=$('input[value="direct"]');
 const cash=new Intl.NumberFormat('vi-VN');const money=n=>cash.format(n)+' đ';

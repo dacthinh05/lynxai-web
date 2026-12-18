@@ -1,0 +1,66 @@
+/* Tách only. The full 16:9 rendition keeps kettle, stream and carafe in view. */
+.presentation .scene.ca-phe.tach-native{
+ --copper:#f0b580;background:#2a170f;color:#ffdfb6;
+}
+.presentation .scene.ca-phe.tach-native :is(.pane,.stamp){display:none}
+.presentation .scene.ca-phe.tach-native .brew{width:39%;top:49%;transform:translateY(-35%)}
+.presentation .scene.ca-phe.tach-native .brew h2{font-size:clamp(3em,7.4cqw,7em)}
+.tach-hero-jump{display:inline-flex;align-items:center;gap:.65rem;min-height:44px;margin-top:.9em;color:#ffe0bd;text-decoration-thickness:1px;text-underline-offset:5px;font-size:.92rem}
+.tach-hero-still{position:absolute;inset:15% 4% auto 49%;margin:0;max-width:100%;z-index:-1;color:#ffd9b3}
+.tach-hero-media{display:grid;width:100%;aspect-ratio:16/9;position:relative;background:#41251b;overflow:hidden;border:1px solid #bf88596b;border-radius:12px}
+.tach-hero-media img,.tach-hero-media canvas{grid-area:1/1;position:relative;width:100%;height:100%;object-fit:contain;inset:0;z-index:1}
+.tach-hero-media span{grid-area:1/1;place-self:center;padding:12px;font-size:.87rem;grid-row:1;grid-column:1}
+.tach-hero-still figcaption{padding-top:.67rem;font:500 .83rem/1.4 var(--sans,system-ui);color:#ffdbb8;position:static;text-align:left}
+.tach-story{--copper:#f1bd90;--cream:#faf0df;color:var(--cream);background:#24140f;scroll-margin-top:74px}
+.tach-story [hidden],.tach-native [hidden]{display:none!important}
+.tach-story *{box-sizing:border-box}
+.tach-story-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,29ch);align-items:end;gap:16px;margin:0 0 14px}
+.tach-story-head p{margin:0;line-height:1.5;font-size:.98rem;color:#edc6a8}
+.tach-story-head .tach-kicker{letter-spacing:.13em;text-transform:uppercase;font-size:.74rem;color:#f1b47d;margin-bottom:.25rem}
+.tach-story-head h2{font:400 clamp(2.4rem,5.9vw,5.4rem)/1.02 Georgia,serif;letter-spacing:-.058em;margin:0;color:#fff1db}
+.tach-story-run{position:relative;min-height:180vh;}
+.tach-story-deck{position:sticky;top:72px;min-width:0;margin-inline:auto;max-width:1260px;padding:22px max(18px, min(4vw,50px)) 18px}
+.tach-story-visual{margin:0;position:relative;background:#352019;border:1px solid #b17d5b75;overflow:hidden;border-radius:12px}
+.tach-shot{display:grid;place-items:center;background:#2a1811;width:100%;max-height:52svh;aspect-ratio:16/9}
+.tach-shot img,.tach-shot canvas{grid-area:1/1;width:100%;height:100%;inset:0;position:relative;max-height:52svh;object-fit:contain}
+.tach-story-visual figcaption{padding:7px 12px;color:#efd4bc;font-size:.81rem}
+.tach-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px}
+.tach-steps button,.tach-story-controls button{color:#fbe8d9;background:#39241b;border:1px solid #a7785a;border-radius:7px;font:650 .9rem var(--sans,system-ui);padding:5px 9px;min-height:44px;cursor:pointer}
+.tach-steps button[aria-pressed=true]{font-weight:750;color:#2a170f;background:#f1bc8d}
+.tach-story-foot{display:grid;grid-template-columns:minmax(26ch,1fr) minmax(12rem,.75fr);gap:10px;align-items:start;margin-top:10px}
+.tach-story-foot p{font-size:.9rem;line-height:1.45;margin:2px 0}
+.tach-story-foot b{color:#f2bc86}
+.tach-story-controls{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:end;gap:8px}
+.tach-story-controls .tach-range{display:grid;gap:2px;min-width:0;color:#fcddc0;font-size:.82rem;align-items:center}
+.tach-range input{accent-color:#e9ae80;width:100%;min-height:32px}
+.tach-story :is(button,input, a):focus-visible,.tach-hero-jump:focus-visible{outline:3px solid #f9d992;outline-offset:3px}
+@media(max-height:780px) and (min-width:751px){
+ .tach-story-deck{padding-block:12px}
+ .tach-shot,.tach-shot :is(img,canvas){max-height:43svh}
+}
+@media(max-width:750px){
+ .presentation .scene.ca-phe.tach-native{min-height:0;height:auto;display:grid;grid-template-rows:auto auto auto;gap:11px;padding:20px max(18px,5.5vw) 25px;position:relative}
+ .presentation .scene.ca-phe.tach-native .wordmark{position:static;grid-row:1;margin-bottom:6px}
+ .presentation .scene.ca-phe.tach-native .brew{position:static;grid-row:3;width:100%;transform:none;top:auto;left:auto;z-index:1}
+ .presentation .scene.ca-phe.tach-native .brew h2{font-size:clamp(2.95rem,13.2vw,4.8rem);margin:6px 0 14px}
+ .presentation .scene.ca-phe.tach-native .recipe{margin-top:2px;padding-block:.85em}
+ .tach-hero-still{position:static;inset:auto;grid-row:2;width:100%;margin:0;z-index:1}
+ .tach-hero-still figcaption{font-size:.76rem;padding-top:.38rem}
+ .tach-hero-jump{margin-top:.35rem}
+ .tach-story-run{min-height:0}
+ .tach-story-deck{position:relative;top:auto;padding-block:24px}
+ .tach-story-head,.tach-story-foot{grid-template-columns:minmax(0,1fr);gap:8px;align-items:start}
+ .tach-shot,.tach-shot :is(img,canvas){max-height:none}
+ .tach-steps button{font-size:.8rem;padding-inline:4px}
+ .tach-story-controls{grid-template-columns:minmax(0,1fr) auto}
+}
+@media(prefers-reduced-motion:reduce){.tach-story-run{min-height:0}.tach-story-deck{position:relative;top:auto}}
+.tach-story.tach-static .tach-story-run{min-height:0}
+.tach-story.tach-static .tach-story-deck{position:relative;top:auto}
+.tach-story-deck{background:#24140f}
+.tach-hero-jump{text-decoration:underline;text-underline-offset:.31em}
+@media(min-width:751px) {
+ .presentation .scene.ca-phe.tach-native{min-height:clamp(615px,78svh,760px);height:auto}
+ .presentation .scene.ca-phe.tach-native .brew{top:50%;transform:translateY(-42%)}
+ .tach-hero-still{inset:50% 4% auto 49%;transform:translateY(-49%)}
+}

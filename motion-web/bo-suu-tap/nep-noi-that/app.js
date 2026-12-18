@@ -1,6 +1,5 @@
 (() => {
-const must=(x)=>document.querySelector(x), orbit=must('#orbit'), cfg=must('#configured'), rail=must('.tour'), slider=must('#scrub'), follow=must('#follow');
-const preference=matchMedia('(prefers-reduced-motion: reduce)');
+const must=(x)=>document.querySelector(x), cfg=must('#configured');
 const fabrics={moss:{name:'Rêu dệt',rgb:[139,149,91],price:0},sand:{name:'Cát mịn',rgb:[208,190,157],price:1200000},clay:{name:'Đất đỏ',rgb:[167,92,67],price:1900000}};
 const layouts={straight:{name:'Băng ba',n:354,d:112,price:27600000},chaise:{name:'Góc dài',n:354,d:169,price:32400000},pair:{name:'Đôi + đôn',n:258,d:224,price:23800000}};
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)); const ease=(x)=>{x=clamp(x);return x*x*(3-2*x)};const lerp=(a,b,p)=>a+(b-a)*p;
@@ -73,20 +72,6 @@ function render(canvas,layout,material,p,show){
   ctx.font='600 15px system-ui';ctx.textAlign='center';ctx.fillText(layouts[layout].n+' cm',(l[0]+r[0])/2,(l[1]+r[1])/2+18);
  }
 }
-let busy=0, mode='scroll', last=-1, userP=0;
-function tick(){
- busy=0;
- let p=mode==='manual'?userP:preference.matches?1:clamp(-rail.getBoundingClientRect().top/(rail.offsetHeight-must('.tour-frame').offsetHeight||1));
- if(Math.abs(p-last)<.003)return;last=p;slider.value=Math.round(p*100);
- const a=p<.23?0:p<.52?1:p<.82?2:3;
- must('#phase-number').textContent='0'+(a+1);must('#phase-caption').textContent=['Xem thớ vải và đường may','Đặt đệm vào đế','Ghép mô-đun cạnh nhau','Lùi lại xem toàn bộ ghế'][a];slider.setAttribute('aria-valuetext',must('#phase-caption').textContent);
- render(orbit,'chaise','moss',p,true);
-}
-const queue=()=>{if(!busy)busy=requestAnimationFrame(tick)};
-slider.addEventListener('input',()=>{mode='manual';userP=slider.value/100;follow.hidden=preference.matches;queue()});
-follow.addEventListener('click',()=>{mode='scroll';follow.hidden=true;slider.focus();queue()});
-addEventListener('scroll',()=>{if(mode==='scroll')queue()},{passive:true});addEventListener('resize',()=>{last=-1;queue()},{passive:true});
-preference.addEventListener('change',()=>{mode='scroll';follow.hidden=true;last=-1;queue()});
 function configurator(){
  const l=must('input[name=layout]:checked').value,f=must('input[name=fabric]:checked').value,o=layouts[l];
  render(cfg,l,f,1,false);cfg.setAttribute('aria-label',o.name+', vải '+fabrics[f].name+', ngang '+o.n+' cm, sâu '+o.d+' cm');
@@ -95,5 +80,5 @@ function configurator(){
  must('#measure').textContent=o.n+' × '+o.d+' cm';must('#quote').textContent=(o.price+fabrics[f].price).toLocaleString('vi-VN')+' ₫';
 }
 must('.builder-form').addEventListener('change',configurator);
-configurator();queue();
+configurator();
 })();

@@ -1,32 +1,36 @@
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const video=$('#intro-video'),pref=matchMedia('(prefers-reduced-motion: reduce)'),stop=$('#motion'),rip=$('#scroll-world'),img=$('#proof-img'),time=$('#time');
-const frames=17, snapshots=[];let stopped=pref.matches,inView=true,cached=false,manualView=false,raf=0,idx=-1,phase=-1;
+const pref=matchMedia('(prefers-reduced-motion: reduce)'),stop=$('#motion'),rip=$('#scroll-world'),img=$('#proof-img'),time=$('#time');
+const frames=17, snapshots=[];let stopped=pref.matches,cached=false,manualView=false,raf=0,idx=-1,phase=-1;
 const shade=[
  ['Bóng thấp buổi sáng','Mép mái và vườn có bóng dài; phần bị che thay đổi theo giờ.'],
  ['Góc nắng giữa ngày','Mặt mái nhận nhiều ánh sáng trong kịch bản này; hãy đối chiếu với giờ sử dụng điện.'],
  ['Bóng dịch về chiều','Bóng từ cây và mái phụ sang phía khác; không lấy một khung làm kết luận.']
 ];
 function active(){
- stop.disabled=pref.matches;stop.setAttribute('aria-pressed',String(stopped));stop.textContent=pref.matches?'Giảm chuyển động đang bật':stopped?'Phát chuyển động':'Dừng chuyển động';
- if(stopped||!inView||document.hidden)video.pause();else video.play().catch(()=>{});
+ stop.disabled=pref.matches;stop.setAttribute('aria-pressed',String(stopped));stop.textContent=pref.matches?'Giảm chuyển động đang bật':stopped?'Bật đổi giờ khi cuộn':'Tắt đổi giờ khi cuộn';
 }
-video.addEventListener('playing',()=>video.classList.add('playing'));
-video.addEventListener('error',()=>video.classList.remove('playing'));
-stop.addEventListener('click',()=>{stopped=!stopped;active();if(!stopped){manualView=false;warm();tick();}});
-pref.addEventListener('change',()=>{stopped=pref.matches;active();if(!stopped){warm();tick();}});
+stop.addEventListener('click',()=>{stopped=!stopped;active();if(!stopped){manualView=false;if(view3D)warm();tick();}});
+pref.addEventListener('change',()=>{stopped=pref.matches;active();if(!stopped){if(view3D)warm();tick();}});
 document.addEventListener('visibilitychange',active);
 function file(n){return 'roof-'+String(n).padStart(2,'0')+'.webp'}
 function warm(){if(cached||stopped)return;cached=true;for(let k=0;k<frames;k++){const i=new Image();i.decoding='async';i.src=file(k);snapshots.push(i);}}
-if('IntersectionObserver' in window){
- new IntersectionObserver(e=>{inView=e[0].isIntersecting;active();},{threshold:.14}).observe($('.hero-figure'));
- new IntersectionObserver(e=>{if(e[0].isIntersecting)warm();},{rootMargin:'145px 0px'}).observe(rip);
-}else{active();warm();}
+active();
+const mode=$('#solar-mode'),compare=$('#solar-compare'),maps=$$('.systems-roof-map'),hourStamp=$('[data-solar-hour]');
+let view3D=false;
+function updatePlan(t){
+ const reach=97+166*Math.abs(2*t-1),angle=(166-(t*54))*Math.PI/180,dx=reach*Math.cos(angle),dy=reach*Math.sin(angle),len=Math.hypot(dx,dy);
+ const px=30*dy/len,py=-30*dx/len;
+ const x=503,y=118,tipX=x+dx,tipY=y+dy;
+ const outline=`M ${x-px*.54} ${y-py*.54} Q ${tipX-px} ${tipY-py} ${tipX-dx*.08} ${tipY-dy*.08} Q ${tipX+px} ${tipY+py} ${x+px*.54} ${y+py*.54} Z`;
+ for(const m of maps){m.querySelector('[data-shade]').setAttribute('d',outline);const sun=m.querySelector('[data-map-sun]');sun.setAttribute('cx',503-80*Math.cos(angle));sun.setAttribute('cy',118-80*Math.sin(angle));}
+}
+mode.addEventListener('click',()=>{view3D=!view3D;compare.dataset.mode=view3D?'3d':'plan';mode.setAttribute('aria-pressed',String(view3D));mode.textContent=view3D?'Về sơ đồ cùng góc nhìn':'Xem phối cảnh 3D';img.hidden=!view3D;compare.querySelector('svg').toggleAttribute('hidden',view3D);if(view3D){img.src=file(Math.max(0,idx));warm();}});
 function show(n){
  if(n===idx)return;idx=n;
- img.src=file(n);
+ if(view3D)img.src=file(n);
  const hour=Math.floor(n/2)+8,t=n/16,hourText=String(hour).padStart(2,'0')+(n%2?':30':':00');
- time.value=n;time.setAttribute('aria-valuetext',hourText);$('#hour').textContent=hourText;
+ time.value=n;time.setAttribute('aria-valuetext',hourText);$('#hour').textContent=hourText;hourStamp.textContent=hourText;updatePlan(t);
  const b=n<=5?0:n<=10?1:2;
  if(b!==phase){phase=b;$('#phase-title').textContent=shade[b][0];$('#phase-detail').textContent=shade[b][1];$$('[data-phase]').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.phase)===b)));}
  $('#sun-marker').setAttribute('cx',1+108*t);$('#sun-marker').setAttribute('cy',29-106*(1-t)*t);

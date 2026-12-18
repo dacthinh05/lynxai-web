@@ -3,7 +3,7 @@
 'use strict';
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const lerp=(a,b,f)=>a+(b-a)*f;
-const stops=[[0,-5.1,-.06,1.61],[.24,1.1,-.45,1.64],[.42,6.98,.41,1.62],[.64,13.5,-.68,1.62],[.86,20.38,.5,1.69],[1,24.4,.53,1.71]];
+const stops=[[0,-6.1,-.94,1.51],[.11,-2.65,-.41,1.54],[.18,.45,-.22,1.58],[.295,3.78,-.58,1.60],[.42,6.98,.41,1.62],[.64,13.5,-.68,1.62],[.86,20.38,.5,1.69],[1,24.4,.53,1.71]];
 const pi=Math.PI;
 function camera(p){
  let j=1;while(j<stops.length-1&&p>stops[j][0])j++;
@@ -83,6 +83,13 @@ function frame(input=0,W=1024,H=580){
   const side=(x0,x1,y0,y1)=>poly([[x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z]],col);
   // Broad side wings slice across the field of view as the camera passes a doorway.
   let v=side(-3.72,-opw,0,4.35)+side(opw,3.72,0,4.35)+side(-opw,opw,3.63,4.35);
+  if(z<0){
+   const d=.57;
+   v+=poly([[-opw,0,z],[-opw,0,z+d],[-opw,3.63,z+d],[-opw,3.63,z]],'#594438')
+     +poly([[opw,0,z],[opw,0,z+d],[opw,3.63,z+d],[opw,3.63,z]],'#493a34')
+     +poly([[-opw,3.63,z],[opw,3.63,z],[opw,3.63,z+d],[-opw,3.63,z+d]],'#5e4938')
+     +poly([[-opw,.022,z],[opw,.022,z],[opw,.022,z+.59],[-opw,.022,z+.59]],'#b98657',.48);
+  }
   v+=line([[-opw,0,z],[-opw,3.63,z],[opw,3.63,z],[opw,0,z]],z>10?'#b5cfbd':'#f6d1a0',Math.max(1,Math.min(5,F*.015/(z-c.z))),.76);
   v+=line([[-opw,0,z-.01],[opw,0,z-.01]],'#a99172',2,.42);
   push(z,v);

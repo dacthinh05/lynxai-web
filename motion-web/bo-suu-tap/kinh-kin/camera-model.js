@@ -11,14 +11,17 @@ function mesh(size='M'){
  const o=(eye+b)/2,ry=.176,wall=.025,base=-.031,front=.045;
  function pp(x,y,z){return [x,y,z-(x/.72)**2*.025];}
  for(const k of [-1,1]){
-  const center=k*o,h=(size==='M'?.339:.321),inner=round(center,-.010,eye,h,.075),outer=round(center,-.010,eye+wall*2,h+wall*2,.091);
+  const center=k*o,h=(size==='M'?.339:.321),inner=round(center,-.010,eye,h,.075,18),outer=round(center,-.010,eye+wall*2,h+wall*2,.091,18);
   m.ring(frame,inner,outer,front,base,.013);
-  const cc=[center,-.010,.012];const v=round(center,-.010,eye-.004,h-.004,.074);
+  const cc=[center,-.010,.012];const v=round(center,-.010,eye-.004,h-.004,.074,18);
   for(let i=0;i<v.length;i++){const a=v[i],b=v[(i+1)%v.length];m.tri(glass,cc,[a[0],a[1],.016],[b[0],b[1],.016],[0,.04,1],[0,.04,1],[0,.04,1]);}
   const outerX=k*(o+eye/2+wall),wing=k*(w/2-.025);
   m.tubePath(frame,[pp(outerX-.006*k,.096,.011),pp(outerX+.027*k,.109,.003),pp(wing,.103,-.027)],[.029,.033,.024],12);
-  m.box(dark,[wing,.095,-.042],[.046,.067,.052]);m.box(trim,[wing,.096,-.062],[.042,.058,.020]);
-  m.tube(steel,[wing,.064,-.068],[wing,.128,-.068],.010,.010,12);
+  // Concentric barrel, end caps and pin on the same original hinge axes.
+  m.tube(dark,[wing,.064,-.054],[wing,.129,-.054],.021,.021,22);
+  m.tube(trim,[wing,.063,-.054],[wing,.075,-.054],.022,.022,22);
+  m.tube(trim,[wing,.114,-.054],[wing,.127,-.054],.022,.022,22);
+  m.tube(steel,[wing,.062,-.054],[wing,.131,-.054],.009,.009,20);
   m.tube(trim,[wing-.009*k,.102,.003],[wing+.016*k,.102,.003],.007,.007,12);
   const xg=w/2-.032,z0=-.068;
   m.tubePath(frame,[
@@ -41,10 +44,10 @@ const lab=angle=>({at:[0,-.005,-.49],az:angle*Math.PI/180,el:.34,dist:2.56,fov:.
 function story(t){
  const ps=[
   {at:[0,.025,-.46],az:-.70,el:.32,dist:2.44,fov:.60},
-  {at:[-.02,.014,-.50],az:.035,el:.38,dist:2.48,fov:.61},
-  {at:[.13,.006,-.62],az:.83,el:.36,dist:2.56,fov:.62}
+  {at:[-.02,.014,-.50],az:.035,el:.30,dist:2.20,fov:.61},
+  {at:[.653,.102,-.075],az:.87,el:.28,dist:.73,fov:.57}
  ];
- const q=clamp(t)*2,k=Math.min(1,Math.floor(q)),p=smooth(q-k),a=ps[k],b=ps[k+1];return {at:vlerp(a.at,b.at,p),az:lerp(a.az,b.az,p),el:lerp(a.el,b.el,p),dist:lerp(a.dist,b.dist,p),fov:.61};
+ const q=clamp(t)*2,k=Math.min(1,Math.floor(q)),p=smooth(q-k),a=ps[k],b=ps[k+1];return {at:vlerp(a.at,b.at,p),az:lerp(a.az,b.az,p),el:lerp(a.el,b.el,p),dist:lerp(a.dist,b.dist,p),fov:lerp(a.fov,b.fov,p)};
 }
 const def={mesh,mats,lab,story,floor:-.221,background:'c9b29d',halo:[1.05,1.6]};
 if(typeof module!=='undefined'&&module.exports)module.exports=def;else root.ProductModel=def;

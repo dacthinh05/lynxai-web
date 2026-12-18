@@ -1,18 +1,26 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17191c"><title>Nhà Quầng · Phía bên này của sáng</title><meta name="description" content="Một triển lãm ánh sáng giả định. Qua ba phòng, xoay vật thể và lập lịch tham quan mẫu."><link href="muse.css" rel="stylesheet"><script defer src="scene.js"></script><script defer src="muse.js"></script><link rel="canonical" href="https://lynxai.vn/motion-web/bo-suu-tap/bao-tang-anh-sang/">
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17191c"><title>Nhà Quầng · Phía bên này của sáng</title><meta name="description" content="Một triển lãm ánh sáng giả định. Qua ba phòng, xoay vật thể và lập lịch tham quan mẫu."><link href="muse.css" rel="stylesheet"><link href="entrada.css?v=quang-manual-2" rel="stylesheet"><script defer src="scene.js?v=quang-manual-2"></script><script defer src="muse.js?v=quang-manual-2"></script><link rel="canonical" href="https://lynxai.vn/motion-web/bo-suu-tap/bao-tang-anh-sang/">
 </head>
-<body><a class="skip" href="#tour">Đến triển lãm</a>
+<body><a class="skip" href="#vat-the">Đến tác phẩm</a>
 <header class="mast"><a class="identity" href="#start"><i aria-hidden="true"></i> NHÀ QUẦNG</a><nav aria-label="Điều hướng"><a href="#vat-the">Tác phẩm</a><a href="#lich">Lịch xem</a></nav><a href="../../#bo-suu-tap-moi">Kho mẫu</a></header>
 <main id="start">
-<section class="intro"><div><p class="eyebrow">TRIỂN LÃM 01 · MÔ HÌNH THAM QUAN</p><h1>Phía bên này<br><em>của sáng.</em></h1></div><div><p>Ba phòng, ba vật liệu. Qua ngưỡng cửa sẽ thấy sợi đồng, kính mờ và vệt màu trên sàn.</p><a class="line-cta" href="#tour">Bước vào phòng đầu</a></div></section>
-<section id="tour" class="tour" aria-label="Chuyến đi qua ba phòng triển lãm">
- <div class="hall" id="hall">
-  <img src="gallery-first.webp" width="1024" height="580" alt="Phối cảnh phòng trưng bày tối, đèn trần dẫn tới một quầng dây đồng đặt trên bục" id="static-art" fetchpriority="high">
-  <div id="scene" role="img" aria-label="Phối cảnh di chuyển qua ba phòng trưng bày"></div>
-  <div class="veil" aria-hidden="true"></div>
-  <div class="badges"><span class="eyebrow">NHÀ QUẦNG / PHÒNG 01–03</span><span class="count" id="counter">01 / 03</span></div>
-  <div class="console"><div><p class="eyebrow" id="material">01 · ĐỒNG</p><h2 id="room">Quầng đồng</h2></div><div class="controls"><div class="jumps" aria-label="Chọn phòng"><button type="button" data-stop="0" aria-pressed="true" aria-label="Phòng 1: Quầng đồng">01</button><button type="button" data-stop="1" aria-pressed="false" aria-label="Phòng 2: Màn kính">02</button><button type="button" data-stop="2" aria-pressed="false" aria-label="Phòng 3: Lăng kính">03</button></div><button id="motion" type="button" aria-pressed="false">Tạm dừng cảnh cuộn</button></div></div>
-  <div class="meter" aria-hidden="true"><i></i></div>
- </div>
+<section class="intro entrada-copy" aria-labelledby="entrada-title"><div><p class="eyebrow">NHÀ QUẦNG / TRIỂN LÃM ÁNH SÁNG</p><h1 id="entrada-title">Qua ngưỡng tối.</h1></div><div><p>Một quầng dây đồng đón mắt ở phòng đầu. Đi tiếp để xem sáu tấm kính mờ và ánh sáng tách màu trên sàn.</p><a class="line-cta" href="#vat-the">Xem tác phẩm</a></div></section>
+<figure class="quang-cover wrap">
+ <img src="gallery-first.webp" width="1024" height="580" alt="Minh họa tĩnh: vòng dây đồng sáng trên bục, sau là các lớp cửa và một tấm kính xanh." fetchpriority="high">
+ <figcaption><span>01 / DÂY ĐỒNG</span><span>Ảnh minh họa triển lãm</span></figcaption>
+</figure>
+<section id="tour" class="tour" aria-label="Ba phòng triển lãm">
+ <details class="tour-disclosure" id="room-simulation">
+  <summary>Mở mô phỏng ba phòng</summary>
+  <div class="hall" id="hall">
+   <div class="entrada-window" hidden id="room-window">
+    <img src="gallery-first.webp" width="1024" height="580" alt="" id="static-art" loading="lazy">
+    <div id="scene" role="img" aria-label="Mô phỏng không gian ba phòng trưng bày"></div>
+   </div>
+   <div class="console"><div><p class="eyebrow" id="material">MÔ PHỎNG PHỐI CẢNH</p><h2 id="room">Trước khi vào</h2></div><div class="controls" aria-label="Chọn phòng"><div class="jumps"><button type="button" data-stop="0" aria-pressed="false" aria-label="Phòng 1: Quầng đồng">01</button><button type="button" data-stop="1" aria-pressed="false" aria-label="Phòng 2: Màn kính">02</button><button type="button" data-stop="2" aria-pressed="false" aria-label="Phòng 3: Lăng kính">03</button></div></div></div>
+   <p class="entrada-status"><span id="counter">Ngưỡng cửa</span><span>Mô phỏng · Chọn góc bằng nút 01–03</span></p>
+   <noscript><p>Bật JavaScript để đổi phòng. Nội dung của ba phòng có ở dưới.</p></noscript>
+  </div>
+ </details>
  <div class="walk">
   <article class="mark" data-mark="0"><div><p class="eyebrow">01 · PHÒNG ĐỒNG</p><h3>Thấy quầng trước khi thấy từng sợi.</h3><p>Từ cửa, các vòng đồng chồng lên nhau thành một mép sáng. Đi qua bên trái, nhìn rõ từng khoảng rỗng giữa các vòng.</p><span>Điểm nhìn: cách bục khoảng 1,5 m.</span></div></article>
   <article class="mark" data-mark="1"><div><p class="eyebrow">02 · PHÒNG KÍNH</p><h3>Đứng lệch khỏi trục đèn.</h3><p>Sáu tấm kính xếp bậc. Đứng thẳng nhìn thấy một mảng xanh. Đi chếch, từng cạnh của tấm trước tách khỏi tấm sau.</p><span>Điểm nhìn: dọc cạnh phải của bục.</span></div></article>
@@ -26,5 +34,5 @@
 <section class="wrap ledger" id="loi-di"><div><p class="eyebrow">SƠ ĐỒ ĐI BỘ</p><h2>Từ cửa đến lối ra.</h2><p>Không cần quay lại phòng đầu để ra ngoài. Đi tiếp qua lăng kính tới cuối hành lang.</p></div><ol><li><b>01</b><div><strong>Ngưỡng tối</strong><p>Dành 2 phút ở hiên để mắt quen ánh sáng thấp.</p></div></li><li><b>02</b><div><strong>Khoảng dừng giữa các phòng</strong><p>Mỗi buồng có một mép đứng. Đổi góc nhìn ở đó trước khi đi tiếp.</p></div></li><li><b>03</b><div><strong>Hành lang cuối</strong><p>Vệt màu nằm bên trái lối ra. Đi theo vạch nhạt bên phải nếu muốn ra sớm.</p></div></li></ol></section>
 <section class="wrap plan" id="lich"><div><p class="eyebrow">KHUNG THAM QUAN GIẢ ĐỊNH</p><h2>Chọn lúc vào cửa.</h2><p>Chọn giờ và thời lượng để hiện một lộ trình. Trang không thu tên, không giữ chỗ, không bán vé.</p></div>
 <div class="sheet"><div class="fields"><label>Buổi<select id="day"><option>Thứ Bảy</option><option>Chủ nhật</option></select></label><label>Giờ bắt đầu<select id="slot"><option>14:00</option><option>15:15</option><option>16:30</option></select></label><label>Đường đi<select id="route"><option value="short">Lướt qua · 20 phút</option><option value="slow">Xem kỹ · 40 phút</option></select></label></div><button class="line-cta" id="show-plan" type="button">Hiện lộ trình mẫu</button><div id="visit" role="status">Thứ Bảy · 14:00–14:20 · 3 phòng.</div><noscript><p>Lịch mẫu mặc định: Thứ Bảy, 14:00–14:20. Đây không phải lượt đặt.</p></noscript></div></section>
-<section class="wrap answers"><h2>Trước khi bước vào.</h2><details><summary>Có cần giữ vé không?</summary><p>Không. Nhà Quầng là bản trình diễn web. Các khung giờ không kết nối với bảo tàng thật.</p></details><details><summary>Không muốn cảnh chạy theo cuộn thì sao?</summary><p>Bấm “Tạm dừng cảnh cuộn” phía dưới khung. Sau đó chọn 01, 02 hoặc 03 để xem từng phòng theo nhịp của bạn.</p></details></section>
+<section class="wrap answers"><h2>Trước khi bước vào.</h2><details><summary>Có cần giữ vé không?</summary><p>Không. Nhà Quầng là bản trình diễn web. Các khung giờ không kết nối với bảo tàng thật.</p></details><details><summary>Cảnh có tự chạy khi cuộn không?</summary><p>Không. Chọn “Mở mô phỏng ba phòng”, rồi dùng nút 01, 02 hoặc 03 để xem từng phòng.</p></details></section>
 </main><footer class="wrap end"><p>NHÀ QUẦNG · Tác phẩm và triển lãm dựng riêng cho demo.</p><a href="../../#bo-suu-tap-moi">Về kho mẫu Motion Web</a></footer></body></html>
