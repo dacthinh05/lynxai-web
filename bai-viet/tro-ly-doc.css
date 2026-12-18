@@ -1,0 +1,56 @@
+
+.tn-reading-tools {
+  max-width: 72ch;
+  margin: clamp(1rem, 3vw, 2rem) 0 .9rem;
+  padding: clamp(.8rem, 2.8vw, 1.2rem);
+  background: #222b4a;
+  border: 1px solid #8da9e055;
+  border-radius: 16px;
+  color: #f0f3ff;
+}
+.tn-read-actions {display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .55rem;}
+.tn-read-actions .tn-read-button,.tn-read-speed select {
+  min-height:44px;
+  border:1px solid #acbde477;
+  border-radius:9px;
+  background:#2e395f;
+  padding:.38rem .7rem;
+  color:#f3f5ff;
+  font:600 .875rem/1.35 system-ui,sans-serif;
+  cursor:pointer;
+}
+.tn-read-actions .tn-read-primary,.tn-read-actions .tn-read-button[aria-pressed="true"] {
+  background:#ffdf7f;
+  border-color:#ffdf7f;
+  color:#292015;
+}
+.tn-read-button:hover:not(:disabled),.tn-read-speed select:hover:not(:disabled) {border-color:#ffecb1;}
+.tn-reading-tools :is(a,button,summary,select):focus-visible {outline:3px solid #ffdf7f;outline-offset:3px;}
+.tn-read-actions .tn-read-button:disabled,.tn-read-speed select:disabled {opacity:.64;cursor:default;}
+.tn-read-speed {display:inline-flex;align-items:center;gap:.4rem;color:#e2e8fa;font-size:.875rem;}
+.tn-read-speed select {color-scheme:dark;padding-inline:.5rem;}
+.tn-reading-tools :is(.tn-read-status,.tn-reading-note) {font-size:.8125rem;color:#c7d3ef;margin:.5rem 0 0;}
+.tn-read-status:empty {margin:0;}
+.tn-reading-tools details {border-top:1px solid #8da9e045;margin-top:.55rem;}
+.tn-reading-tools summary {
+  min-height:44px;padding:.65rem 0;cursor:pointer;color:#f0f3ff;font-weight:700;line-height:1.45;
+}
+.tn-reading-tools summary::marker {color:#ffdf7f;}
+.tn-reading-tools :is(.tn-summary-lines,.tn-toc-list) {margin:.35rem 0 .3rem;padding-left:1.3rem;list-style:revert;}
+.tn-reading-tools .tn-toc-list ul {padding-left:1.15rem;list-style:disc;}
+.tn-reading-tools li {margin:.2rem 0;line-height:1.55;}
+.tn-reading-tools a {color:#c9e6ff;text-decoration:underline;text-underline-offset:3px;}
+.tn-reading-tools .tn-toc-list a {display:inline-block;padding:.32rem 0;}
+.tn-reading-tools .tn-summary-source {font-size:.8125rem;display:inline-block;}
+.tn-page .chu-bai :is(h2,h3)[id] {scroll-margin-top:5rem;}
+.tn-page .chu-bai mark.tn-keyword {
+  background:#ffdf7f;
+  color:#292015;
+  border-radius:.2em;
+  padding-block:.04em;
+}
+.tn-page .chu-bai.tn-keywords-off mark.tn-keyword {background:transparent;color:inherit;padding:0;}
+@media(max-width:650px) {
+  .tn-reading-tools .tn-toc-list a {display:flex;align-items:center;min-height:44px;}
+  .tn-read-speed select {font-size:1rem;}
+}
