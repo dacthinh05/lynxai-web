@@ -436,6 +436,9 @@ footer p{max-width:44em;margin-inline:auto!important}
 .nhom:first-of-type{margin-top:var(--k2)}
 .nhom-dau{display:flex;align-items:center;justify-content:space-between;gap:var(--k2);min-height:44px;margin-bottom:var(--k1)}
 .nhom-dau h2{font-size:var(--co-5)}
+/* Nested groups use shelf spacing, not full-page section padding. */
+.nhom-ke-toan > .nhom-viec-ke-toan{padding-block:0}
+.nhom-ke-toan > .nhom-mo-ta + .nhom-viec-ke-toan{margin-block-start:var(--k1)}
 .nhom-viec-ke-toan+.nhom-viec-ke-toan{margin-top:var(--k3)}
 .nhom-con-dau{display:flex;align-items:center;justify-content:space-between;gap:var(--k2);min-height:44px;margin-bottom:var(--k1)}
 .nhom-con-dau h3{font-size:var(--co-4);line-height:1.28;margin:0}
