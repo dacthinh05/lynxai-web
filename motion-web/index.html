@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Motion Web · Lynx AI</title>
-<meta name="description" content="Thử các mẫu Motion Web chọn lọc của Lynx AI. Xem video không tiếng và thử thao tác trong từng bản mẫu.">
-<meta name="theme-color" content="#101527">
+<meta name="description" content="Thư viện 14 mẫu Motion & 3D Web tương tác 60fps của Lynx AI. Mở xem trực tiếp, tùy biến qua MCP và đưa vào website của bạn.">
+<meta name="theme-color" content="#080c18">
 <link rel="canonical" href="https://lynxai.vn/motion-web/">
 <link rel="icon" type="image/x-icon" sizes="16x16 24x24 32x32 48x48 64x64" href="/favicon.ico?v=lynx-orb-1">
 <link rel="icon" type="image/png" sizes="96x96" href="/anh/lynx-icon-96.png?v=lynx-orb-1">
@@ -14,6 +14,7 @@
 <link rel="manifest" href="/site.webmanifest?v=lynx-orb-1">
 <link rel="preload" href="assets/be0.ttf" as="font" crossorigin>
 <link rel="preload" href="assets/be2.ttf" as="font" crossorigin>
+<link rel="preload" href="assets/be4.ttf" as="font" crossorigin>
 <link rel="stylesheet" href="gallery.css?v=card-playback-1">
 <link rel="stylesheet" href="stages.css">
 <link rel="stylesheet" href="pilot-motion.css?v=1">
@@ -24,6 +25,7 @@
 <link rel="stylesheet" href="collection-10.css">
 <link rel="stylesheet" href="mcp-ui.css">
 <link rel="stylesheet" href="gallery-curated.css?v=curated-4-1">
+<link rel="stylesheet" href="studio-pro.css?v=studio-pro-1">
 <script defer src="collection-10.js?v=3d-scroll-1"></script>
 <script defer src="catalog.js"></script>
 <script defer src="story.js"></script>
@@ -53,7 +55,7 @@
 <link rel="stylesheet" href="assets/forme-camera.css?v=forme-physical-2">
 <script defer src="assets/scene-camera.js?v=physical-1"></script>
 <script defer src="assets/forme-camera.js?v=forme-physical-2"></script>
-<script defer src="app.js?v=3d-scroll-1"></script>
+<script defer src="app.js?v=studio-pro-1"></script>
 <script defer src="assets/cinematic-sfx.js"></script>
 <script defer src="mcp-ui.js"></script>
 <script defer src="../lynx-audio.js"></script>
@@ -65,22 +67,138 @@
   <nav id="menu"><a href="../kho-repo/">Repo</a><a href="../kho-skill/">Skill</a><a href="../tai-lieu/">Tài liệu</a><a href="../bai-viet/">Bài viết</a><a href="../bo-skill-dung-video/">Dựng video</a><a href="#gallery" aria-current="page">Motion Web</a></nav>
   <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
  </div></header>
+
  <main class="wrap" id="gallery">
-  <div class="intro">
-    <div><h1>Motion <span>Web</span></h1><p>Xem chuyển động rồi mở từng mẫu để thử.</p></div>
-    <div class="actions"><button class="motion" data-motion></button><button id="favorites" aria-pressed="false"></button></div>
-  </div>
+  <section class="studio-hero" aria-labelledby="hero-heading">
+   <div class="hero-copy">
+    <div class="hero-eyebrow liquid-glass hero-fade" style="--fd:40ms">
+     <span class="eyebrow-dot" aria-hidden="true"></span>
+     <span>LYNX MOTION STUDIO · 14 MẪU TƯƠNG TÁC THẬT</span>
+    </div>
+    <h1 class="hero-title" id="hero-heading">
+     <span class="hero-line"><span class="blur-word" style="--wi:0">Thư</span><span class="blur-word" style="--wi:1">viện</span><em class="blur-word" style="--wi:2">Motion</em></span>
+     <span class="hero-line"><em class="blur-word" style="--wi:3">&amp; 3D Web</em></span>
+    </h1>
+    <p class="hero-sub hero-fade" style="--fd:240ms">Mở xem trực tiếp 60fps — nối MCP đưa thẳng vào website của bạn.</p>
+    <div class="hero-ctas hero-fade" style="--fd:320ms">
+     <a class="btn-primary" href="#kham-pha-them">Khám phá 3 mẫu 3D mới <span aria-hidden="true">↓</span></a>
+     <button type="button" class="btn-glass liquid-glass mcp-open" data-lynx-custom="" aria-haspopup="dialog" aria-label="MCP · Gói mẫu đầy đủ">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h7m4 0h5M4 17h2m4 0h10"/><circle cx="13" cy="7" r="2.8"/><circle cx="8" cy="17" r="2.8"/></svg>
+      <span>Gói mẫu đầy đủ · MCP</span>
+     </button>
+    </div>
+    <div class="hero-metrics hero-fade" style="--fd:400ms" aria-label="Chỉ số thư viện">
+     <div class="metric-item"><span class="metric-val">14</span><span class="metric-label">mẫu chạy thật</span></div>
+     <div class="metric-item"><span class="metric-val">60fps</span><span class="metric-label">WebGL &amp; CSS</span></div>
+     <div class="metric-item"><span class="metric-val">0đ</span><span class="metric-label">Mã nguồn mở MIT</span></div>
+    </div>
+   </div>
+
+   <div class="spotlight-stage hero-fade" style="--fd:180ms" aria-label="Sân khấu trình chiếu trực tiếp">
+    <div class="stage-shell liquid-glass">
+     <div class="stage-chrome">
+      <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="chrome-url" id="stage-url">lynxai.vn/motion-web/bo-suu-tap/tach-lop-chip-3d/</span>
+      <span class="chrome-badge">LIVE 60FPS</span>
+     </div>
+     <div class="stage-viewport" id="stage-viewport">
+      <img id="stage-poster" src="bo-suu-tap/tach-lop-chip-3d/poster.webp" width="896" height="504" alt="Xem trước Lõi AI · Tách Lớp 3D" decoding="async">
+      <video id="stage-video" muted loop playsinline autoplay preload="metadata" aria-hidden="true" src="bo-suu-tap/tach-lop-chip-3d/preview.mp4"></video>
+      <div class="stage-scrim" aria-hidden="true"></div>
+      <div class="stage-overlay">
+       <div class="stage-meta">
+        <span class="stage-tag" id="stage-tag">3D CUỘN TRANG · PHẦN CỨNG AI</span>
+        <div class="stage-name" id="stage-name">Lõi AI · Tách Lớp 3D</div>
+       </div>
+       <a class="stage-open" id="stage-open" href="bo-suu-tap/tach-lop-chip-3d/">
+        <span>Mở toàn màn hình</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+       </a>
+      </div>
+     </div>
+    </div>
+
+    <div class="stage-switcher" id="stage-switcher" role="group" aria-label="Chọn mẫu trình chiếu">
+     <button type="button" class="stage-pill" data-stage-id="tach-lop-chip-3d" aria-pressed="true">
+      <small>01 · 3D</small>
+      <span>Lõi AI · Tách Lớp</span>
+     </button>
+     <button type="button" class="stage-pill" data-stage-id="hanh-lang-khong-gian-3d" aria-pressed="false">
+      <small>02 · 3D</small>
+      <span>Trục Z · Hành Lang</span>
+     </button>
+     <button type="button" class="stage-pill" data-stage-id="khoi-cau-mang-luoi-3d" aria-pressed="false">
+      <small>03 · 3D</small>
+      <span>Mạng Lõi · Khối Cầu</span>
+     </button>
+     <button type="button" class="stage-pill" data-stage-id="bao-tang-anh-sang" aria-pressed="false">
+      <small>04 · WebGL</small>
+      <span>Nhà Quầng</span>
+     </button>
+    </div>
+   </div>
+  </section>
+
   <span id="bo-suu-tap-moi" class="shelf-anchor" aria-hidden="true"></span>
   <span id="kham-pha-them" class="shelf-anchor" aria-hidden="true"></span>
-  <div class="tools">
-   <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Tìm ngành, tên mẫu" aria-label="Tìm ngành, tên mẫu" id="search"></label>
-   <details class="gallery-filters"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10m-7 5h4"/></svg>Bộ lọc <svg class="facet-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div id="filters" role="group" aria-label="Lọc theo ngành"></div></details>
+
+  <div class="filter-dock" role="region" aria-label="Bộ lọc và tìm kiếm mẫu">
+   <div class="filter-pills-row">
+    <div id="filters" role="group" aria-label="Lọc theo danh mục"></div>
+    <button type="button" id="favorites" aria-pressed="false"></button>
+   </div>
+   <div class="filter-controls">
+    <label class="search">
+     <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+     <input type="search" placeholder="Tìm ngành, tên mẫu" aria-label="Tìm ngành, tên mẫu" id="search">
+    </label>
+    <button type="button" class="motion motion-btn" data-motion></button>
+   </div>
   </div>
+
   <div class="count"><strong role="status" id="count"></strong><span id="legend"></span></div>
   <div id="cards"></div>
   <section id="empty" hidden><h2>Chưa có mẫu phù hợp</h2><p id="emptytext"></p><button type="button" id="reset">Xem mẫu tuyển chọn</button></section>
+
+  <section class="workflow-section" aria-labelledby="workflow-heading">
+   <div class="workflow-head">
+    <div>
+     <span class="section-kicker">QUY TRÌNH TÍCH HỢP · MCP &amp; MÃ NGUỒN MỞ</span>
+     <h2 id="workflow-heading">Đưa vào dự án trong <em>30 giây</em></h2>
+    </div>
+    <p>Mọi mẫu đều chạy độc lập không phụ thuộc dịch vụ ngoài. Dùng trực tiếp qua MCP trên Claude Desktop / IDE hoặc tải gói nguồn tùy biến.</p>
+   </div>
+   <div class="workflow-grid">
+    <article class="workflow-card liquid-glass">
+     <span class="step-num">01</span>
+     <h3>Chọn mẫu &amp; xem chuyển động</h3>
+     <p>Lọc theo ngành hoặc mở toàn màn hình để kiểm tra độ mượt cuộn 3D, tương tác sản phẩm và nhịp chuyển cảnh ngay trên trình duyệt.</p>
+    </article>
+    <article class="workflow-card liquid-glass">
+     <span class="step-num">02</span>
+     <h3>Kết nối MCP hoặc mở mã nguồn</h3>
+     <p>Gắn máy chủ Lynx Motion MCP chạy cục bộ vào công cụ AI của bạn, hoặc tải gói mã nguồn mở MIT để đưa thẳng vào kho dự án.</p>
+    </article>
+    <article class="workflow-card liquid-glass">
+     <span class="step-num">03</span>
+     <h3>Tùy biến nội dung cho web của bạn</h3>
+     <p>Đổi tên thương hiệu, tiêu đề, màu nhấn và nhịp chuyển động bằng JSON thuần, xem trước trực tiếp rồi xuất lên website thật.</p>
+    </article>
+   </div>
+   <div class="workflow-actions">
+    <button type="button" class="btn-primary" data-lynx-custom="" aria-haspopup="dialog">Mở hướng dẫn MCP · Tùy chỉnh ngay</button>
+    <a class="link-subtle" href="../">Về trang chủ lynxai.vn <span aria-hidden="true">↗</span></a>
+   </div>
+  </section>
  </main>
- <footer class="wrap"><p>Các mẫu chỉ để trải nghiệm. Thương hiệu và số liệu được minh họa, không có giao dịch thật.</p><a href="assets/credits.txt">Nguồn hình ảnh</a></footer>
+
+ <footer class="wrap studio-footer">
+  <p>Các mẫu chỉ để trải nghiệm. Thương hiệu và số liệu được minh họa, không có giao dịch thật.</p>
+  <div class="footer-links">
+   <a href="assets/credits.txt">Nguồn hình ảnh</a>
+   <a href="../">lynxai.vn</a>
+  </div>
+ </footer>
 </div>
 <div id="view" hidden></div>
 <noscript><p>Mở demo Motion Web: <a href="bo-suu-tap/tach-lop-chip-3d/">Lõi AI · Tách Lớp 3D</a>, <a href="bo-suu-tap/hanh-lang-khong-gian-3d/">Trục Z · Hành Lang 3D</a>, <a href="bo-suu-tap/khoi-cau-mang-luoi-3d/">Mạng Lõi · Khối Cầu 3D</a>, <a href="bo-suu-tap/bao-tang-anh-sang/">Nhà Quầng</a>, <a href="bo-suu-tap/kinh-kin/">Kín Studio</a>, <a href="bo-suu-tap/nep-noi-that/">Nếp</a>, <a href="bo-suu-tap/loi-xe/">Lối R1</a>, <a href="bo-suu-tap/phong-anh-phien/">Phiến</a>, <a href="bo-suu-tap/gom-moc/">Gốm Mộc</a>, <a href="bo-suu-tap/mai-nang/">Mái Nắng</a>, <a href="bo-suu-tap/nha-thu-cung/">Nhà Nắng</a>, <a href="bo-suu-tap/hat-dam/">Hạt Đậm</a>, <a href="bo-suu-tap/tuyen-hang/">Tuyến Hàng</a>. Mẫu Tách cần JavaScript.</p></noscript>
