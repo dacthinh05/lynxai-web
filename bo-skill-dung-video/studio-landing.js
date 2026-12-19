@@ -6,9 +6,14 @@ const icon = id => '<svg class="ico" aria-hidden="true"><use href="#' + id + '">
 const reduce = window.matchMedia('(prefers-reduced-motion:reduce)');
 const pad = n => String(n).padStart(2, '0');
 const clock = t => Math.floor(t / 60) + ':' + pad(Math.floor(t % 60));
-const clipURL = id => '../anh/b-bs-v-' + id + '.mp4';
-const poster = id => '../anh/b-bs-p-' + id + '.webp';
+const isMitV3 = id => id.startsWith('v3-');
+const clipURL = id => '../anh/' + (isMitV3(id) ? id : 'b-bs-v-' + id) + '.mp4';
+const poster = id => '../anh/' + (isMitV3(id) ? id + '-poster.jpg' : 'b-bs-p-' + id + '.webp');
 const clips = [
+  ["v3-ban-tin-nhanh","Bản tin nhanh",18,"motion","Ví dụ giải thích khái niệm thuế GTGT qua từng cảnh. Không dùng clip minh họa này để xác định số thuế phải nộp."],
+  ["v3-so-sanh-nhanh","So sánh nhanh",18,"motion","So sánh bảng, checklist và video cho ba việc soát sổ; chọn cách làm theo mục tiêu."],
+  ["v3-ho-so-ca-thuc-te","Hồ sơ ca thực tế",18,"motion","Hồ sơ mô phỏng: lần theo chênh lệch giữa sổ và sao kê, tìm giao dịch ghi trùng và đối chiếu lại sau điều chỉnh."],
+  ["v3-cat-shorts-man-hinh","Cắt shorts màn hình",18,"motion","Dựng clip dọc từ vùng thao tác trên màn hình: chọn hàng tiêu đề, bật bộ lọc và lọc theo ngày. Ví dụ dùng bảng minh họa."],
   ['talking-head','Nói trước ống kính',18,'auto','Cắt đoạn nói vấp, bỏ phần lặp và chèn cảnh minh họa. Phụ đề nằm dưới cằm.\nTư liệu: Typotheque / Shiva Nallaperumal (CC BY 3.0).'],
   ['daily-vlog','Vlog buổi sáng',14,'auto','Ba kiểu phụ đề xen kẽ, giữ lại âm thanh xung quanh và thêm hiệu ứng theo từng cảnh.'],
   ['beauty-spa','Làm đẹp: trước và sau',15,'auto','Phóng to từng vùng môi, mày, mắt và da để đối chiếu hai ảnh.\nTư liệu: Min Garden (CC BY 3.0).'],
@@ -27,7 +32,7 @@ const clips = [
   ['tin','Bản tin: sửa riêng một món',28,'channel','Clip đã đăng trên kênh Lynx AI về cách sửa một chi tiết trong ảnh. Không có trong gói tải.'],
   ['pdf','Quét PDF không dính logo',25,'channel','Cách dùng OpenScan để quét tài liệu trên Android. Đây là clip trên kênh Lynx AI, không có trong gói tải.']
 ].map(([id,title,length,category,info,rate])=>({id,title,length,category,info,
-  label:category==='channel'?'Kênh Lynx AI':'Creator Pro',
+  label:isMitV3(id)?'MIT V3':category==='channel'?'Kênh Lynx AI':'Creator Pro',
   rate:rate??(category==='auto'?'30 fps':category==='channel'?'':'60 fps')}));
 const lookup=id=>clips.find(c=>c.id===id);
 const menu=$('.mobile'), nav=$('#links');
@@ -105,7 +110,7 @@ railPreview.setAttribute('muted','');railPreview.setAttribute('playsinline','');
 railPreview.setAttribute('aria-hidden','true');railPreview.tabIndex=-1;
 let chosen=[],filter='all',active=0,source='',railAuto=!reduce.matches,frame=0,scrollTimer=0,ignoreScrollUntil=0;
 let heroPaused=false;
-const order=['pdf','daily-vlog','exp','sheet','app','talking-head','car','check-var'];
+const order=[...clips.filter(c=>isMitV3(c.id)).map(c=>c.id),'pdf','daily-vlog','exp','sheet','app','talking-head','car','check-var'];
 const videos=[feature,railPreview,cinema];
 for(const video of videos)video.addEventListener('play',()=>videos.forEach(other=>{if(other!==video)other.pause()}));
 function visibleRatio(node){
