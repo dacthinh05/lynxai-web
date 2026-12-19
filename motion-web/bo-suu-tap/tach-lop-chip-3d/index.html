@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>Lõi AI · 3D Tách Lớp Phần Cứng · Motion Web · Lynx AI</title>
+<meta name="description" content="Mô phỏng 3D tách lớp phần cứng AI theo nhịp cuộn trang: kính quang học, khung tản nhiệt hợp kim, lõi xử lý phát sáng và bảng mạch đa tầng.">
+<link rel="canonical" href="https://lynxai.vn/motion-web/bo-suu-tap/tach-lop-chip-3d/">
+<link rel="stylesheet" href="../_shared-3d/studio-3d.css">
+<style>
+.callout-layer{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:8;
+  overflow:hidden;
+}
+.callout-pin{
+  position:absolute;
+  left:0;top:0;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  transform:translate(-50%,-50%);
+  opacity:0;
+  transition:opacity .28s ease;
+  will-change:transform,opacity;
+}
+.callout-pin.visible{opacity:1}
+.callout-dot{
+  width:9px;height:9px;border-radius:50%;
+  background:var(--accent-2);
+  box-shadow:0 0 12px var(--accent-2);
+  flex:0 0 auto;
+}
+.callout-line{
+  width:24px;height:1px;
+  background:linear-gradient(90deg,var(--accent-2),rgba(255,255,255,0.28));
+}
+.callout-tag{
+  padding:5px 10px;
+  border-radius:10px;
+  background:rgba(10,16,30,0.82);
+  border:1px solid rgba(255,255,255,0.18);
+  backdrop-filter:blur(10px);
+  font-size:.73rem;
+  line-height:1.25;
+  white-space:nowrap;
+}
+.callout-tag strong{
+  display:block;
+  color:var(--ink);
+  font-weight:700;
+}
+.callout-tag span{
+  color:var(--accent);
+  font-size:.67rem;
+  font-weight:600;
+}
+@media (max-width:780px){
+  .callout-layer{display:none}
+}
+</style>
+<script type="module" src="scene.js"></script>
+</head>
+<body>
+<div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+
+<header class="top-bar">
+  <a class="brand-pill" href="#top"><span class="brand-dot" aria-hidden="true"></span><span>Lõi AI · N1</span><small>3D Tách Lớp</small></a>
+  <div class="top-actions">
+    <button type="button" class="pill-btn" id="auto-btn" aria-pressed="false">Tự động trình chiếu</button>
+    <a class="pill-btn" href="../../#bo-suu-tap-moi">Kho mẫu</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="scroll-track" id="scroll-track" aria-label="Sân khấu 3D tách lớp phần cứng theo cuộn trang">
+    <div class="stage-sticky">
+      <canvas class="webgl-canvas" id="webgl-canvas" aria-label="Mô hình 3D khối chip AI tách 5 tầng kỹ thuật"></canvas>
+
+      <div class="callout-layer" id="callout-layer" aria-hidden="true">
+        <div class="callout-pin" data-layer="0"><span class="callout-dot"></span><span class="callout-line"></span><div class="callout-tag"><strong>01 · Kính quang học</strong><span>Phủ chống chói AR</span></div></div>
+        <div class="callout-pin" data-layer="1"><span class="callout-dot"></span><span class="callout-line"></span><div class="callout-tag"><strong>02 · Khung tản nhiệt CNC</strong><span>Hợp kim nhôm + ống đồng</span></div></div>
+        <div class="callout-pin" data-layer="2"><span class="callout-dot"></span><span class="callout-line"></span><div class="callout-tag"><strong>03 · Lõi Neural Core</strong><span>Kiến trúc ma trận 3nm</span></div></div>
+        <div class="callout-pin" data-layer="3"><span class="callout-dot"></span><span class="callout-line"></span><div class="callout-tag"><strong>04 · Bảng mạch 12 lớp</strong><span>Đường truyền đồng mạ vàng</span></div></div>
+        <div class="callout-pin" data-layer="4"><span class="callout-dot"></span><span class="callout-line"></span><div class="callout-tag"><strong>05 · Đế định vị Titan</strong><span>Chốt cân bằng nhiệt</span></div></div>
+      </div>
+
+      <div class="stage-hud">
+        <div class="hud-top-row">
+          <span class="eyebrow-tag">3D TÁCH LỚP PHẦN CỨNG · WEBGL</span>
+          <span class="metric-chip">Độ tách lớp <strong id="explode-pct">0%</strong></span>
+        </div>
+        <div></div>
+        <div class="hud-bottom">
+          <article class="story-card" aria-live="polite">
+            <p class="step-kicker" id="step-kicker">01 / NGUYÊN KHỐI</p>
+            <h1 id="step-title">Khối xử lý AI nguyên khối.</h1>
+            <p id="step-copy">Cuộn xuống để xoay góc máy và tách dần 5 tầng cấu trúc phần cứng: từ lớp kính mờ quang học đến lõi xử lý phát sáng ở trung tâm.</p>
+            <div class="spec-pills" id="spec-pills">
+              <span class="spec-pill">5 tầng độc lập</span>
+              <span class="spec-pill">Ánh sáng studio PBR</span>
+              <span class="spec-pill">60fps WebGL</span>
+            </div>
+          </article>
+
+          <div class="hud-controls">
+            <div class="step-nav" role="group" aria-label="Chuyển nhanh mốc cuộn">
+              <button type="button" class="step-btn" data-jump="0" aria-pressed="true">01 Nguyên khối</button>
+              <button type="button" class="step-btn" data-jump="0.52" aria-pressed="false">02 Tách 5 tầng</button>
+              <button type="button" class="step-btn" data-jump="0.96" aria-pressed="false">03 Cận cảnh lõi</button>
+            </div>
+            <span class="scroll-cue">Cuộn trang hoặc di chuột để đổi góc nhìn</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="after-stage" aria-labelledby="spec-heading">
+    <div class="after-wrap">
+      <div class="after-head">
+        <div>
+          <span class="eyebrow-tag">KIẾN TRÚC PHẦN CỨNG MINH HỌA</span>
+          <h2 id="spec-heading">Cấu trúc 5 tầng dựng hoàn toàn bằng hình học 3D lập trình.</h2>
+        </div>
+        <a class="pill-btn primary" href="#top">Quay lại đầu trang</a>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-box">
+          <small>Tầng 01 – 02</small>
+          <h3>Kính bảo vệ & Khung tản nhiệt</h3>
+          <p>Lớp kính mờ phủ bóng phản chiếu ánh sáng đèn studio, kết hợp dàn lá nhôm phay CNC và thanh dẫn nhiệt đồng nguyên khối.</p>
+        </div>
+        <div class="spec-box">
+          <small>Tầng 03</small>
+          <h3>Lõi Neural Core phát sáng</h3>
+          <p>Bề mặt silicon khắc mạch dẫn vàng và nhân phát sáng thay đổi cường độ theo nhịp cuộn, làm nổi bật điểm nhấn công nghệ.</p>
+        </div>
+        <div class="spec-box">
+          <small>Tầng 04 – 05</small>
+          <h3>Bảng mạch PCB & Đế định vị</h3>
+          <p>Bảng mạch nhiều lớp cùng hệ thống chân kết nối và 4 trục định vị laser giúp giữ thẳng hàng tuyệt đối khi tách lớp.</p>
+        </div>
+      </div>
+      <footer class="after-footer">
+        <span>Mẫu 3D cuộn trang gốc thuộc bộ sưu tập Motion Web của Lynx AI.</span>
+        <a href="../../#bo-suu-tap-moi">Về kho mẫu Motion Web</a>
+      </footer>
+    </div>
+  </section>
+</main>
+</body>
+</html>

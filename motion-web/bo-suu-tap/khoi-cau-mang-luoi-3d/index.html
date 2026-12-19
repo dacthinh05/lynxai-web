@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>Mạng Lõi · Khối Cầu Mạng Lưới AI 3D · Motion Web · Lynx AI</title>
+<meta name="description" content="Khối cầu đa diện phát sáng biến đổi trạng thái theo tiến trình cuộn: thu thập dữ liệu, kết nối mạng lưới và hình thành lõi hoàn chỉnh.">
+<link rel="canonical" href="https://lynxai.vn/motion-web/bo-suu-tap/khoi-cau-mang-luoi-3d/">
+<link rel="stylesheet" href="../_shared-3d/studio-3d.css">
+<script type="module" src="scene.js"></script>
+</head>
+<body>
+<div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+
+<header class="top-bar">
+  <a class="brand-pill" href="#top"><span class="brand-dot" aria-hidden="true"></span><span>Mạng Lõi · AI</span><small>Khối Cầu 3D</small></a>
+  <div class="top-actions">
+    <button type="button" class="pill-btn primary" id="auto-btn" aria-pressed="false">Tự động trình chiếu</button>
+    <a class="pill-btn" href="../../#bo-suu-tap-moi">Kho mẫu</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="scroll-track" id="scroll-track" aria-label="Sân khấu 3D khối cầu mạng lưới AI biến đổi theo cuộn">
+    <div class="stage-sticky">
+      <canvas class="webgl-canvas" id="webgl-canvas" aria-label="Khối cầu mạng lưới AI 3D biến đổi từ thu thập sang kết nối và lõi hoàn chỉnh"></canvas>
+
+      <div class="stage-hud">
+        <div class="hud-top-row">
+          <span class="eyebrow-tag">KHỐI CẦU MẠNG LƯỚI AI · NEURAL MORPH</span>
+          <span class="metric-chip">Trạng thái <strong id="phase-label">Thu thập · 0%</strong></span>
+        </div>
+        <div></div>
+        <div class="hud-bottom">
+          <article class="story-card" aria-live="polite">
+            <p class="step-kicker" id="morph-kicker">GIAI ĐOẠN 01 / THU THẬP TÍN HIỆU</p>
+            <h1 id="morph-title">Phân tán & thu thập luồng dữ liệu.</h1>
+            <p id="morph-copy">Hơn hai trăm nút tín hiệu xoay tự do theo quỹ đạo xoắn rộng. Cuộn trang hoặc bật tự động trình chiếu để theo dõi mạng lưới tự hội tụ.</p>
+            <div class="spec-pills" id="morph-pills">
+              <span class="spec-pill">220 nút 3D thực</span>
+              <span class="spec-pill">Phản hồi di chuột</span>
+              <span class="spec-pill">Tự động trình chiếu</span>
+            </div>
+          </article>
+
+          <div class="hud-controls">
+            <div class="step-nav" role="group" aria-label="Chọn giai đoạn biến đổi">
+              <button type="button" class="step-btn" data-jump="0.00" aria-pressed="true">01 Thu thập</button>
+              <button type="button" class="step-btn" data-jump="0.50" aria-pressed="false">02 Kết nối</button>
+              <button type="button" class="step-btn" data-jump="0.98" aria-pressed="false">03 Lõi hoàn chỉnh</button>
+            </div>
+            <span class="scroll-cue">Di chuột để nghiêng khối cầu · Bấm Tự động trình chiếu trên điện thoại</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="after-stage" aria-labelledby="neural-notes">
+    <div class="after-wrap">
+      <div class="after-head">
+        <div>
+          <span class="eyebrow-tag">CHU TRÌNH BIẾN ĐỔI 3 TRẠNG THÁI</span>
+          <h2 id="neural-notes">Biến đổi hình học thời gian thực bằng WebGL thuần lập trình.</h2>
+        </div>
+        <a class="pill-btn primary" href="#top">Xem lại chu trình</a>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-box">
+          <small>01 · Thu thập</small>
+          <h3>Đám mây tín hiệu quỹ đạo</h3>
+          <p>Các nút dữ liệu chuyển động theo vòng xoắn 3D rộng trong không gian sâu, mô phỏng giai đoạn tiếp nhận và phân loại đầu vào.</p>
+        </div>
+        <div class="spec-box">
+          <small>02 · Kết nối</small>
+          <h3>Mạng cầu Fibonacci & khớp nối</h3>
+          <p>Toàn bộ nút hội tụ về mặt cầu chuẩn, kích hoạt mạng lưới đường liên kết phát sáng và hai vòng quỹ đạo quay đồng trục.</p>
+        </div>
+        <div class="spec-box">
+          <small>03 · Lõi hoàn chỉnh</small>
+          <h3>Đa diện tinh thể năng lượng</h3>
+          <p>Các liên kết nén chặt quanh khối đa diện phát sáng vàng hổ phách ở trung tâm, thể hiện trạng thái mô hình đã sẵn sàng vận hành.</p>
+        </div>
+      </div>
+      <footer class="after-footer">
+        <span>Mẫu 3D cuộn trang gốc thuộc bộ sưu tập Motion Web của Lynx AI.</span>
+        <a href="../../#bo-suu-tap-moi">Về kho mẫu Motion Web</a>
+      </footer>
+    </div>
+  </section>
+</main>
+</body>
+</html>

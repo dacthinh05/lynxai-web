@@ -9,6 +9,7 @@ let picks=new Set();
 try{ picks=new Set(JSON.parse(localStorage.getItem('lynx-motion-picks-v1')||'[]').filter(k=>models.some(d=>d.id===k))); }catch{}
 const media=matchMedia('(prefers-reduced-motion: reduce)');
 const shelfOrder=[
+ 'tach-lop-chip-3d','hanh-lang-khong-gian-3d','khoi-cau-mang-luoi-3d',
  'bao-tang-anh-sang','kinh-kin','nep-noi-that','ca-phe',
  'loi-xe','phong-anh-phien','gom-moc','mai-nang',
  'nha-thu-cung','hat-dam','tuyen-hang'
