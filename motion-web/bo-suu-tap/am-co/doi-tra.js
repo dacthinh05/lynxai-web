@@ -4,6 +4,8 @@ import { kep, em, tron, duong } from './len.js';
 import { Canh, $, tinh, keo, dan } from './canh.js';
 import { Cuu } from './cuu.js';
 const cuu = new Cuu(), CHU = { tuot: 'Đem lại đây, tiệm móc lên cho. Trong một năm thì khỏi tính tiền.', dai: 'Dài quá thì tiệm tháo bớt cho một lần, không tính tiền. Muốn dài thêm thì tính tiền phần thêm.', mau: () => `Trong bảy ngày mà chưa giặt thì tiệm nhận lại, trả 70%. Khăn này là ${tien(Math.round(giaKhan(so) * .7))}.` }, NOI = { tuot: 'Không phải tui cắn đâu.', dai: 'Phần dư cho tui nghen.', mau: 'Khách chê hả? Đưa đây.' };
+/* khăn thế vào khi khách chê màu; hai màu len này đều phải nổi trên nền đang dùng */
+const THE = { kem: 'nghe', nghe: 'reu', reu: 'kem', do: 'nghe', hong: 'kem' }, NEN_XANH = ['do', 'hong'];
 let u, C, Y, x0, x1, R, S, ca = 'tuot', gio = 9, ho = { f: .4, y: 0, mo: 0 };
 /* mỗi chuyện là một đoạn diễn theo giờ "gio" tính bằng giây */
 function chon(m, cho) { ca = m; gio = tinh ? 9 : 0; if (cho) ho = { ...cho, mo: 0 }; $(`#chuyen [value=${m}]`).checked = true; $('#loiDoi').textContent = typeof CHU[m] == 'function' ? CHU[m]() : CHU[m]; canh.noi(NOI[m]); if (tinh) canh.veLai(); }
@@ -20,7 +22,7 @@ const canh = new Canh('#doi-tra', {
       /* khăn bị chê trườn lên lưng con cừu, khăn màu khác thế vào */
       const g = [[sx + 4 * sz, sy + 74 * sz], [sx - 6 * sz, sy], [sx - 2 * sz, sy - 90 * sz]], Rb = Math.round(R * (nho ? .9 : 1)), dich = duong(g, 168 * sz), P = f => { const a = [x0 + L0 * f, Y + song2(f)], b = dich(1 - f), q = em(kep(cho * 1.7 - (1 - f) * .7)); return [tron(a[0], b[0], q), tron(a[1], b[1], q) - Math.sin(q * 3.14) * 250 * u]; };
       const d = Array.from({ length: 49 }, (_, i) => P(i / 48)), Lm = d.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - d[i][0], p[1] - d[i][1]), 0), Pd = duong(d, Lm, 0);
-      const moi = Object.keys(MAU)[(Object.keys(MAU).indexOf(m) + 1) % 5]; if (cho > .5) { const v = em((cho - .5) * 2); but.khan({ ...bang, mau: moi, P: f => [x0 + L0 * f - (1 - v) * L0, Y + song2(f)], L: L0 }); }
+      const moi = THE[m]; if (cho > .5) { const v = em((cho - .5) * 2); but.khan({ ...bang, mau: moi, P: f => [x0 + L0 * f - (1 - v) * L0, Y + song2(f)], L: L0 }); }
       but.khan({ ...bang, mau: m, P: Pd, L: Lm, tua: [0, cho < .7 ? 1 : 0], bong: [4, 8] }); if (cho > .7) but.tua([sx + 4 * sz, sy + 76 * sz], 1.57, Rb, m, C * .8, t, 0);
     } else {
       but.khan({ ...bang, mau: m, P: f => [x0 + L * f, Y + song2(f)], L, tua: [0, 1], ho });
@@ -33,4 +35,4 @@ const canh = new Canh('#doi-tra', {
 });
 $('#chuyen').addEventListener('click', e => { if (e.target.matches('input')) chon(e.target.value); });
 keo($('#khanDoi'), canh, { nhan(x, y) { chon('tuot', { f: kep((x - x0) / (x1 - x0), .06, .72), y: kep((y - Y) / R, -.62, .62) }); canh.noi('Chọc chi cho thủng vậy?'); return false; }, di() {} });
-canh.noi(NOI.tuot); $('#loiDoi').textContent = CHU.tuot; theoDoi(() => { if (ca == 'mau') $('#loiDoi').textContent = CHU.mau(); if (tinh) canh.veLai(); });
+canh.noi(NOI.tuot); $('#loiDoi').textContent = CHU.tuot; theoDoi(() => { $('#doi-tra').classList.toggle('xanh', NEN_XANH.includes(so.mau)); if (ca == 'mau') $('#loiDoi').textContent = CHU.mau(); if (tinh) canh.veLai(); });

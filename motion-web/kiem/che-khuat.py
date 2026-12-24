@@ -32,6 +32,7 @@ MAU = {
     'ngoc-trai-vinh-em': (B + 'ngoc-trai-vinh-em/', 'h1', '.loi .nut'),
     'banh-mut-hien-sau': (B + 'banh-mut-hien-sau/', 'h1', '.loi .nut'),
     'hat-soc': (B + 'hat-soc/', 'h1', '#goi'),
+    'am-co': (B + 'am-co/', 'h1', '.gia .nut'),
     'son-tac-ke': (B + 'son-tac-ke/', 'h1', '#giu'),
     'tuyen-hang': (B + 'tuyen-hang/', 'h1', '.nut-dau'),
     'nha-nang': (B + 'nha-thu-cung/', 'h1', '.s1 .nut'),

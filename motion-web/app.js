@@ -17,7 +17,7 @@ const media=matchMedia('(prefers-reduced-motion: reduce)');
 /* The shelf, best first. Light and dark, loud and quiet covers alternate, so no two alike sit side by side.
    Each row: sample, the kind shown under its card, the industry filter it belongs to. */
 const shelfRows=[
- ['banh-mut-hien-sau','Tiệm bánh mứt','an-uong'],['son-tac-ke','Tiệm sơn','nha-cua'],['tap-chi-moc','Tạp chí','sang-tao'],['second-gear','Tour xe máy','du-lich'],['hat-soc','Tiệm hạt rang','an-uong'],['tam-meo','Tắm mèo','thu-cung'],['lua-ben-tam','Tiệm lụa','thoi-trang'],['bao-tang-anh-sang','Bảo tàng','du-lich'],
+ ['banh-mut-hien-sau','Tiệm bánh mứt','an-uong'],['son-tac-ke','Tiệm sơn','nha-cua'],['tap-chi-moc','Tạp chí','sang-tao'],['am-co','Tiệm khăn len','thoi-trang'],['second-gear','Tour xe máy','du-lich'],['hat-soc','Tiệm hạt rang','an-uong'],['tam-meo','Tắm mèo','thu-cung'],['lua-ben-tam','Tiệm lụa','thoi-trang'],['bao-tang-anh-sang','Bảo tàng','du-lich'],
  ['phong-anh-phien','Nhiếp ảnh','sang-tao'],['late-shift','Tiệm móng','lam-dep'],['noonish','Lịch họp','dich-vu'],['den-long-lua','Đèn lồng','nha-cua'],
  ['xep-ca-kip','Xếp ca','dich-vu'],['apex','Showroom xe','xe-may'],['nha-thu-cung','Gửi chó mèo','thu-cung'],['ngoc-trai-vinh-em','Ngọc trai','thoi-trang'],
  ['quat-ba-so','Quạt điện','nha-cua'],['afterhours','Đêm nhạc','du-lich'],['van-phong-luat','Luật','dich-vu'],['chao','Quán ăn','an-uong'],
@@ -27,7 +27,7 @@ const shelfRows=[
  ['pace','Phòng gym','lam-dep'],['gom-moc','Gốm','nha-cua']
 ];
 /* Newest first; samples not listed here keep their shelf order after these. */
-const newest=['son-tac-ke','hat-soc','banh-mut-hien-sau','second-gear','late-shift','noonish','ngoc-trai-vinh-em','lua-ben-tam','tam-meo','ngang-vai','muoi-ngon','moi-dau','khach-san','quat-ba-so','xep-ca-kip','van-phong-luat','tap-chi-moc','studio-kien-truc','den-long-lua'];
+const newest=['am-co','son-tac-ke','hat-soc','banh-mut-hien-sau','second-gear','late-shift','noonish','ngoc-trai-vinh-em','lua-ben-tam','tam-meo','ngang-vai','muoi-ngon','moi-dau','khach-san','quat-ba-so','xep-ca-kip','van-phong-luat','tap-chi-moc','studio-kien-truc','den-long-lua'];
 const shelfOrder=shelfRows.map(r=>r[0]);
 const shelf=shelfOrder.map(id=>models.find(d=>d.id===id)).filter(Boolean);
 const kindOf=Object.fromEntries(shelfRows.map(r=>[r[0],r[1]])),fieldOf=Object.fromEntries(shelfRows.map(r=>[r[0],r[2]]));

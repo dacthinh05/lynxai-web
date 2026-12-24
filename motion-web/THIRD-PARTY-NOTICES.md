@@ -55,6 +55,7 @@ Tất cả dùng SIL Open Font License 1.1. Bản đầy đủ nằm ở tệp t
 | Imbue, Be Vietnam Pro (mẫu Lụa Bến Tằm) | `imbue.woff2`, `be-vietnam-pro-*.woff2` trong `bo-suu-tap/lua-ben-tam/font/` | https://github.com/Etcetera-Type-Co/Imbue, https://github.com/bettergui/BeVietnamPro | `OFL-imbue.txt`, `OFL-be-vietnam-pro.txt` cạnh font |
 | Yeseva One, Be Vietnam Pro (mẫu Ngọc trai Vịnh Êm) | `yeseva-one-*.woff2`, `be-vietnam-pro-*.woff2` trong `bo-suu-tap/ngoc-trai-vinh-em/font/` | https://fonts.google.com/specimen/Yeseva+One, https://github.com/bettergui/BeVietnamPro | `OFL-yeseva-one.txt`, `OFL-be-vietnam-pro.txt` cạnh font |
 | Yeseva One, Be Vietnam Pro (mẫu Bánh mứt Hiên Sau) | `yeseva-one-*.woff2`, `be-vietnam-pro-*.woff2` trong `bo-suu-tap/banh-mut-hien-sau/font/` | https://fonts.google.com/specimen/Yeseva+One, https://github.com/bettergui/BeVietnamPro | `OFL-yeseva-one.txt`, `OFL-be-vietnam-pro.txt` cạnh font |
+| Gluten, Grandstander (mẫu Ấm Cổ, đã cắt gọn bộ chữ) | `gluten.woff2`, `grandstander.woff2` trong `bo-suu-tap/am-co/` | https://fonts.google.com/specimen/Gluten, https://fonts.google.com/specimen/Grandstander | `gluten-OFL.txt`, `grandstander-OFL.txt` cạnh font |
 | Phudu, Archivo Narrow (mẫu Đổi Ý, đã cắt gọn bộ chữ) | `phudu.woff2`, `archivo-hep.woff2` trong `bo-suu-tap/son-tac-ke/` | https://fonts.google.com/specimen/Phudu, https://fonts.google.com/specimen/Archivo+Narrow | `phudu-OFL.txt`, `archivo-hep-OFL.txt` cạnh font |
 | Gluten, Mali (mẫu Đầy Má, đã cắt gọn bộ chữ) | `gluten.woff2`, `mali.woff2`, `mali-dam.woff2` trong `bo-suu-tap/hat-soc/` | https://github.com/Etcetera-Type-Co/Gluten, https://github.com/cadsondemak/Mali | `gluten-OFL.txt`, `mali-OFL.txt` cạnh font |
 | Overpass (mẫu Second Gear) | `bo-suu-tap/second-gear/font/overpass.woff2` | https://github.com/RedHatOfficial/Overpass | `overpass-OFL.txt` cạnh font |
@@ -440,3 +441,13 @@ Dùng theo [Pixabay Content License](https://pixabay.com/service/license-summary
 | [tomato-top-view-white-background-5074371](https://pixabay.com/photos/tomato-top-view-white-background-5074371/) | MockupGraphics | `cachua.webp` |
 | [flower-stem-pink-rose-bloom-4814753](https://pixabay.com/photos/flower-stem-pink-rose-bloom-4814753/) | Buntysmum | `hong.webp` |
 | [tomatoes-cocktail-fresh-young-1436422](https://pixabay.com/photos/tomatoes-cocktail-fresh-young-1436422/) | AS_Photography | `hung.webp` |
+
+## Ảnh và phim trong mẫu tiệm khăn len Ấm Cổ: Pixabay
+
+Dùng theo [Pixabay Content License](https://pixabay.com/service/license-summary/). **Không thuộc phần code của Lynx AI.** Tệp nằm trong `bo-suu-tap/am-co/`; `poster.webp`, `preview.mp4` của mẫu, `ke/am-co.*` và `gui-link/am-co-1.jpg` cũng có các hình này. Đừng tách ra để đăng lại, bán hay phát riêng.
+
+| Trang gốc | Tác giả | Tệp |
+|---|---|---|
+| [mountains-foggy-vietnam-3059528](https://pixabay.com/photos/mountains-foggy-vietnam-3059528/) | Quangpraha | `doi-suong.webp` |
+| [knitting-hobby-leisure-woman-knit-9203575](https://pixabay.com/photos/knitting-hobby-leisure-woman-knit-9203575/) | Tho-Ge | `dan-tay.webp` |
+| [Phim biển mây 337275](https://pixabay.com/videos/id-337275/) | Longbell | `bien-may*.mp4`, `bien-may*.webp` |
