@@ -1,0 +1,26 @@
+ẤM CỔ, mẫu trang tiệm khăn len
+
+ẢNH VÀ PHIM THẬT, Pixabay Content License, https://pixabay.com/service/license-summary/
+  doi-suong.webp (màn đầu)
+    Quangpraha, đồi sương ở Việt Nam, nguồn không ghi rõ chỗ nào
+    https://pixabay.com/photos/mountains-foggy-vietnam-3059528/
+    Đã sửa: nén lại, trên trang phủ thêm màu tím.
+  dan-tay.webp (cảnh mấy ngày thì có)
+    Tho-Ge, hai bàn tay đang đan len
+    https://pixabay.com/photos/knitting-hobby-leisure-woman-knit-9203575/
+    Đã sửa: nén lại, trên trang cắt khung.
+  bien-may.mp4, bien-may-nho.mp4, bien-may.webp (cảnh áo của con cừu)
+    Longbell, biển mây, thẻ của tác giả ghi Đà Lạt, Việt Nam
+    https://pixabay.com/videos/id-337275/
+    Đã sửa: cắt còn 12 giây, nối đầu với cuối cho chạy vòng, thu nhỏ, bỏ tiếng.
+  Lấy qua API của Pixabay ngày 24 và 25/12/2026. API trả về isAiGenerated = false cho ảnh đan tay và phim biển mây.
+  Không bán hay phát lại ảnh, phim gốc riêng lẻ.
+
+VẼ BẰNG MÃ
+  Con cừu, khăn, sợi len, que đan, cuộn len, áo, thau, bọt, mặt bàn, sàn gỗ và chữ Ấm Cổ. Không có ảnh nào do AI vẽ.
+
+FONT
+  gluten.woff2: Gluten, SIL Open Font License 1.1, xem gluten-OFL.txt
+  grandstander.woff2: Grandstander, SIL Open Font License 1.1, xem grandstander-OFL.txt
+
+Tên tiệm, giá, số ngày, số điện thoại, cách đổi trả và lời thoại là nội dung mẫu.

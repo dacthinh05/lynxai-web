@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7563c9">
+<meta name="robots" content="noindex">
+<title>Ấm Cổ · Tiệm khăn len Đà Lạt · Motion Web</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Lynx AI">
+<meta property="og:url" content="https://lynxai.vn/motion-web/bo-suu-tap/am-co/">
+<meta property="og:title" content="Mẫu web tiệm khăn len: Ấm Cổ | Lynx AI">
+<meta property="og:description" content="Mẫu trang tiệm khăn len: kéo khăn dài tới đâu thì con cừu trụi lông tới đó, giá tính theo từng phân. Quàng thử, cọ thử, giặt thử rồi mới đặt.">
+<meta property="og:image" content="https://lynxai.vn/anh/gui-link-motion-web-1.jpg">
+<meta property="og:image:secure_url" content="https://lynxai.vn/anh/gui-link-motion-web-1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Làm web cho tiệm bạn, Lynx AI. Ba mẫu web: tiệm móng, đèn lồng lụa và nhà trẻ thú cưng.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mẫu web tiệm khăn len: Ấm Cổ | Lynx AI">
+<meta name="twitter:description" content="Mẫu trang tiệm khăn len: kéo khăn dài tới đâu thì con cừu trụi lông tới đó, giá tính theo từng phân. Quàng thử, cọ thử, giặt thử rồi mới đặt.">
+<meta name="twitter:image" content="https://lynxai.vn/anh/gui-link-motion-web-1.jpg">
+<meta name="twitter:image:alt" content="Làm web cho tiệm bạn, Lynx AI. Ba mẫu web: tiệm móng, đèn lồng lụa và nhà trẻ thú cưng.">
+<meta name="description" content="Mẫu trang tiệm khăn len: kéo khăn dài tới đâu thì con cừu trụi lông tới đó, giá tính theo từng phân. Quàng thử, cọ thử, giặt thử rồi mới đặt.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237563c9'/%3E%3Cg fill='%23fff3dc'%3E%3Ccircle cx='10' cy='12' r='6'/%3E%3Ccircle cx='22' cy='12' r='6'/%3E%3Ccircle cx='16' cy='9' r='6'/%3E%3C/g%3E%3Cellipse cx='16' cy='19' rx='7' ry='9' fill='%23382149'/%3E%3C/svg%3E">
+<link rel="preload" href="gluten.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#phieu">Tới phiếu đặt khăn</a>
+<main>
+<section class="doi" id="doi" aria-labelledby="ten">
+  <header><p>Tiệm khăn len Đà Lạt <span id="ngayDau"></span></p><nav><a href="#phieu">Phiếu đặt khăn</a><a href="../../#bo-suu-tap-moi">Kho mẫu</a></nav></header>
+  <h1 id="ten" aria-label="Ấm Cổ"><canvas id="chu" aria-hidden="true"></canvas></h1>
+  <button class="tay" id="tay" type="button" role="slider" aria-label="Khăn dài bao nhiêu phân, kéo đầu khăn hoặc bấm phím mũi tên" aria-valuemin="60" aria-valuemax="240" aria-valuenow="120"></button>
+  <p class="noi" aria-live="polite"></p>
+  <div class="gia" id="gia" role="group" aria-label="Chọn len và tính tiền">
+    <fieldset id="mau"><legend>Màu len</legend></fieldset>
+    <fieldset class="soi" id="soi"><legend>Cỡ sợi</legend><label><input type="radio" name="soi" value="vua" checked><span><b>Sợi vừa</b> 1.500&nbsp;đ một phân</span></label><label><input type="radio" name="soi" value="to"><span><b>Sợi to</b> 2.200&nbsp;đ một phân</span></label></fieldset>
+    <div class="tien"><p id="chi"></p><b id="tong" aria-live="polite"></b></div>
+    <a class="nut" href="#phieu">Đặt khăn này</a>
+  </div>
+</section>
+
+<section class="muc quang" id="quang" aria-labelledby="m1"><i class="mep" aria-hidden="true"></i>
+  <div class="chu"><h2 id="m1">Quàng mấy vòng?</h2><p>Cầm đầu khăn quay quanh cổ nó. Mỗi vòng ăn chừng 50 phân.</p><blockquote class="chu-tiem"><small>Chủ tiệm</small><span id="chuQuang" aria-live="polite"></span></blockquote></div>
+  <div class="cam" id="cam"></div><p class="noi" aria-live="polite"></p>
+  <div class="duoi"><p class="lon" id="soQuang"></p><p id="soTha"></p><label class="truot"><span>Khăn dài</span><input type="range" id="daiQuang" min="60" max="240" step="5" value="120"></label><p class="hang"><button class="nut" type="button" id="themVong">Quàng thêm một vòng</button><button class="nut nhe" type="button" id="boVong">Gỡ bớt</button></p></div>
+</section>
+
+<section class="muc ngua" id="ngua" aria-labelledby="m2"><i class="mep" aria-hidden="true"></i>
+  <div class="chu"><h2 id="m2">Sợi nào ngứa?</h2><p>Cầm miếng len cọ lên lưng nó. Da nó đang trụi nên thử là biết liền.</p></div>
+  <div class="cam" id="coXat"></div><p class="noi" aria-live="polite"></p>
+  <div class="duoi"><fieldset class="soi" id="chonMieng"><legend>Miếng len</legend><label><input type="radio" name="mieng" value="vua" checked><span><b>Sợi vừa</b></span></label><label><input type="radio" name="mieng" value="to"><span><b>Sợi to</b></span></label><label><input type="radio" name="mieng" value="lot"><span><b>Sợi to, có áo lót</b></span></label></fieldset>
+  <p id="loiNgua" aria-live="polite"></p><p class="lon">Nó gãi <b id="soGai">0</b> lần</p><p class="hang"><button class="nut" type="button" id="laySoi"></button><button class="nut nhe" type="button" id="coThu">Cọ giùm</button></p></div>
+</section>
+
+<section class="muc ngay" id="ngay" aria-labelledby="m3"><i class="mep" aria-hidden="true"></i>
+  <div class="chu"><h2 id="m3">Mấy ngày thì có?</h2><figure><img src="dan-tay.webp" width="1280" height="853" loading="lazy" alt="Hai bàn tay đang đan một tấm len màu kem trên cặp que"></figure><blockquote class="chu-tiem"><small>Chủ tiệm</small><span id="chuNgay" aria-live="polite">Mỗi ngày ngồi đan năm tiếng, hơn nữa là mỏi tay, mũi không đều.</span></blockquote></div>
+  <p class="noi" aria-live="polite"></p>
+  <div class="duoi"><p>Đặt hôm nay thì</p><p class="lon" id="ngayXong"></p><p id="ngayTinh"></p><label class="truot"><span><b id="ngayNao"></b> <i id="ngayDai"></i></span><input type="range" id="keoNgay" min="0" max="4" step="0.05" value="0" aria-label="Kéo qua từng ngày"></label><p class="hang"><button class="nut" type="button" id="hoi">Hối đan lẹ lên</button></p></div>
+</section>
+
+<section class="muc giat" id="giat" aria-labelledby="m4"><i class="mep" aria-hidden="true"></i>
+  <div class="chu"><h2 id="m4">Giặt nước mấy độ?</h2><p>Dưới 30 độ. Bóp nhẹ với chút dầu gội, đừng vắt xoắn, rồi trải nằm mà phơi. Treo lên là khăn giãn dài ra.</p><blockquote class="chu-tiem"><small>Chủ tiệm</small><span id="chuGiat" aria-live="polite"></span></blockquote></div>
+  <p class="noi" aria-live="polite"></p>
+  <div class="duoi"><p class="lon" id="giatDai" aria-live="polite"></p><label class="truot nong"><span>Nước <b id="doNong"></b></span><input type="range" id="nhiet" min="15" max="70" step="1" value="25" aria-label="Độ nóng của nước"></label><button class="nut" type="button" id="khanMoi" hidden>Lấy khăn khác</button></div>
+</section>
+
+<section class="muc doi-tra" id="doi-tra" aria-labelledby="m5"><i class="mep" aria-hidden="true"></i>
+  <div class="chu"><h2 id="m5">Không ưng thì sao?</h2><blockquote class="chu-tiem"><small>Chủ tiệm</small><span id="loiDoi" aria-live="polite"></span></blockquote></div>
+  <div class="cam" id="khanDoi"></div><p class="noi" aria-live="polite"></p>
+  <fieldset class="soi duoi" id="chuyen"><legend class="an">Gặp chuyện gì</legend><label><input type="radio" name="chuyen" value="tuot" checked><span><b>Tuột mũi</b></span></label><label><input type="radio" name="chuyen" value="dai"><span><b>Dài quá</b></span></label><label><input type="radio" name="chuyen" value="mau"><span><b>Không ưng màu</b></span></label></fieldset>
+</section>
+
+<section class="muc ao" id="ao" aria-labelledby="m6"><i class="mep" aria-hidden="true"></i>
+  <video id="may" muted loop playsinline preload="none" poster="bien-may.webp" data-to="bien-may.mp4" data-nho="bien-may-nho.mp4" aria-hidden="true" tabindex="-1"></video>
+  <div class="chu"><h2 id="m6">Áo của con cừu</h2><p>Khăn bị chê thì tiệm đem đan áo cho nó. Nhà có khăn len cũ cũng đem lại, tiệm bớt 20.000&nbsp;đ cho khăn mới.</p><blockquote class="chu-tiem"><small id="aiNoi">Chủ tiệm</small><span id="cheGi" aria-live="polite">Mấy cái này khách chê, bỏ thì uổng.</span></blockquote></div>
+  <p class="noi" aria-live="polite"></p>
+  <div class="duoi"><p class="lon" id="demManh" aria-live="polite"></p><div class="vun" id="vun" role="group" aria-label="Đắp từng miếng khăn lên mình nó"></div><p class="hang"><a class="nut" id="diDat" href="#phieu" hidden>Hớt giùm nó</a><button class="nut" type="button" id="motNam" hidden>Một năm sau</button></p></div>
+</section>
+
+<section class="muc phieu-muc" id="phieu" aria-labelledby="m7" tabindex="-1"><i class="mep" aria-hidden="true"></i>
+  <div class="chu"><h2 id="m7">Đặt khăn</h2></div>
+  <p class="noi" aria-live="polite"></p>
+  <div class="phieu">
+    <fieldset class="mau2"><legend>Màu len</legend><div id="mauPhieu"></div></fieldset>
+    <fieldset class="soi" id="soiPhieu"><legend>Cỡ sợi</legend><label><input type="radio" name="soi2" value="vua" checked><span><b>Sợi vừa</b> 1.500&nbsp;đ</span></label><label><input type="radio" name="soi2" value="to"><span><b>Sợi to</b> 2.200&nbsp;đ</span></label></fieldset>
+    <div class="dai"><p><b id="soDai"></b> <span id="soVong"></span></p><div><button type="button" data-them="-5" aria-label="Bớt 5 phân">−</button><input type="range" id="daiPhieu" min="60" max="240" step="1" value="120" aria-label="Khăn dài bao nhiêu phân"><button type="button" data-them="5" aria-label="Thêm 5 phân">+</button></div></div>
+    <fieldset class="soi" id="nhan"><legend>Nhận khăn</legend><label><input type="radio" name="nhan" value="ghe" checked><span><b>Ghé tiệm</b></span></label><label><input type="radio" name="nhan" value="gui"><span><b>Gửi tận nhà</b> 30.000&nbsp;đ</span></label></fieldset>
+    <label class="cu"><input type="checkbox" id="khanCu"><span>Có đem khăn len cũ, bớt 20.000&nbsp;đ</span></label>
+    <ul id="cong"></ul>
+    <p class="tong"><span>Tổng</span><b id="tongPhieu" aria-live="polite"></b></p><p id="xongNgay"></p>
+    <button class="nut" type="button" id="chep">Chép đơn</button><p id="xong" role="status"></p>
+  </div>
+</section>
+</main>
+<footer>
+  <p>Ấm Cổ là tiệm ví dụ. Giá, số ngày và cách đổi trả là số mẫu, lời thoại là chuyện đặt ra, trang không nhận đơn thật. Gọi thử thì gọi 0263&nbsp;000&nbsp;0000, số này cũng là ví dụ.</p>
+  <p>Ảnh đồi sương của <a href="https://pixabay.com/photos/mountains-foggy-vietnam-3059528/">Quangpraha</a>, ảnh tay đan khăn của <a href="https://pixabay.com/photos/knitting-hobby-leisure-woman-knit-9203575/">Tho-Ge</a>, phim biển mây Đà Lạt của <a href="https://pixabay.com/videos/id-337275/">Longbell</a>, đều trên Pixabay. Con cừu, khăn, thau và chữ len vẽ bằng mã. Font Gluten và Grandstander, SIL&nbsp;OFL. Ghi đủ trong <a href="credits.txt">credits.txt</a>.</p>
+</footer>
+</body>
+</html>
