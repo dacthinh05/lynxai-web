@@ -15,7 +15,8 @@
   function chay(f) { viec.add(f); if (!vong) { truoc = performance.now(); vong = requestAnimationFrame(nhipChung); } }
   function nhipChung(t) {
     const dt = kep((t - truoc) / 1000, .001, .05); truoc = t;
-    for (const f of [...viec]) if (f(dt, t / 1000) === false) viec.delete(f);
+    // ai dẫn thì tính trước: cửa trước Nhịp khi khách kéo, Nhịp trước cửa lúc kẹt, để tay và mép cửa luôn cùng một khung
+    for (const f of [...viec].sort((a, b) => (a.hang ? a.hang() : 1) - (b.hang ? b.hang() : 1))) if (f(dt, t / 1000) === false) viec.delete(f);
     vong = viec.size ? requestAnimationFrame(nhipChung) : 0;
   }
 
@@ -168,8 +169,8 @@
 
     function dichKeo() {
       const du = keo.y0 - keo.y;
-      if (keo.thoat) return keo.L + du;
-      if (du > NG()) { keo.thoat = true; dap(700); LOI.noi('Lên, lên nữa…', 'duoi'); return keo.L + du; }
+      if (keo.thoat) { const u = keo.bung ? kep((performance.now() - keo.bung) / 340, 0, 1) : 1; return keo.L + du * (.24 + .76 * u * u * (3 - 2 * u)); }
+      if (du > NG()) { keo.thoat = true; keo.bung = performance.now(); dap(700); LOI.noi('Lên, lên nữa…', 'duoi'); return keo.L + du * .24; }
       return keo.L + (du > 0 ? du * .24 + Math.sin(performance.now() * .09) * du * .035 : du);
     }
 
@@ -177,7 +178,11 @@
       let a = 0;
       if (luc === 'keo') a = 520 * (dichKeo() - c.L) - 40 * c.v;
       else if (luc === 'mo') a = 60 * (c.Lx + 12 - c.L) - 8.5 * c.v;
-      else if (luc === 'roi') a = -2700 * donVi();
+      else if (luc === 'roi') {
+        a = -2700 * donVi();
+        // Nhịp còn đỡ thì cửa trĩu xuống chậm hơn rơi, tới gần chỗ lún thì ghì lại
+        if (san > 1 && ROI.doDuoc() && c.L > san) { const ghi = c.v * c.v / (2 * Math.max(c.L - san, 1)); a = c.v < 0 && ghi > 2200 * donVi() ? ghi : -1300 * donVi(); }
+      }
       else if (luc === 'nang') a = 130 * (dich - c.L) - 15 * c.v;
       if (luc !== 'yen') {
         c.v += a * h; c.L += c.v * h;
@@ -188,7 +193,7 @@
         const day = luc === 'roi' ? san : 0;
         if (c.L <= day && c.v <= 0) {
           c.L = day;
-          if (c.v < -130) { dap(-c.v); c.v *= luc === 'roi' && san > 1 ? 0 : -.27; } else { c.v = 0; if (luc === 'roi') toi_(); }
+          if (c.v < -130) { dap(-c.v); c.v *= luc === 'roi' && san > 1 ? 0 : -.27; } else { if (luc === 'roi' && san > 1) dap(260); c.v = 0; if (luc === 'roi') toi_(); }
         }
         if (luc === 'nang' && Math.abs(c.v) < 6 && Math.abs(dich - c.L) < .8) { c.L = dich; c.v = 0; luc = 'yen'; const f = xong; xong = null; if (f) f(); }
       }
@@ -219,6 +224,8 @@
     }
     const thuc = () => chay(khung);
     Object.defineProperty(c, 'yen', { get: () => luc === 'yen' && !keo });      // không ai kéo, cửa không tự chạy
+
+    Object.defineProperty(c, 'choMo', { get: () => choMo && !dung });            // màn mở đầu chưa chạy thì Nhịp chưa đẩy cửa
 
     function dat(tt) {
       const cu = c.tt; c.tt = tt; mat.dataset.cua = tt; if (tt === 'mo') phimTiem.forEach(v => moPhim(v, true));
@@ -338,7 +345,7 @@
       if (som || c.tt !== 'ket' || luc !== 'yen' || keo) return;
       if (dung) { ve(); ROI.tinh(); keuCuu(); return; }
       dat('dau'); c.L = c.L0 * .5; ban = true;
-      dem = setTimeout(() => nangToi(c.L0 * .98, () => { dap(520); dem = setTimeout(() => nangToi(c.L0 * .8, () => nangToi(c.L0, () => { dap(620); dat('ket'); keuCuu(); })), 160); }), 420);
+      dem = setTimeout(() => nangToi(c.L0 * .98, () => { dap(520); dem = setTimeout(() => nangToi(c.L0 * .9, () => nangToi(c.L0, () => { dap(620); dat('ket'); keuCuu(); })), 160); }), 420);
       thuc();
     }
     // thẻ tự lắc nhẹ khi khách chưa đụng vào
@@ -356,25 +363,36 @@
     return { c, theo, xuong: () => luc === 'roi', dungMay, do_, moDau, mo, dong: () => roi(0), thuc, keuCuu, doiThu, noiMo, keLai: () => { nuong(); ban = true; thuc(); } };
   })();
 
-  /* ---------- Nhịp: khung hình 3D vẽ sẵn, kẹt dưới mép cửa ----------
-     Lúc cửa kẹt thì Nhịp dẫn, cửa đi theo mép ghi trong từng khung. Lúc khách kéo hay cửa rơi thì cửa dẫn, Nhịp lấy khung hợp với độ cao mép cửa.
-     Khung và mép lệch nhau vài phần trăm thì khung giãn theo cho đầu luôn chạm cửa, gót chân là chỗ đứng yên. Các khung xuất từ bộ Nhịp 3D. */
+  /* ---------- Nhịp: khung hình 3D vẽ sẵn, hai tay đỡ dưới mép cửa ----------
+     Mọi dáng đỡ cửa nằm trên một dải liền theo độ cao mép cửa (B.doan.do), nên cửa ở đâu thì tay, khuỷu, gối ở đúng đó, không có chỗ đổi bộ dáng.
+     Lúc cửa kẹt thì Nhịp dẫn, cửa đi theo. Lúc khách kéo hay cửa rơi thì cửa dẫn, Nhịp theo. Nét mặt là mảng nhỏ đè lên cùng thân, đậm nhạt dần.
+     Cửa lên khỏi tầm với thì diễn theo thời gian: thở phào, buông tay, vẫy; cửa xuống lại thì giơ tay lên đón trước. */
   const ROI = (() => {
     const lop = $('.lop-nhip'), hop = $('.roi-hop'), cv = $('.roi'), x = cv.getContext('2d'), nut = $('.cham');
-    const ten = matchMedia('(max-width: 719px)').matches ? 'nhip-ket-nho' : 'nhip-ket', thu = 'trang-chu/hinh/';
-    const KET = 2.3, SUP = 2.17, VOI = 3.6, tam = [], cho = new Image(), CHO = { px: 112, g: KET, ox: -1.562, day: 0.018 };
-    let B = null, coCho = false, h = 0, W = 0, H = 0, D = 1;
-    cho.src = thu + 'nhip-ket-cho.webp'; cho.decode().then(() => { coCho = true; ve(); }, () => {});
-    /* đoạn đang diễn: ten, t giây, toc nhanh chậm, bien gồng cao thấp. moi: hết đoạn thì tới đoạn nào */
-    const d = { ten: 'tho', t: 0, toc: 1, bien: 1, moi: null }, s = { y: 0, yv: 0, nhin: 0, nhinDich: 0, chop: 0, henChop: 2, gio: 0, met: 0 };
-    let k = -1, g = KET, dangMo = false, truocL = 0, xuongDan = 0, luot = 0, vua = '';
-    const co = i => i >= 0 && !!tam[B.khung[i][0]];
+    const ten = matchMedia('(max-width: 719px)').matches ? 'nhip-do-nho' : 'nhip-do', thu = 'trang-chu/hinh/';
+    const KET = 2.3, SUP = 2.17, THAP = 1.8, TOI = 3.36, VOI = 3.46, CHAN = [-.51, .49], tam = [], cho = new Image(), CHO = { px: 135, ox: -1.437, day: .0074 };
+    let B = null, coCho = false, h = 0, H = 0, W = 0, D = 1;
+    cho.src = thu + 'nhip-do-cho.webp'; cho.decode().then(() => { coCho = true; ve(); }, () => {});
+    const co = i => i >= 0 && !!tam[B.khung[i][0]], tin = (a, b) => a + Math.random() * (b - a), em = u => u * u * (3 - 2 * u);
+
+    /* Các lượt diễn lúc kẹt: [giây, mép cửa lệch bao nhiêu so với chỗ kẹt, gồng, hụp, 1 là rơi nhanh dần] */
+    const LUOT = {
+      gong1: [[0, 0, 0, 0], [.34, .02, 0, 0], [.74, -.10, .5, 0], [1.14, .16, 1, 0], [1.9, .21, 1, 0], [2.55, .18, 1, 0], [2.92, .09, .6, 0], [3.12, -.14, 0, 1, 1], [3.44, .01, 0, .8], [3.72, -.03, 0, .2], [4.05, 0, 0, 0]],
+      gong2: [[0, 0, 0, 0], [.32, -.06, .4, 0], [.60, .09, 1, 0], [.84, .02, .6, 0], [1.06, -.08, .5, 0], [1.42, .14, 1, 0], [2.15, .17, 1, 0], [2.48, .05, .4, 0], [2.67, -.12, 0, 1, 1], [2.98, .01, 0, .7], [3.24, -.025, 0, .1], [3.55, 0, 0, 0]],
+      nhun: [[0, 0, 0, 0], [.28, -.055, 0, 0], [.54, .035, 0, 0], [.82, -.05, 0, 0], [1.08, .03, 0, 0], [1.45, 0, 0, 0]],
+      do: [[0, -.13, 0, 1], [.13, -.20, 0, 1], [.46, .02, 0, .9], [.76, -.03, 0, .3], [1.1, 0, 0, 0]]
+    };
+    const d = { ten: 'tho', t: 0, toc: 1, bien: 1, lech: 0 };                          // lech: chỗ chênh lúc vào lượt, tắt dần để không giật
+    const v = { ten: 'dung', t: 0, vong: 0 };                                          // lúc cửa ngoài tầm với
+    const s = { y: 0, yv: 0, nhin: 0, nhinDich: 0, chop: 0, henChop: 2, gio: 0, met: 0, gong: 0, giuGong: 0, hup: 0, nhat: 0, vg: 0 };
+    let k = -1, k2 = -1, pha = 0, g = KET, truocG = KET, tuDo = false, dangKet = false, luot = 0, vua = '', cu = null;
 
     async function tai() {
       await new Promise((xong, hong) => { const sc = document.createElement('script'); sc.src = thu + ten + '.js'; sc.onload = xong; sc.onerror = hong; document.head.append(sc); });
-      B = window.NHIP;
+      B = window.NHIP; B.dung = B.doan.buong.k[B.doan.buong.k.length - 1];
+      B.nhin = [...B.doan.nhin.k.slice(0, 2), B.dung, ...B.doan.nhin.k.slice(2)]; B.lac = [B.doan.vay.k[B.doan.vay.k.length - 1], ...B.doan.lac.k];
       for (const nhom of B.nhom) {
-        await Promise.all(nhom.map(async i => { const im = new Image(); im.src = `${thu}${ten}-${i + 1}.webp`; await im.decode(); tam[i] = im; }));
+        await Promise.all(nhom.map(async i => { const im = new Image(); im.src = `${thu}${ten}-${i + 1}.webp`; await im.decode(); x.drawImage(im, 0, 0, 2, 2, 0, 0, 1, 1); tam[i] = im; }));      // vẽ thử một điểm để máy nạp hình sẵn, lúc cần khỏi khựng
         if (dung) tinh(); else if (thayTiem) chay(khung);
       }
     }
@@ -389,87 +407,111 @@
     }
     const khe = () => (CUA.c.L - CUA.c.san) / CUA.c.U;
 
+    function quang(X, Y, R, det, dam) {
+      const b = x.createRadialGradient(0, 0, 0, 0, 0, R); b.addColorStop(0, `rgba(34,9,2,${dam})`); b.addColorStop(.5, `rgba(34,9,2,${dam * .55})`); b.addColorStop(1, 'rgba(34,9,2,0)');
+      x.save(); x.translate(X, Y); x.scale(1, det); x.fillStyle = b; x.fillRect(-R, -R, 2 * R, 2 * R); x.restore();
+    }
     function ve() {
       const c = CUA.c; if (!h || !c.H) return;
-      const U = c.U, px = .85 * h, san = 1.27 * h, sau = g < 2.13;
+      const U = c.U, px = .85 * h, san = 1.27 * h, sau = g < THAP, f = B && co(k); if (!f && !coCho) return;
       lop.classList.toggle('sau', sau);
       nut.style.height = Math.min(h, Math.max(0, c.L - c.san)).toFixed(0) + 'px';
       x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H);
-      const f = B && co(k) ? B.khung[k] : null; if (!f && !coCho) return;
-      // khung nào có mép cửa thì giãn cho khớp mép cửa thật
-      const gk = f ? f[7] : CHO.g, gian = sau ? 1 : gk ? kep(g / gk, .93, 1.07) : 1 + (dung ? 0 : Math.sin(s.gio * 2.3) * .006), nhun = kep((KET + .3 - g) / .5, 0, 1), bay = f ? Math.max(0, f[10]) * U - s.y : 0;
-      // bóng trên sàn: một quầng rộng dưới thân, người lún thì quầng đậm và bè ra; hai vệt sát hai đế giày, nhấc chân thì nhạt
-      const quang = (X, R, det, dam) => { const b = x.createRadialGradient(0, 0, 0, 0, 0, R); b.addColorStop(0, `rgba(34,9,2,${dam})`); b.addColorStop(.5, `rgba(34,9,2,${dam * .55})`); b.addColorStop(1, 'rgba(34,9,2,0)'); x.save(); x.translate(X, san - .012 * h); x.scale(1, det); x.fillStyle = b; x.fillRect(-R, -R, 2 * R, 2 * R); x.restore(); };
-      const nhac = kep(bay / (.5 * h), 0, .8), ct = f ? f[8] : -0.51, cp = f ? f[9] : 0.441;
-      quang(px + ((ct + cp) / 2 + .16) * U, (1.32 + .2 * nhun) * U * (1 - nhac * .4), .15, (.46 + .2 * nhun) * (1 - nhac));
-      for (const X of [ct, cp]) quang(px + (X + .03) * U, .46 * U * (1 - nhac * .3), .17, .72 * (1 - nhac));
-      if (f) { const t = U / B.px, r = gian; x.drawImage(tam[f[0]], f[1], f[2], f[3], f[4], px + f[5] * t, san + f[6] * t * r + s.y, f[3] * t, f[4] * t * r); }
-      else { const t = U / CHO.px; x.drawImage(cho, px + CHO.ox * U, san + CHO.day * U - cho.height * t * gian, cho.width * t, cho.height * t * gian); }
+      // bóng trên sàn: quầng rộng dưới thân, người càng lún càng đậm và bè; hai vệt sát đế giày; nhảy lên thì nhạt
+      const nhun = kep((2.75 - g) / .7, 0, 1), nhac = kep(-s.y / (.5 * h), 0, .8);
+      quang(px + .14 * U, san - .02 * h, (1.36 + .24 * nhun) * U * (1 - nhac * .4), .17, (.58 + .28 * nhun) * (1 - nhac));
+      for (const X of CHAN) { quang(px + (X + .05) * U, san - .012 * h, .5 * U * (1 - nhac * .3), .19, .85 * (1 - nhac)); quang(px + X * U, san - .004 * h, .38 * U, .11, .95 * (1 - nhac)); }
+      if (f) {
+        const t = U / B.px, tho = 1 + (tuDo && !dung ? Math.sin(s.gio * 2.3) * .006 : 0);
+        // khung nào có mép cửa thì khớp nốt phần lẻ dưới một phần trăm cho tay nằm đúng mép
+        const dat = (m, i) => { const q = B.khung[i][7] || 0, r = q && !sau ? kep(g / q, .97, 1.03) : tho; x.drawImage(tam[m[0]], m[1], m[2], m[3], m[4], px + m[5] * t, san + m[6] * t * r + s.y, m[3] * t, m[4] * t * r); };
+        const lop1 = (i, a) => { if (a > .004 && co(i)) { x.globalAlpha = a; dat(B.khung[i], i); } };
+        lop1(k, 1); if (k2 >= 0) lop1(k2, pha);
+        const gan = k2 >= 0 && pha > .5 ? k2 : k, nham = s.chop > 0 ? kep(Math.min(s.chop, .17 - s.chop) / .05, 0, 1) : 0;
+        for (const [m, a] of [['hup', s.hup], ['gong', s.gong], ['nham', nham * (1 - s.gong)]]) { const o = B.mat[m][gan]; if (o && a > .02 && tam[o[0]]) { x.globalAlpha = a; dat(o, gan); } }
+        if (cu && cu.a > 0) lop1(cu.k, cu.a);
+        x.globalAlpha = 1;
+      } else { const t = U / CHO.px, r = sau ? 1 : kep(g / KET, .93, 1.07); x.drawImage(cho, px + CHO.ox * U, san + CHO.day * U - cho.height * t * r, cho.width * t, cho.height * t * r); }
       // cửa sập xuống thì trong tiệm tối, Nhịp tối theo
-      const toi = kep((SUP - g) * .5, 0, .72); if (toi > .01) { x.globalCompositeOperation = 'source-atop'; x.fillStyle = `rgba(28,10,4,${toi})`; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over'; }
+      const toi = kep((2 - g) * .5, 0, .72); if (toi > .01) { x.globalCompositeOperation = 'source-atop'; x.fillStyle = `rgba(28,10,4,${toi})`; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over'; }
     }
 
-    /* Khung gần nhất trong một dãy xếp theo độ cao mép cửa. */
-    function ganNhat(ten) { const q = B.doan[ten]; let i = 0; q.g.forEach((v, j) => { if (Math.abs(v - g) < Math.abs(q.g[i] - g)) i = j; }); return q.k[i]; }
-    /* Khung và mép cửa của đoạn đang diễn ở giây t. */
-    function doc(q, t) { let i = 0; while (i < q.t.length - 1 && q.t[i + 1] <= t) i++; const j = i + 1 < q.t.length ? i + 1 : i, a = q.t[i], b = j > i ? q.t[j] : q.dai; const u = b > a ? kep((t - a) / (b - a), 0, 1) : 0; return { k: q.k[u > .5 ? j : i], g: q.g ? q.g[i] + ((j > i ? q.g[j] : KET) - q.g[i]) * u : 0 }; }
-    function dien(ten, t = 0, toc = 1, moi = null) { Object.assign(d, { ten, t, toc, moi, bien: 1 }); }
-    const tin = (a, b) => a + Math.random() * (b - a);
+    /* Khung đỡ cửa ở độ cao g: hai khung kề nhau và phần pha giữa chúng. */
+    function dangDo() {
+      const q = g < 2 ? B.doan.nep : B.doan.do, n = q.g.length - 1; k2 = -1; pha = 0;
+      if (g < 2) { let i = 0; q.g.forEach((a, j) => { if (Math.abs(a - g) < Math.abs(q.g[i] - g)) i = j; }); k = q.k[i]; return; }
+      let i = 0; while (i < n - 1 && q.g[i + 1] <= g) i++;
+      k = q.k[i]; k2 = q.k[i + 1]; pha = kep((g - q.g[i]) / (q.g[i + 1] - q.g[i]), 0, 1); if (pha > .996) { k = k2; k2 = -1; pha = 0; }
+    }
+    function dien(ten, toc = 1, bien = 1) { const m = LUOT[ten]; Object.assign(d, { ten, t: 0, toc, bien }); d.lech = g - KET - (m ? m[0][1] * bien : 0); }
 
-    /* Lúc kẹt: thở, lấy hơi gồng, đuối, sụp, thở dốc, ngó khách. Mỗi lượt một khác, quãng nghỉ dài ngắn không đều. */
+    /* Lúc kẹt: thở, lấy đà rồi gồng, đuối, sụp, thở dốc. Mỗi lượt một khác, quãng nghỉ dài ngắn không đều. */
     function hetDoan() {
-      if (d.ten !== 'tho') { s.met = d.ten === 'xin' ? .35 : 1; luot = tin(0, 1) < .35 ? 2 : 1; dien('tho', 0, 1 + s.met * .7); return; }
-      if (--luot > 0 || !co(B.doan.gong1.k[0])) { s.met *= .45; dien('tho', 0, tin(.88, 1.1) + s.met * .7); return; }
-      let ds = ['gong1', 'gong2', 'xin'].filter(t => t !== vua && co(B.doan[t].k[3])); if (!ds.length) ds = ['gong1'];
-      vua = ds[Math.floor(Math.random() * ds.length)]; dien(vua, 0, tin(.88, 1.12)); d.bien = tin(.8, 1.14);
+      if (d.ten !== 'tho') { s.met = d.ten === 'nhun' ? .4 : 1; luot = tin(0, 1) < .35 ? 2 : 1; dien('tho', 1 + s.met * .6); return; }
+      if (--luot > 0) { s.met *= .45; dien('tho', tin(.88, 1.1) + s.met * .6); return; }
+      const ds = ['gong1', 'gong2', 'nhun'].filter(t => t !== vua); vua = ds[Math.floor(Math.random() * ds.length)]; dien(vua, tin(.9, 1.1), tin(.86, 1.12));
     }
     function luotKet(dt, t) {
-      const q = B.doan[d.ten]; d.t += dt * d.toc;
-      const tho = d.ten === 'tho', het = tho ? 2.5 : q.dai; if (d.t >= het) { hetDoan(); return luotKet(.0001, t); }
-      const r = doc(q, tho ? (d.t > 1.25 ? 2.5 - d.t : d.t) : d.t); let run = 0;
-      k = r.k; g = r.g > KET ? KET + (r.g - KET) * d.bien : r.g;
-      if (d.ten[0] === 'g' && r.g > KET + .08 && d.t > 1) { run = kep((r.g - KET) * 5, 0, 1); g += (Math.sin(t * 71) + Math.sin(t * 47 + 1)) * .0055 * run; }
-      if (tho && s.chop > 0 && d.t < 2.3) k = B.doan.chop.k[s.chop > .05 && s.chop < .11 ? 1 : 0];
-      CUA.theo(CUA.c.san + g * CUA.c.U, dt, run);
+      if (!dangKet) { dangKet = true; if (d.ten !== 'do') dien('tho'); }
+      const m = LUOT[d.ten]; d.t += dt * d.toc; d.lech *= Math.exp(-dt * 6);
+      if (d.t >= (m ? m[m.length - 1][0] : 2.6)) { hetDoan(); return luotKet(1e-4, t); }
+      let e = 0, go = 0, hu = 0;
+      if (m) {
+        let i = 0; while (i < m.length - 2 && m[i + 1][0] <= d.t) i++; const a = m[i], b = m[i + 1], u = kep((d.t - a[0]) / (b[0] - a[0]), 0, 1), w = b[4] ? Math.pow(u, 2.2) : em(u);
+        e = (a[1] + (b[1] - a[1]) * w) * d.bien; go = a[2] + (b[2] - a[2]) * u; hu = a[3] + (b[3] - a[3]) * u;
+      } else e = -Math.sin(d.t / 2.6 * Math.PI * 2) * (.034 + .018 * s.met);
+      const run = go > .8 && e > .08 ? go : 0; if (run) e += (Math.sin(t * 61) + Math.sin(t * 43 + 1)) * .0035;
+      g = KET + e + d.lech; mat(dt, go, hu); dangDo();
+      CUA.theo(CUA.c.san + g * CUA.c.U, dt, run * .7);
     }
+    /* Nét mặt chỉ có hai đầu, đổi trong bảy phần trăm giây như chớp mắt; để lửng ở giữa thì hai con mắt chồng nhau. */
+    function mat(dt, go, hu) {
+      s.giuGong = go > .5 ? .22 : Math.max(0, s.giuGong - dt); const b = dt / .07;
+      s.gong = kep(s.gong + ((s.giuGong || (go > .3 && s.gong > .5)) && g < 2.58 ? b : -b), 0, 1); s.hup = kep(s.hup + (hu > .45 ? b : -b), 0, 1);
+    }
+
     /* Cửa dẫn: khách đang kéo, cửa đang rơi, hay cửa đã mở. */
     function luotCua(dt) {
-      const vg = (g - truocL) / dt; truocL = g; xuongDan = vg < -.25 ? xuongDan + dt : vg > .25 ? 0 : xuongDan;
-      if (g > VOI) {
-        const hoang = dangMo === 'do';
-        if (!dangMo) { dangMo = true; dien('phao'); }
-        else if (xuongDan > .02 && g < (CUA.xuong() ? 99 : 4.6) && !hoang) { dangMo = 'do'; dien('giat'); }
-        else if (hoang && vg > .25) { dangMo = true; dien('phao', .28); }
-        const q = B.doan[d.ten] || B.doan.phao; d.t += dt * d.toc;
-        if (q.dai && d.t >= q.dai && d.ten !== 'nhin') {
-          if (d.ten === 'giat') d.t = q.dai;
-          else if (d.ten === 'phao') { luot = 4; dien('vay'); } else if (d.ten === 'vay') --luot > 0 ? d.t = 0 : dien('ve'); else dien('nhin');
-        }
-        if (d.ten === 'nhin' || !q.dai) { s.nhin += (s.nhinDich - s.nhin) * Math.min(1, dt * 7); k = s.chop > 0 && Math.abs(s.nhin) < .5 ? B.doan.chopMo.k[s.chop > .05 && s.chop < .11 ? 1 : 0] : B.doan.nhin.k[Math.round(s.nhin * 2) + 2]; }
-        else k = doc(q, d.t).k;
-        if (!co(k)) k = B.doan.nang.k[B.doan.nang.k.length - 1];
-        return;
+      dangKet = false;
+      if (tuDo ? g <= TOI : g <= VOI) {
+        if (tuDo) { if (!((v.ten === 'gio' && v.t > .85) || (v.ten === 'buong' && v.t < .12))) cu = { k, a: 1 }; tuDo = false; }
+        s.nhat = s.vg < -1.2 ? .25 : Math.max(0, s.nhat - dt); mat(dt, s.vg > .22 ? 1 : 0, s.nhat > 0 ? 1 : 0); dangDo(); return;
       }
-      dangMo = false; k = khungTheoMep(); dien('tho');
-    }
-    function khungTheoMep() {
-      if (g < SUP) return ganNhat('nep');
-      const roi = CUA.xuong() && co(B.doan.roi.k[0]); return ganNhat(roi ? 'roi' : 'nang');
+      if (!tuDo) { tuDo = true; Object.assign(v, { ten: 'buong', t: 0, vong: 2 }); }
+      mat(dt, 0, 0); k2 = -1; pha = 0;
+      const len = CUA.xuong() || (s.vg < -.25 && g < 5.4) || (g < 4 && s.vg < .3), vayCuoi = .36, day = (q, u) => q[kep(Math.round(u * (q.length - 1)), 0, q.length - 1)];
+      if (v.ten === 'buong') {
+        const q = B.doan.buong, het = q.t[q.t.length - 1];
+        v.t += dt * (len ? v.t < .72 ? -3 : 4 : 1); if (v.t < 0) v.t = 0;
+        if (v.t >= het) v.ten = v.vong && !len ? 'vay' : 'dung', v.t = 0;
+        else { let i = -1; while (i < q.t.length - 1 && q.t[i + 1] <= v.t + .02) i++; k = i < 0 ? B.doan.do.k[B.doan.do.k.length - 1] : q.k[i]; }
+      }
+      if (v.ten === 'dung' && len) { v.ten = 'gio'; v.t = 0; }
+      if (v.ten === 'gio') { v.t = kep(v.t + dt * (len ? 3.4 : -2.6), 0, 1); k = day([B.dung, ...B.doan.gio.k, B.doan.do.k[B.doan.do.k.length - 1]], v.t); if (!len && !v.t) v.ten = 'dung'; }
+      if (v.ten === 'vay') { v.t += dt * (len ? -3 : v.vong ? 1 : -1); k = day([B.dung, ...B.doan.vay.k], v.t / vayCuoi); if (v.t >= vayCuoi) { v.ten = 'lac'; v.t = 0; } else if (v.t < 0) { v.ten = 'dung'; v.vong = 0; } }
+      if (v.ten === 'lac') { v.t += dt * (len ? 2.5 : 1) / .52; k = day(B.lac, .5 - .5 * Math.cos(Math.min(v.t, v.vong) * Math.PI * 2)); if (v.t >= (len ? Math.min(v.vong, Math.ceil(v.t - .02)) : v.vong)) { v.ten = 'vay'; v.t = vayCuoi - .001; v.vong = 0; } }
+      if (v.ten === 'dung') { s.nhin += (s.nhinDich - s.nhin) * Math.min(1, dt * 7); const u = kep(s.nhin * 2 + 2, 0, 4), i = Math.min(3, Math.floor(u)); k = B.nhin[i]; k2 = B.nhin[i + 1]; pha = u - i; if (pha < .01) k2 = -1; }
+      else s.nhin = 0;
+      if (!co(k)) { k = B.doan.do.k[B.doan.do.k.length - 1]; k2 = -1; }
     }
     function khung(dt, t) {
       if (!thayTiem || dung) return false;
       s.gio = t; const c = CUA.c;
       s.yv += 2600 * dt; s.y += s.yv * dt; if (s.y > 0) s.y = s.yv = 0;
-      if (s.chop > 0) s.chop -= dt; else if ((s.henChop -= dt) < 0) { s.chop = .16; s.henChop = tin(1.6, 4.6); }
-      if (!B || !tam[B.nhom[0][0]]) { g = khe(); ve(); return !B ? coCho && c.tt !== 'ket' : true; }
-      if (c.tt === 'ket' && c.yen) luotKet(dt, t); else { g = khe(); luotCua(dt); }
+      if (s.chop > 0) s.chop -= dt; else if ((s.henChop -= dt) < 0) { s.chop = .17; s.henChop = tin(1.6, 4.6); }
+      if (cu && (cu.a -= dt / .11) <= 0) cu = null;
+      const ket = c.tt === 'ket' && c.yen && !c.choMo; if (!ket || !dangKet) g = khe();
+      s.vg += ((g - truocG) / dt - s.vg) * Math.min(1, dt * 24); truocG = g;
+      if (!B || !tam[B.nhom[0][0]]) { ve(); return !B ? coCho && c.tt !== 'ket' : true; }
+      if (ket) { tuDo = false; luotKet(dt, t); } else luotCua(dt);
       ve(); return true;
     }
-    /* Đứng yên: kẹt thì hiện dáng cầu cứu dưới cửa, còn lại lấy khung theo mép cửa. */
+    khung.hang = () => CUA.c.tt === 'ket' && CUA.c.yen ? 0 : 2;
+    /* Đứng yên: đúng dáng đỡ cửa ở độ cao đang có, cửa mở thì đứng thẳng. */
     function tinh() {
       if (!CUA.c.H) return;
-      s.y = s.yv = s.chop = s.nhin = 0; dangMo = false; dien('tho'); g = khe();
-      if (B) { k = g > VOI ? B.doan.nhin.k[2] : CUA.c.tt === 'ket' && co(B.doan.xin.k[4]) ? B.doan.xin.k[4] : khungTheoMep(); if (!co(k)) k = ganNhat('nang'); }
+      s.y = s.yv = s.chop = s.nhin = s.gong = s.hup = 0; cu = null; dangKet = false; d.ten = 'tho'; g = truocG = khe(); tuDo = g > VOI; k2 = -1; Object.assign(v, { ten: 'dung', t: 0, vong: 0 });
+      if (B) { if (tuDo) k = B.dung; else dangDo(); if (!co(k)) k = B.doan.do.k[B.doan.do.k.length - 1]; }
       ve();
     }
     const nhay = m => { if (dung || CUA.c.tt !== 'mo') return; s.yv = -Math.sqrt(2 * 2600 * .1 * h * m); s.y = -1; };
@@ -477,18 +519,19 @@
     let cham = 0;
     nut.addEventListener('click', () => {
       if (CUA.c.tt !== 'mo') return CUA.doiThu();
-      nhay(1.2); if (B && !dung) { luot = 3; dien('vay'); chay(khung); }
+      nhay(1.2); if (B && !dung) { if (v.ten === 'dung') { v.ten = 'vay'; v.t = 0; } v.vong = 2; chay(khung); }
       const cau = $('.khung-bang').clientWidth ? [...LOI_CHAM, 'Bấm chữ Quá hạn thử, bảng tự tính lại đó.'] : LOI_CHAM;
       LOI.noi(cau[cham++ % cau.length], CUA.noiMo(), 4);
     });
     return {
       canh, tinh, nhay, cao, mepSup: () => CUA.c.san + SUP * CUA.c.U,
-      gong() { if (B && co(B.doan.gong1.k[0])) { vua = 'gong1'; dien('gong1', 0, 1.08); d.bien = 1.14; chay(khung); } },
-      sup() { if (B && co(B.doan.gong1.k[0])) { dien('gong1', 3.02); chay(khung); } },      // vừa đỡ cửa rơi: diễn từ lúc lún
+      doDuoc: () => !!B && !tuDo && g > 2,                                              // tay đang đỡ thì cửa trĩu xuống chứ không rơi tự do
+      gong() { if (B) { vua = 'gong1'; dien('gong1', 1.05, 1.1); chay(khung); } },
+      sup() { if (B) { g = khe(); dien('do'); chay(khung); } },
       vay() { if (B && !dung) chay(khung); },
       nhin(xt) { s.nhinDich = kep((xt - (CUA.c.W - .7 * h)) / (CUA.c.W * .5), -1, 1); },
       thuc: () => { if (!dung) chay(khung); },
-      xem: () => ({ ten: d.ten, t: d.t, k, g, mep: khe(), gk: B && k >= 0 ? B.khung[k][7] : 0 })
+      xem: () => ({ ten: CUA.c.tt === 'ket' && dangKet ? d.ten : tuDo ? v.ten : 'theo', t: tuDo ? v.t : d.t, k, u: pha, g, mep: khe(), gk: B && k >= 0 ? B.khung[pha > .5 && k2 >= 0 ? k2 : k][7] || 0 : 0 })
     };
   })();
 
