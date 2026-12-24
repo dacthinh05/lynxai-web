@@ -113,6 +113,10 @@ CANH = {
         dict(y=0, cho=2.2, dai=2.8, chuot=[(0, 820, 620), (1.4, 1180, 300), (2.8, 900, 420)]),
         dict(y=1120, cho=1.6, dai=2.4, truoc="document.querySelector('[name=mau]').click()", chuot=[(0, 700, 700), (.7, 960, 628), (2.4, 990, 660)], bam=[.8]),
         dict(y=4060, cho=1.4, dai=2.4, truoc="document.querySelector('.khay.ke')&&document.querySelector('#ke').click()", chuot=[(0, 420, 700), (.6, 176, 796), (2.4, 240, 780)], bam=[.7])]),
+    'son-tac-ke': ('bo-suu-tap/son-tac-ke/', [
+        dict(y=0, cho=3, dai=3.6, chuot=[(0, '#quat label:nth-of-type(2)', 40, -90), (.45, '#quat label:nth-of-type(2)'), (1.5, '#quat label:nth-of-type(2)'), (2, '#quat label:nth-of-type(3)'), (3.6, '#quat label:nth-of-type(3)', 6, 4)], bam=[.55, 2.15]),
+        dict(toi=('.muc.do-luoi', 0), cho=2.4, dai=2.4, chuot=[(0, '#luoi .cham', -180, 120), (.4, '#luoi .cham'), (2.4, '#luoi .cham', 6, 4)], bam=[.5]),
+        dict(toi=('.muc.tra-gia', 0), cho=2.4, dai=2.2, chuot=[(0, '#gia .cham', 200, 150), (.4, '#gia .cham'), (2.2, '#gia .cham', 6, 4)], bam=[.5, 1.4])]),
     'hat-soc': ('bo-suu-tap/hat-soc/', [
         dict(y=0, cho=3, dai=3.2, chuot=[(0, '#khay button:nth-child(4)', 90, -150), (.45, '#khay button:nth-child(3)'), (3.2, '#khay button:nth-child(3)', 6, 4)], bam=[.55, 1.25, 1.95]),
         dict(toi=('.muc.may', 90), cho=2.6, dai=2.3, chuot=[(0, '.may .cham', 260, 150), (.35, '.may .cham'), (2.3, '.may .cham', 6, 4)], bam=[.45, 1.4]),

@@ -55,6 +55,7 @@ Tất cả dùng SIL Open Font License 1.1. Bản đầy đủ nằm ở tệp t
 | Imbue, Be Vietnam Pro (mẫu Lụa Bến Tằm) | `imbue.woff2`, `be-vietnam-pro-*.woff2` trong `bo-suu-tap/lua-ben-tam/font/` | https://github.com/Etcetera-Type-Co/Imbue, https://github.com/bettergui/BeVietnamPro | `OFL-imbue.txt`, `OFL-be-vietnam-pro.txt` cạnh font |
 | Yeseva One, Be Vietnam Pro (mẫu Ngọc trai Vịnh Êm) | `yeseva-one-*.woff2`, `be-vietnam-pro-*.woff2` trong `bo-suu-tap/ngoc-trai-vinh-em/font/` | https://fonts.google.com/specimen/Yeseva+One, https://github.com/bettergui/BeVietnamPro | `OFL-yeseva-one.txt`, `OFL-be-vietnam-pro.txt` cạnh font |
 | Yeseva One, Be Vietnam Pro (mẫu Bánh mứt Hiên Sau) | `yeseva-one-*.woff2`, `be-vietnam-pro-*.woff2` trong `bo-suu-tap/banh-mut-hien-sau/font/` | https://fonts.google.com/specimen/Yeseva+One, https://github.com/bettergui/BeVietnamPro | `OFL-yeseva-one.txt`, `OFL-be-vietnam-pro.txt` cạnh font |
+| Phudu, Archivo Narrow (mẫu Đổi Ý, đã cắt gọn bộ chữ) | `phudu.woff2`, `archivo-hep.woff2` trong `bo-suu-tap/son-tac-ke/` | https://fonts.google.com/specimen/Phudu, https://fonts.google.com/specimen/Archivo+Narrow | `phudu-OFL.txt`, `archivo-hep-OFL.txt` cạnh font |
 | Gluten, Mali (mẫu Đầy Má, đã cắt gọn bộ chữ) | `gluten.woff2`, `mali.woff2`, `mali-dam.woff2` trong `bo-suu-tap/hat-soc/` | https://github.com/Etcetera-Type-Co/Gluten, https://github.com/cadsondemak/Mali | `gluten-OFL.txt`, `mali-OFL.txt` cạnh font |
 | Overpass (mẫu Second Gear) | `bo-suu-tap/second-gear/font/overpass.woff2` | https://github.com/RedHatOfficial/Overpass | `overpass-OFL.txt` cạnh font |
 | Gloock, Figtree (mẫu Late Shift) | `gloock.woff2`, `figtree.woff2` trong `bo-suu-tap/late-shift/font/` | https://github.com/duartp/gloock, https://github.com/erikdkennedy/figtree | `gloock-OFL.txt`, `figtree-OFL.txt` cạnh font |
@@ -411,3 +412,31 @@ Nhìn hình và ghi chú trong code thì đây là cảnh 3D tự dựng, nhưng
 Ảnh bìa trong `bia/` và các `poster.webp`, `preview.mp4` khác lấy hình từ mẫu nào thì theo tình trạng nguồn của mẫu đó.
 
 Thấy thông tin sai hoặc thiếu, hãy liên hệ Lynx AI tại https://lynxai.vn.
+
+## Ảnh trong mẫu tiệm sơn Đổi Ý
+
+### Tắc kè hoa: Wikimedia Commons
+
+**Không thuộc phần code của Lynx AI.** Tệp nằm trong `bo-suu-tap/son-tac-ke/`. Màu da và cử động do mã đổi trên chính tấm ảnh. Bản đã sửa của ảnh CC BY-SA, bản đồ da `da-*.png` dựng từ ảnh đó, `poster.webp` và `preview.mp4` của mẫu, `ke/son-tac-ke.*`, `gui-link/son-tac-ke-1.jpg` giữ đúng giấy phép của ảnh gốc: dùng lại thì ghi tên người chụp, dẫn link nguồn và giấy phép, ghi việc đã sửa. **Không đưa các tệp đó vào gói giao hay bán cho người khác.**
+
+| Ảnh gốc | Người chụp | Giấy phép | Tệp | Đã sửa |
+|---|---|---|---|---|
+| [Panther chameleon male Montagne d’Ambre 2](https://commons.wikimedia.org/wiki/File:Panther_chameleon_(Furcifer_pardalis)_male_Montagne_d%E2%80%99Ambre_2.jpg) | Charles J. Sharp | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | `tac-ke*.webp` | Cắt nền, lật ngang, vẽ mặt cưa đầu cành, cắt khung |
+| [Chameleon's eye](https://commons.wikimedia.org/wiki/File:Chameleon%27s_eye.jpg) | Umberto Salvagnin | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | `mat*.webp` | Thu nhỏ |
+| [Chameleon-Stage 03](https://commons.wikimedia.org/wiki/File:Chameleon-Stage_03.jpg) | SasanIAF | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | `do-luoi*.webp`, `luoi.webp` | Tách lưỡi ra lớp riêng, lấp nền |
+| [Panther chameleon male Nosy Be](https://commons.wikimedia.org/wiki/File:Panther_chameleon_(Furcifer_pardalis)_male_Nosy_Be.jpg) | Charles J. Sharp | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | `gianh*.webp` | Cắt nền, cắt khung |
+| [Caméléon mâle](https://commons.wikimedia.org/wiki/File:Cam%C3%A9l%C3%A9on_m%C3%A2le.jpg) | N'golo | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | `tuong*.webp` | Bỏ nền cây sau tường, cắt khung |
+| [Flap-necked Chameleon (51860443602)](https://commons.wikimedia.org/wiki/File:Flap-necked_Chameleon_(Chamaeleo_dilepis)_(51860443602).jpg) | Bernard Dupont | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | `san*.webp` | Cắt nền |
+| [The modern pet](https://commons.wikimedia.org/wiki/File:The_modern_pet.jpg) | steffen (fRedi); andreas (andi.vs.zf) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | `tra-gia*.webp` | Cắt khung |
+| [Parson's chameleon female Andasibe 2](https://commons.wikimedia.org/wiki/File:Parson%27s_chameleon_(Calumma_parsonii_cristifer)_female_Andasibe_2.jpg) | Charles J. Sharp | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | `dem*.webp` | Thu nhỏ |
+
+### Vật mẫu ở cảnh dò màu: Pixabay
+
+Dùng theo [Pixabay Content License](https://pixabay.com/service/license-summary/), đã tách nền. **Không thuộc phần code của Lynx AI.** Đừng tách ra để đăng lại, bán hay phát riêng.
+
+| Trang gốc | Tác giả | Tệp |
+|---|---|---|
+| [lemon-citrus-fruit-yellow-fresh-1256976](https://pixabay.com/photos/lemon-citrus-fruit-yellow-fresh-1256976/) | StevenGiacomelli | `chanh.webp` |
+| [tomato-top-view-white-background-5074371](https://pixabay.com/photos/tomato-top-view-white-background-5074371/) | MockupGraphics | `cachua.webp` |
+| [flower-stem-pink-rose-bloom-4814753](https://pixabay.com/photos/flower-stem-pink-rose-bloom-4814753/) | Buntysmum | `hong.webp` |
+| [tomatoes-cocktail-fresh-young-1436422](https://pixabay.com/photos/tomatoes-cocktail-fresh-young-1436422/) | AS_Photography | `hung.webp` |

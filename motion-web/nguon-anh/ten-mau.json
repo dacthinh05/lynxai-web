@@ -2,6 +2,7 @@
  "banh-mut-hien-sau": {"name": "Bánh mứt Hiên Sau · Tiệm bánh mứt", "path": "bo-suu-tap/banh-mut-hien-sau/"},
  "tap-chi-moc": {"name": "Mọc · Tạp chí hình dáng cây", "path": "bo-suu-tap/tap-chi-moc/"},
  "second-gear": {"name": "Second Gear · Tour xe máy", "path": "bo-suu-tap/second-gear/"},
+ "son-tac-ke": {"name": "Đổi Ý · Tiệm sơn nhà", "path": "bo-suu-tap/son-tac-ke/"},
  "hat-soc": {"name": "Đầy Má · Tiệm hạt rang", "path": "bo-suu-tap/hat-soc/"},
  "tam-meo": {"name": "Chịu Tắm", "path": "bo-suu-tap/tam-meo/"},
  "lua-ben-tam": {"name": "Lụa Bến Tằm · Tiệm lụa", "path": "bo-suu-tap/lua-ben-tam/"},

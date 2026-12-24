@@ -60,9 +60,9 @@ html:has(#library:not([hidden])){color-scheme:only light;scrollbar-gutter:auto;s
 @media(max-width:1719px){.tile-line{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 .6rem;align-content:center;min-height:3.4rem}.kind{grid-column:2;margin:0}.tile .star{bottom:.3rem}}
 @media(max-width:1599px){.filter-row{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 2rem),#0000);mask:linear-gradient(90deg,#000 calc(100% - 2rem),#0000)}#filters{padding-right:2rem}:is(.sorts button,#filters button,#favorites){padding-inline:.55rem}}
 @media(max-width:1279px){#cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-/* 33 màn: bốn cột thì ba hàng cuối mỗi hàng ba màn, hai cột thì màn cuối nằm trọn hàng, ba cột vừa khít. Thêm bớt mẫu thì chia lại ở đây, kiem/bo-cuc-thu-vien.py sẽ báo. */
-@media(min-width:1280px){#cards.whole{grid-template-columns:repeat(12,minmax(0,1fr))}.whole>.tile{grid-column:span 3}.whole>.tile:nth-last-child(-n+9){grid-column:span 4}}
-@media(min-width:561px) and (max-width:900px){.whole>.tile:last-child{grid-column:1/-1}}
+/* 34 màn: bốn cột thì hai hàng cuối mỗi hàng ba màn, ba cột thì hai hàng cuối mỗi hàng hai màn, hai cột vừa khít. Thêm bớt mẫu thì chia lại ở đây, kiem/bo-cuc-thu-vien.py sẽ báo. */
+@media(min-width:1280px){#cards.whole{grid-template-columns:repeat(12,minmax(0,1fr))}.whole>.tile{grid-column:span 3}.whole>.tile:nth-last-child(-n+6){grid-column:span 4}}
+@media(min-width:901px) and (max-width:1279px){#cards.whole{grid-template-columns:repeat(6,minmax(0,1fr))}.whole>.tile{grid-column:span 2}.whole>.tile:nth-last-child(-n+4){grid-column:span 3}}
 @media(max-width:1023px){.t-motion #menu.open{display:grid}.t-motion .bien .tim{flex:1 1 100%}}
 @media(max-width:900px){#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.2rem}}
 @media(max-width:759px){.t-motion .bien{padding:.8rem 1rem 1rem}.t-motion .bien>div{flex:1 1 100%}.filter-dock{margin-top:.5rem;padding:.35rem 0}.filter-dock .khung{gap:.2rem}}
