@@ -32,11 +32,11 @@ Sơn mấy lớp (tuong.webp)
   Giấy phép: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
   Đã sửa: bỏ nền cây sau bức tường, cắt khung. Màu da và cử động đổi bằng mã lúc trang chạy.
 
-Sàn còn ướt (san.webp)
+Sàn còn ướt (san.webp, san-lop.webp)
   "Flap-necked Chameleon (Chamaeleo dilepis) (51860443602).jpg", người chụp: Bernard Dupont
   https://commons.wikimedia.org/wiki/File:Flap-necked_Chameleon_(Chamaeleo_dilepis)_(51860443602).jpg
   Giấy phép: CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/
-  Đã sửa: cắt nền. Màu da và cử động đổi bằng mã lúc trang chạy.
+  Đã sửa: cắt nền. Bản san-lop.webp tách thân và bốn chân thành từng lớp, nối dài phần chân khuất sau thân bằng chính da trong ảnh. Màu da và cử động đổi bằng mã lúc trang chạy.
 
 Trả giá (tra-gia.webp)
   "The modern pet.jpg", người chụp: steffen (fRedi); andreas (andi.vs.zf)
@@ -50,7 +50,7 @@ Ban đêm (dem.webp)
   Giấy phép: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
   Đã sửa: thu nhỏ. Màu da và cử động đổi bằng mã lúc trang chạy.
 
-Các ảnh CC BY-SA (cả bản đã sửa, bản nhỏ "-nho", và ảnh chụp trang có hình các con này) giữ đúng giấy phép gốc:
+Các ảnh CC BY-SA (cả bản đã sửa, bản nhỏ "-nho", bản tách lớp "-lop", và ảnh chụp trang có hình các con này) giữ đúng giấy phép gốc:
 dùng lại thì ghi tên người chụp, ghi việc đã sửa và phát hành theo cùng giấy phép.
 Các tệp da-*.png là bản đồ da dựng từ chính những ảnh trên, theo cùng giấy phép của từng ảnh.
 

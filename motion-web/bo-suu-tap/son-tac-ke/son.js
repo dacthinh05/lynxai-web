@@ -26,13 +26,19 @@ document.addEventListener('visibilitychange', danhThuc);
 
 /* Một cảnh: tấm ảnh trong thẻ <img> được trải lên lưới, khung vẽ nằm đè đúng chỗ tấm ảnh.
    Trình duyệt không có WebGL2 thì tấm ảnh gốc vẫn còn nguyên đó.
+   lop: ảnh đã tách lớp dùng cho lưới, khi con vật cần khớp rời; thẻ <img> vẫn là ảnh liền.
+   lop: ảnh đã tách lớp dùng cho lưới, khi con vật cần khớp rời; thẻ <img> vẫn là ảnh liền.
+   lop: ảnh đã tách lớp dùng cho lưới, khi con vật cần khớp rời; thẻ <img> vẫn là ảnh liền.
+   lop: ảnh đã tách lớp dùng cho lưới, khi con vật cần khớp rời; thẻ <img> vẫn là ảnh liền.
+   lop: ảnh đã tách lớp dùng cho lưới, khi con vật cần khớp rời; thẻ <img> vẫn là ảnh liền.
+   lop: ảnh đã tách lớp dùng cho lưới, khi con vật cần khớp rời; thẻ <img> vẫn là ảnh liền.
    le: phần khung vẽ nới ra quanh ảnh, tính theo bề rộng ảnh, để con vật cử động không bị cắt.
    Chỉ cảnh ở gần màn hình mới giữ khung vẽ. Đi xa thì nhả, quay lại thì dựng lại; màu, số lớp, số mét nằm ở từng cảnh nên còn nguyên. */
 export class Canh {
-  constructor(khungEl, { rong, cao, cot = 90, hang = 60, mau, da, nguoc, le = 0, dat, vung, chuan, khung, uon, nha }) {
+  constructor(khungEl, { rong, cao, cot = 90, hang = 60, mau, da, lop, nguoc, le = 0, dat, vung, chuan, khung, uon, nha }) {
     const anh = khungEl.querySelector('img'), muc = khungEl.closest('section') || khungEl; anh.decoding = 'sync'; this.nho = anh.src;
     /* Ảnh tĩnh nằm chờ dùng bản nhỏ, bản lớn chỉ nạp lúc dựng cảnh. Máy không vẽ được thì trả ảnh tĩnh về cỡ đầy đủ. */
-    this.ban = [...(anh.dataset.ban || '').matchAll(/(\S+)\s+(\d+)w/g)].map(m => [m[1], +m[2]]).sort((a, b) => a[1] - b[1]);
+    this.ban = [...(anh.dataset.ban || '').matchAll(/(\S+)\s+(\d+)w/g)].map(m => [m[1], +m[2]]).sort((a, b) => a[1] - b[1]); this.lop = lop; this.lop = lop; this.lop = lop; this.lop = lop; this.lop = lop; this.lop = lop;
     Object.assign(this, { el: khungEl, anh, rong, cao, le, da, tuDat: dat, vung, chuan, khungRieng: khung, uon, nhaRieng: nha, luoi: { rong, cao, cot, hang, nguoc, ...(mau ? { mau } : {}) }, t: 0, thay: false, gan: false, xong: false, luot: 0, mat: 0 });
     new IntersectionObserver(x => { this.gan = x.at(-1).isIntersecting; clearTimeout(this.hen); if (this.gan) { this.mat = 0; this.mo(); } else this.hen = setTimeout(() => this.nha(), 300); }, { rootMargin: '30% 0px' }).observe(muc);
     /* Canh theo cả cảnh: con vật đi khỏi màn hình thì vẫn phải chạy tiếp để còn quay lại. */
@@ -44,7 +50,7 @@ export class Canh {
   async mo() {
     if (this.dang || this.xong) return; const luot = ++this.luot, { anh, el } = this; this.dang = true; let a, cv;
     try {
-      anh.loading = 'eager'; this.kho(); const can = this.canRong(), chon = this.ban.find(b => b[1] >= can * .8) || this.ban.at(-1), goc = await tai(!chon || chon == this.ban[0] ? this.nho : chon[0]);
+      anh.loading = 'eager'; this.kho(); const can = this.canRong(), ban = this.lop || this.ban, chon = ban.find(b => b[1] >= can * .8) || ban.at(-1), goc = await tai(!chon || chon == this.ban[0] ? this.nho : chon[0]);
       if (luot != this.luot) return; const w = Math.min(goc.naturalWidth, can), h = Math.round(w * goc.naturalHeight / goc.naturalWidth), [x, b] = await Promise.all([createImageBitmap(goc, { resizeWidth: w, resizeHeight: h, resizeQuality: 'high' }), this.da && tai(this.da)]); a = x;
       if (luot != this.luot) return; cv = document.createElement('canvas'); cv.className = 've'; cv.setAttribute('aria-hidden', 'true'); cv.addEventListener('webglcontextlost', () => this.matKhung(cv));
       this.roi = new ConRoi(cv, this.luoi); this.cv = cv; this.rongAnh = w < can ? 1e9 : w; this.roi.nap('a', a); if (b) this.roi.nap('b', b, 1, true); anh.after(cv);

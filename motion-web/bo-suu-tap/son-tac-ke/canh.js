@@ -122,30 +122,88 @@ void main(){ vec4 g = texture(a, u, -.6); if (g.a < .004) { c = vec4(0); return;
   el.querySelector('.cham').addEventListener('click', bam); $('#quetLop').addEventListener('click', bam);
 }
 
-/* 5. Sàn còn ướt. Đuổi thì nó đi, đi tới đâu in dấu chân tới đó. */
+/* 5. Sàn còn ướt. Đuổi thì nó đi, nhấc chân nào thì chỗ chân đó vừa đạp lộ ra dấu.
+   Cả dáng đi tính từ quãng đường đã đi, không tính từ đồng hồ: bàn chân chạm sàn là đứng yên một chỗ, thân đi qua nó.
+   Ảnh tách ba hàng: hai chân bên kia, thân, hai chân bên này. Lưới vẽ từ trên xuống nên hàng sau đè lên hàng trước. */
 {
-  const el = $('#san'), khungCon = $('#sanCon'), loi = $('#noiSan'), dau = document.createElement('canvas'), x = dau.getContext('2d'), CAU = ['Thì tôi đang đi ra nè.', 'Nhìn tôi chi, nhìn đường kìa.', 'Dấu đó của con nào chớ đâu phải tôi.'], CHO = innerWidth <= 760 ? [.1, -.24, -.55, -1.15] : [.42, .16, -.12, -1.15]; dau.className = 'dau-chan'; dau.setAttribute('aria-hidden', 'true'); el.prepend(dau);
-  const CHAN = [[86, 287], [222, 405], [454, 410], [606, 318]]; let vt = CHO[0], luot = 0, buocDi = 0, nhanh = 0, vet = [], daIn = [0, 0, 0, 0], vao = false;
+  const el = $('#san'), khungCon = $('#sanCon'), loi = $('#noiSan'), dau = document.createElement('canvas'), x = dau.getContext('2d'), CAU = ['Thì tôi đang đi ra nè.', 'Nhìn tôi chi, nhìn đường kìa.', 'Dấu đó của con nào chớ đâu phải tôi.'], HEP = innerWidth <= 760, CHO = HEP ? [.1, -.24, -.55, -.98] : [.42, .16, -.12, -.58]; dau.className = 'dau-chan'; dau.setAttribute('aria-hidden', 'true'); el.prepend(dau);
+  /* Số pha và chỗ đạp chọn sao cho dấu chân sau rơi vào giữa hai dấu chân trước, không in chồng.
+     BUOC: một chu kỳ bốn chân đi được chừng này. NHAC: phần chu kỳ mỗi chân ở trên không. Mọi số đo theo khung ảnh rộng 900. */
+  const BUOC = 128, NHAC = .32, TAU = Math.PI * 2, GIUA = (1 + NHAC) / 2, CAO_LOP = 668;
+  /* hang: hàng của chân trong ảnh lớp. H, K, A, T: gốc chân, khớp giữa, cổ chân, mũi ngón. nha: chỗ mũi ngón giữa kỳ đạp. san: mặt sàn. pha: chéo nhau thì gần cùng pha.
+     B, n2: chỗ da đổi từ ống chân sang bàn chân, ghi riêng khi ngón cái mọc sát cổ chân.
+     in: gót và hai chùm ngón, để in dấu đúng hình bàn chân. */
+  const CHAN = [
+    { hang: 239, H: [214, 234], K: [246, 283], A: [228, 352], T: [226, 411], nha: 228, san: 411, pha: 0, cao: 15, u: 18, to: 0, in: [[224, 374], [193, 379], [219, 408]] },
+    { hang: 239, H: [530, 212], K: [488, 292], A: [470, 356], T: [452, 411], nha: 485, san: 411, pha: .64, cao: 14, u: 26, to: 0, in: [[469, 376], [438, 384], [457, 409]] },
+    { hang: -162, H: [176, 206], K: [163, 224], A: [107, 250], T: [88, 291], nha: 140, san: 301, pha: .5, cao: 11, u: 9, to: -.14, in: [[104, 262], [79, 264], [89, 288]] },
+    { hang: -162, H: [546, 192], K: [597, 250], A: [594, 276], T: [609, 321], nha: 582, san: 317, pha: .14, cao: 11, u: 13, to: -.1, B: [595, 266], n2: [-.35, .94], in: [[606, 288], [576, 291], [603, 317]] },
+  ];
+  const tru = (a, b) => [a[0] - b[0], a[1] - b[1]], dai = v => Math.hypot(...v), goc = v => Math.atan2(v[1], v[0]), quay = (v, g) => [v[0] * Math.cos(g) - v[1] * Math.sin(g), v[0] * Math.sin(g) + v[1] * Math.cos(g)], dv = v => { const d = dai(v); return [v[0] / d, v[1] / d]; };
+  for (const c of CHAN) {
+    const a = tru(c.K, c.H), b = tru(c.A, c.K), n = tru(c.T, c.A), t = tru(c.A, c.H); Object.assign(c, { l1: dai(a), l2: dai(b), g1: goc(a), g2: goc(b), ben: Math.sign(t[0] * a[1] - t[1] * a[0]), n: tru(c.A, c.T) });
+    const cong = (p, q) => dv([p[0] + q[0], p[1] + q[1]]); c.n1 = cong(dv(a), dv(b)); c.n2 ??= cong(dv(b), dv(n)); c.B ??= c.A;
+  }
+  /* di: số chu kỳ đã đi. Thân ở tọa độ -di * BUOC trên sàn. */
+  let di = 0, van = 0, dich = 0, luot = 0, lac = 0, nhun = 0, kieu = 'cham', vet = [], daNhac = null, t = 0, mat = [0, 0], duoi_ = 0, vDuoi = 0;
+  const TOC = { cham: .36, nhanh: 1.2, ra: 1.7, vao: 1.5 }, ty = () => khungCon.offsetWidth / 900, sangDi = vt => -vt * el.clientWidth / ty() / BUOC;
+  /* Chỉ dừng ở lúc bốn chân đều chạm sàn. */
+  const chanChac = v => Math.round((v - .48) * 2) / 2 + .48;
+  const datO = v => { di = dich = v; van = 0; daNhac = CHAN.map(c => Math.floor(di - c.pha)); };
+  /* Bàn chân i so với thân: đang đạp thì lùi đều theo quãng đường, đang nhấc thì đưa tới chỗ đạp kế. */
+  function banChan(c) {
+    const f = di - c.pha, g = f - Math.floor(f), k = g / NHAC; if (g >= NHAC) return { x: c.nha + (g - GIUA) * BUOC, cao: 0, g: -.24 * em(.78, 1, g) };
+    const e = em(0, 1, k); return { x: c.nha + (g + 1 - GIUA - e) * BUOC, cao: Math.sin(Math.PI * Math.pow(k, .85)) * c.cao, g: -.24 * (1 - em(0, .7, k)) + .16 * Math.sin(Math.PI * em(.45, 1, k)) };
+  }
+  /* Thân: nhún lệch nhịp giữa vai và hông, bụng thở, đầu gật ngược nhịp, đuôi đi sau một nhịp và trễ dần về chót. */
+  function than(X, Y, r) {
+    const p = di * TAU, vai = Math.sin(p * 2 + .5) * 2.6 * nhun, hong = Math.sin(p * 2 + 2) * 3 * nhun, k = em(190, 540, X), bung = em(210, 330, X) * em(530, 400, X); let a = X, b = Y;
+    const dauG = (Math.sin(p * 2 - .6) * -.022 * nhun + Math.sin(t * .8) * .007) * em(208, 130, X); if (dauG) { const q = quay([a - 200, b - 190], dauG); a = q[0] + 200; b = q[1] + 190; }
+    a += lac + Math.sin(p + k * 2.2) * 2.4 * nhun * em(110, 200, X) * em(640, 540, X); b += vai - 1 * (1 - k) + hong * k + bung * (Math.sin(p + 1) * 2.4 * nhun + (Y - 170) * .012 * Math.sin(t * 1.5));
+    if (X > 570) { const d = kep((X - 570) / 310), g = d * d; b += g * (Math.sin(p - 1 - d * 1.9) * 15 * nhun + Math.sin(t * .9 - d * 1.6) * 6 + duoi_ * 1.2); a += g * (Math.cos(p - 1 - d * 1.9) * 4 * nhun - lac * .7); } r[0] = a; r[1] = b;
+  }
+  /* Hai đoạn chân với từ gốc chân trên thân xuống đúng bàn chân dưới sàn. */
+  function gap(c) {
+    const b = c.b = banChan(c), H = [0, 0]; than(...c.H, H); const T = [b.x, c.san - b.cao], n = quay(c.n, b.g), A = [T[0] + n[0], T[1] + n[1]], v = tru(A, H), d = dai(v), k = Math.max(1, d / ((c.l1 + c.l2) * .997)), l1 = c.l1 * k, l2 = c.l2 * k;
+    const m = goc(v) + c.ben * Math.acos(kep((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1)), K = [H[0] + Math.cos(m) * l1, H[1] + Math.sin(m) * l1], m2 = goc(tru(A, K)); Object.assign(c, { h: H, k: K, t: T, q: [Math.cos(m - c.g1) * k, Math.sin(m - c.g1) * k, Math.cos(m2 - c.g2) * k, Math.sin(m2 - c.g2) * k, Math.cos(b.g), Math.sin(b.g)] });
+  }
+  function daChan(c, X, Y, r) {
+    const [c1, s1, c2, s2, c3, s3] = c.q, { H, K, B, T, h, k, t, u } = c, a = X - H[0], b = Y - H[1], e = X - K[0], f = Y - K[1], m = X - T[0], n = Y - T[1], w2 = em(-u, u, e * c.n1[0] + f * c.n1[1]), w3 = w2 * em(-u * .7, u * .7, (X - B[0]) * c.n2[0] + (Y - B[1]) * c.n2[1]), w1 = 1 - w2, w = w2 - w3;
+    r[0] = w1 * (h[0] + a * c1 - b * s1) + w * (k[0] + e * c2 - f * s2) + w3 * (t[0] + m * c3 - n * s3); r[1] = w1 * (h[1] + a * s1 + b * c1) + w * (k[1] + e * s2 + f * c2) + w3 * (t[1] + m * s3 + n * c3); r[2] = c.to;
+  }
   const c = new Canh(khungCon, {
-    rong: 900, cao: 469.7, cot: 100, hang: 56, le: .03, nha() { dau.width = dau.height = 0; },
-    uon(X, Y, r) { let a = X, b = Y; const di = nhanh, th = buocDi; for (const [cx, x0, x1, y0, pha] of [[86, 60, 158, 226, 0], [222, 158, 300, 214, 3.1], [454, 400, 540, 214, .2], [606, 540, 640, 190, 3.3]]) { const w = em(x0 - 14, x0 + 14, X) * em(x1 + 14, x1 - 14, X) * em(y0, 400, Y); if (w > 0) { a += w * di * Math.sin(th + pha) * 46; b -= w * di * Math.max(0, Math.cos(th + pha)) * 26; } }
-      const than = em(300, 150, Y); a += than * (di * Math.sin(th * 2) * 8 + Math.sin(c.t * 1.2) * 1.6); b += than * di * Math.cos(th * 2) * 3; const du = em(560, 880, X) * em(260, 200, Y); b += du * du * (Math.sin(c.t * 1.4) * 7 + di * Math.sin(th) * 16); r[0] = a; r[1] = b; },
+    rong: 900, cao: CAO_LOP, cot: 112, hang: 84, le: .05, lop: [['san-lop-nho.webp', 1300], ['san-lop.webp', 2600]], mau: `#version 300 es
+precision highp float; in vec2 u; in float l; out vec4 c; uniform sampler2D a; uniform vec2 nhin; const vec2 K = vec2(900., ${CAO_LOP}.);
+void main(){ vec2 p = u * K; p -= nhin * (1. - smoothstep(3., 15., length(p - vec2(108., 341.5)))); c = texture(a, p / K, -.75); c.rgb *= 1. + l; }`,
+    nha() { dau.width = dau.height = 0; },
+    uon(X, Y, r) { if (Y < 181) daChan(CHAN[X < 400 ? 2 : 3], X, Y + 162, r); else if (Y < 429) than(X, Y - 165, r); else daChan(CHAN[X < 340 ? 0 : 1], X, Y - 239, r); },
     khung(c, dt) {
-      const dich = CHO[luot % 4], w = el.clientWidth, conLai = dich - vt; if (tinh) { if (vt != dich) { const cu = vt; vt = dich; if (dich < cu) for (let k = cu; k > dich; k -= .055) in4(k, w); else vet = []; } }
-      else { const xa = Math.abs(conLai) > .002, giatCuc = .35 + .65 * Math.max(0, Math.sin(buocDi)); nhanh = toi(nhanh, xa ? 1 : 0, dt, 6); if (xa) { const d = -Math.min(Math.abs(conLai), dt * (vao ? .42 : .2) * giatCuc * (dich < -1 ? 3 : 1)); vt += d; buocDi += dt * (vao ? 11 : 8.5); in4(vt, w); } else vao = false; }
-      khungCon.style.transform = `translate3d(${vt * w}px,0,0)`; for (const v of vet) v.t += dt; veDau(w); c.ve();
+      const w = el.clientWidth, s = ty(); t = tinh ? 0 : c.t;
+      if (tinh) di = dich;
+      else {
+        const con = dich - di, thay = kieu != 'cham' || khungCon.getBoundingClientRect().top < innerHeight * .8, muon = con > .0005 && thay ? Math.min(TOC[kieu], Math.sqrt(2.4 * con) + .02) : 0; van = toi(van, muon, dt, muon < van ? 14 : 4); di = con > .0005 ? Math.min(dich, di + van * dt) : di; if (con <= .0005) van = 0;
+        const dang = em(0, .2, van); nhun = toi(nhun, dang, dt, 5); lac = Math.sin(di * TAU * 4) * nhun * (kieu == 'cham' ? 5 : 2.2) + Math.sin(t * 1.15) * 2.2 * (1 - nhun);
+        vDuoi += ((van * -9 - duoi_) * 30 - vDuoi * 6) * dt; duoi_ += vDuoi * dt; const lucMat = Math.floor(t * .7), k = 1 - Math.exp(-dt * 14); mat[0] += (Math.sin(lucMat * 2.4) * 3.2 - mat[0]) * k; mat[1] += (Math.cos(lucMat * 3.7) * 2.6 - mat[1]) * k;
+      }
+      CHAN.forEach((c, i) => { const n = Math.floor(di - c.pha); for (let j = Math.max(daNhac[i], n - 30); j < n; j++) inDau(c, i, j); daNhac[i] = n; gap(c); });
+      khungCon.style.transform = `translate3d(${-di * BUOC * s}px,0,0)`; for (const v of vet) v.t += dt; veSan(w, s); c.ve((g, r) => gan(g, r, { nhin: mat }));
     },
   });
-  const rong = () => khungCon.offsetWidth;
-  function in4(k, w) { CHAN.forEach(([cx, cy], i) => { const X = k * w + cx / 900 * rong(); if (vet.length > 260) vet.shift(); const b = rong() * .135; if (!daIn[i] || Math.abs(X - daIn[i]) > b) { daIn[i] = X; vet.push({ x: X / w, y: cy / 470, i, t: 0, g: (Math.random() - .5) * .3 }); } }); }
-  function veDau(w) {
-    const h = el.clientHeight, q = Math.min(devicePixelRatio || 1, 2), W = Math.round(w * q), H = Math.round(h * q), R = rong(), top = khungCon.offsetTop; if (dau.width != W || dau.height != H) { dau.width = W; dau.height = H; } x.setTransform(q, 0, 0, q, 0, 0); x.clearRect(0, 0, w, h);
-    const s = R / 900; for (const v of vet) { const X = v.x * w, Y = top + v.y * R * .522 + 6 * s; x.save(); x.translate(X, Y); x.scale(1, .52); x.rotate(v.g - 1.57); x.scale(1.45, 1.45); const ngon = (g, d) => { x.save(); x.rotate(g); x.beginPath(); x.ellipse(0, -d * .55, 6.5 * s, d * .62, 0, 0, 7); x.fill(); x.restore(); }; x.fillStyle = '#fff3'; x.translate(-2.4 * s, 3 * s); ngon(-.55, 30 * s); ngon(.5, 33 * s); x.translate(2.4 * s, -3 * s); x.fillStyle = '#3c0e07b8'; ngon(-.55, 28 * s); ngon(.5, 31 * s); x.restore(); }
-    /* bóng dưới bụng và dưới từng bàn chân */
-    const X0 = vt * w; x.save(); for (const [a, b, m, n, d] of [[340, 372, 330, 46, .3], [86, 292, 46, 12, .4], [222, 412, 50, 13, .45], [454, 416, 54, 13, .45], [606, 324, 46, 12, .4]]) { x.save(); x.translate(X0 + a * s, top + b * s); x.scale(1, n / m); const g = x.createRadialGradient(0, 0, 0, 0, 0, m * s); g.addColorStop(0, `rgba(40,8,3,${d})`); g.addColorStop(1, 'rgba(40,8,3,0)'); x.fillStyle = g; x.beginPath(); x.arc(0, 0, m * s, 0, 7); x.fill(); x.restore(); } x.restore();
+  /* Lần đạp thứ j của một chân nằm cố định trên sàn, nên dấu in ra trùng khít chỗ bàn chân vừa rời. */
+  function inDau(c, i, j) { if (vet.length > 160) vet.shift(); vet.push({ x: c.nha - (j + c.pha + GIUA) * BUOC, i, t: tinh ? 1 : 0 }); }
+  const bau = (X, Y, a, b, mau) => { x.save(); x.translate(X, Y); x.scale(1, b / a); const g = x.createRadialGradient(0, 0, 0, 0, 0, a); g.addColorStop(0, `rgba(${mau})`); g.addColorStop(.45, `rgba(${mau.replace(/[\d.]+$/, m => m * .55)})`); g.addColorStop(1, 'rgba(38,8,3,0)'); x.fillStyle = g; x.beginPath(); x.arc(0, 0, a, 0, 7); x.fill(); x.restore(); };
+  function veSan(w, s) {
+    const h = el.clientHeight, q = Math.min(devicePixelRatio || 1, 2), W = Math.round(w * q), H = Math.round(h * q), top = khungCon.offsetTop; if (dau.width != W || dau.height != H) { dau.width = W; dau.height = H; } x.setTransform(q, 0, 0, q, 0, 0); x.clearRect(0, 0, w, h); x.setTransform(q * s, 0, 0, q * s, 0, q * top);
+    /* một chùm ngón: hai chùm chụm ở gót, mập dần về đệm ngón */
+    const ngon = (a, b, r, X, Y) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]); x.save(); x.translate(a[0] + X, a[1] + Y); x.rotate(Math.atan2(b[1] - a[1], b[0] - a[0])); x.beginPath(); x.moveTo(-r * .5, 0); x.bezierCurveTo(d * .2, -r * .9, d * .75, -r * 1.5, d, -r * .35); x.quadraticCurveTo(d * 1.05, 0, d, r * .35); x.bezierCurveTo(d * .75, r * 1.5, d * .2, r * .9, -r * .5, 0); x.fill(); x.restore(); };
+    for (const v of vet) { const c = CHAN[v.i], X = v.x - c.T[0], Y = c.san - c.T[1], r = v.i < 2 ? 7 : 5.8, [g, a, b] = c.in; if (v.x * s < -40 || v.x * s > w + 40) continue; x.fillStyle = '#ffffff2e'; for (const z of [a, b]) ngon(g, z, r, X + 1.2, Y + 2); x.fillStyle = '#5e1a0f'; for (const z of [a, b]) ngon(g, z, r, X, Y); }
+    /* bóng mềm dưới bụng, rồi bóng riêng từng bàn chân: chạm sàn thì gọn và đậm, nhấc lên thì loang và nhạt */
+    const X0 = -di * BUOC; bau(X0 + 350 + lac, 352, 300, 50, '38,8,3,.34'); bau(X0 + 690 + lac, 330, 200, 26, '38,8,3,.12');
+    for (const c of CHAN) { const [g, a, b] = c.in, X = X0 + c.b.x - c.T[0] + (g[0] + a[0] + b[0]) / 3, Y = c.san - c.T[1] + (g[1] + b[1]) / 2, k = c.b.cao / c.cao, r = c.hang > 0 ? 1 : .82; bau(X + 4, Y + 10, (40 + 14 * k) * r, (17 + 3 * k) * r, `38,8,3,${(.62 - .42 * k).toFixed(3)}`); }
   }
-  khungCon.style.transform = `translate3d(${vt * 100}vw,0,0)`;
-  const duoi = () => { if (luot % 4 == 3) { luot++; vet = []; daIn = [0, 0, 0, 0]; if (!tinh) { vt = 1.02; vao = true; } else vt = CHO[0]; noi(loi, 'Quên cái nón. Lấy xong tôi đi liền.'); } else { noi(loi, CAU[luot % 4]); luot++; } c.veLai(); };
+  /* Lần đầu thấy nó thì nó đang lén bò vào chỗ đứng, bò chậm. */
+  datO(chanChac(sangDi(CHO[0])) - (tinh ? 0 : 2.5)); dich = chanChac(sangDi(CHO[0])); khungCon.style.transform = `translate3d(${-di * BUOC * ty()}px,0,0)`;
+  const duoi = () => { if (luot % 4 == 3) { luot++; vet = []; datO(chanChac(sangDi(tinh ? CHO[0] : 1.02))); kieu = 'vao'; noi(loi, 'Quên cái nón. Lấy xong tôi đi liền.'); } else { noi(loi, CAU[luot % 4]); luot++; kieu = luot % 4 == 3 ? 'ra' : 'nhanh'; } dich = Math.max(di, chanChac(sangDi(CHO[luot % 4]))); c.veLai(); };
   khungCon.querySelector('.cham').addEventListener('click', duoi); $('#duoiSan').addEventListener('click', duoi);
 }
 
