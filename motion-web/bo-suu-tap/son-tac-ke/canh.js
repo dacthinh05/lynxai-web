@@ -129,13 +129,14 @@ void main(){ vec4 g = texture(a, u, -.6); if (g.a < .004) { c = vec4(0); return;
   const el = $('#san'), khungCon = $('#sanCon'), loi = $('#noiSan'), dau = document.createElement('canvas'), x = dau.getContext('2d'), CAU = ['Thì tôi đang đi ra nè.', 'Nhìn tôi chi, nhìn đường kìa.', 'Dấu đó của con nào chớ đâu phải tôi.'], HEP = innerWidth <= 760, CHO = HEP ? [.1, -.24, -.55, -.98] : [.42, .16, -.12, -.58]; dau.className = 'dau-chan'; dau.setAttribute('aria-hidden', 'true'); el.prepend(dau);
   /* Số pha và chỗ đạp chọn sao cho dấu chân sau rơi vào giữa hai dấu chân trước, không in chồng.
      BUOC: một chu kỳ bốn chân đi được chừng này. NHAC: phần chu kỳ mỗi chân ở trên không. Mọi số đo theo khung ảnh rộng 900. */
-  const BUOC = 128, NHAC = .32, TAU = Math.PI * 2, GIUA = (1 + NHAC) / 2, CAO_LOP = 668;
+  const BUOC = 132, NHAC = .32, TAU = Math.PI * 2, GIUA = (1 + NHAC) / 2, CAO_LOP = 668;
   /* hang: hàng của chân trong ảnh lớp. H, K, A, T: gốc chân, khớp giữa, cổ chân, mũi ngón. nha: chỗ mũi ngón giữa kỳ đạp. san: mặt sàn. pha: chéo nhau thì gần cùng pha.
      B, n2: chỗ da đổi từ ống chân sang bàn chân, ghi riêng khi ngón cái mọc sát cổ chân.
+     goi: gối gập theo kỳ bước chứ không theo bề dài chân. Chân này dạng ra phía người xem nên bề dài nhìn thấy co giãn chút ít; giữ cứng thì lúc bàn chân lùi ra sau hông gối bị ép thành chữ Z.
      in: gót và hai chùm ngón, để in dấu đúng hình bàn chân. */
   const CHAN = [
     { hang: 239, H: [214, 234], K: [246, 283], A: [228, 352], T: [226, 411], nha: 228, san: 411, pha: 0, cao: 15, u: 18, to: 0, in: [[224, 374], [193, 379], [219, 408]] },
-    { hang: 239, H: [530, 212], K: [488, 292], A: [470, 356], T: [452, 411], nha: 485, san: 411, pha: .64, cao: 14, u: 26, to: 0, in: [[469, 376], [438, 384], [457, 409]] },
+    { hang: 239, H: [530, 212], K: [488, 292], A: [470, 356], T: [452, 411], nha: 510, san: 411, pha: .65, cao: 14, u: 26, to: 0, goi: true, in: [[469, 376], [438, 384], [457, 409]] },
     { hang: -162, H: [176, 206], K: [163, 224], A: [107, 250], T: [88, 291], nha: 140, san: 301, pha: .5, cao: 11, u: 9, to: -.14, in: [[104, 262], [79, 264], [89, 288]] },
     { hang: -162, H: [546, 192], K: [597, 250], A: [594, 276], T: [609, 321], nha: 582, san: 317, pha: .14, cao: 11, u: 13, to: -.1, B: [595, 266], n2: [-.35, .94], in: [[606, 288], [576, 291], [603, 317]] },
   ];
@@ -151,6 +152,8 @@ void main(){ vec4 g = texture(a, u, -.6); if (g.a < .004) { c = vec4(0); return;
   const chanChac = v => Math.round((v - .48) * 2) / 2 + .48;
   const datO = v => { di = dich = v; van = 0; daNhac = CHAN.map(c => Math.floor(di - c.pha)); };
   /* Bàn chân i so với thân: đang đạp thì lùi đều theo quãng đường, đang nhấc thì đưa tới chỗ đạp kế. */
+  /* Góc gập gối: đạp thì duỗi dần tới gần thẳng, nhấc và đưa lên thì gập nhẹ. */
+  const gapGoi = g => g >= NHAC ? .22 - .16 * em(NHAC, 1, g) : .06 + .16 * em(0, 1, g / NHAC) + .16 * Math.sin(Math.PI * em(.15, 1, g / NHAC));
   function banChan(c) {
     const f = di - c.pha, g = f - Math.floor(f), k = g / NHAC; if (g >= NHAC) return { x: c.nha + (g - GIUA) * BUOC, cao: 0, g: -.24 * em(.78, 1, g) };
     const e = em(0, 1, k); return { x: c.nha + (g + 1 - GIUA - e) * BUOC, cao: Math.sin(Math.PI * Math.pow(k, .85)) * c.cao, g: -.24 * (1 - em(0, .7, k)) + .16 * Math.sin(Math.PI * em(.45, 1, k)) };
@@ -164,7 +167,7 @@ void main(){ vec4 g = texture(a, u, -.6); if (g.a < .004) { c = vec4(0); return;
   }
   /* Hai đoạn chân với từ gốc chân trên thân xuống đúng bàn chân dưới sàn. */
   function gap(c) {
-    const b = c.b = banChan(c), H = [0, 0]; than(...c.H, H); const T = [b.x, c.san - b.cao], n = quay(c.n, b.g), A = [T[0] + n[0], T[1] + n[1]], v = tru(A, H), d = dai(v), k = Math.max(1, d / ((c.l1 + c.l2) * .997)), l1 = c.l1 * k, l2 = c.l2 * k;
+    const b = c.b = banChan(c), H = [0, 0]; than(...c.H, H); const T = [b.x, c.san - b.cao], n = quay(c.n, b.g), A = [T[0] + n[0], T[1] + n[1]], v = tru(A, H), d = dai(v), f = di - c.pha, k = c.goi ? d / Math.sqrt(c.l1 * c.l1 + c.l2 * c.l2 + 2 * c.l1 * c.l2 * Math.cos(gapGoi(f - Math.floor(f)))) : Math.max(1, d / ((c.l1 + c.l2) * .997)), l1 = c.l1 * k, l2 = c.l2 * k;
     const m = goc(v) + c.ben * Math.acos(kep((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1)), K = [H[0] + Math.cos(m) * l1, H[1] + Math.sin(m) * l1], m2 = goc(tru(A, K)); Object.assign(c, { h: H, k: K, t: T, q: [Math.cos(m - c.g1) * k, Math.sin(m - c.g1) * k, Math.cos(m2 - c.g2) * k, Math.sin(m2 - c.g2) * k, Math.cos(b.g), Math.sin(b.g)] });
   }
   function daChan(c, X, Y, r) {
