@@ -71,3 +71,5 @@ FONT
 
 Tên tiệm, giá và lời thoại là nội dung mẫu. Con vật đều là ảnh chụp, không có ảnh nào do AI vẽ. Không phóng lớn ảnh nào.
 Cử động do con-roi.js uốn chính tấm ảnh trên lưới tam giác (WebGL2), không dùng thư viện ngoài.
+
+Ảnh hai vợ chồng (gianh.webp, gianh-nho.webp): cành cây được nối dài hai bên bằng chính đoạn cành trong ảnh.

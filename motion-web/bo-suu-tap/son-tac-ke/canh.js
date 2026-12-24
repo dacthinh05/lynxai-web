@@ -15,11 +15,11 @@ const toi = (x, dich, dt, nhanh) => tinh ? dich : x + (dich - x) * (1 - Math.exp
   const CAU = ['Vàng phố cổ. Bớt chua chút xíu.', 'Đỏ ngói. Chín quá rồi đó.', 'Hồng gạch bông. Bông thì để lại.', 'Xanh mạ. Cho tôi xin một lá.'], M = [0, 3, 2, 5], DONG = [430, 256];
   let gx = 0, gy = 0, dx = 0, dy = 0, dong = 1, lan = 0, mCu = null, mMoi = null, chon = -1, tro = null, het = 0;
   const c = new Canh(el, {
-    rong: 900, cao: 600, cot: 2, hang: 2, mau: CHUNG + `
-uniform sampler2D a; uniform vec2 nhin; uniform float dong, lan, coCu, coMoi; uniform vec3 cu, moi;
+    rong: 900, cao: 600, cot: 2, hang: 2, da: 'da-mat.png', mau: CHUNG + `
+uniform sampler2D a, b; uniform vec2 nhin; uniform float dong, lan, coCu, coMoi; uniform vec3 cu, moi;
 void main(){ vec2 p = u * vec2(900., 600.), d = (p - vec2(411., 292.)) / vec2(156., 212.); float r = length(d), w = 1. - smoothstep(.2, .97, r); vec2 s = p - nhin * w, e = s - vec2(${DONG}); float el = length(e);
   if (el < 62.) s = vec2(${DONG}) + e * mix(1. / dong, 1., smoothstep(20., 60., el));
-  vec2 v = s / vec2(900., 600.); vec3 t = texture(a, v, -.6).rgb; float mx = max(t.r, max(t.g, t.b)), mn = min(t.r, min(t.g, t.b)), da = smoothstep(.045, .19, mx - mn) * smoothstep(41., 47., el) * (1. - smoothstep(-26., 34., p.x - 578. - max(0., p.y - 430.) * 1.1)), vay = vayCua(a, v, t), hinh = clamp(dot(textureLod(a, v, 5.).rgb, S) * 1.35, .25, 1.);
+  vec2 v = s / vec2(900., 600.); vec3 t = texture(a, v, -.6).rgb; float mx = max(t.r, max(t.g, t.b)), mn = min(t.r, min(t.g, t.b)), da = smoothstep(.02, .12, mx - mn) * smoothstep(41., 47., el) * texture(b, v).r, vay = vayCua(a, v, t), hinh = clamp(dot(textureLod(a, v, 5.).rgb, S) * 1.35, .25, 1.);
   float k = smoothstep(0., 60., lan - length(p - vec2(${DONG})) + (n(p * .05) - .5) * 90. + (n(p * .25) - .5) * 24.); vec3 m = mix(t, son(cu, vay, hinh, 0.), da * coCu); m = mix(m, son(moi, vay, hinh, 0.), da * k * coMoi);
   c = vec4(m * (1. - .16 * w * dot(d, nhin / 60.)), 1); }`,
     khung(c, dt) {
@@ -35,9 +35,9 @@ void main(){ vec2 p = u * vec2(900., 600.), d = (p - vec2(411., 292.)) / vec2(15
   lay.addEventListener('click', () => { doiSo({ mau: +lay.dataset.i }); lay.textContent = 'Lấy rồi, ghi vô phiếu'; });
 }
 
-/* 2. Đo tường bằng lưỡi. Lưỡi là lưỡi thật trong ảnh, cắt làm ba khúc: gốc, thân kéo dài được, đầu dính. */
+/* 2. Đo tường bằng lưỡi. Lưỡi là lưỡi thật trong ảnh, chót lưỡi dính vào đầu thước dây. */
 {
-  const el = $('#luoi'), loi = $('#noiLuoi'), dai = $('#dai'), ve = document.createElement('canvas'), x = ve.getContext('2d'), MIENG = 482, DAI = 410, X0 = 70, Y0 = 152; ve.className = 've'; ve.setAttribute('aria-hidden', 'true');
+  const el = $('#luoi'), loi = $('#noiLuoi'), dai = $('#dai'), ve = document.createElement('canvas'), x = ve.getContext('2d'), MIENG = 482, DAI = 410; ve.className = 've'; ve.setAttribute('aria-hidden', 'true');
   const CAU = [d => `${met(d)}. Tường nhà chị hơi mặn.`, d => `Đo lại, ${met(d).toLowerCase()}. Hồi nãy dính bụi.`, d => `${met(d)}. Mỏi lưỡi rồi nha.`, d => `${met(d)}. Ai mới sơn mà không nói?`], MAU_DO = [9, 4.5, 11.5, 7]; let luot = 0, anh = null, phong = 0, dayDau = 0; const L = new LoXo(0, 520, 26);
   const c = new Canh(el, {
     rong: 900, cao: 600, cot: 60, hang: 40,
@@ -48,14 +48,23 @@ void main(){ vec2 p = u * vec2(900., 600.), d = (p - vec2(411., 292.)) / vec2(15
       if (tinh) L.dat(dich); else { L.di(dt); dayDau *= Math.exp(-dt * 6); } c.ve(); veLuoi(c, Math.max(0, L.x));
     },
   });
+  /* Lưỡi là thước dây: gốc ló ra từ miệng, đầu móc kẹp chót lưỡi thật cắt trong ảnh. Số đếm từ đầu móc, nên số nằm ở miệng là số đo. */
   function veLuoi(c, T) {
-    const s = c.dat[2] * c.q, W = c.cv.width, H = c.cv.height; if (ve.width != W || ve.height != H) { ve.width = W; ve.height = H; } ve.style.cssText = c.cv.style.cssText; x.setTransform(s, 0, 0, s, 0, 0); x.clearRect(0, 0, 900, 600); if (!anh) return;
-    const f = anh.width / 418, cat = (a, b, dx, dw, k = 1) => { x.drawImage(anh, (a - X0) * f, 0, (b - a) * f, anh.height, dx, 217 - (217 - Y0) * k, dw, 100 * k); }, goc = 70, st = kep((T - goc) / 170 + .06, .24, 1), dau = 120 * st, than = Math.max(0, T - goc - dau), lui = Math.max(0, goc + dau - T);
-    x.save(); x.beginPath(); x.moveTo(-9, -9); x.lineTo(490, -9); x.lineTo(490, 262); x.lineTo(MIENG - 5, 262); x.lineTo(-9, 420); x.clip(); x.translate(lui, lui * .55); if (T > 4) { cat(412, 488, 412, 76); if (than > .3) cat(190, 412, 412 - than, than + .6); cat(70, 190, 412 - than - dau, dau + .8, .45 + .55 * st); } x.restore();
-    /* thước dây kéo ra theo đầu lưỡi */
-    const p = MIENG - T, hep = c.W <= 760, y = 266, h = hep ? 38 : 21; if (T < 16) return; const m = DAI / 12, g = x.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, '#ffe25e'); g.addColorStop(.35, '#ffd21c'); g.addColorStop(1, '#d9a800'); x.fillStyle = '#0003'; x.fillRect(p, y + 3, T, h); x.fillStyle = g; x.fillRect(p, y, T, h); x.fillStyle = '#1b1713'; x.textAlign = 'right'; x.font = `700 ${hep ? 25 : 11}px Hep, sans-serif`;
-    for (let i = 1; i * m / 4 <= T; i++) { const a = MIENG - i * m / 4, chan = i % 4 == 0; x.fillRect(a, y, chan ? 1.1 : .6, chan ? h : h * .3); if (chan && a > p + 2 && (!hep || i % 8 == 0)) x.fillText(i / 4, a + (hep ? 28 : 13.5), y + h * .79); }
-    const k = x.createLinearGradient(p - 5, 0, p + 3, 0); k.addColorStop(0, '#7d868b'); k.addColorStop(.45, '#f3f6f7'); k.addColorStop(1, '#6b757b'); x.fillStyle = k; x.fillRect(p - 5, y - 4, 7, h + 9);
+    const s = c.dat[2] * c.q, W = c.cv.width, H = c.cv.height; if (ve.width != W || ve.height != H) { ve.width = W; ve.height = H; } ve.style.cssText = c.cv.style.cssText; x.setTransform(s, 0, 0, s, 0, 0); x.clearRect(0, 0, 900, 600); if (!anh || T < 16) return;
+    const D = T * .82, hep = c.W <= 760, ban = hep ? 28 : 18, nho = kep(D / 80), gx = MIENG - dayDau, gy = 242 - dayDau * .25, dx = MIENG - D, dy = 242 - 34 * em(0, 220, D), n = Math.max(12, Math.ceil(D / 4)), P = [];
+    const B = [[gx, gy], [gx - D * .24, gy - Math.min(D * .15, 44)], [dx + D * .34, dy - 6 + D * .035], [dx, dy]]; let dai_ = 0;
+    for (let i = 0; i <= n; i++) { const k = i / n, o = 1 - k, w = [o * o * o, 3 * o * o * k, 3 * o * k * k, k * k * k], v = [3 * o * o, 6 * o * k, 3 * k * k], X = B.reduce((t, b, i) => t + b[0] * w[i], 0), Y = B.reduce((t, b, i) => t + b[1] * w[i], 0), tx = v.reduce((t, a, i) => t + a * (B[i + 1][0] - B[i][0]), 0), ty = v.reduce((t, a, i) => t + a * (B[i + 1][1] - B[i][1]), 0), d = Math.hypot(tx, ty) || 1; if (i) dai_ += Math.hypot(X - P[i - 1].X, Y - P[i - 1].Y); P.push({ X, Y, nx: ty / d, ny: -tx / d, l: dai_ }); }
+    for (const p of P) p.b = (6 + (ban - 6) * em(0, 46, p.l)) * nho;
+    /* dải thước, a và b tính từ mép trên (0) tới mép dưới (1) */
+    const mep = (p, k) => [p.X - p.nx * p.b * (.5 - k), p.Y - p.ny * p.b * (.5 - k)], dai2 = (a, b, mau) => { x.fillStyle = mau; x.beginPath(); P.forEach((p, i) => x[i ? 'lineTo' : 'moveTo'](...mep(p, a))); for (let i = P.length; i--;) x.lineTo(...mep(P[i], b)); x.fill(); };
+    dai2(0, 1, '#b98a00'); dai2(.03, .95, '#f6c514'); dai2(.03, .42, '#ffd72e'); dai2(.1, .24, '#ffe978'); dai2(.76, .95, '#dba905');
+    const tai_ = l => { const q = dai_ - l; let i = 1; while (i < n && P[i].l < q) i++; const a = P[i - 1], b = P[i], k = kep((q - a.l) / (b.l - a.l || 1)), r = {}; for (const z in a) r[z] = a[z] + (b[z] - a[z]) * k; return r; }, m = dai_ / (T / DAI * 12), nac = hep ? 2 : 4;
+    x.strokeStyle = x.fillStyle = '#1b1713'; x.textAlign = 'right'; x.font = `700 ${hep ? 20 : 11.5}px Hep, sans-serif`;
+    for (let i = 1; i * m / nac < dai_ - 5; i++) { const p = tai_(i * m / nac), chan = i % nac == 0; x.lineWidth = chan ? 1.2 : .7; x.beginPath(); x.moveTo(...mep(p, .03)); x.lineTo(...mep(p, chan ? .95 : .3)); x.stroke();
+      if (chan && p.b > ban * .9 && (!hep || i / nac % 2 == 0)) { const q = tai_(i * m / nac - (hep ? 11 : 6)); x.save(); x.translate(...mep(q, .86)); x.rotate(Math.atan2(-q.nx, q.ny)); x.fillText(i / nac, hep ? 8 : 3.5, 0); x.restore(); } }
+    /* chót lưỡi trong ảnh, rồi móc thép kẹp lên cuống của nó */
+    const e = P[n], goc = Math.atan2(-e.nx, e.ny), f = anh.width / 418, r = 74 * nho, co = r / 122; x.save(); x.translate(e.X, e.Y); x.rotate(goc * .5); x.drawImage(anh, 0, 0, 122 * f, anh.height, -r + 5 * nho, -65.5 * co, r, 100 * co); x.restore();
+    x.save(); x.translate(e.X, e.Y); x.rotate(goc); const h = ban * nho / 2 + 2, k = x.createLinearGradient(-5, 0, 5, 0); k.addColorStop(0, '#737c81'); k.addColorStop(.4, '#f3f6f7'); k.addColorStop(1, '#8b959a'); x.fillStyle = k; x.beginPath(); x.roundRect(-4, -h, 8, h * 2, 1.5); x.fill(); x.fillStyle = '#4b5256'; for (const y of [-.45, .45]) { x.beginPath(); x.arc(.5, y * h, 1.1, 0, 7); x.fill(); } x.restore();
   }
   const ghi = () => { const k = tinhTien(); dai.value = so.dai; dai.setAttribute('aria-valuetext', met(so.dai)); $('#soDo').textContent = met(so.dai); $('#soLon').textContent = `${keLon(k.son.n)}, ${k.son.g.toLocaleString('vi-VN')}\u00a0đ`; };
   theoDoi(() => { ghi(); c.veLai(); }); dai.addEventListener('input', () => { phong = 0; doiSo({ dai: +dai.value }); if (so.dai >= 11.5) noi(loi, 'Tường nhà ai mà dài dữ.'); });
@@ -68,21 +77,21 @@ void main(){ vec2 p = u * vec2(900., 600.), d = (p - vec2(411., 292.)) / vec2(15
   const chung = TUONG + `uniform vec3 trai, phai; uniform float ranh, q, cao; uniform vec2 kho;
 float ben(vec2 v){ float x = v.x / kho.x, y = v.y / kho.y, j = floor(y * 9.); return smoothstep(-.0012, .0012, x - ranh - (h(vec2(j, 3.)) - .5) * .07 * step(.004, ranh) * step(ranh, .996) - (n(v * vec2(.012, .16)) - .5) * .028 - (n(v * vec2(.2, .5)) - .5) * .006); }`;
   const c = new Canh(el, {
-    rong: 900, cao: 408, cot: 110, hang: 50, da: 'da-gianh.png', mau: CHUNG + chung + `
+    rong: 1160, cao: 408, cot: 140, hang: 50, da: 'da-gianh.png', mau: CHUNG + chung + `
 uniform sampler2D a, b; uniform float nen; uniform vec3 con;
 void main(){ vec2 v = vec2(gl_FragCoord.x / q, kho.y - gl_FragCoord.y / q); float k = ben(v); vec3 w = mix(trai, phai, k);
-  if (nen > .5) { vec2 p = (v - con.xy - vec2(15., 22.) * con.z) / con.z / vec2(900., 408.); float b1 = textureLod(a, clamp(p, 0., 1.), log2(float(textureSize(a, 0).x) / 1280.) + 4.4).a * smoothstep(-.03, .03, p.y) * smoothstep(1.03, .97, p.y); c = vec4(matTuong(w, v) * (1. - .34 * b1), 1); return; }
+  if (nen > .5) { vec2 p = (v - con.xy - vec2(15., 22.) * con.z) / con.z / vec2(1160., 408.); float b1 = textureLod(a, clamp(p, 0., 1.), log2(float(textureSize(a, 0).x) / 1280.) + 4.4).a * smoothstep(-.03, .03, p.y) * smoothstep(1.03, .97, p.y); c = vec4(matTuong(w, v) * (1. - .34 * b1), 1); return; }
   vec4 g = texture(a, u, -.6); if (g.a < .004) { c = vec4(0); return; } vec3 t = g.rgb / g.a; vec4 d = texture(b, u); float dom = smoothstep(.05, .3, t.r - t.g); vec3 m = son(w, vayCua(a, u, t), d.b, dom * .6); c = vec4(mix(t, m, d.g * (1. - .55 * dom)) * g.a, g.a); }`,
-    uon(x, y, r) { const cao = em(238, 60, y) * em(150, 330, x); r[0] = x + cao * nghieng * 22; r[1] = y + cao * (Math.sin(c.t * 1.7) * -1.4 - rung * Math.abs(Math.sin(c.t * 24)) * 5) + em(260, 330, y) * em(190, 90, x) * Math.sin(c.t * 1.2) * 2; if (x < 190 && y > 262) r[0] += em(262, 380, y) * (Math.sin(c.t * 1.1) * 5 + nghieng * -14); },
+    uon(X, y, r) { const x = X - 110, cao = em(238, 60, y) * em(150, 330, x); r[0] = X + cao * nghieng * 22; r[1] = y + cao * (Math.sin(c.t * 1.7) * -1.4 - rung * Math.abs(Math.sin(c.t * 24)) * 5) + em(260, 330, y) * em(190, 90, x) * Math.sin(c.t * 1.2) * 2; if (x < 190 && y > 262) r[0] += em(262, 380, y) * (Math.sin(c.t * 1.1) * 5 + nghieng * -14); },
     khung(c, dt) { if (tinh) ranh.dat(ranh.dich); else { ranh.di(dt); nghieng = toi(nghieng, kep(ranh.v * .9, -1, 1), dt, 9); rung *= Math.exp(-dt * 4); }
       const { roi } = c, chungU = (g, r) => gan(g, r, { trai: HONG, phai: XANH, ranh: ranh.x, q: c.q, kho: [c.W, c.H], con: c.dat });
       /* cùng một chương trình vẽ hai lượt: lượt đầu trải ra cả bức tường, lượt sau là con vật */
       c.ve((g, r) => {
-        chungU(g, r); const vuong = new Float32Array(roi.q.length); for (let i = 0, k = 0; k < vuong.length; i += 2, k += 3) { vuong[k] = roi.goc[i] / 900 * c.W; vuong[k + 1] = roi.goc[i + 1] / 408 * c.H; }
+        chungU(g, r); const vuong = new Float32Array(roi.q.length); for (let i = 0, k = 0; k < vuong.length; i += 2, k += 3) { vuong[k] = roi.goc[i] / 1160 * c.W; vuong[k + 1] = roi.goc[i + 1] / 408 * c.H; }
         gan(g, r, { nen: 1, dat: [0, 0, 1] }); g.bufferSubData(g.ARRAY_BUFFER, 0, vuong); g.drawElements(g.TRIANGLES, roi.so, g.UNSIGNED_SHORT, 0); gan(g, r, { nen: 0, dat: c.dat }); g.bufferSubData(g.ARRAY_BUFFER, 0, roi.q);
       });
     },
-    dat(w, h) { const hep = w <= 760, s = w * (hep ? 1.2 : 1) / 900; return [hep ? -w * .08 : 0, h - 408 * s - (hep ? 74 : 0), s]; },
+    dat(w, h) { const hep = w <= 760, s = hep ? w * 1.2 / 900 : w / 1160; return [hep ? -w * .2267 : 0, h - 408 * s - (hep ? 74 : w <= 1180 ? 84 : 0), s]; },
   });
   const LAN = { vo: ['Qua bên này rồi. Nhột.', 'Kéo nữa là tôi rách.'], chong: ['Ủa, hồng lấn qua kìa.', 'Từ từ, còn cái đầu.'] };
   const keo = phe => { const xong = ranh.dich < .02 || ranh.dich > .98; if (xong) { ranh.dich = .5; noi(loi, 'Rồi, cãi lại từ đầu.'); } else { const d = kep(ranh.dich + (phe == 'vo' ? -.2 : .2), 0, 1); ranh.dich = d < .12 ? -.06 : d > .88 ? 1.06 : d; noi(loi, ranh.dich < 0 ? 'Xanh hết. Anh đi lấy cọ đi.' : ranh.dich > 1 ? 'Hồng thiệt hả? Chị để yên vậy luôn?' : LAN[phe][luot++ % 2]); } rung = 1; el.dataset.ben = ranh.dich < 0 ? 'vo' : ranh.dich > 1 ? 'chong' : ''; c.veLai(); };
@@ -95,8 +104,13 @@ void main(){ vec2 v = vec2(gl_FragCoord.x / q, kho.y - gl_FragCoord.y / q); floa
   const c = new Canh(el, {
     rong: 900, cao: 395.4, cot: 120, hang: 56, nguoc: true, da: 'da-tuong.png', mau: CHUNG + `
 uniform sampler2D a, b; uniform float lop, quet; uniform vec3 mau;
-vec3 phu(float k, vec3 t, float vay, vec3 d, vec2 p){ if (k < .5) return t; float mat = d.b, sang = mix(1.02, .8, mat) * (.9 + .16 * smoothstep(.0, .5, dot(textureLod(a, u, 6.).rgb, S))), day = k < 1.5 ? .5 : k < 2.5 ? .34 : .13; vec3 m = (k < 1.5 ? vec3(.93, .92, .88) : mau) * sang * mix(1., vay, day);
-  float lem = k < 1.5 ? smoothstep(.62, .8, n(p * vec2(.03, .11)) * .6 + n(p * .22) * .4) * .55 : k < 2.5 ? smoothstep(.42, .72, n(p * vec2(.018, .09)) * .65 + n(p * .16) * .35) * .62 : 0.; vec3 duoi = k < 1.5 ? t : vec3(.93, .92, .88) * sang * mix(1., vay, .5); return mix(m, duoi, lem); }
+/* Sơn quét bằng cọ khô: vệt lông cọ chạy theo chiều quét, chỗ lồi của xi măng ăn sơn trước, chỗ lõm thì sót. */
+vec2 an(vec2 p, float vay, float s, float du){ p.y += (n(vec2(p.x * .011, s)) - .5) * 9. + (n(vec2(p.x * .05, s + 4.)) - .5) * 1.6;
+  float soi = n(vec2(p.x * .012 + s, p.y * 1.25)) * .4 + n(vec2(p.x * .034, p.y * .55 + s)) * .32 + n(vec2(p.x * .1 + s, p.y * 2.3)) * .28, kho = smoothstep(.34, .74, n(vec2(p.x * .0075 + s, p.y * .055)) * .68 + n(vec2(p.x * .021, p.y * .16 + s)) * .32);
+  return vec2(smoothstep(-.045, .045, soi - .5 + (vay - 1.) * .55 + du - kho * .46), 1. + (soi - .5) * .2 + (n(p * vec2(.9, 2.6)) - .5) * .05); }
+vec3 phu(float k, vec3 t, float vay, vec3 d, vec2 p){ if (k < .5) return t; float sang = mix(1.02, .8, d.b) * (.9 + .16 * smoothstep(.0, .5, dot(textureLod(a, u, 6.).rgb, S)));
+  vec2 e = an(p, vay, 3., .46); vec3 lot = mix(t, vec3(.9, .89, .85) * sang * mix(1., vay, .24) * e.y, e.x); if (k < 1.5) return lot;
+  e = an(p, vay, 11., .3); if (k < 2.5) return mix(lot, mau * sang * mix(1., vay, .24) * e.y, e.x); return mau * sang * mix(1., vay, .13) * mix(1., e.y, .35); }
 void main(){ vec4 g = texture(a, u, -.6); if (g.a < .004) { c = vec4(0); return; } vec3 t = g.rgb / g.a; vec4 d = texture(b, u); vec2 p = u * vec2(900., 395.); float vay = vayCua(a, u, t), j = floor(p.y / 24.), k = smoothstep(0., .012, quet * 1.5 - u.x - h(vec2(j, lop)) * .28 - (n(p * vec2(.02, .5)) - .5) * .09);
   vec3 cu = phu(lop - 1., t, vay, d.rgb, p), m = mix(lop < .5 ? phu(3., t, vay, d.rgb, p) : cu, phu(lop, t, vay, d.rgb, p), k); float uot = lop > .5 ? k * (1. - smoothstep(.0, .5, quet * 1.5 - u.x)) * step(quet, .99) : 0.; c = vec4(mix(t, m * (1. - .1 * uot), d.g) * g.a, g.a); }`,
     uon(x, y, r) { const dat = em(172, 120, y); let a = x + dat * (Math.sin(c.t * 1.3) * 2.4 + dua * Math.sin(c.t * 9) * 7), b = y; const w = em(390, 60, x) * em(166, 150, y); if (w > 0 && y < 166) { const g = w * w * (Math.sin(c.t * .9) * .03 - dua * .34 * Math.abs(Math.sin(c.t * 4.6))), dx = a - 390, dy = b - 78; a = 390 + dx * Math.cos(g) - dy * Math.sin(g); b = 78 + dx * Math.sin(g) + dy * Math.cos(g); } r[0] = a; r[1] = b; },
