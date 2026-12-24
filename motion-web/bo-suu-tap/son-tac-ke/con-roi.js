@@ -10,7 +10,7 @@ void main(){ if (bong.a > 0.) { float k = log2(float(textureSize(a, 0).x) / 1280
 export class ConRoi {
   /* rong, cao: cỡ ảnh. cot, hang: số ô lưới. nguoc: vẽ hàng dưới trước để phần trên đè lên phần dưới. */
   constructor(canvas, { rong, cao, cot = 60, hang = 40, nguoc = false, mau = MAU }) {
-    const g = this.g = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!g) throw Error('Máy không có WebGL2');
+    const g = this.g = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false }); if (!g) throw Error('Máy không có WebGL2');
     Object.assign(this, { c: canvas, rong, cao, cot, hang }); const p = this.p = g.createProgram();
     for (const [k, s] of [[g.VERTEX_SHADER, DINH], [g.FRAGMENT_SHADER, mau]]) { const o = g.createShader(k); g.shaderSource(o, s); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw Error(g.getShaderInfoLog(o)); g.attachShader(p, o); }
     g.bindAttribLocation(p, 0, 'p'); g.bindAttribLocation(p, 1, 'q'); g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw Error(g.getProgramInfoLog(p)); g.useProgram(p); this.cho = {};
@@ -22,12 +22,18 @@ export class ConRoi {
     g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ELEMENT_ARRAY_BUFFER, new Uint16Array(i), g.STATIC_DRAW); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
   }
   u(ten) { return this.cho[ten] ??= this.g.getUniformLocation(this.p, ten); }
-  /* Nạp ảnh vào ô số "o". Gọi lại với cùng ô thì thay ảnh. tho: giữ nguyên số trong tệp, dùng cho bản đồ dữ liệu. */
+  /* Nạp ảnh vào ô số "o". Mỗi ô nạp một lần. tho: giữ nguyên số trong tệp, dùng cho bản đồ dữ liệu. */
   nap(ten, nguon, o = 0, tho = false) {
     const g = this.g; this.anh ??= {}; g.activeTexture(g.TEXTURE0 + o); g.bindTexture(g.TEXTURE_2D, this.anh[ten] ??= g.createTexture());
-    g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !tho); g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL, tho ? g.NONE : g.BROWSER_DEFAULT_WEBGL); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, nguon); if (!tho) g.generateMipmap(g.TEXTURE_2D);
+    g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !tho); g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL, tho ? g.NONE : g.BROWSER_DEFAULT_WEBGL); 
+    /* Kho ảnh cấp một lần đúng cỡ rồi chép từng dải mỏng, khỏi phải mở thêm một bộ đệm to bằng cả tấm ảnh. */
+    const w = nguon.naturalWidth || nguon.width, h = nguon.naturalHeight || nguon.height; g.texStorage2D(g.TEXTURE_2D, tho ? 1 : Math.floor(Math.log2(Math.max(w, h))) + 1, g.RGBA8, w, h);
+    for (let y = 0, d = Math.max(16, Math.floor(1e6 / w / 4)); y < h; y += d) { g.pixelStorei(g.UNPACK_SKIP_ROWS, y); g.texSubImage2D(g.TEXTURE_2D, 0, 0, y, w, Math.min(d, h - y), g.RGBA, g.UNSIGNED_BYTE, nguon); } g.pixelStorei(g.UNPACK_SKIP_ROWS, 0);
+    if (!tho) g.generateMipmap(g.TEXTURE_2D);
     for (const [a, b] of [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, tho ? g.LINEAR : g.LINEAR_MIPMAP_LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]]) g.texParameteri(g.TEXTURE_2D, a, b); g.uniform1i(this.u(ten), o);
   }
+  /* Trả hết bộ nhớ đồ họa. Khung vẽ này không dùng lại được, lần sau dựng khung mới. */
+  huy() { const { g } = this; for (const t of Object.values(this.anh || {})) g.deleteTexture(t); g.getExtension('WEBGL_lose_context')?.loseContext(); this.c.width = this.c.height = 0; }
   khoAnh(rong, cao) { if (this.rong == rong && this.cao == cao) return; const { goc } = this; for (let i = 0; i < goc.length; i += 2) { goc[i] *= rong / this.rong; goc[i + 1] *= cao / this.cao; } this.rong = rong; this.cao = cao; }
   kho(w, h, q) { this.w = w; this.h = h; const a = Math.round(w * q), b = Math.round(h * q); if (this.c.width != a || this.c.height != b) { this.c.width = a; this.c.height = b; } }
   /* uon(x, y, ra): nhận điểm trên ảnh, ghi chỗ mới vào ra[0], ra[1], độ sáng thêm vào ra[2]. dat: góc trái trên và tỷ lệ của ảnh trong khung vẽ. bong: độ lệch và màu của bóng đổ. */

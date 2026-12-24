@@ -42,7 +42,8 @@ void main(){ vec2 p = u * vec2(900., 600.), d = (p - vec2(411., 292.)) / vec2(15
   const c = new Canh(el, {
     rong: 900, cao: 600, cot: 60, hang: 40,
     uon(a, b, r) { const k = em(120, 20, Math.hypot(a - 520, b - 252)); r[0] = a - dayDau * k; r[1] = b - dayDau * .25 * k; },
-    chuan(c) { c.cv.after(ve); tai(el.dataset.luoi).then(i => { anh = i; c.veLai(); }); },
+    chuan(c) { c.cv.after(ve); if (!anh) tai(el.dataset.luoi).then(i => { anh = i; c.veLai(); }); },
+    nha() { ve.remove(); ve.width = ve.height = 0; },
     khung(c, dt) {
       const dich = DAI * so.dai / 12; if (phong > 0) { phong -= dt; L.dich = phong > 0 ? 0 : dich; if (phong <= 0) { L.v += 900; dayDau = 14; } } else L.dich = dich;
       if (tinh) L.dat(dich); else { L.di(dt); dayDau *= Math.exp(-dt * 6); } c.ve(); veLuoi(c, Math.max(0, L.x));
@@ -126,7 +127,7 @@ void main(){ vec4 g = texture(a, u, -.6); if (g.a < .004) { c = vec4(0); return;
   const el = $('#san'), khungCon = $('#sanCon'), loi = $('#noiSan'), dau = document.createElement('canvas'), x = dau.getContext('2d'), CAU = ['Thì tôi đang đi ra nè.', 'Nhìn tôi chi, nhìn đường kìa.', 'Dấu đó của con nào chớ đâu phải tôi.'], CHO = innerWidth <= 760 ? [.1, -.24, -.55, -1.15] : [.42, .16, -.12, -1.15]; dau.className = 'dau-chan'; dau.setAttribute('aria-hidden', 'true'); el.prepend(dau);
   const CHAN = [[86, 287], [222, 405], [454, 410], [606, 318]]; let vt = CHO[0], luot = 0, buocDi = 0, nhanh = 0, vet = [], daIn = [0, 0, 0, 0], vao = false;
   const c = new Canh(khungCon, {
-    rong: 900, cao: 469.7, cot: 100, hang: 56, le: .03,
+    rong: 900, cao: 469.7, cot: 100, hang: 56, le: .03, nha() { dau.width = dau.height = 0; },
     uon(X, Y, r) { let a = X, b = Y; const di = nhanh, th = buocDi; for (const [cx, x0, x1, y0, pha] of [[86, 60, 158, 226, 0], [222, 158, 300, 214, 3.1], [454, 400, 540, 214, .2], [606, 540, 640, 190, 3.3]]) { const w = em(x0 - 14, x0 + 14, X) * em(x1 + 14, x1 - 14, X) * em(y0, 400, Y); if (w > 0) { a += w * di * Math.sin(th + pha) * 46; b -= w * di * Math.max(0, Math.cos(th + pha)) * 26; } }
       const than = em(300, 150, Y); a += than * (di * Math.sin(th * 2) * 8 + Math.sin(c.t * 1.2) * 1.6); b += than * di * Math.cos(th * 2) * 3; const du = em(560, 880, X) * em(260, 200, Y); b += du * du * (Math.sin(c.t * 1.4) * 7 + di * Math.sin(th) * 16); r[0] = a; r[1] = b; },
     khung(c, dt) {
