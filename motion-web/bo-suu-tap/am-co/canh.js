@@ -8,10 +8,11 @@ export class Canh {
   /* viec: { dat(s), buoc(s, dt), ve(s), vao(s) }. buoc tính, ve vẽ, vao chạy một lần lúc cảnh vào tầm nhìn. */
   constructor(sel, viec) {
     Object.assign(this, { el: $(sel), viec, t: 0, thay: false, but: null, daVao: false, mo: [0, 0] }); this.cv = document.createElement('canvas'); this.cv.className = 've'; this.cv.setAttribute('aria-hidden', 'true'); this.cv.width = this.cv.height = 0; this.el.append(this.cv); this.loi = this.el.querySelector('.noi'); ds.add(this);
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) this.xin(); else this.nha(); }, { rootMargin: '35% 0px' }).observe(this.el);
-    new IntersectionObserver(([e]) => { this.thay = e.isIntersecting; if (!this.thay) return; if (!this.daVao && e.intersectionRatio >= .3) { this.daVao = true; viec.vao?.(this); } if (tinh) this.veLai(); }, { threshold: [0, .3] }).observe(this.el);
+    new IntersectionObserver(x => { if (x.at(-1).isIntersecting) this.xin(); else if (!this.trongMan()) this.nha(); }, { rootMargin: '60% 0px' }).observe(this.el);
+    new IntersectionObserver(x => { const e = x.at(-1); this.thay = e.isIntersecting; if (!this.thay) return; if (!this.daVao && e.intersectionRatio >= .3) { this.daVao = true; viec.vao?.(this); } if (tinh) this.veLai(); }, { threshold: [0, .3] }).observe(this.el);
     new ResizeObserver(() => { if (this.but && (Math.abs(this.el.clientWidth - this.W) > 1 || Math.abs(this.el.clientHeight - this.H) > 2)) { this.nha(); this.xin(); } }).observe(this.el);
   }
+  trongMan() { const r = this.el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
   xin() {
     if (this.but) return; const W = this.W = this.el.clientWidth, H = this.H = this.el.clientHeight; this.nho = W < 761; const D = this.D = Math.min(devicePixelRatio || 1, 2, Math.sqrt(8e6 / (W * H))); this.cv.width = Math.round(W * D); this.cv.height = Math.round(H * D); this.c = this.cv.getContext('2d'); this.but = new But(this.c, D); const r0 = this.el.getBoundingClientRect().top, o = q => this.el.querySelector(q)?.getBoundingClientRect(); this.tren = (o('.chu')?.bottom ?? r0) - r0; this.duoi = (o('.duoi')?.top ?? r0 + H) - r0;   // khoảng trống giữa chữ và nút, màn hẹp đặt hình vào đây
     this.viec.dat(this); this.noiRong = 0; this.veLai();
@@ -28,6 +29,8 @@ export class Canh {
     p.style.transform = `translate(${kep(phai ? x - this.noiRong : x, 10, this.W - this.noiRong - 10)}px,${y - this.noiCao}px)`;
   }
 }
+/* Nhảy xa hoặc máy đang nghẽn thì tin báo cảnh tới gần tới trễ một nhịp. Sự kiện cuộn chạy trước khi màn hình được vẽ, nên cảnh nào đã hiện mà chưa có khung vẽ thì xin ngay ở đây, khách không thấy khung trống. */
+addEventListener('scroll', () => { for (const s of ds) if (!s.but && s.trongMan()) s.xin(); }, { passive: true });
 /* Kéo bằng chuột hay ngón tay trên một vùng của cảnh. nhan(x, y, e) trả false thì bỏ qua. */
 export function keo(el, s, { nhan, di, tha }) {
   let co = false; const o = e => { const r = s.cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
