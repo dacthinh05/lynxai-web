@@ -1,0 +1,25 @@
+# Kho này công khai và là trang đang chạy: tệp nào lọt vào đây là ai cũng tải được.
+
+# Khóa và cấu hình riêng
+.env*
+*.pem
+*.key
+
+# Thư viện cài về, tệp máy tự sinh
+node_modules/
+__pycache__/
+*.pyc
+
+# Thư mục nháp, kế hoạch nội bộ, tệp tạm
+/nhap/
+/tmp/
+/plans/
+*.tmp
+*.log
+
+# Tệp tạm của Office và hệ điều hành
+~$*
+.~lock.*#
+.DS_Store
+Thumbs.db
+desktop.ini

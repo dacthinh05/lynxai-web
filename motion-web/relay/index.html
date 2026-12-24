@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f8ec"><title>Relay · Một yêu cầu qua ba chặng</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Lynx AI">
+<meta property="og:url" content="https://lynxai.vn/motion-web/relay/">
+<meta property="og:title" content="Relay · Một yêu cầu qua ba chặng">
+<meta property="og:description" content="Theo dõi yêu cầu RF-018 từ hộp thư đến lúc đóng. Thử phân tuyến trên dữ liệu giả lập.">
+<meta property="og:image" content="https://lynxai.vn/anh/gui-link-motion-web-1.jpg">
+<meta property="og:image:secure_url" content="https://lynxai.vn/anh/gui-link-motion-web-1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Làm web cho tiệm bạn, Lynx AI. Ba mẫu web: tiệm móng, đèn lồng lụa và nhà trẻ thú cưng.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Relay · Một yêu cầu qua ba chặng">
+<meta name="twitter:description" content="Theo dõi yêu cầu RF-018 từ hộp thư đến lúc đóng. Thử phân tuyến trên dữ liệu giả lập.">
+<meta name="twitter:image" content="https://lynxai.vn/anh/gui-link-motion-web-1.jpg">
+<meta name="twitter:image:alt" content="Làm web cho tiệm bạn, Lynx AI. Ba mẫu web: tiệm móng, đèn lồng lụa và nhà trẻ thú cưng.">
+<meta name="description" content="Theo dõi yêu cầu RF-018 từ hộp thư đến lúc đóng. Thử phân tuyến trên dữ liệu giả lập.">
+<link rel="stylesheet" href="../assets/lr-base.css"><link rel="stylesheet" href="relay.css"><link rel="stylesheet" href="dispatch-view.css?v=1"><script defer src="dispatch-view.js?v=1"></script><script defer src="relay.js?v=pilot-2"></script><link rel="canonical" href="https://lynxai.vn/motion-web/relay/"></head>
+<body>
+<header class="mast wrap"><a class="brand" href="#relay"><i class="relay-mark" aria-hidden="true"></i> Relay</a><a href="../#gallery">← Bộ sưu tập</a></header>
+<main id="relay">
+<section class="relay-hero wrap" aria-labelledby="title">
+ <div><p class="kicker"><i></i> Phần mềm điều phối / Hồ sơ 018</p><h1 id="title">Ai đang xử lý<br><span>yêu cầu này?</span></h1></div>
+ <div class="lede"><p>Theo dõi một lần đổi lịch giao từ lúc hộp thư nhận yêu cầu đến khi khách nhận ngày mới.</p><a class="action dark" href="#ban-thu">Thử bàn điều phối <b aria-hidden="true">↘</b></a></div>
+</section>
+<section class="relay-scroll wrap" aria-label="Hành trình yêu cầu RF-018">
+ <div class="flow" data-phase="0">
+  <div class="flow-top"><span><i></i> Bản xem thử</span><button type="button" id="motion" data-js>Tạm dừng chuyển động</button></div>
+  <div class="route-track" aria-hidden="true"><div class="track-line"><i></i></div><div class="marker marker-a"></div><div class="marker marker-b"></div><div class="marker marker-c"></div><div class="signal"></div></div>
+  <div class="phase-select" data-js aria-label="Chọn chặng minh họa">
+   <button data-jump="0" type="button" aria-pressed="true"><small>01</small> Nhận</button><button data-jump="1" type="button" aria-pressed="false"><small>02</small> Giao</button><button data-jump="2" type="button" aria-pressed="false"><small>03</small> Xong</button>
+  </div>
+  <div class="ticket"><div class="ticket-id"><span>RF-018</span><span id="badge">MỚI NHẬN</span></div><h2>Đổi lịch giao đơn 482</h2><p id="ticket-note">Cửa hàng xin dời lịch giao từ thứ Ba sang thứ Năm, cùng khung giờ buổi sáng.</p><div class="ticket-meta"><span id="ticket-owner">Hộp thư chung</span><time id="ticket-time">09:04</time></div></div>
+ </div>
+ <div class="flow-story">
+  <article class="flow-step" id="ch-1" data-step="0"><div><p class="kicker">01 / 09:04</p><h2>Nhận yêu cầu.</h2><p>Hộp thư chung nhận tin từ cửa hàng. Người trực ghi mã đơn 482 và khung giờ mới vào cùng một phiếu để nhóm sau khỏi phải hỏi lại.</p><small>Đang ở: Hộp thư chung</small></div></article>
+  <article class="flow-step" id="ch-2" data-step="1"><div><p class="kicker">02 / 09:12</p><h2>Giao đúng người.</h2><p>Đơn chưa lên xe. Nhóm Kho vận có thể dời chỗ trên chuyến sáng thứ Năm nên nhận xử lý. Phần trao đổi ban đầu vẫn đi cùng phiếu.</p><small>Đang ở: Kho vận</small></div></article>
+  <article class="flow-step" id="ch-3" data-step="2"><div><p class="kicker">03 / 09:20</p><h2>Xác nhận rồi đóng.</h2><p>Nhóm Kho vận đã cập nhật lịch. Cửa hàng thấy đúng khung giờ mới trong xác nhận. Lịch sử giữ lại cả người chuyển phiếu và giờ hoàn tất.</p><small>Đã xong: Thứ Năm · 09:00–11:00</small></div></article>
+ </div>
+</section>
+<section id="ban-thu" class="work wrap" aria-labelledby="trial-title">
+ <div class="work-head"><div><p class="kicker">Bàn thử / RF-018</p><h2 id="trial-title">Nếu chưa giữ được chỗ?</h2></div><p>Chuyển cho Kho vận để chốt lịch, hoặc giao Chăm sóc khách hàng gọi lại nếu còn vướng. Hai hướng để lại ghi chú khác nhau.</p></div>
+ <noscript><p class="offline-note">Bật JavaScript để đổi người xử lý. Trong ví dụ trên, phiếu được giao Kho vận và đóng lúc 09:20.</p></noscript>
+ <div class="queue">
+  <section aria-labelledby="queue-title" class="controls"><p class="kicker">1 phiếu trong hàng chờ</p><h3 id="queue-title">RF-018 · Đổi lịch giao đơn 482</h3>
+   <details><summary>Nội dung yêu cầu</summary><p>“Bên mình đóng cửa sáng thứ Ba. Nhờ dời đơn 482 sang sáng thứ Năm, khung 09:00–11:00. Nếu hết chỗ, gọi lại giúp mình.”</p></details>
+   <form id="form" data-js><label for="owner">Chuyển cho nhóm</label><select id="owner" name="team"><option value="w">Kho vận · Kiểm tra chỗ trên xe</option><option value="s">Chăm sóc khách hàng · Gọi xác nhận</option></select>
+    <div class="buttons"><button class="action dark" id="assign" type="button">Giao phiếu <b aria-hidden="true">→</b></button><button class="action light" id="reset" type="button">Làm lại</button></div>
+   </form>
+   <p id="status" role="status">Đang chờ giao phiếu.</p>
+  </section>
+  <section aria-labelledby="history-title" class="history"><p class="kicker">Nhật ký của riêng phiếu này</p><h3 id="history-title">Ai đã làm gì?</h3>
+   <ol id="log"><li><time>09:04</time><div><strong>Tiếp nhận yêu cầu</strong><p>Hộp thư chung lưu nội dung đổi lịch.</p></div></li></ol>
+  </section>
+ </div>
+</section>
+<footer class="footer wrap tiny"><p>Relay là bản minh họa. Mã đơn và thông tin trên trang là giả định. Bấm các nút không gửi dữ liệu hay liên hệ bất kỳ ai.</p><a href="../#gallery">← Bộ sưu tập Lynx AI</a></footer></main></body></html>

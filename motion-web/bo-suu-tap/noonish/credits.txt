@@ -1,0 +1,26 @@
+Video credits, Noonish sample
+
+Still frames, wide strips and one short clip cut from time-lapse videos on Pixabay.
+License: Pixabay Content License, https://pixabay.com/service/license-summary/
+Changes: cropped, resized, 12 frames kept from each video. The page brightens midday and darkens night, and cuts the wide strips into hours.
+ket.mp4 plays the Honolulu video forward then backward, slowed down.
+
+anh/honolulu-01.webp to honolulu-12.webp, anh/dai-honolulu.webp, anh/ket.mp4, anh/ket.webp
+  Honolulu, Hawaii, by RafterJr72
+  Source: https://pixabay.com/videos/id-21113/
+
+anh/santiago-01.webp to santiago-12.webp, anh/dai-santiago.webp
+  Santiago, Chile, by Pelao76
+  Source: https://pixabay.com/videos/id-20980/
+
+anh/dubrovnik-01.webp to dubrovnik-12.webp, anh/dai-dubrovnik.webp
+  Dubrovnik, Croatia, by lukasbieri
+  Source: https://pixabay.com/videos/id-12864/
+
+anh/saigon-01.webp to saigon-12.webp, anh/dai-saigon.webp
+  Ho Chi Minh City, Vietnam, by quangthoi1190
+  Source: https://pixabay.com/videos/id-191518/
+
+Fonts: Funnel Display and Funnel Sans, SIL Open Font License 1.1. See font/*-OFL.txt.
+The frames and fonts are not covered by the license of the Lynx AI code. Do not resell or repost them on their own.
+The app, the team, the prices, the beta, the link and the email are examples.

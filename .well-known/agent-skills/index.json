@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "lynxai-public-catalog",
+      "type": "skill-md",
+      "description": "Tra cứu skill, công cụ và repo trong hai danh sách công khai của Lynx AI; trả link nguồn và ghi rõ ngày kiểm. Chỉ đọc, không cài hay chạy công cụ.",
+      "url": "https://lynxai.vn/.well-known/agent-skills/lynxai-public-catalog/SKILL.txt",
+      "digest": "sha256:7f2170f11495c6159be566b3399250826a9ad2a3828a571dd27b9e3b738e5010"
+    }
+  ]
+}

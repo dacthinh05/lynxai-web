@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1f13">
+<title>Second Gear · Four days on the Ha Giang Loop · Motion Web</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Lynx AI">
+<meta property="og:url" content="https://lynxai.vn/motion-web/bo-suu-tap/second-gear/">
+<meta property="og:title" content="Motorbike tour website: Second Gear | Lynx AI">
+<meta property="og:description" content="Sample site for a small motorbike tour company in northern Vietnam. Drag the bike down the pass to see where you ride and sleep each day.">
+<meta property="og:image" content="https://lynxai.vn/motion-web/gui-link/second-gear-1.jpg">
+<meta property="og:image:secure_url" content="https://lynxai.vn/motion-web/gui-link/second-gear-1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Motorbike tour website sample Second Gear by Lynx AI, captured from the live page.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Motorbike tour website: Second Gear | Lynx AI">
+<meta name="twitter:description" content="Sample site for a small motorbike tour company in northern Vietnam. Drag the bike down the pass to see where you ride and sleep each day.">
+<meta name="twitter:image" content="https://lynxai.vn/motion-web/gui-link/second-gear-1.jpg">
+<meta name="twitter:image:alt" content="Motorbike tour website sample Second Gear by Lynx AI, captured from the live page.">
+<meta name="description" content="Sample site for a small motorbike tour company in northern Vietnam. Drag the bike down the pass to see where you ride and sleep each day.">
+<link rel="canonical" href="https://lynxai.vn/motion-web/bo-suu-tap/second-gear/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c1f13'/%3E%3Cpath d='M25 4H11c-7 0-7 9 0 9h10c7 0 7 9 0 9H7' fill='none' stroke='%23ffd21f' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="font/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="anh/deo.webp" as="image">
+<link rel="stylesheet" href="style.css?v=2">
+<script type="module" src="app.js?v=3"></script>
+<script type="module" src="duoi.js?v=3"></script>
+</head>
+<body>
+<main>
+<section class="hero" aria-labelledby="h">
+  <header>
+    <a class="name" href="#h">Second Gear</a>
+    <p class="lead">Small-group motorbike trips around the Ha Giang Loop in northern Vietnam. Six guests, two guides, and a local driver for anyone on the back.</p>
+    <button type="button" id="pause">Pause video</button>
+  </header>
+  <h1 id="h">Four days. Second gear.</h1>
+  <div class="film" id="film">
+    <video id="v" muted loop playsinline poster="anh/deo.webp" aria-hidden="true" tabindex="-1"></video>
+    <div class="ground" id="ground" aria-hidden="true">
+      <span class="w w1">Four days.</span><span class="w w2">Second</span><span class="w w3">gear.</span>
+      <svg viewBox="0 0 1920 1080" width="1920" height="1080"><path id="ahead"/><path id="edge"/><path id="done"/></svg>
+    </div>
+    <div class="stops" id="stops"></div>
+    <div class="bike" id="bike" role="slider" tabindex="0" aria-label="Your bike on the loop" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"><i></i><b id="km">0 km</b></div>
+  </div>
+  <div class="day" id="day">
+    <p class="n"><b id="dn">Day 1</b> of 4 <span id="dk">100 km</span></p>
+    <h2 id="dt"></h2>
+    <p id="dp"></p>
+    <div class="go">
+      <p><b>$289</b> behind a local driver<br><b>$259</b> riding it yourself</p>
+      <a href="#write" id="ask">Ask about dates</a>
+    </div>
+  </div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><marker id="mui" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#16210f"/></marker></svg>
+<section class="so" aria-labelledby="so-h">
+  <div class="man" id="man"><div class="khung on"><video muted loop playsinline preload="none" poster="anh/ngay-1.webp" data-src="anh/ngay-1.mp4" aria-hidden="true" tabindex="-1"></video></div><div class="khung"><video muted loop playsinline preload="none" poster="anh/ngay-2.webp" data-src="anh/ngay-2.mp4" aria-hidden="true" tabindex="-1"></video></div><div class="khung"><video muted loop playsinline preload="none" poster="anh/ngay-3.webp" data-src="anh/ngay-3.mp4" aria-hidden="true" tabindex="-1"></video></div><div class="khung"><video muted loop playsinline preload="none" poster="anh/ngay-4.webp" data-src="anh/ngay-4.mp4" aria-hidden="true" tabindex="-1"></video></div><button type="button" class="dung">Pause video</button><p id="cap" aria-live="off">Riders on a pass in Ha Giang</p></div>
+  <div class="cuon">
+    <header><h2 id="so-h">The road book</h2><p>Same sheet your guide tapes to the tank. Distances start from zero each morning.</p></header>
+<section class="ngay" data-n="1" aria-labelledby="ng1"><h3 id="ng1"><b>Day 1</b> Ha Giang to Yen Minh</h3><ol>
+<li><p class="km"><b>0</b> km</p><svg viewBox="0 0 84 84" aria-hidden="true"><path class="r" d="M42 72V20"/><path class="t" d="M24 72h36"/><circle cx="42" cy="74" r="6"/></svg><div><h4>Ha Giang</h4><p>Helmets, a slow lap of the yard, then coffee. We leave at <mark>8:30</mark>.</p></div></li>
+<li><p class="km"><b>23</b> km<span>+23</span></p><svg viewBox="0 0 84 84" aria-hidden="true"><path class="r" d="M42 74V64C42 56 66 58 66 49S18 47 18 37s42 0 42-10V16"/><circle cx="42" cy="74" r="6"/></svg><div><h4>Bac Sum Pass</h4><p>The first climb. Second gear, and look through the bend, not at the edge.</p></div></li>
+<li><p class="km"><b>45</b> km<span>+22</span></p><svg viewBox="0 0 84 84" aria-hidden="true"><path class="t" d="M42 46h26M62 34v24"/><path class="r" d="M42 74V18"/><circle cx="42" cy="74" r="6"/></svg><div><h4>Quan Ba</h4><p>Pull over for the view. Lunch is in Tam Son, just below.</p></div></li>
+<li><p class="km"><b>100</b> km<span>+55</span></p><svg viewBox="0 0 84 84" aria-hidden="true"><path class="t" d="M12 34h60M20 50h44"/><path class="r" d="M42 74V18"/><circle cx="42" cy="74" r="6"/></svg><div><h4>Yen Minh</h4><p>Homestay. <mark>Hot showers</mark>, dinner at one long table.</p></div></li></ol></section>
+<section class="ngay" data-n="2" aria-labelledby="ng2"><h3 id="ng2"><b>Day 2</b> Yen Minh to Dong Van</h3><ol>
+<li><p class="km"><b>0</b> km</p><svg viewBox="0 0 84 84" aria-hidden="true"><path class="r" d="M42 72V20"/><path class="t" d="M24 72h36"/><circle cx="42" cy="74" r="6"/></svg><div><h4>Yen Minh</h4><p>Pine woods for the first hour. Then the trees stop and the rock starts.</p></div></li>
+<li><p class="km"><b>28</b> km<span>+28</span></p><svg viewBox="0 0 84 84" aria-hidden="true"><path class="r" d="M42 74V64C42 56 66 58 66 49S18 47 18 37s42 0 42-10V16"/><circle cx="42" cy="74" r="6"/></svg><div><h4>Tham Ma Slope</h4><p>Tight bends stacked up one hillside. We stop at the top so you can see what you just rode.</p></div></li>
+<li><p class="km"><b>62</b> km<span>+34</span></p><svg viewBox="0 0 84 84" aria-hidden="true"><path class="t" d="M42 44V14"/><path class="r" d="M42 74V44H72"/><circle cx="42" cy="74" r="6"/></svg><div><h4>Lung Cu</h4><p>Park, climb the steps to the flag tower. <mark>China is right there.</mark></p></div></li>
+<li><p class="km"><b>95</b> km<span>+33</span></p><svg viewBox="0 0 84 84" aria-hidden="true"><path class="t" d="M12 34h60M20 50h44"/><path class="r" d="M42 74V18"/><circle cx="42" cy="74" r="6"/></svg><div><h4>Dong Van</h4><p>A room in the old town. Go find grilled corn before the stalls pack up.</p></div></li></ol></section>
+<section class="ngay" data-n="3" aria-labelledby="ng3"><h3 id="ng3"><b>Day 3</b> Dong Van to Du Gia</h3><ol>
+<li><p class="km"><b>0</b> km</p><svg viewBox="0 0 84 84" aria-hidden="true"><path class="r" d="M42 72V20"/><path class="t" d="M24 72h36"/><circle cx="42" cy="74" r="6"/></svg><div><h4>Dong Van</h4><p>On the road by <mark>7:00</mark>, so we get the pass before the tour vans do.</p></div></li>
+<li><p class="km"><b>18</b> km<span>+18</span></p><svg viewBox="0 0 84 84" aria-hidden="true"><path class="r" d="M30 74V60c0-14 20-14 20-28V18"/><path class="t" d="M22 74V56c0-12 18-14 18-26V18"/><path class="c" d="M66 30v22M66 60v4M76 30v22M76 60v4"/><circle cx="30" cy="74" r="6"/></svg><div><h4>Ma Pi Leng Pass</h4><p>The big one. A long drop, a low wall and trucks on the bends. We take it slowly and stop twice.</p></div></li>
+<li><p class="km"><b>27</b> km<span>+9</span></p><svg viewBox="0 0 84 84" aria-hidden="true"><path class="r" d="M42 74V46"/><path class="t" d="M12 32q7.5-8 15 0t15 0 15 0 15 0M12 20q7.5-8 15 0t15 0 15 0 15 0"/><circle cx="42" cy="74" r="6"/></svg><div><h4>Nho Que River</h4><p>Down to the water for the boat through the gorge. <mark>Life jackets on.</mark></p></div></li>
+<li><p class="km"><b>95</b> km<span>+68</span></p><svg viewBox="0 0 84 84" aria-hidden="true"><path class="t" d="M12 34h60M20 50h44"/><path class="r" d="M42 74V18"/><circle cx="42" cy="74" r="6"/></svg><div><h4>Du Gia</h4><p>Village homestay. A mattress on the floor, a mosquito net and whatever the family is cooking.</p></div></li></ol></section>
+<section class="ngay" data-n="4" aria-labelledby="ng4"><h3 id="ng4"><b>Day 4</b> Du Gia to Ha Giang</h3><ol>
+<li><p class="km"><b>0</b> km</p><svg viewBox="0 0 84 84" aria-hidden="true"><path class="r" d="M42 72V20"/><path class="t" d="M24 72h36"/><circle cx="42" cy="74" r="6"/></svg><div><h4>Du Gia</h4><p>Walk to the waterfall and swim. Bring a towel, the water is cold.</p></div></li>
+<li><p class="km"><b>24</b> km<span>+24</span></p><svg viewBox="0 0 84 84" aria-hidden="true"><path class="r d" d="M42 74V18"/><circle cx="42" cy="74" r="6"/></svg><div><h4>Broken road</h4><p>Gravel and potholes for a while. Slow down, keep a loose grip and <mark>let the bike move under you</mark>.</p></div></li>
+<li><p class="km"><b>70</b> km<span>+46</span></p><svg viewBox="0 0 84 84" aria-hidden="true"><path class="t" d="M12 34h60M20 50h44"/><path class="r" d="M42 74V18"/><circle cx="42" cy="74" r="6"/></svg><div><h4>Ha Giang</h4><p>Back by <mark>2 PM</mark>. Shower at our place, then the bus to Hanoi.</p></div></li></ol></section>
+  </div>
+</section>
+
+<section class="nga" id="nga" aria-labelledby="nga-h">
+  <div class="canh"><img src="anh/nga-ba.webp" width="2560" height="1440" loading="lazy" decoding="async" alt="A mountain road in Ha Giang splits in two, seen from the air">
+    <svg viewBox="0 0 1600 900" aria-hidden="true">
+      <g id="lai"><path class="vien" pathLength="1" d="M547 900C551 800 556 690 563 600C568 552 600 515 616 482C642 440 652 385 667 340C680 300 728 262 744 236C750 200 746 178 765 146C758 112 726 106 712 58"/><path class="son" pathLength="1" d="M547 900C551 800 556 690 563 600C568 552 600 515 616 482C642 440 652 385 667 340C680 300 728 262 744 236C750 200 746 178 765 146C758 112 726 106 712 58"/></g>
+      <g id="sau"><path class="vien" pathLength="1" d="M547 900C551 800 556 690 563 600C568 552 592 520 625 498C690 462 730 428 768 405C820 376 880 328 922 292C942 262 934 220 950 184C946 158 930 156 930 134"/><path class="son" pathLength="1" d="M547 900C551 800 556 690 563 600C568 552 592 520 625 498C690 462 730 428 768 405C820 376 880 328 922 292C942 262 934 220 950 184C946 158 930 156 930 134"/></g>
+    </svg>
+    <p class="bien b1"><b>Front seat</b>$259</p><p class="bien b2"><b>Back seat</b>$289</p></div>
+  <div class="hoi">
+    <h2 id="nga-h">Front seat or back?</h2>
+    <p>That depends on where your license comes from.</p>
+    <div class="nuoc" role="group" aria-label="Where is your license from?"><button type="button" data-c="uk" aria-pressed="false">UK</button><button type="button" data-c="au" aria-pressed="false">Australia</button><button type="button" data-c="nz" aria-pressed="false">New Zealand</button><button type="button" data-c="ca" aria-pressed="false">Canada</button><button type="button" data-c="us" aria-pressed="false">United States</button><button type="button" data-c="xx" aria-pressed="false">Somewhere else</button></div>
+    <div class="dap" id="dap" aria-live="polite"><h3>Pick your country</h3><p>Most of our guests ride on the back with a local driver. You see more from there, and you can take photos.</p></div>
+  </div>
+</section>
+
+<section class="thang" aria-labelledby="th-h">
+  <h2 id="th-h">When to come</h2>
+  <div class="noi" aria-live="polite"><h3 id="tn">October</h3><p id="tt">Cool, and mostly dry and clear. Buckwheat starts to bloom. This one fills up first.</p></div>
+  <div class="hang" id="hang" role="group" aria-label="Pick a month"><button type="button" class="" data-m="0" data-t="Cold, with fog on the passes some mornings. Bring gloves and a real jacket." aria-pressed="false" aria-label="January"><b></b><span>Jan</span></button><button type="button" class="" data-m="1" data-t="Still cold. Peach and plum trees start to flower. We take a week off for Tet, the lunar new year." aria-pressed="false" aria-label="February"><b></b><span>Feb</span></button><button type="button" class="" data-m="2" data-t="Warming up, often hazy. There is blossom around the stone houses." aria-pressed="false" aria-label="March"><b></b><span>Mar</span></button><button type="button" class="" data-m="3" data-t="Mild days, light jacket, the odd afternoon shower." aria-pressed="false" aria-label="April"><b></b><span>Apr</span></button><button type="button" class="" data-m="4" data-t="Warm. Farmers flood the terraces for planting, and you can see the clouds in them." aria-pressed="false" aria-label="May"><b></b><span>May</span></button><button type="button" class="" data-m="5" data-t="Hot, with real storms. We ride early and stop when it pours." aria-pressed="false" aria-label="June"><b></b><span>Jun</span></button><button type="button" class="nghi" data-m="6" data-t="We don’t ride. Heavy rain can bring rocks down on the road, and no view is worth that." aria-pressed="false" aria-label="July, no trips"><b></b><span>Jul</span></button><button type="button" class="nghi" data-m="7" data-t="We don’t ride. Same reason as July. We fix the bikes instead." aria-pressed="false" aria-label="August, no trips"><b></b><span>Aug</span></button><button type="button" class="" data-m="8" data-t="The rain eases off through the month. Rice turns yellow toward the end." aria-pressed="false" aria-label="September"><b></b><span>Sep</span></button><button type="button" class="" data-m="9" data-t="Cool, and mostly dry and clear. Buckwheat starts to bloom. This one fills up first." aria-pressed="true" aria-label="October"><b></b><span>Oct</span></button><button type="button" class="" data-m="10" data-t="Pink buckwheat between the rocks. Warm at noon, cold after dark." aria-pressed="false" aria-label="November"><b></b><span>Nov</span></button><button type="button" class="" data-m="11" data-t="Dry, cold and quiet. The days are short, so we set off early." aria-pressed="false" aria-label="December"><b></b><span>Dec</span></button></div>
+  <p class="nho">Red cap, we ride. Gray cap, we don’t. That is how the year usually goes, and we go over the forecast with you the week before.</p>
+</section>
+
+<section class="gia" aria-labelledby="gia-h">
+  <div class="tien">
+    <h2 id="gia-h">What $289 pays for</h2>
+    <p class="to">The <mark>bike and fuel</mark>, a <mark>driver</mark> who grew up on these roads, <mark>three nights</mark> in homestays, breakfast and dinner, the <mark>boat</mark>, every entrance ticket, a helmet and rain gear.</p>
+    <p>Ride it yourself and it’s $259. Same trip, and you follow the guide.</p>
+    <h3>Bring cash for</h3>
+    <p>Lunches, coffee, beer, and the bus to and from Hanoi. Travel insurance is yours to buy. Check that it covers motorbikes, because plenty of policies don’t.</p>
+    <h3>Holding a place</h3>
+    <p>$50 a person. Cancel 14 days out or earlier and it comes back to you. You pay the rest in Ha Giang, by card or cash.</p>
+  </div>
+  <div class="cau"><h2>People ask</h2><dl><div><dt>I’ve never ridden a motorbike. Can I come?</dt><dd>Yes, on the back. Your driver rides this road every week. We don’t teach beginners up here.</dd></div><div><dt>Do I have to wear a helmet?</dt><dd>Yes, front seat or back. It’s the law, and we’d make you anyway. We carry S to XXL.</dd></div><div><dt>Can I have a beer at lunch?</dt><dd>Not if you’re driving. Any alcohol at all can get you <a href="https://www.gov.uk/foreign-travel-advice/vietnam/safety-and-security">a fine or worse</a> (GOV.UK, read December 23, 2026). Save it for the homestay.</dd></div><div><dt>Where does my suitcase go?</dt><dd>It stays locked up at our place in Ha Giang. You get a dry bag that straps to the bike.</dd></div><div><dt>What if the weather turns?</dt><dd>Rain gear is in the guide’s bag. If a road closes we go around it or wait. If we call off the trip, you get all your money back.</dd></div></dl></div>
+</section>
+
+<section class="viet" id="write" aria-labelledby="v-h">
+  <video id="vc" muted loop playsinline preload="none" poster="anh/chieu.webp" data-src="anh/chieu.mp4" aria-hidden="true" tabindex="-1"></video>
+  <button type="button" class="dung">Pause video</button>
+  <form id="f">
+    <h2 id="v-h">Tell us who’s coming</h2>
+    <p class="cauviet"><span class="dem"><button type="button" data-f="back" data-d="-1" aria-label="One fewer on the back">−</button><output id="nb" aria-label="On the back">2</output><button type="button" data-f="back" data-d="1" aria-label="One more on the back">+</button></span> on the back and <span class="dem"><button type="button" data-f="drive" data-d="-1" aria-label="One fewer driving">−</button><output id="nd" aria-label="Driving">0</output><button type="button" data-f="drive" data-d="1" aria-label="One more driving">+</button></span> driving, in <select id="mo" aria-label="Month"><option value="0">January</option><option value="1">February</option><option value="2">March</option><option value="3">April</option><option value="4">May</option><option value="5">June</option><option value="6" disabled>July</option><option value="7" disabled>August</option><option value="8">September</option><option value="9" selected>October</option><option value="10">November</option><option value="11">December</option></select></p>
+    <p class="tong"><b id="tong">$578</b> <span id="tg">for four days, for two of you</span></p>
+    <a class="gui" id="gui" href="mailto:ride@secondgear.example">Write the email</a>
+    <p class="nho">It opens in your own mail app, so you can change anything before you send it. Six guests is a full trip.</p>
+  </form>
+</section>
+</main>
+<footer>
+  <p>Second Gear is a made-up tour company in the Motion Web library by Lynx AI. Prices, distances and the email address are examples. The videos show real places in Ha Giang, but the stops and the road book are just a sketch, so please don’t use them for directions.</p>
+  <p><a href="credits.txt">Video credits</a> <a href="../../#bo-suu-tap-moi">More samples</a></p>
+</footer>
+</body>
+</html>

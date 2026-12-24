@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffc61a">
+<title>Ca Kíp · Xếp ca cho quán · Motion Web</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Lynx AI">
+<meta property="og:url" content="https://lynxai.vn/motion-web/bo-suu-tap/xep-ca-kip/">
+<meta property="og:title" content="Mẫu web phần mềm: Ca Kíp | Lynx AI">
+<meta property="og:description" content="Mẫu trang phần mềm: 28 tin nhắn xin ca tự rơi vào lịch, thành giờ công rồi thành lương. Bảng xếp ca kéo thả được, kiểm tra luật nghỉ ngay trên trang.">
+<meta property="og:image" content="https://lynxai.vn/motion-web/gui-link/xep-ca-kip-1.jpg">
+<meta property="og:image:secure_url" content="https://lynxai.vn/motion-web/gui-link/xep-ca-kip-1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mẫu web phần mềm Ca Kíp của Lynx AI, ảnh chụp trang đang chạy.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mẫu web phần mềm: Ca Kíp | Lynx AI">
+<meta name="twitter:description" content="Mẫu trang phần mềm: 28 tin nhắn xin ca tự rơi vào lịch, thành giờ công rồi thành lương. Bảng xếp ca kéo thả được, kiểm tra luật nghỉ ngay trên trang.">
+<meta name="twitter:image" content="https://lynxai.vn/motion-web/gui-link/xep-ca-kip-1.jpg">
+<meta name="twitter:image:alt" content="Mẫu web phần mềm Ca Kíp của Lynx AI, ảnh chụp trang đang chạy.">
+<meta name="description" content="Mẫu trang phần mềm: 28 tin nhắn xin ca tự rơi vào lịch, thành giờ công rồi thành lương. Bảng xếp ca kéo thả được, kiểm tra luật nghỉ ngay trên trang.">
+<link rel="canonical" href="https://lynxai.vn/motion-web/bo-suu-tap/xep-ca-kip/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc61a'/%3E%3Cpath d='M5 6h10v6H5zM17 13h10v6H17zM5 20h10v6H5z' fill='%2317130a'/%3E%3C/svg%3E">
+<link rel="preload" href="bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=3">
+<script type="module" src="app.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Tới nội dung</a>
+<header class="bar" id="bar">
+  <a class="logo" href="#top"><svg viewBox="0 0 34 28" aria-hidden="true"><path d="M0 0h16v8H0zM18 10h16v8H18zM0 20h16v8H0z"/></svg>Ca Kíp</a>
+  <nav aria-label="Trang này"><a href="#xep-thu">Xếp thử</a><a href="#nhan-vien">Phía nhân viên</a></nav>
+  <a class="back" href="../../#bo-suu-tap-moi">Xem mẫu khác</a>
+</header>
+
+<main id="noi-dung">
+<section class="story" id="top" aria-label="Từ tin nhắn đến bảng lương">
+  <div class="pin" id="pin">
+    <div class="says">
+      <div class="say on"><h1>Xếp ca xong trước khi quán mở cửa</h1><p>Cả nhóm nhắn xin ca, xin nghỉ, xin đổi. Ca Kíp gom hết vào một tờ lịch.</p><a class="btn" href="#xep-thu">Xếp thử một tuần</a></div>
+      <div class="say"><h2>Tin nhắn vào ô</h2><p>Mỗi lời nhắn về đúng người, đúng ngày.</p></div>
+      <div class="say"><h2>Ca cộng ra giờ</h2><p>Ai làm nhiều, ai đang thiếu ca, nhìn chiều dài là thấy.</p></div>
+      <div class="say"><h2>Giờ tính ra lương</h2><p>Cuối tuần khỏi ngồi cộng lại sổ.</p></div>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="board" id="xep-thu" aria-labelledby="xt">
+  <div class="board-head">
+    <h2 id="xt">Tuần sau còn <output id="gap">0</output> chỗ trống</h2>
+    <div class="board-do"><button class="btn" type="button" id="auto">Xếp giúp tôi</button><button class="btn line" type="button" id="clear">Xóa hết</button></div>
+  </div>
+  <p class="board-tip" id="say" role="status">Kéo tên vào ô. Hoặc bấm một tên rồi bấm ô muốn xếp.</p>
+  <div class="days" id="days" role="group" aria-label="Chọn ngày"></div>
+  <div class="work">
+    <div class="crew" id="crew" role="group" aria-label="Nhân viên"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <div class="rules"><p>Ca Kíp chặn sẵn bốn lỗi hay gặp</p><ul><li>Đóng quán khuya, sáng hôm sau lại mở cửa</li><li>Một người đứng cả ca sáng lẫn ca tối</li><li>Xếp trúng ngày đã xin nghỉ</li><li>Một người làm quá 40 giờ một tuần</li></ul></div>
+</section>
+
+<section class="staff" id="nhan-vien" aria-labelledby="nv">
+  <div class="staff-copy">
+    <h2 id="nv">Phía nhân viên chỉ có ca của mình</h2>
+    <p>Điện thoại này đang đọc bảng bạn vừa xếp ở trên. Bấm “Đổi ca” để xem ai đứng thay được mà không phạm luật nghỉ.</p>
+    <div class="who" id="who" role="group" aria-label="Xem với vai"></div>
+  </div>
+  <div class="phone" id="phone"><div class="screen"><div class="ph-top"><strong id="ph-name"></strong><span id="ph-sum"></span></div><div class="ph-list" id="ph-list" aria-live="polite"></div></div></div>
+</section>
+
+<section class="last" aria-labelledby="cuoi">
+  <h2 id="cuoi">Gửi một lần,<br>cả quán cùng biết</h2>
+  <div class="msg"><pre id="msg" tabindex="0" aria-label="Lịch tuần dạng chữ"></pre><div class="replies" aria-hidden="true"><span class="re">Ok chị</span><span class="re">Em thấy rồi ạ</span><span class="re">Lịch rõ ghê</span></div><button class="btn yellow" type="button" id="copy">Chép lịch để dán vào nhóm</button><p id="copy-note" role="status">Lịch lấy từ bảng bạn vừa xếp.</p></div>
+  <footer><p>Ca Kíp là phần mềm giả định, tên người và mức lương 30.000 đ/giờ chỉ để minh họa. Bảng bạn xếp chỉ nằm trên máy bạn, không gửi đi đâu.</p><p>Mẫu Motion Web của Lynx AI. Chữ Bricolage Grotesque, giấy phép SIL OFL. <a href="../../#bo-suu-tap-moi">Xem mẫu khác</a></p></footer>
+</section>
+</main>
+<div class="ghost" id="ghost" aria-hidden="true" hidden></div>
+</body>
+</html>

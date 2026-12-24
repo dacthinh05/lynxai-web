@@ -1,0 +1,247 @@
+/* Each template is rendered twice: as a low-bandwidth live poster and a full interactive scene. */
+.poster{container-type:inline-size}
+.poster-target{position:absolute;inset:0;z-index:3}
+.poster-target:focus-visible{outline-offset:-5px}
+.scene{position:relative;overflow:hidden;isolation:isolate;height:59.52cqw;background:#101524;color:#fff;--accent:#fff;--line:color-mix(in srgb,currentColor 45%,transparent);font:400 1.45cqw/1.55 var(--sans)}
+.presentation .scene{height:min(61cqw,max(51cqw,calc(100svh - 73px)));min-height:480px}
+.scene .pane,.scene .pane img,.scene:before,.scene:after{position:absolute;inset:0;width:100%;height:100%}
+.scene .pane{z-index:-3;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .8s var(--ease),transform .9s var(--ease),clip-path 1s var(--ease);transform:scale(1.07)}
+.scene .pane.on{opacity:1;transform:none;z-index:-2}
+.scene .pane img{object-fit:cover;animation:glide 12s ease-in-out infinite alternate}
+.scene:after,.scene:before{pointer-events:none;z-index:-1}
+.scene h2{font:500 9cqw/.99 var(--ser);letter-spacing:-.065em;margin:0;text-wrap:balance}
+.scene small,.wordmark,.season,.stamp{font:600 1.2cqw/1.55 var(--sans);letter-spacing:.13em}
+.wordmark{position:absolute;top:6%;left:5.2%;font-size:1.65cqw;letter-spacing:.1em}
+.wordmark span{font-size:.58em;opacity:.93;padding-left:1em}
+.scene [data-options]{display:flex;align-items:center;flex-wrap:wrap;gap:.6em}
+.scene button,.scene input{font-size:inherit}
+.scene button{color:inherit;border:1px solid var(--line);border-radius:3em;padding:.65em 1.18em;font-weight:600;transition:background .25s,transform .3s var(--ease),color .25s}
+.scene button:hover{background:#80808027;transform:translateY(-2px)}
+.scene button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--contrast,#141926)}
+.scene button:focus-visible,.scene input:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.scene input[type=range]{accent-color:var(--accent);width:100%;cursor:ew-resize;display:block;margin:.4em 0;padding:0;height:1.65em}
+.scene input[type=text]{color:inherit}
+.scene p{letter-spacing:-.02em}
+.scene .wordmark,.scene h2,.scene [data-options],.scene small,.scene p{animation:arrive .85s var(--ease) both}
+.scene [data-options],.scene p{animation-delay:.09s}
+.poster .scene{pointer-events:none}
+.poster .scene .wordmark,.poster .scene h2,.poster .scene [data-options],.poster .scene small,.poster .scene p{animation:none}
+.poster .scene button{font-size:1.5cqw}
+.poster .scene input[type=range]{display:none}
+.poster .scene .pane img{animation-duration:8s}
+.poster:not(.moving) .scene *,.poster:not(.moving) .scene :before,.poster:not(.moving) .scene :after,.paused .scene *,.paused .scene :before,.paused .scene :after{animation-play-state:paused!important}
+@keyframes glide{from{transform:scale(1)}to{transform:scale(1.095) translate(-1%,-.6%)}}
+@keyframes arrive{from{transform:translateY(.25em);opacity:0}to{transform:none;opacity:1}}
+@keyframes float{to{translate:0 -2cqw}}
+@keyframes rotate{to{rotate:360deg}}
+/* Vân Du: full-bleed landscape, aperture transitions */
+.vay:after{content:"";background:linear-gradient(0deg,#072821b8,transparent 60%,#17353422),linear-gradient(90deg,#0a241512,#22382130)}
+.vay{background:#29554d}
+.vay .pane{clip-path:circle(0 at 50% 60%);transition:clip-path 1.2s var(--ease),opacity .85s}
+.vay .pane.on{clip-path:circle(90% at 50% 60%)}
+.voyage{position:absolute;width:96%;left:2%;top:46%;transform:translateY(-50%);text-align:center;color:#fffdf2;text-shadow:0 3px 25px #051e1a4d}
+.voyage h2{font-size:13cqw;line-height:1.3;letter-spacing:-.075em}
+.voyage p{width:60%;margin:1.2em auto 0;text-wrap:balance}
+.vay .ports{position:absolute;inset:auto 0 8%;justify-content:center}
+.vay .ports button:not([aria-pressed=true]),.gian [data-options] button:not([aria-pressed=true]){background:#040c1266;backdrop-filter:blur(10px)}
+.forme h2,.cau h2{font:900 11cqw/.85 Block,var(--sans);letter-spacing:-.085em}
+@keyframes meter{to{scale:1 .4}}
+/* Forme: a live contact sheet */
+.forme{background:#2c1418;color:#fff6e7;transition:background .7s}
+.forme[data-choice="1"]{background:#65340b}.forme[data-choice="2"]{background:#283945}
+.forme .pane{inset:9% auto auto 34%;width:32%;height:81%;opacity:.83;transform:translate(-94%,6%) rotate(-6deg) scale(.83);box-shadow:0 2em 3em #15071033}
+.forme[data-choice="0"] .pane1,.forme[data-choice="1"] .pane2,.forme[data-choice="2"] .pane0{transform:translate(94%,6%) rotate(6deg) scale(.83)}
+.forme .pane.on{transform:translate(0) scale(1);opacity:1}
+.forme .pane img{object-position:50% 28%;animation:glide 6s ease-in-out infinite alternate}
+.forme .wordmark{font:500 italic 2.3cqw/1 var(--ser);letter-spacing:-.04em}
+.forme .season{position:absolute;right:5%;top:6%;text-align:right;letter-spacing:.1em}
+.forme h2{position:absolute;left:0;top:45%;width:100%;text-align:center;font-size:18cqw;letter-spacing:-.07em;pointer-events:none;text-shadow:0 5px 36px #15030044}
+.forme .swatch{position:absolute;bottom:5%;left:5%;gap:1.2em}
+.forme .swatch button{border:0;border-radius:0;padding:.5em 0;border-bottom:2px solid transparent;color:inherit;background:none!important}
+.forme .swatch button[aria-pressed=true]{border-color:currentColor}
+.forme .edition{position:absolute;bottom:5%;right:5%;font:italic 500 2.7cqw var(--ser)}
+.forme .pane:not(.on){pointer-events:auto;cursor:pointer}
+/* Tách: warm editorial coffee scale */
+.ca-phe{background:#341811;--accent:#ffbf78;color:#ffdba0;--coffee:60%}
+.ca-phe .pane{inset:8% 5% 0 auto;width:44%;height:100%;border-radius:70% 70% 0 0 / 51% 51% 0 0}
+.ca-phe .pane img{object-position:center 47%}
+.brew{position:absolute;left:5%;top:50%;width:46%;transform:translateY(-40%)}
+.brew h2{font-size:8.75cqw;line-height:1.06;letter-spacing:-.055em}
+.recipe{width:87%;margin-top:4cqw;padding:1.6em 0;display:grid;grid-template-columns:23% auto;gap:12%;align-items:center;border-top:1px solid #ffbb744a}
+.recipe label{display:flex;justify-content:space-between}
+.recipe output{display:block;font-size:.95em}
+.cup{position:relative;display:block;height:5.2cqw;border:2px solid;border-radius:0 0 2cqw 2cqw;background:linear-gradient(to top,#bd632e var(--coffee),transparent var(--coffee))center 100%/100% 100% no-repeat}
+.cup:after{position:absolute;content:'';width:30%;height:54%;border:2px solid;border-left:0;border-radius:0 100px 100px 0;top:9%;left:100%}
+.cup:before{content:'≈';position:absolute;left:45%;top:-1.15em;font-size:1.5em;transform:rotate(90deg);animation:steam 2.7s ease-out infinite}
+@keyframes steam{to{translate:0 -.85em;opacity:0}}
+.stamp{border-radius:50%;background:#f5a75d;color:#38170d;position:absolute;right:40%;bottom:15%;width:14cqw;aspect-ratio:1;display:grid;place-items:center;text-align:center;rotate:-15deg;animation:float 4s ease-in-out infinite alternate}
+/* Gian: touch hotspots and full-frame room transitions */
+.gian{background:#323c32}
+.gian:after{content:"";background:linear-gradient(0deg,#080d15b3,transparent 70%),linear-gradient(120deg,#09101f63,transparent 50%)}
+.gian .pane{transform:translateX(5%) scale(1.1)}
+.gian .pane.on{transform:none}
+.house-copy{position:absolute;left:5.2%;bottom:8%}
+.house-copy h2{font-size:7.8cqw;margin:.14em 0 .46em}
+.gian .spot{position:absolute;top:40%;left:63%;padding:0;width:max(44px,4.8cqw);aspect-ratio:1;border:1px solid #fffd;background:#f7fff733;backdrop-filter:blur(10px);border-radius:50%;font-size:2.2em;transition:left .8s var(--ease),top .8s var(--ease)}
+.gian[data-choice="1"] .spot{left:37%;top:39%}
+.gian[data-choice="2"] .spot{left:79%;top:56%}
+.gian .spot:before{content:'';position:absolute;inset:0;border:1px solid #fffa;border-radius:inherit;animation:pulse 2.6s infinite}
+@keyframes pulse{to{opacity:0;scale:2}}
+.spot[aria-expanded=true] span{rotate:45deg}
+.spot-note{position:absolute;top:10%;right:5%;width:32%;background:#0d1717de;backdrop-filter:blur(8px);padding:1.35em;border-radius:1.1em}
+.poster .spot{width:5cqw;font-size:3cqw!important}
+/* Apex: radial control and sliding lane stripes */
+.pace h2{transform-origin:left;letter-spacing:-.04em}
+.engine{position:absolute;top:18%;left:5%}
+.dial{width:15cqw;aspect-ratio:1;position:relative;background:conic-gradient(from 220deg,#fa562f var(--sweep),#ffffff45 0 280deg,transparent 0);border-radius:100%;mask:radial-gradient(circle at center,transparent 61%,black 62%)}
+.engine output{font:900 5cqw/1 Block,var(--sans);letter-spacing:-.06em;width:15cqw;display:block;text-align:center;margin-top:-2.12em;font-variant-numeric:tabular-nums}
+.engine small{text-align:center;width:15cqw;display:block}
+.engine input{max-width:24cqw;margin-top:2.7em!important}
+.track-lines{position:absolute;bottom:9%;right:0;width:48%;height:15%;overflow:hidden;transform:skewX(-15deg)}
+.track-lines i{height:1px;background:linear-gradient(90deg,transparent,#fe582e);width:66%;margin:.65cqw 0;display:block;animation:rush var(--speed) linear infinite}
+.track-lines i:nth-child(2n){animation-delay:-.43s;width:44%}.track-lines i:nth-child(3n){animation-delay:-.8s}
+.parked .track-lines{display:none}
+@keyframes rush{from{translate:170% 0}to{translate:-110% 0}}
+/* Tiệm Tháng Tư: bouquet and personal card */
+.tulip{background:#ffdae1;color:#7e2246;--accent:#831539;--contrast:#ffeaf1}
+.tulip .pane{inset:0 0 0 auto;width:52%;mask-image:linear-gradient(to right,transparent,black 25%);transform:translateY(20%) rotate(4deg)}
+.tulip .pane.on{transform:none}
+.tulip .pane img{object-position:center 42%;animation:float 5s ease-in-out infinite alternate;scale:1.06}
+.florist{position:absolute;top:49%;left:5%;transform:translateY(-42%)}
+.florist h2{font-size:7.6cqw;line-height:1.2;margin:0 0 .45em}
+.message-field{display:flex;gap:.75em;align-items:center;margin-top:2em}
+.message-field input{width:20cqw;padding:.72em 0;background:transparent;border:none;border-bottom:1px solid}
+.message-field input::placeholder{color:#833651}
+.message-field button{background:#831539;color:white}
+.message-field button:hover{background:#61213a}
+.greeting{position:absolute;right:8%;top:28%;width:36%;min-height:45%;padding:2em!important;flex-direction:column;text-align:center;background:#fffef4!important;box-shadow:0 12px 55px #51162a30;rotate:5deg;border-radius:1em!important;animation:unfold .7s var(--ease);overflow-wrap:anywhere;word-break:break-word}
+.greeting i{font:500 italic 1.8em var(--ser)}
+.greeting span{display:block;max-width:100%}
+@keyframes unfold{from{transform:translateY(50%) rotate(-10deg);opacity:0}}
+/* Lụa: ritual pages sliding under a polished arch */
+.lua{background:#ede8dc;color:#433728;--accent:#4a3e31;--contrast:white}
+.lua .wordmark{font:500 italic 4.4cqw/1 var(--ser);letter-spacing:-.07em}
+.lua .pane,.silk-ring{inset:5% 7% auto auto;width:39%;height:90%;border-radius:50% 50% 4% 4% / 43% 43% 4% 4%;clip-path:inset(0 100% 0 0);transform:none}
+.lua .pane.on{clip-path:inset(0)}
+.silk-ring{position:absolute;inset:7% 8% auto auto;width:37%;height:86%;clip-path:none;border:1px solid #f7e9cf9e;pointer-events:none}
+.silk{position:absolute;left:5%;top:49%;width:44%;transform:translateY(-42%)}
+.silk h2{font-size:8cqw;line-height:1.1;margin:.15em 0 .45em}
+.silk .ritual{display:flex;justify-content:space-between;padding:1em 0;border-radius:0;border:none;border-block:1px solid var(--line);width:90%;margin-top:2.2em}
+.ritual strong{font-size:.9em;letter-spacing:.08em}
+.ritual [data-key=step]{margin-left:auto;margin-right:2em}
+/* Bistro rotating menu */
+.bep{background:#a52519;color:#ffebbe;--accent:#fff1c8;--contrast:#8a2114}
+.bep .pane{inset:8% -6% auto auto;width:50cqw;height:50cqw;border-radius:50%;border:1cqw solid #f4d9a4;box-shadow:0 12px 70px #45070fb8;transform:translate(18%,-8%) rotate(72deg) scale(.64)}
+.bep .pane.on{transform:none}
+.bep .pane img{scale:1.25;animation:rotate 75s linear infinite}
+.bep .wordmark{font-weight:800}
+.menu-copy{position:absolute;left:6%;top:44%;width:47%;transform:translateY(-50%)}
+.menu-copy h2{font-size:11cqw;font-weight:500;line-height:1.2;font-style:italic}
+.menu-copy b{display:inline-block;font-size:1.6em;margin-top:.6em}
+.bep [data-options]{position:absolute;left:6%;bottom:11%}
+/* Chào: language cards */
+.cau{background:#4b36c7;color:#f9f4fc;--accent:#fada25}
+.cau .pane{inset:0 0 auto auto;width:50%;height:100%}
+.cau .pane img{filter:saturate(.45)}
+.study{position:absolute;left:5%;top:50%;transform:translateY(-45%)}
+.study h2{font:800 8cqw/1.1 var(--sans);letter-spacing:-.085em;margin-bottom:.5em}
+.study button{background:#ffdf48;color:#291f59}
+.study button:hover{background:#ffe675}
+.cau .flash{position:absolute;width:35%;height:57%;inset:23% 10% auto auto;border:0;border-radius:2cqw;rotate:-7deg;background:none!important;perspective:1000px;padding:0}
+.flash>span{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#ffea66;color:#2d245f;width:100%;height:100%;gap:1.3em;padding:1.3em;border-radius:inherit;box-shadow:1cqw 1cqw #fdf9f0,2cqw 2cqw #2c2458;transition:transform .65s var(--ease),background .5s}
+.flash.flipped>span{transform:rotateY(360deg) rotate(7deg);background:#e0face}
+.flash b{font-size:4.3cqw;letter-spacing:-.065em;line-height:1.1}
+.flash em{font-style:normal;font-weight:400;text-wrap:balance}
+.flash strong{text-decoration:underline;text-underline-offset:4px}
+.poster .flash{animation:float 3.25s ease-in-out infinite alternate}
+@media(min-width:751px){
+ .presentation .scene{font-size:clamp(1rem,1.26cqw,1.2rem)}
+ .presentation .scene button{min-height:43px}
+ .presentation .scene small,.presentation .season{font-size:clamp(.8rem,1.1cqw,1rem)}
+ .presentation .scene .wordmark:not(.lua .wordmark,.forme .wordmark){font-size:clamp(1.05rem,1.55cqw,1.75rem)}
+ .presentation .scene [data-options]{font-size:clamp(.875rem,1.2cqw,1.12rem)}
+ .presentation .workout h2{font-size:10cqw}
+ .presentation .silk h2{font-size:7.5cqw}
+ .presentation .recipe{margin-top:2.8cqw;padding:1.2em 0}
+ .presentation .bep .pane{top:50%;translate:0 -50%;width:47cqw;height:47cqw}
+ .presentation .flash em{font-size:.98em}
+}
+@media (min-width:751px) and (max-width:1000px){
+ .presentation .scene{min-height:560px}
+ .presentation .scene button{padding:.6em .88em}
+ .presentation .recipe{width:98%}
+ .presentation .recipe output{font-size:.8em}
+ .presentation .scene .flash{width:37%}
+ .presentation .scene .silk{width:44%}
+}
+@media(max-width:750px){
+ .presentation .scene{font-size:1rem;min-height:650px;height:clamp(650px,calc(100svh - 63px),840px)}
+ .presentation .scene h2{font-size:clamp(3.3rem,13cqw,5.3rem);line-height:1.08}
+ .presentation .scene button{min-height:43px;font-size:.875rem;padding:.65em 1em}
+ .presentation .scene [data-options]{gap:7px;justify-content:center}
+ .presentation .scene .wordmark{font-size:1rem;top:5%;left:6%}
+ .presentation .scene .wordmark span{font-size:.68em}
+ .presentation .scene small,.presentation .season{font-size:.74rem;letter-spacing:.08em}
+ .presentation .voyage h2{font-size:clamp(3.5rem,17cqw,6.5rem);line-height:1.16;margin:.25em 0}
+ .presentation .voyage p{width:85%}
+ .presentation .vay .ports{gap:6px;inset:auto 2% 8%}
+ .presentation .vay .ports button{padding:.65em .9em}
+ .presentation .forme .pane{width:63%;height:68%;inset:15% auto auto 18.5%}
+ .presentation .forme .pane:not(.on){transform:translate(-74%,3%) rotate(-7deg) scale(.78)}
+ .presentation .forme[data-choice="0"] .pane1,.presentation .forme[data-choice="1"] .pane2,.presentation .forme[data-choice="2"] .pane0{transform:translate(74%,3%) rotate(7deg) scale(.78)}
+ .presentation .forme h2{font-size:23cqw;top:51%}
+ .presentation .forme .swatch{inset:auto 0 7%;gap:1.6em}
+ .presentation .forme .swatch button{padding:.5em 0}
+ .presentation .forme .edition{display:none}
+ .presentation .ca-phe .pane{inset:12% auto auto 8%;width:84%;height:43%;border-radius:55% 55% 0 0 / 65% 65% 0 0}
+ .presentation .brew{top:55%;left:7%;width:86%;transform:none}
+ .presentation .brew h2{font-size:clamp(3rem,12cqw,4rem);margin-top:.32em}
+ .presentation .recipe{width:100%;padding:1em 0;margin-top:1.3em;grid-template-columns:20% auto;gap:12%}
+ .presentation .cup{height:48px}
+ .presentation .stamp{bottom:36%;right:7%;width:86px;font-size:.65rem}
+ .presentation .house-copy{left:5%;bottom:9%;width:90%}
+ .presentation .gian h2{font-size:13.5cqw;line-height:1.14;text-wrap:balance}
+ .presentation .gian [data-options]{justify-content:flex-start}
+ .presentation .gian [data-options] button{padding:.6em .78em}
+ .presentation .gian .spot{top:34%;padding:0;font-size:1.55rem}
+ .presentation .spot-note{top:13%;right:5%;width:90%;padding:1em}
+ .presentation .engine h2{margin-bottom:auto;font-size:23cqw}
+ .presentation .engine .dial,.presentation .engine output{width:135px}
+ .presentation .engine output{font-size:45px}
+ .presentation .engine input{margin-top:2em!important;max-width:290px}
+ .presentation .track-lines{bottom:45%;width:80%;height:auto}
+ .presentation .tulip .pane{inset:0 auto auto 0;height:50%;width:100%;mask-image:linear-gradient(to top,transparent,black 28%)}
+ .presentation .tulip .wordmark{background:#ffe8edc9;padding:.45em .9em;border-radius:3em}
+ .presentation .florist{inset:50% 5% auto 5%;transform:none;text-align:center}
+ .presentation .florist h2{font-size:clamp(2.95rem,12.2cqw,4rem);line-height:1.2}
+ .presentation .message-field{justify-content:center;margin-top:1.35em}
+ .presentation .message-field input{width:55%}
+ .presentation .greeting{inset:6% 10% auto;width:80%;min-height:35%;padding:1.5em!important}
+ .presentation .workout{top:auto;bottom:8%;left:6%;right:6%;transform:none}
+ .presentation .timer{right:9%;top:12%;width:160px}
+ .presentation .timer b{font-size:58px}
+ .presentation .timer-panel{margin:1.2em 0 0}
+ .presentation .lua .wordmark{font-size:2.4rem;top:3%}
+ .presentation .lua .pane{inset:4% 8% auto auto;width:66%;height:43%;border-radius:48% 48% 5px 5px / 50% 50% 5px 5px}
+ .presentation .silk-ring{inset:5% 10% auto auto;width:62%;height:41%}
+ .presentation .silk{inset:50% 6% auto;width:88%;text-align:center;transform:none}
+ .presentation .silk h2{font-size:clamp(2.9rem,12cqw,4rem);line-height:1.14}
+ .presentation .silk .ritual{width:100%;margin-top:1.3em}
+ .presentation .bep .pane{inset:14% auto auto 50%;translate:-50% 0;width:min(78cqw,280px);height:min(78cqw,280px)}
+ .presentation .menu-copy{inset:57% 5% auto;transform:none;width:90%;text-align:center}
+ .presentation .menu-copy h2{font-size:4.2rem;line-height:1.22;margin-bottom:.16em}
+ .presentation .menu-copy b{font-size:1.15em}
+ .presentation .menu-copy p{font-size:.92rem}
+ .presentation .bep [data-options]{inset:auto 2% 6%}
+ .presentation .cau .pane{inset:auto 0 0;width:100%;height:49%}
+ .presentation .cau [data-act="word"]{margin-top:.7em}
+ .presentation .study{inset:15% 6% auto;transform:none}
+ .presentation .study h2{font-size:clamp(3.35rem,13.4cqw,4.2rem);margin-bottom:.25em}
+ .presentation .cau .flash{inset:auto 12% 7%;width:76%;height:38%;border-radius:20px;padding:0}
+ .presentation .flash b{font-size:2rem}
+ .presentation .flash em{font-size:1rem}
+}
+@media(max-width:375px){.presentation .scene [data-options] button{font-size:.8rem;padding:.65em .7em}.presentation .recipe output{font-size:.8rem}.presentation .gian [data-options] button{font-size:.75rem}.presentation .cau .flash>span{gap:1em}.presentation .tulip .message-field input{font-size:.86rem}}
+.paused .scene *,.paused .scene :before,.paused .scene :after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+

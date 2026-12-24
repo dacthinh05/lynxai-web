@@ -1,0 +1,19 @@
+/* A link to the Motion Web showcase, immediately beside Dựng video.
+   Preserve the four-station wayfinding bar and every existing link. */
+.lx-gallery-nav .lx-motion-nav > a {white-space:nowrap}
+.lx-stage .thanh .lx-gallery-nav li.lx-video-nav > a {
+  border-radius:40px;border:1px solid #d8e7ff80;padding-inline:20px;background:#1525578c;
+}
+.lx-stage .thanh .lx-gallery-nav li.lx-motion-nav > a {
+  border:0;background:none;padding-inline:10px;
+}
+.ms .thanh .lx-gallery-nav ul {gap:clamp(9px,1.55vw,24px)}
+@media(max-width:899px){
+  .lx-stage .thanh .lx-gallery-nav li.lx-video-nav > a,
+  .lx-stage .thanh .lx-gallery-nav li.lx-motion-nav > a {padding-inline:0;border:0;background:none}
+}
+@media(max-width:560px){
+  .thanh .lx-gallery-nav {min-width:0}
+  .thanh .lx-gallery-nav ul {flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 5px}
+  .lx-stage .thanh .lx-gallery-nav li > a {font-size:clamp(.66rem,2.65vw,.83rem)}
+}

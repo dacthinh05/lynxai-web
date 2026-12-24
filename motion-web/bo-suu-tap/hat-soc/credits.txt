@@ -1,0 +1,78 @@
+ĐẦY MÁ, mẫu trang tiệm hạt rang
+
+Ảnh sóc chuột ở quầy và ở bảng giá
+  "Tamias striatus CT.jpg", người chụp: Cephas, qua Wikimedia Commons
+  https://commons.wikimedia.org/wiki/File:Tamias_striatus_CT.jpg
+  Giấy phép: Creative Commons Attribution-ShareAlike 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+  Đã sửa: cắt nền, xoay thẳng 7,5 độ, xóa cọng rác dính trên ngực, thu má lại bằng mã lúc má trống.
+  Bản đã cắt (soc.webp) cũng theo CC BY-SA 3.0: dùng lại thì ghi tên Cephas, ghi việc đã sửa và giữ đúng giấy phép này.
+  poster.webp, preview.mp4, ke/hat-soc.* và gui-link/hat-soc-1.jpg có hình con sóc này nên cũng vậy.
+  Ảnh này không thuộc phần code của Lynx AI.
+
+Ảnh sóc ở các cảnh dưới
+  Người đăng: NatureFriend
+  https://pixabay.com/photos/animal-sunflower-yellow-3628624/
+  Người đăng: meganzopf
+  https://pixabay.com/photos/chipmunk-squirrel-rodent-peanut-6489550/
+  Người đăng: Richard655
+  https://pixabay.com/photos/chipmunk-striped-squirrel-rodent-4491714/
+  Người đăng: meganzopf
+  https://pixabay.com/photos/chipmunk-rodent-foraging-eating-6713728/
+  Người đăng: DemetraMullins
+  https://pixabay.com/photos/rodent-chipmunk-furry-nature-cute-4630916/
+  Người đăng: Bernell
+  https://pixabay.com/photos/eastern-chipmunk-chipping-squirrel-5267304/
+  Tấm hướng dương và tấm ôm hạt đã tách nền, các tấm còn lại chỉ cắt khung.
+  Hạt rơi (hat-roi.webp) cắt từ tấm sóc trong khay của meganzopf, số 6489550.
+  Hình máy ảnh nhả ra (hinh-in.webp) cắt từ ba tấm số 6489550, 3628624 và 6713728. Tấm phim chụp răng là chính tấm 6713728 đảo màu, hạt trong má là ảnh từng hạt bên dưới.
+
+Giỏ tre ở cảnh hướng dương
+  Người đăng: Larisa-K
+  https://pixabay.com/photos/basket-wicker-container-antique-316402/
+  Đã tách nền, ghép bông hướng dương vào trong.
+
+Ảnh chảo rang hạt điều
+  Người đăng: Einladung_zum_Essen
+  https://pixabay.com/photos/cashew-nuts-pan-cinnamon-roasted-5670797/
+
+Ảnh hạt trong khay
+  Người đăng: TanteTati
+  https://pixabay.com/photos/cashew-nuts-nuts-salt-nibble-snack-610481/
+  Người đăng: armennano
+  https://pixabay.com/photos/nuts-seeds-almonds-cashews-food-5913747/
+  Người đăng: neelam279
+  https://pixabay.com/photos/walnuts-nuts-food-snack-organic-8316999/
+  Người đăng: _Alicja_
+  https://pixabay.com/photos/sunflower-sunflower-seeds-seeds-3811474/
+  Người đăng: akirEVarga
+  https://pixabay.com/photos/pistachio-seeds-shelled-oilseeds-7574181/
+  Người đăng: Couleur
+  https://pixabay.com/photos/nuts-peanuts-roasted-snacks-1736520/
+
+Ảnh từng hạt lúc bay
+  Người đăng: congerdesign
+  https://pixabay.com/photos/walnuts-nuts-food-snack-shell-552975/
+  Người đăng: AlfLucio
+  https://pixabay.com/photos/peanuts-nuts-food-nut-shell-dry-6008573/
+  Người đăng: PIX1861
+  https://pixabay.com/photos/sunflower-seeds-bird-food-kernels-537652/
+  Người đăng: stevepb
+  https://pixabay.com/photos/almonds-nuts-roasted-salted-1768792/
+  Người đăng: martin_hetto
+  https://pixabay.com/photos/cashews-nuts-nutrition-natural-5120346/
+  Người đăng: akirEVarga
+  https://pixabay.com/photos/pistachio-seeds-shelled-oilseeds-7574181/
+
+Tường gạch và khay inox vẽ bằng mã.
+
+Font
+  Gluten: gluten-OFL.txt, SIL Open Font License 1.1 (đã cắt gọn bộ chữ)
+  Mali: mali-OFL.txt, SIL Open Font License 1.1 (đã cắt gọn bộ chữ)
+
+Giấy phép các ảnh Pixabay: Pixabay Content License, https://pixabay.com/service/license-summary/
+Lấy qua API chính thức của Pixabay ngày 24/12/2026; API trả về isAiGenerated = false cho mọi ảnh ở trên.
+Con vật chỉ để minh họa. Không bán hay phát lại ảnh gốc riêng lẻ. Bản gốc không nằm trong kho này.
+
+Tên tiệm, giá và lời thoại là nội dung mẫu. Mọi con vật và mọi hạt đều là ảnh chụp, không có ảnh nào do AI vẽ ra.
+Các tấm Pixabay chỉ tải được bản rộng 1280 điểm nên đã phóng gấp đôi bằng Real-ESRGAN x2plus (BSD-3-Clause) rồi trộn 65% với bản phóng thường. Tấm sóc ở quầy không phóng.
+Cử động do con-roi.js uốn chính tấm ảnh chụp trên lưới tam giác (WebGL2), không dùng thư viện ngoài.

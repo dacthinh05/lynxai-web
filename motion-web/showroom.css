@@ -1,0 +1,20 @@
+/* Root tokens and .demo-bar pieces shared with the individual #mau/ views. The shop page itself is in tiem.css. */
+@font-face{font-family:Be;src:url(assets/be0.woff2) format("woff2"),url(assets/be0.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Be;src:url(assets/be2.woff2) format("woff2"),url(assets/be2.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Be;src:url(assets/be4.woff2) format("woff2"),url(assets/be4.ttf);font-weight:800;font-display:swap}
+@font-face{font-family:StudioSerif;src:url("../fonts/Lora-Italic.woff2") format("woff2"),url(assets/pf0.ttf);font-style:italic;font-weight:400 600;font-display:swap}
+
+:root{
+ --sans:Be,"Be Vietnam Pro",system-ui,-apple-system,sans-serif;
+ --ser:StudioSerif,Display,Cambria,'Times New Roman',serif;
+ --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+ --ink:#f4f7ff;
+ --out:cubic-bezier(.16,1,.3,1);
+ --bar:68px;
+}
+html,body{background-color:#080c18;color:var(--ink);font-family:var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{min-height:100dvh;position:relative;background:linear-gradient(180deg,#080c18 0%,#0b1122 46%,#0d1326 100%)}
+.wrap{width:min(92%,1720px);margin-inline:auto}
+.demo-bar .shelf-next,.demo-tail .shelf-next{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid #ffffff52;border-radius:99px;font-size:.87rem;font-weight:700}
+.demo-bar .shelf-next{color:#161e30;background:var(--gold);white-space:nowrap}
+.demo-bar .shelf-next:hover{background:#ffe8bf}

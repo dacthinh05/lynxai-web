@@ -1,0 +1,162 @@
+# Mở từng mẫu Motion Web ở bốn cỡ màn hình: tiêu đề, nút chính không bị che, trang không rộng hơn màn hình,
+# cuộn hết trang không có chữ nào trôi xuống dưới phần tử dính.
+# Bước này chỉ báo đỏ. GitHub Pages xuất bản từ nhánh main theo đường riêng nên không bị chặn.
+name: Kiểm Motion Web
+
+on:
+  push:
+    paths: ['motion-web/**', '.github/workflows/kiem-motion-web.yml']
+  pull_request:
+    paths: ['motion-web/**', '.github/workflows/kiem-motion-web.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kiem-motion-web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cong-thuc:
+    name: Công thức, giá và lời nhắn
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - name: Chạy mã của từng mẫu, thử giá, giờ trống và lời nhắn
+        run: node motion-web/kiem/cong-thuc.mjs
+
+  che-khuat:
+    name: Che khuất và bề ngang ${{ matrix.co }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        co: ['390x664', '390x844', '1366x650', '1440x900']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Cài Playwright và Chrome
+        run: |
+          pip install playwright==1.66.0
+          playwright install --with-deps chrome
+      - name: Kiểm ${{ matrix.co }}
+        run: |
+          python -m http.server 8472 --bind 127.0.0.1 >/dev/null 2>&1 &
+          for i in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:8472/motion-web/ && break; sleep 0.5; done
+          python motion-web/kiem/che-khuat.py --co ${{ matrix.co }}
+
+  bo-cuc-thu-vien:
+    name: Bố cục thư viện ${{ matrix.co }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        co: ['1920x945', '1536x730', '1366x650', '390x844']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Cài Playwright và Chrome
+        run: |
+          pip install playwright==1.66.0
+          playwright install --with-deps chrome
+      - name: Kiểm ${{ matrix.co }}
+        run: |
+          python -m http.server 8472 --bind 127.0.0.1 >/dev/null 2>&1 &
+          for i in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:8472/motion-web/ && break; sleep 0.5; done
+          python motion-web/kiem/bo-cuc-thu-vien.py --co ${{ matrix.co }}
+
+  gia-tat-nang:
+    name: Giá Tắt Nắng giống nhau mọi cỡ màn
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Cài Playwright và Chrome
+        run: |
+          pip install playwright==1.66.0
+          playwright install --with-deps chrome
+      - name: Kiểm giá
+        run: |
+          python -m http.server 8472 --bind 127.0.0.1 >/dev/null 2>&1 &
+          for i in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:8472/motion-web/ && break; sleep 0.5; done
+          python motion-web/kiem/gia-tat-nang.py
+
+  khay-mut:
+    name: Khay mứt Hiên Sau, đặt đơn và 4 tới 8 ngăn
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Cài Playwright và Chrome
+        run: |
+          pip install playwright==1.66.0
+          playwright install --with-deps chrome
+      - name: Kiểm khay
+        run: |
+          python -m http.server 8472 --bind 127.0.0.1 >/dev/null 2>&1 &
+          for i in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:8472/motion-web/ && break; sleep 0.5; done
+          python motion-web/kiem/khay-mut.py
+
+  do-net:
+    name: Độ nét phim và ảnh 1920x1080
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Cài Playwright và Chrome
+        run: |
+          pip install playwright==1.66.0
+          playwright install --with-deps chrome
+      - name: Kiểm độ nét
+        run: |
+          python -m http.server 8472 --bind 127.0.0.1 >/dev/null 2>&1 &
+          for i in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:8472/motion-web/ && break; sleep 0.5; done
+          python motion-web/kiem/do-net.py
+
+  chu-viet-va-phim-ke:
+    name: Font đủ chữ Việt, phim nhỏ cho điện thoại
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Cài Playwright, Chrome và fonttools
+        run: |
+          pip install playwright==1.66.0 'fonttools[woff]==4.69.1'
+          playwright install --with-deps chrome
+      - name: Cài ffmpeg (phim-ke.py cần ffprobe)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Kiểm font chữ Việt
+        run: |
+          python -m http.server 8472 --bind 127.0.0.1 >/dev/null 2>&1 &
+          for i in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:8472/motion-web/ && break; sleep 0.5; done
+          python motion-web/kiem/chu-viet.py
+      - name: Kiểm phim nhỏ
+        if: always()
+        run: |
+          curl -sf -o /dev/null http://127.0.0.1:8472/motion-web/ || (python -m http.server 8472 --bind 127.0.0.1 >/dev/null 2>&1 &)
+          for i in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:8472/motion-web/ && break; sleep 0.5; done
+          python motion-web/kiem/phim-ke.py

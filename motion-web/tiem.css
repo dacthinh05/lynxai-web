@@ -1,0 +1,70 @@
+/* Trang danh sách Motion Web: tiệm máy tính trên dãy phố, mỗi mẫu là một màn hình đang bật.
+   Khung tiệm, biển, menu nằm ở ../pho/pho.css. Tường phẳng một màu, không hoa văn, để màu của mẫu tự nói. */
+.t-motion{--cua:#a9afb3;--nen-bien:#fffaf0;--chu-bien:#2340c8;--phong:#282c34;--thanh:#1c1f26;--chu-nhat:#c9cdd6;--le-tam:0;background:var(--phong)}
+/* CSS của các trang #mau/ đặt :root 16px và ép chữ h1 sát nhau, trang tiệm theo cỡ chữ của bộ phố */
+:root{font-size:max(100%,.8334vw)}.t-motion :is(h1,h2,h3){letter-spacing:normal}
+html:has(#library:not([hidden])){color-scheme:only light;scrollbar-gutter:auto;scroll-padding-top:4.4rem}
+/* Không có tiệm hàng xóm hai bên: lưới lấy hết bề ngang, biển và menu theo cùng một mép với lưới */
+.t-motion .khung,.t-motion .thanh{width:min(112rem,100% - 2*var(--le))}
+.t-motion .pho h2{width:min(112rem,100% - 2*var(--le))}
+.t-motion .shelf{padding-bottom:clamp(2.5rem,4vw,4.5rem);background:var(--phong)}.t-motion .shelf::before{content:none}
+.t-motion .cuon{box-shadow:0 .5rem .9rem #0006}
+.shelf-anchor{position:absolute;top:0;left:0}
+.only-read{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.t-motion .bien{margin-top:1.4rem;padding-block:1rem 1.15rem;box-shadow:inset 0 0 0 .32rem var(--nen-bien),inset 0 0 0 .44rem #2340c899,inset 0 -.34rem 0 .32rem #0002,0 .25rem 0 #0006}
+.t-motion .bien h1{font-size:clamp(2.1rem,3.4vw,3.3rem)}.t-motion .bien .dan{color:var(--muc);max-width:46ch}
+.t-motion .bien label{color:var(--muc)}.t-motion .tim input{background:#fff;box-shadow:inset 0 0 0 1.5px #26140f80}
+.t-motion .bien .tim{align-self:flex-end}
+
+/* Thanh lọc: bám mép trên khi cuộn, nền đặc trùng màu tường */
+.filter-dock{position:sticky;top:0;z-index:20;margin-top:.9rem;padding:.5rem 0;background:var(--phong)}
+.filter-dock .khung{display:flex;align-items:center;gap:.5rem}
+.filter-row{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:.6rem;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.filter-row::-webkit-scrollbar{display:none}
+.sorts,.t-motion #filters{display:flex;align-items:center;margin:0;padding-block:0;flex:none;gap:.1rem}.sorts{padding-right:.6rem;border-right:1px solid #ffffff4d}
+:is(.sorts button,#filters button,#favorites,.motion-btn){flex:none;min-height:2.75rem;padding:.2rem .7rem .3rem;border:0;border-radius:.45rem;background:none;color:var(--chu-nhat);font-size:1rem;font-weight:700;white-space:nowrap}
+:is(.sorts button,#filters button,#favorites,.motion-btn):hover{background:#ffffff1f;color:#fff}
+:is(.sorts button,#filters button,#favorites)[aria-pressed=true]{background:var(--vang);color:var(--muc)}
+#favorites{display:inline-flex;align-items:center;gap:.4rem}#favorites svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:2.2}
+.t-motion .motion-btn{display:grid;place-items:center;width:2.75rem;padding:0;background:var(--thanh);color:#fff}.motion-btn span{display:none}.motion-btn svg{width:1.15rem;height:1.15rem}
+.t-motion .shelf :focus-visible{outline-color:var(--vang)}.t-motion .bien :focus-visible{outline-color:var(--lam)}
+
+/* Màn hình: viền mỏng, dưới viền là đèn báo, tên, nghề, nút lưu. Không chữ nào nằm trên clip */
+#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;gap:1.3rem 1.5rem;margin:1rem .3rem 0;overflow-anchor:none;min-height:calc(100svh - 5rem)}
+#cards:has(~#empty:not([hidden])){min-height:0}
+.tile{position:relative;min-width:0}.tile-link{display:block;color:#fff;text-decoration:none}
+.film{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:.3rem;background:var(--thanh);box-shadow:0 0 0 .3rem #0d0f13;isolation:isolate;contain:paint}
+.film>:is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.film>video{opacity:0;pointer-events:none}.live .film>video{opacity:1}
+.tile-link:hover .film{box-shadow:0 0 0 .3rem var(--vang)}.t-motion .tile-link:focus-visible{outline:0}.tile-link:focus-visible .film{box-shadow:0 0 0 .3rem var(--vang),0 0 0 .5rem #fff}
+.tile-line{display:flex;align-items:center;gap:.6rem;min-height:2.75rem;margin-top:.45rem;padding-right:2.9rem}
+.tile-line::before{content:"";flex:none;width:.5rem;height:.5rem;border-radius:50%;background:#626976}.live .tile-line::before{background:#6fe3a1}
+.t-motion .tile h3{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 1.0625rem/1.4 "Be Vietnam Pro",sans-serif;color:#fff}
+.kind{flex:none;margin-left:auto;font-size:1rem;color:var(--chu-nhat);white-space:nowrap}
+.tieng{display:inline-block;margin-left:.3rem;padding:0 .4rem .1rem;border:1px solid currentColor;border-radius:.3rem;font-size:.9375rem;line-height:1.35}
+.tile .star{position:absolute;right:-.5rem;bottom:0;display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:.45rem;background:none;color:var(--chu-nhat)}
+.tile .star:hover{background:#ffffff1f;color:#fff}.tile .star svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2.2}.tile .star[aria-pressed=true]{color:var(--vang)}.tile .star[aria-pressed=true] svg{fill:currentColor}
+#empty{padding:10vh 0 16vh;text-align:center;color:#fff}#empty h3{font-size:1.5rem}#empty p{margin:.4rem 0 1.2rem;color:var(--chu-nhat)}
+.t-motion #reset{min-height:3rem;padding:.2rem 1.2rem .35rem;gap:.3em;border:0;border-radius:.55rem;background:var(--vang);color:var(--muc);font-size:1rem}
+.t-motion .chan p{max-width:70ch}.t-motion .chan p a{color:inherit;text-decoration:underline}
+
+/* Lời mời: một cột trên bảng đầu trang và một dải sau lưới mẫu */
+.t-motion .bien .moi{flex:0 1 19rem;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;margin:0;color:var(--muc);line-height:1.4}
+.t-motion .moi .nut{min-height:2.75rem;white-space:nowrap}
+.dai-moi{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 2.4rem;margin-top:2.2rem;padding:1.2rem clamp(1.1rem,3vw,2.6rem);border-radius:.65rem;background:var(--giay);color:var(--muc)}
+.dai-moi h2{font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.2}.dai-moi ul{flex:1 1 24rem;margin:0;padding:0;list-style:none}.dai-moi .nut{white-space:nowrap}.dai-moi .phu{display:inline-flex;align-items:center;min-height:2.75rem;color:inherit;text-decoration:underline}
+@media(max-width:1279px){.t-motion .bien:has(.moi){flex-wrap:wrap}.t-motion .bien .moi{order:3;flex:1 1 100%;flex-direction:row;align-items:center;justify-content:space-between;gap:1rem}}
+@media(max-width:560px){.t-motion .bien .moi{flex-direction:column;align-items:flex-start;gap:.6rem;font-size:.9375rem}.t-motion .moi .nut{flex:none;padding-inline:.8rem;font-size:.9375rem}.dai-moi .nut{width:100%}}
+
+/* Màn hẹp hơn thì nghề xuống dòng dưới, tên mẫu luôn đủ chữ */
+@media(max-width:1719px){.tile-line{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 .6rem;align-content:center;min-height:3.4rem}.kind{grid-column:2;margin:0}.tile .star{bottom:.3rem}}
+@media(max-width:1599px){.filter-row{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 2rem),#0000);mask:linear-gradient(90deg,#000 calc(100% - 2rem),#0000)}#filters{padding-right:2rem}:is(.sorts button,#filters button,#favorites){padding-inline:.55rem}}
+@media(max-width:1279px){#cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 33 màn: bốn cột thì ba hàng cuối mỗi hàng ba màn, hai cột thì màn cuối nằm trọn hàng, ba cột vừa khít. Thêm bớt mẫu thì chia lại ở đây, kiem/bo-cuc-thu-vien.py sẽ báo. */
+@media(min-width:1280px){#cards.whole{grid-template-columns:repeat(12,minmax(0,1fr))}.whole>.tile{grid-column:span 3}.whole>.tile:nth-last-child(-n+9){grid-column:span 4}}
+@media(min-width:561px) and (max-width:900px){.whole>.tile:last-child{grid-column:1/-1}}
+@media(max-width:1023px){.t-motion #menu.open{display:grid}.t-motion .bien .tim{flex:1 1 100%}}
+@media(max-width:900px){#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.2rem}}
+@media(max-width:759px){.t-motion .bien{padding:.8rem 1rem 1rem}.t-motion .bien>div{flex:1 1 100%}.filter-dock{margin-top:.5rem;padding:.35rem 0}.filter-dock .khung{gap:.2rem}}
+@media(max-width:560px){#cards{grid-template-columns:minmax(0,1fr);gap:.8rem}.t-motion #favorites{width:2.75rem;padding:0;justify-content:center;font-size:0}.t-motion #favorites svg{width:1.3rem;height:1.3rem}}
+html.paused .t-motion *{animation:none!important;transition:none!important}

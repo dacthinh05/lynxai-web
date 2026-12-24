@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f4fe0">
+<title>Chịu Tắm · Tiệm tắm và cắt lông cho mèo · Motion Web</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Lynx AI">
+<meta property="og:url" content="https://lynxai.vn/motion-web/bo-suu-tap/tam-meo/">
+<meta property="og:title" content="Mẫu web tắm mèo: Chịu Tắm | Lynx AI">
+<meta property="og:description" content="Mẫu trang tiệm tắm mèo: con mèo trắng lông dài mắt xanh ngồi trong phòng tắm, quay đầu nhìn theo con trỏ. Chọn món nào mèo phản ứng món đó, nước dâng theo số món và số ký, giá tính ngay để đặt lịch.">
+<meta property="og:image" content="https://lynxai.vn/motion-web/gui-link/tam-meo-1.jpg">
+<meta property="og:image:secure_url" content="https://lynxai.vn/motion-web/gui-link/tam-meo-1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mẫu web tắm mèo Chịu Tắm của Lynx AI, ảnh chụp trang đang chạy.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mẫu web tắm mèo: Chịu Tắm | Lynx AI">
+<meta name="twitter:description" content="Mẫu trang tiệm tắm mèo: con mèo trắng lông dài mắt xanh ngồi trong phòng tắm, quay đầu nhìn theo con trỏ. Chọn món nào mèo phản ứng món đó, nước dâng theo số món và số ký, giá tính ngay để đặt lịch.">
+<meta name="twitter:image" content="https://lynxai.vn/motion-web/gui-link/tam-meo-1.jpg">
+<meta name="twitter:image:alt" content="Mẫu web tắm mèo Chịu Tắm của Lynx AI, ảnh chụp trang đang chạy.">
+<meta name="description" content="Mẫu trang tiệm tắm mèo: con mèo trắng lông dài mắt xanh ngồi trong phòng tắm, quay đầu nhìn theo con trỏ. Chọn món nào mèo phản ứng món đó, nước dâng theo số món và số ký, giá tính ngay để đặt lịch.">
+<link rel="canonical" href="https://lynxai.vn/motion-web/bo-suu-tap/tam-meo/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-70 -98 160 130'%3E%3Cpath d='M-56-12C-66-34-58-44-48-40-36-26-18-28-4-32-18-62 4-88 30-84 56-80 62-50 44-34 62-20 58 22 20 26H-22C-46 24-54 6-56-12Z' fill='%23ffd21f' stroke='%230b1f6b' stroke-width='6'/%3E%3Cpath d='M50-66C64-70 76-62 80-56 72-46 58-46 48-50Z' fill='%23ff5a2e'/%3E%3Ccircle cx='34' cy='-66' r='7' fill='%230b1f6b'/%3E%3C/svg%3E">
+<link rel="preload" href="coiny.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="baloo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="nen.js?v=2"></script>
+<script type="module" src="duoi.js?v=2"></script>
+</head>
+<body>
+<svg class="an" aria-hidden="true"><symbol id="vit" viewBox="-70 -98 160 130"><g stroke="#0b1f6b" stroke-width="4" stroke-linejoin="round"><path d="M-56-12C-66-34-58-44-48-40-36-26-18-28-4-32-18-62 4-88 30-84 56-80 62-50 44-34 62-20 58 22 20 26H-22C-46 24-54 6-56-12Z" fill="#ffd21f"/><path d="M-30-8C-14-22 10-18 12-4 8 12-18 14-30-8Z" fill="#ffb300"/><path d="M50-66C64-70 76-62 80-56 72-46 58-46 48-50Z" fill="#ff5a2e"/></g><circle cx="34" cy="-66" r="5.500" fill="#0b1f6b"/><circle cx="36" cy="-68" r="2" fill="#fff"/></symbol></svg>
+<a class="skip" href="#dat-lich">Tới phần đặt lịch</a>
+<header><p>Tiệm tắm và cắt lông cho mèo</p><a class="kho" href="../../#bo-suu-tap-moi">Kho mẫu</a></header>
+<main>
+<section class="dau" id="top">
+  <canvas id="tuong" aria-hidden="true"></canvas>
+  <h1 aria-label="Chịu Tắm"><span aria-hidden="true">CHỊU</span> <span aria-hidden="true">TẮM</span></h1>
+  <canvas id="sau" aria-hidden="true"></canvas>
+  <div class="meo" id="meo">
+    <img id="tinh" src="meo/tinh.webp" width="1380" height="930" alt="Mèo trắng lông dài ngồi nghiêng người, mắt xanh tròn nhìn thẳng" fetchpriority="high">
+    <canvas id="ve" aria-hidden="true"></canvas>
+  </div>
+  <canvas id="truoc" aria-hidden="true"></canvas>
+  <p class="noi" id="noi" aria-live="polite">Ai đặt lịch cho tôi đấy?</p>
+  <div class="ban">
+    <fieldset class="mon" id="mon"><legend class="an">Chọn món cho mèo</legend>
+      <label><input type="checkbox" value="tam" checked><span><b>Tắm sấy</b><small></small></span></label>
+      <label><input type="checkbox" value="roi"><span><b>Gỡ lông rối</b><small></small></span></label>
+      <label><input type="checkbox" value="mat"><span><b>Tỉa mặt</b><small></small></span></label>
+      <label><input type="checkbox" value="cao"><span><b>Cạo lông</b><small></small></span></label>
+    </fieldset>
+    <div class="can"><label for="kg">Mèo nhà bạn nặng</label><output id="so" for="kg"></output><input type="range" id="kg" min="1" max="10" step="0.1" value="4.2"></div>
+    <div class="tien"><p><span id="chon"></span><b id="tong" aria-live="polite"></b></p><a class="nut" href="#dat-lich">Đặt lịch</a></div>
+  </div>
+</section>
+<section class="canh toi" aria-labelledby="c1">
+  <h2 id="c1">Tới tiệm</h2>
+  <ol class="thoai"><li class="c"><small>Chủ mèo</small><span>Bé nhà chị hiền lắm em.</span></li><li class="t"><small>Thợ</small><span>Dạ. Mà sao chị đeo găng tay?</span></li><li class="c"><small>Chủ mèo</small><span>À, nó mới hiền hồi sáng.</span></li></ol>
+  <img class="to" src="meo/to-hien.webp" srcset="meo/to-hien-nho.webp 800w, meo/to-hien.webp 1580w" sizes="(max-width:800px) 125vw, min(76vw, 1580px, 138vh)" width="1580" height="1060" loading="lazy" alt="Mặt con mèo trắng ở cỡ lớn, hai mắt xanh nhìn thẳng">
+</section>
+<section class="canh nuoc" aria-labelledby="c2">
+  <h2 id="c2">Xuống nước</h2>
+  <ol class="thoai"><li class="t"><small>Thợ</small><span>Nước ấm rồi nè, xuống đi.</span></li><li class="m"><small>Mèo</small><span>Tắm rồi.</span></li><li class="t"><small>Thợ</small><span>Hồi nào?</span></li><li class="m"><small>Mèo</small><span>Hồi nãy. Tự liếm.</span></li></ol>
+  <div class="dien" data-phim="nuoc" data-nuoc><img src="meo/nuoc.webp" width="1380" height="930" loading="lazy" alt="Mèo trắng ngồi trong nước, há miệng kêu"><canvas aria-hidden="true"></canvas></div>
+  <div class="mat" aria-hidden="true"><i></i><svg class="vit"><use href="#vit"/></svg></div>
+</section>
+<section class="canh go" aria-labelledby="c3">
+  <h2 id="c3">Gỡ lông</h2>
+  <ol class="thoai"><li class="t"><small>Thợ</small><span>Cục này rối lâu chưa?</span></li><li class="m"><small>Mèo</small><span>Đừng đụng. Tôi để dành đó.</span></li><li class="t"><small>Thợ</small><span>Để dành chi vậy?</span></li><li class="m"><small>Mèo</small><span>Cho thợ gỡ.</span></li></ol>
+  <div class="dien" data-doan="trai"><img src="meo/ne.webp" width="1380" height="930" loading="lazy" alt="Mèo quay mặt né cây lược"><canvas aria-hidden="true"></canvas><svg class="luoc" viewBox="0 0 420 190" aria-hidden="true"><g fill="#ff4f2e" stroke="#0b1f6b" stroke-width="6" stroke-linejoin="round"><path d="M20 20h380a16 16 0 0 1 16 16v26a16 16 0 0 1-16 16H20A16 16 0 0 1 4 62V36a16 16 0 0 1 16-16Z"/><path d="M16 78v84q9 18 18 0V78M58 78v84q9 18 18 0V78M100 78v84q9 18 18 0V78M142 78v84q9 18 18 0V78M184 78v84q9 18 18 0V78"/></g></svg></div>
+</section>
+<section class="canh ve" aria-labelledby="c4">
+  <h2 id="c4">Đón mèo</h2>
+  <ol class="thoai"><li class="c"><small>Chủ mèo</small><span>Ủa, nó màu trắng hả em?</span></li><li class="t"><small>Thợ</small><span>Dạ, trắng đó giờ mà chị.</span></li><li class="c"><small>Chủ mèo</small><span>Vậy mà nhà chị kêu nó là Xám.</span></li></ol>
+  <img class="to" src="meo/to-nguc.webp?v=2" srcset="meo/to-nguc-nho.webp?v=2 800w, meo/to-nguc.webp?v=2 1260w" sizes="(max-width:800px) 92vw, min(56vw, 1100px)" width="1260" height="1650" loading="lazy" alt="Mèo trắng lông dài ngồi thẳng, mắt xanh nhìn thẳng, ngực xù lông">
+</section>
+<section class="gia" aria-labelledby="t3">
+  <h2 id="t3">Giá theo ký</h2>
+  <table id="bang"><caption>Giá mẫu, nghìn đồng</caption></table>
+  <p>Tắm sấy gồm luôn cắt móng và vệ sinh tai. Lông bết nhiều thì thợ xem tận nơi rồi báo lại giá, chị chịu mới làm.</p>
+</section>
+<section class="hoi" aria-labelledby="t4">
+  <h2 id="t4">Hỏi trước khi chở tới</h2>
+  <div><ol class="thoai"><li class="c"><small>Chủ mèo</small><span>Nó cắn thì sao em?</span></li><li class="t"><small>Thợ</small><span>Dạ, nghỉ. Hẹn bữa khác.</span></li><li class="c"><small>Chủ mèo</small><span>Có tính tiền không?</span></li><li class="t"><small>Thợ</small><span>Làm tới đâu tính tới đó chị.</span></li></ol>
+  <ol class="thoai"><li class="c"><small>Chủ mèo</small><span>Chị đứng coi được không?</span></li><li class="t"><small>Thợ</small><span>Dạ được. Chị đừng kêu tên nó.</span></li><li class="c"><small>Chủ mèo</small><span>Kêu thì sao?</span></li><li class="t"><small>Thợ</small><span>Nó đòi về.</span></li></ol>
+  <ol class="thoai"><li class="c"><small>Chủ mèo</small><span>Có cần đem đồ chơi không em?</span></li><li class="t"><small>Thợ</small><span>Dạ khỏi, tiệm có vịt.</span></li><li class="c"><small>Chủ mèo</small><span>Nó chịu chơi vịt hả?</span></li><li class="t"><small>Thợ</small><span>Dạ, em chơi.</span></li></ol></div>
+</section>
+<section class="phieu" id="dat-lich" aria-labelledby="t2">
+  <div><h2 id="t2">Phiếu của mèo</h2><p>Chọn món với kéo cân ở đầu trang, phiếu tự ghi vô đây.</p><a class="doi-mon" href="#top">Đổi món</a></div>
+  <div class="giay"><ul id="ds"></ul><p class="cong"><span>Tạm tính</span><b id="tong2"></b></p>
+    <label class="ngay">Buổi muốn tới <select id="buoi"><option>Sáng thứ Bảy, 9:00</option><option>Chiều thứ Bảy, 14:00</option><option>Sáng Chủ nhật, 9:00</option><option>Chiều Chủ nhật, 14:00</option></select></label>
+    <button class="nut" type="button" id="chep">Chép phiếu</button><p id="xong" role="status"></p></div>
+</section>
+<section class="canh cuoi" aria-label="Lúc ra về">
+  <ol class="thoai"><li class="c"><small>Chủ mèo</small><span>Về nha con. Tháng sau mình tới nữa.</span></li><li class="m"><small>Mèo</small><span>Mình nào?</span></li></ol>
+  <div class="dien" data-doan="phai"><img src="meo/doi.webp" width="1380" height="930" loading="lazy" alt="Mèo quay mặt đi chỗ khác"><canvas aria-hidden="true"></canvas></div>
+  <div class="mat" aria-hidden="true"><i></i><svg class="vit"><use href="#vit"/></svg></div>
+</section>
+</main>
+<footer><p>Chịu Tắm là tiệm ví dụ, giá là giá mẫu, mấy câu nói qua lại là chuyện đặt ra, trang không nhận lịch thật. Con mèo lấy từ <a href="https://pixabay.com/photos/cats-feline-domestic-cat-8096279/">tấm ảnh của vlaaitje trên Pixabay</a>, còn các góc quay đầu và cử động là do AI dựng từ tấm đó (Wan 2.2). Font Coiny và Baloo 2, SIL OFL.</p></footer>
+</body>
+</html>

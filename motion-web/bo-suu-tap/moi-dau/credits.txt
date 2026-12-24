@@ -1,0 +1,85 @@
+Mỏi Đâu
+
+Phông chữ: Google Sans Flex, The Google Sans Flex Project Authors, https://github.com/googlefonts/googlesans-flex
+Giấy phép: SIL Open Font License 1.1, xem google-sans-flex-OFL.txt
+Đã sửa: cắt bớt bộ chữ và giới hạn trục đậm, rộng, tròn (chu-latin.woff2, chu-vietnamese.woff2)
+
+Phim, ảnh và tiếng dưới đây xem trang gốc ngày 22/12/2026. Chúng không thuộc phần code của Lynx AI.
+Ảnh và phim từ Pixabay: chỉ dùng như một phần của trang này. Đừng tách tệp ra để đăng lại, bán hay phát riêng. Dữ liệu của Pixabay ghi các tệp này không phải do AI tạo.
+Ảnh bàn chân theo CC BY-SA 4.0: dùng lại thì ghi tên tác giả, giấy phép, phần đã sửa, và giữ nguyên giấy phép.
+Người trong ảnh là ảnh minh họa, không phải khách hay thợ của tiệm. Đừng dùng ảnh như thể họ giới thiệu cho tiệm thật hay được chữa khỏi bệnh gì. Làm tiệm thật thì thay bằng ảnh của chính tiệm.
+
+Tệp: anh/mo-*
+Tác giả: SocialButterflyMMG
+Trang gốc: https://pixabay.com/photos/stones-spa-massage-relax-salon-3184610/
+Giấy phép: Pixabay Content License, https://pixabay.com/service/license-summary/
+Đã sửa: Đổi cỡ, chỉnh sáng nhẹ
+
+Tệp: anh/tra-*
+Tác giả: mirkostoedter
+Trang gốc: https://pixabay.com/photos/gr%C3%BCner-tee-tee-teekanne-japan-7807229/
+Giấy phép: Pixabay Content License, https://pixabay.com/service/license-summary/
+Đã sửa: Cắt mép trên, chỉnh sang tông ấm
+
+Tệp: anh/co-*
+Tác giả: massagenerds
+Trang gốc: https://pixabay.com/photos/massage-massage-therapist-2333200/
+Giấy phép: Pixabay Content License, https://pixabay.com/service/license-summary/
+Đã sửa: Cắt phần trên, chỉnh sang tông ấm
+
+Tệp: anh/vai-*
+Tác giả: HeikeFrohnhoff
+Trang gốc: https://pixabay.com/photos/massage-shoulder-relaxing-massage-389716/
+Giấy phép: Pixabay Content License, https://pixabay.com/service/license-summary/
+Đã sửa: Đổi cỡ, chỉnh màu nhẹ
+
+Tệp: anh/lung-*
+Tác giả: HeikeFrohnhoff
+Trang gốc: https://pixabay.com/photos/massage-relaxing-massage-389727/
+Giấy phép: Pixabay Content License, https://pixabay.com/service/license-summary/
+Đã sửa: Đổi cỡ, chỉnh màu nhẹ
+
+Tệp: anh/tay-*
+Tác giả: andreas160578
+Trang gốc: https://pixabay.com/photos/hands-massage-treatment-fingers-1327811/
+Giấy phép: Pixabay Content License, https://pixabay.com/service/license-summary/
+Đã sửa: Đổi cỡ, chỉnh sang tông ấm
+
+Tệp: anh/gay-*
+Tác giả: massagenerds
+Trang gốc: https://pixabay.com/photos/massage-massage-therapist-2333207/
+Giấy phép: Pixabay Content License, https://pixabay.com/service/license-summary/
+Đã sửa: Cắt mép dưới, chỉnh sang tông ấm
+
+Tệp: anh/tui-*
+Tác giả: HeikeFrohnhoff
+Trang gốc: https://pixabay.com/photos/massage-relaxing-massage-389717/
+Giấy phép: Pixabay Content License, https://pixabay.com/service/license-summary/
+Đã sửa: Cắt mép phải và mép dưới, chỉnh màu nhẹ
+
+Tệp: anh/chan-*
+Tác giả: Dabóczyné Gyenei Ágnes
+Trang gốc: https://commons.wikimedia.org/wiki/File:Reflexológia.jpg
+Giấy phép: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+Đã sửa: Đổi cỡ, chỉnh màu nhẹ
+
+Tệp: anh/nen-*
+Tác giả: blueland
+Trang gốc: https://pixabay.com/photos/relaxation-bed-room-indoors-3065578/
+Giấy phép: Pixabay Content License, https://pixabay.com/service/license-summary/
+Đã sửa: Cắt lấy tay thợ, một bàn chân và nến, chỉnh màu nhẹ
+
+Tệp: phim/hoi.mp4
+Tác giả: Life-Of-Vids
+Trang gốc: https://pixabay.com/videos/id-2344/
+Giấy phép: Pixabay Content License, https://pixabay.com/service/license-summary/
+Đã sửa: Lấy 12 giây, làm tối nền, nối vòng lặp, bỏ tiếng
+
+Tệp: am/nuoc.mp3
+Tác giả: pdsounds.org, Fæ đưa lên Commons
+Trang gốc: https://commons.wikimedia.org/wiki/File:Water_flowing_pouring_trickling.ogg
+Giấy phép: Phạm vi công cộng
+Đã sửa: Lấy một đoạn nước chảy nhỏ, lọc tiếng ù, làm đều to nhỏ, nối vòng lặp 14 giây
+
+Tệp: ../../bia/moi-dau.webp, poster.webp, preview.mp4
+Ảnh bìa ghép từ ảnh màn đầu và ảnh vai ở trên. Poster và video xem trước chụp từ trang này nên chứa các ảnh, phim ở trên.

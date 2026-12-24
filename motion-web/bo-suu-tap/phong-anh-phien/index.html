@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0202">
+<title>Phiến · Phòng tối in ảnh từ phim kính</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Lynx AI">
+<meta property="og:url" content="https://lynxai.vn/motion-web/bo-suu-tap/phong-anh-phien/">
+<meta property="og:title" content="Mẫu web nhiếp ảnh: Phiến | Lynx AI">
+<meta property="og:description" content="Cuộn để thấy một tấm ảnh hiện dần trong khay thuốc, tự giữ đèn chiếu lên giấy rồi bật đèn trắng xem kết quả. Mẫu Motion Web, thương hiệu và giá là minh họa.">
+<meta property="og:image" content="https://lynxai.vn/motion-web/gui-link/phong-anh-phien-1.jpg">
+<meta property="og:image:secure_url" content="https://lynxai.vn/motion-web/gui-link/phong-anh-phien-1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mẫu web nhiếp ảnh Phiến của Lynx AI, ảnh chụp trang đang chạy.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mẫu web nhiếp ảnh: Phiến | Lynx AI">
+<meta name="twitter:description" content="Cuộn để thấy một tấm ảnh hiện dần trong khay thuốc, tự giữ đèn chiếu lên giấy rồi bật đèn trắng xem kết quả. Mẫu Motion Web, thương hiệu và giá là minh họa.">
+<meta name="twitter:image" content="https://lynxai.vn/motion-web/gui-link/phong-anh-phien-1.jpg">
+<meta name="twitter:image:alt" content="Mẫu web nhiếp ảnh Phiến của Lynx AI, ảnh chụp trang đang chạy.">
+<meta name="description" content="Cuộn để thấy một tấm ảnh hiện dần trong khay thuốc, tự giữ đèn chiếu lên giấy rồi bật đèn trắng xem kết quả. Mẫu Motion Web, thương hiệu và giá là minh họa.">
+<link rel="canonical" href="https://lynxai.vn/motion-web/bo-suu-tap/phong-anh-phien/">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="chan-dung.webp" as="image">
+<link rel="stylesheet" href="style.css?v=giu-tay-4"><script src="app.js?v=giu-tay-5" defer></script></head>
+<body><a class="skip" href="#main">Đến nội dung</a>
+<header><a class="logo" href="#main">Phiến</a><nav aria-label="Điều hướng"><a class="nut" href="#chieu">Tự in thử</a><a href="#phoi">Dây phơi</a><a href="#gui">Gửi phim</a></nav><a class="kho" href="../../#bo-suu-tap-moi">Xem mẫu khác</a></header>
+<main id="main">
+<section class="khay" id="khay" aria-labelledby="ten"><div class="ghim">
+ <canvas id="to-1" aria-hidden="true"></canvas>
+ <h1 id="ten"><span class="ten">Phiến</span><span class="doc">, phòng tối in ảnh từ phim kính</span></h1>
+ <div class="ghi" id="ghi"><p class="dong-ho"><b id="giay">0</b> giây trong khay thuốc</p><p id="loi">Tờ giấy trắng vừa thả xuống khay.</p><p class="nguon">Ảnh trong khay: Julia Jackson, do Julia Margaret Cameron chụp năm 1867. The Met, New York.</p></div>
+ <p class="xuong">In tay ảnh từ phim kính. Cuộn để tráng tấm đầu tiên.</p>
+</div></section>
+<section class="chieu" id="chieu" aria-labelledby="t2">
+ <div class="dau"><h2 id="t2">Tới lượt bạn cầm đèn.</h2><p>Nhấn giữ lên tờ giấy để chiếu phim xuống, thả ra để ngừng. Rê tay trong lúc giữ: chỗ nào bị que che thì in ra sáng hơn.</p></div>
+ <div class="ban"><div class="phim" role="group" aria-label="Chọn phim kính" id="phim"></div>
+  <div class="giay" id="giay-in"><canvas id="to-2" aria-label="Tờ giấy ảnh, nhấn giữ để chiếu sáng" role="img"></canvas><p class="moi" id="moi">Nhấn giữ lên đây</p></div>
+  <div class="ket"><p class="so"><b id="so">0,0</b> giây</p><p id="nhan" aria-live="polite">Phim này cần khoảng 4 giây.</p>
+   <button type="button" id="giu">Giữ để chiếu</button><button type="button" id="moi-to" hidden>Lấy tờ giấy mới</button><button type="button" id="tai" hidden>Tải ảnh vừa in</button></div>
+ </div>
+</section>
+<section class="phoi" id="phoi" aria-labelledby="t3"><div class="ghim">
+ <h2 id="t3"><span class="do">Phơi một đêm.</span><span class="tr">Rồi mới bật đèn.</span></h2>
+ <svg class="day" aria-hidden="true" preserveAspectRatio="none"><path/></svg>
+ <ul class="hang" id="hang"></ul>
+ <button type="button" id="den" aria-pressed="false"><i aria-hidden="true"></i><span>Bật đèn trắng</span></button>
+</div></section>
+<section class="gui" id="gui" aria-labelledby="t4">
+ <h2 id="t4">Gửi phim tới, nhận ảnh giấy về.</h2>
+ <div class="tuong" id="tuong"><figure id="khung"><img src="chan-dung.webp" alt="Chân dung Julia Jackson, Julia Margaret Cameron chụp năm 1867" width="1100" height="1480"></figure><p class="nguon" id="nhan-tuong">Ảnh tư liệu: Julia Jackson, Julia Margaret Cameron, 1867. The Met, New York.</p><div class="a4" id="a4"><span>Tờ A4</span></div></div>
+ <div class="chon"><fieldset id="co"><legend>Cỡ giấy (cm)</legend></fieldset><fieldset id="mat"><legend>Mặt giấy</legend></fieldset><label class="sl">Số tấm<input type="number" id="sl" min="1" max="50" value="1" inputmode="numeric"></label><p class="gia"><b id="gia"></b><span id="chi"></span></p><button type="button" id="chep">Chép phiếu gửi phim</button></div>
+ <p class="xong" id="xong" role="status"></p>
+ <div class="can"><div><div class="kinh" aria-hidden="true"><img src="hoa.webp" alt="" loading="lazy" width="900" height="791"><svg viewBox="0 0 620 500" preserveAspectRatio="none"><path d="M418 0L396 74L431 142L372 236L388 301L322 372L337 431L296 500M372 236L470 262L531 247L620 281"/><path d="M418 0L396 74L431 142L372 236L388 301L322 372L337 431L296 500M372 236L470 262L531 247L620 281"/></svg></div><p class="nguon">Cành dâm bụt, Adolphe Braun, khoảng 1854. The Met, New York. Vết nứt vẽ thêm.</p></div><ol><li><b>Bọc từng tấm.</b> Phim kính dày chừng 2 mm và rất giòn. Lót giấy không axit giữa các tấm, dựng đứng trong hộp.</li><li><b>Đừng lau mặt mờ.</b> Mặt đó là lớp nhũ giữ hình. Bụi cứ để nguyên, xưởng sẽ phủi bằng chổi mềm.</li><li><b>Nứt vẫn in được.</b> Ghép các mảnh lên một tấm kính sạch rồi chiếu. Vết nứt sẽ hiện thành một đường đen trên ảnh.</li></ol></div>
+</section></main>
+<footer><p>Phiến là thương hiệu minh họa, không nhận đơn thật. Năm tấm ảnh là tư liệu thật: <a href="https://commons.wikimedia.org/wiki/File:Julia_Jackson_MET_DT1121.jpg">Julia Margaret Cameron, 1867</a>; <a href="https://commons.wikimedia.org/wiki/File:-Flower_Study,_Rose_of_Sharon-_MET_DT1158.jpg">Adolphe Braun, khoảng 1854</a>; <a href="https://commons.wikimedia.org/wiki/File:-Still_Life_with_Fruit-_MET_DP209008.jpg">Roger Fenton, 1860</a>; <a href="https://commons.wikimedia.org/wiki/File:Articles_of_Glass_MET_DP161803.jpg">William Henry Fox Talbot, trước 6/1844</a> (The Met, CC0); <a href="https://commons.wikimedia.org/wiki/File:Kelmscott_Manor-_in_the_attics_LCCN2004674439.jpg">Frederick H. Evans, 1897</a> (Thư viện Quốc hội Mỹ, phạm vi công cộng). Font Archivo, SIL OFL.</p><a href="../../#bo-suu-tap-moi">Xem mẫu khác</a></footer>
+</body></html>

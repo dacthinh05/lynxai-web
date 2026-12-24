@@ -1,0 +1,54 @@
+.collection-mobile,.batch-card-summary{display:none}
+.collection [data-collection="new"]{display:inline-flex;align-items:center;gap:.44rem;color:#dfebd5}
+.collection [data-collection="new"] b{font-size:.65rem;line-height:1;background:#cde8ba;color:#1b3023;padding:.32rem .37rem;border-radius:9px;min-width:1.3rem}
+.collection [data-collection="new"][aria-pressed="true"] b{background:#283b31;color:#f6eedc}
+.collection [hidden],.batch-intro[hidden]{display:none!important}
+.batch-intro{display:grid;grid-template-columns:1.35fr .55fr;align-items:end;gap:24px;margin-top:clamp(16px,2vw,27px);background:linear-gradient(123deg,#1f332b,#273a31 64%,#2a442e);border-radius:17px;padding:clamp(17px,3vw,46px);color:#f7ede0;scroll-margin-top:24px}
+.batch-kicker{font-size:.68rem;letter-spacing:.16em;font-weight:800;color:#d8e9c4;margin:0 0 .8rem}
+.batch-intro h2{font-family:Display,Cambria,'Times New Roman',serif;font-size:clamp(2.4rem,5.3vw,5.1rem);font-weight:500;line-height:.94;letter-spacing:-.025em;margin:0}
+.batch-intro h2 em{color:#d8e9b6;font-weight:400}
+.batch-intro>p{margin:0;color:#e0ebe0;line-height:1.48;font-size:clamp(.92rem,1.2vw,1.06rem);max-width:19rem}
+.new-batch #cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,40px)}
+.new-batch .poster .hover-open{display:none}
+.new-batch #cards .poster{aspect-ratio:16/9;border-radius:12px}
+.new-batch .card[data-lead="true"] .poster{border-color:#dfecd877;box-shadow:0 16px 38px #08181350}
+.new-batch .card[data-lead="true"] .poster::after{content:"XEM NHANH";position:absolute;top:12px;left:12px;pointer-events:none;background:#142218e3;color:#deedd2;padding:.39rem .51rem;border-radius:6px;font-size:.61rem;font-weight:750;letter-spacing:.075em}
+.new-batch .card-info>.card-tools{white-space:nowrap}
+.new-batch .card .detail{border:1px solid #ffffff36;border-radius:999px;min-height:42px;padding:7px 10px;font-weight:750}
+.new-batch .card .detail:hover{border-color:#d6edba}
+.new-batch .card .batch-card-summary{display:block;color:#d0dbec;line-height:1.46;font-size:.86rem;padding:0;margin:8px 0 1px;max-width:43ch}
+.batch-play{position:absolute;z-index:5;bottom:9px;right:9px;background:#152023e8;color:#f5eee4;border:1px solid #eff8e373;border-radius:99px;min-height:44px;padding:.32em .85em;font-size:.76rem;font-weight:760}
+.batch-play:hover{background:#283b31}
+.batch-play[aria-pressed="true"]{color:#171e1b;background:#deedcc}
+.batch-play:disabled{opacity:.75;background:#101820;cursor:not-allowed}
+.collection button:focus-visible,.batch-play:focus-visible,.new-batch .card .detail:focus-visible{outline:3px solid #d6ecad;outline-offset:2px}
+@media(max-width:1080px){.new-batch #cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:690px){
+ .collection-desktop{display:none}.collection-mobile{display:inline}
+ .collection button{padding-inline:.62rem}
+ .collection [data-collection="new"]{gap:.26rem}
+ .collection [data-collection="new"] b{padding:.28rem .29rem}
+ .new-batch .intro{padding:20px 0 14px}.new-batch .intro p{margin-top:8px}
+ .new-batch .intro h1{font-size:clamp(3.3rem,14vw,4.5rem)}
+ .new-batch .collection{padding-bottom:10px}
+ .new-batch .collection button.collection-strip-motion{margin-left:auto;width:42px;height:42px;display:inline-grid;place-items:center;background:#ffffff09;border-color:#ffffff3c;padding:0}
+ .new-batch .collection-utilities [data-motion]{display:none!important}
+ .new-batch .collection-utilities{margin-top:28px;display:flex}
+ .new-batch .collection-utilities .actions{flex-wrap:wrap;justify-content:flex-start}
+ .batch-intro{display:block;margin-top:12px;padding:17px 15px}
+ .batch-kicker{margin-bottom:.45rem}
+ .batch-intro>p{margin-top:.52rem;font-size:.89rem}
+ .batch-intro h2 br{display:none}
+ .new-batch .tools{padding-top:13px}
+ .new-batch #cards{grid-template-columns:minmax(0,1fr);gap:25px}
+ .new-batch .card h2{font-size:1.18rem}
+ .new-batch .card .detail{font-size:.82rem}
+}
+@media(max-width:350px){.collection{gap:3px}.collection button{padding-inline:.42rem}.collection [data-collection="new"] b{display:none}}
+@media(max-width:690px){
+ .new-batch .tools{gap:6px}
+ .batch-intro{padding:13px 15px}
+ .batch-intro h2{font-size:clamp(1.9rem,7.8vw,2.6rem);line-height:.98}
+ .batch-intro>p{font-size:.82rem}
+ .new-batch .card .detail{max-width:153px;white-space:normal;line-height:1.17;text-align:center}
+}

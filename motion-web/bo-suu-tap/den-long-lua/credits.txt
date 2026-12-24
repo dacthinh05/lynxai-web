@@ -1,0 +1,19 @@
+Tắt Nắng: nguồn ảnh. Trang gốc từng ảnh đã mở kiểm ngày 22/12/2026: miễn phí theo Unsplash License, không thuộc Unsplash+, không gắn nhãn AI.
+
+song-toi.webp, song-toi-doc.webp     Rhys Scarrott   https://unsplash.com/photos/a-body-of-water-that-has-a-bunch-of-houses-on-it-1HX3hEzd8NE
+song-sang.webp, song-sang-doc.webp   Daniel Klein    https://unsplash.com/photos/wooden-boats-on-body-of-water-in-front-of-buildings-under-blue-sky-JjxdZZKyWq0
+
+Đèn ở cảnh bến sông (den-tam.webp), bảng màu lụa (mau-lua.png) và vân lụa của chiếc đèn lớn (mui-lua.webp) lấy từ ảnh chụp thật trên Wikimedia Commons, trang gốc kiểm ngày 22/12/2026. Đã sửa: tách nền, chuyển thành độ sáng tối, tô lại màu, thêm dây tua, làm bản đèn tắt, nắn hai chiếc thành dáng ống, trải phẳng bốn múi lụa.
+
+Vincent Guth       CC0        https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Vietnam_(Unsplash_E_ySzvSJRI).jpg
+Vinnie Cartabiano  CC BY 2.0  https://commons.wikimedia.org/wiki/File:Lanterns_in_Vietnam_(26149427658).jpg
+dronepicr          CC BY 2.0  https://commons.wikimedia.org/wiki/File:Hoi_An_Laternen_und_Lampions_(39543426861).jpg
+Raita Futo         CC BY 2.0  https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An_lantern_festival_(45536262991).jpg
+Fa2f               CC BY 3.0  https://commons.wikimedia.org/wiki/File:Decorative_multi-coloured_lanterns.jpg
+
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+CC BY 2.0: https://creativecommons.org/licenses/by/2.0/
+CC BY 3.0: https://creativecommons.org/licenses/by/3.0/
+
+Ảnh nền đã cắt khung, chỉnh màu và nén. Chiếc đèn lớn ở các cảnh trước dựng bằng mã với three.js (MIT), phủ vân và màu lụa lấy từ các ảnh trên. poster.webp, preview.mp4 và ảnh bìa chụp từ trang này nên có hình của các ảnh trên.
+Giấy phép ảnh nền: https://unsplash.com/license

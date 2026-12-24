@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Afterhours · Đêm nhạc sống · Lynx AI Motion Web</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Lynx AI">
+<meta property="og:url" content="https://lynxai.vn/motion-web/afterhours/">
+<meta property="og:title" content="Mẫu web sự kiện: Afterhours | Lynx AI">
+<meta property="og:description" content="Mẫu web đêm nhạc sống. Cuộn để đồng hồ chạy từ lúc mở cửa tới bài cuối, rồi chọn giờ vào.">
+<meta property="og:image" content="https://lynxai.vn/motion-web/gui-link/afterhours-1.jpg">
+<meta property="og:image:secure_url" content="https://lynxai.vn/motion-web/gui-link/afterhours-1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mẫu web sự kiện Afterhours của Lynx AI, ảnh chụp trang đang chạy.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mẫu web sự kiện: Afterhours | Lynx AI">
+<meta name="twitter:description" content="Mẫu web đêm nhạc sống. Cuộn để đồng hồ chạy từ lúc mở cửa tới bài cuối, rồi chọn giờ vào.">
+<meta name="twitter:image" content="https://lynxai.vn/motion-web/gui-link/afterhours-1.jpg">
+<meta name="twitter:image:alt" content="Mẫu web sự kiện Afterhours của Lynx AI, ảnh chụp trang đang chạy.">
+<meta name="description" content="Mẫu web đêm nhạc sống. Cuộn để đồng hồ chạy từ lúc mở cửa tới bài cuối, rồi chọn giờ vào.">
+<meta name="theme-color" content="#07061a">
+<link rel="canonical" href="https://lynxai.vn/motion-web/afterhours/">
+<link rel="icon" href="/favicon.ico?v=lynx-orb-1">
+<link rel="preload" href="hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/phim-tu-phat.css?v=2">
+<link rel="stylesheet" href="afterhours.css?v=4">
+<script defer src="../assets/phim-tu-phat.js?v=3"></script>
+<script defer src="afterhours.js?v=4"></script>
+</head>
+<body>
+<a class="nhay" href="#ve">Đến phần chọn giờ vào</a>
+<header><a href="../index.html#gallery">← Xem mẫu khác</a><a class="ten" href="#dau">Afterhours</a><a href="#ve">Giờ vào</a></header>
+<main>
+<section id="dau" class="dem" data-phim data-nguon="media/" data-canh="mo,tay,den" data-lap="1,1,1">
+ <div class="khung" data-khung>
+  <div class="phim" aria-hidden="true"><picture><source media="(max-width:760px)" srcset="media/mo-m.webp"><img src="media/mo-d.webp" width="1920" height="1080" alt="" fetchpriority="high"></picture><canvas></canvas></div>
+  <p class="gio" id="gio" aria-hidden="true">20:00</p>
+  <article class="nhip on" data-nhip><img class="tam" src="media/mo-d.webp" width="1920" height="1080" alt="Sân khấu ngập đèn hồng, khán giả giơ tay phía trước"><h1>Tám giờ, mở cửa kho</h1><p>Afterhours là đêm nhạc sống tối thứ Bảy cuối tháng ở Nhà Kho 07. Ban nhạc chơi từ 20:30 đến 23:00.</p><a class="nut" href="#ve">Chọn giờ vào</a></article>
+  <article class="nhip" data-nhip><img class="tam" loading="lazy" src="media/tay-d.webp" width="1920" height="1080" alt="Khán giả giơ tay dưới ánh đèn xanh, nhìn từ phía sau"><h2>Đứng sát sân khấu</h2><p>Sàn không có ghế, cũng không chia khu. Ai tới trước thì đứng trước.</p></article>
+  <article class="nhip" data-nhip><img class="tam" loading="lazy" src="media/den-d.webp" width="1920" height="1080" alt="Giàn đèn trắng xanh bật sáng sau lưng ban nhạc"><h2>Bài cuối bật hết đèn</h2><p>Guitar đứng hai bên, giọng hát ở giữa. Giàn đèn sau lưng giữ sáng tới nốt cuối cùng.</p><a class="nut" href="#ve">Chọn giờ vào</a></article>
+ </div>
+</section>
+
+<section id="ve" class="ve">
+ <h2>Bạn tới lúc mấy giờ?</h2>
+ <form id="dat">
+  <fieldset class="moc"><legend>Giờ vào cửa</legend>
+   <label><input type="radio" name="gio" value="0"><span>20:00</span></label><label><input type="radio" name="gio" value="1"><span>21:00</span></label><label><input type="radio" name="gio" value="2"><span>22:00</span></label>
+  </fieldset>
+  <fieldset class="nguoi"><legend>Số người</legend>
+   <label><input type="radio" name="so" value="1"><span>1</span></label><label><input type="radio" name="so" value="2" checked><span>2</span></label><label><input type="radio" name="so" value="3"><span>3</span></label><label><input type="radio" name="so" value="4"><span>4</span></label>
+  </fieldset>
+ </form>
+ <div class="the"><img id="anh" src="media/mo-d.webp" width="1920" height="1080" alt="Sân khấu ngập đèn hồng" loading="lazy"><div class="cuong"><p class="ngay" id="ngay"></p><p class="to" id="to">--:--</p><p id="ra" role="status"></p><p class="tien" id="tien"></p><button type="button" class="nut" id="xe">Xé vé</button><p class="bao" id="bao" role="status"></p></div></div>
+</section>
+
+<section class="hoi"><details><summary>Có chỗ gửi đồ không?</summary><p>Có, ngay bên trái cửa vào. Ba lô lớn phải gửi, túi nhỏ mang theo được.</p></details><details><summary>Đi trễ thì sao?</summary><p>Tới trễ hơn giờ ghi trên vé vẫn vào được, miễn trước 22:30. Sau đó cửa đóng để giữ tiếng trong kho.</p></details></section>
+</main>
+<footer><p>Afterhours và Nhà Kho 07 là hư cấu trong mẫu của Lynx AI. Trang không bán vé và không phát tiếng.</p><p><a href="../assets/credits.txt">Nguồn phim</a><a href="../index.html#gallery">Xem mẫu khác</a></p></footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+Nếp: nguồn ảnh. Trang gốc từng ảnh đã mở kiểm ngày 22/12/2026: miễn phí theo Unsplash License, không thuộc Unsplash+, không gắn nhãn AI.
+
+nang-chieu.webp    Jacinta Christos, 25/02/2021  https://unsplash.com/photos/white-textile-in-close-up-photography-BDJy8J3R4GY
+mot-khoi.webp      blocks, 20/10/2020            https://unsplash.com/photos/white-throw-pillow-on-white-couch-Li4q_z15h18
+moi-ghep.webp      Caroline Badran, 24/10/2025   https://unsplash.com/photos/a-neutral-toned-modular-sofa-with-a-textured-throw-V_pX3_3ImrY
+vai-nhau.webp      Luca Laurence, 07/02/2018     https://unsplash.com/photos/grey-linen-FseXc3OsIic
+mau-vai.webp       EZcurtain Life, 09/09/2025    https://unsplash.com/photos/close-up-of-beige-textured-fabric-folded-into-a-swirl-qUWPSUiw1rU
+                   Đổi sang đen trắng, nhuộm màu bằng CSS cho nút chọn vải.
+
+Tấm vải kéo được, khung ghế và phòng trống dựng, mô phỏng bằng mã với three.js (MIT).
+Giấy phép: https://unsplash.com/license

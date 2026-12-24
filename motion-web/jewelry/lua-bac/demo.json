@@ -1,0 +1,22 @@
+{
+  "id": "lua-bac",
+  "name": "Lụa Bạc",
+  "brand": "Lụa Bạc",
+  "industry": "Trang sức",
+  "cat": "shop",
+  "keywords": "nhẫn bạc trang sức tiệm nhẫn cửa hàng bán lẻ đo cỡ nhẫn phim quay thật",
+  "hint": "Cuộn qua khay nhẫn, lúc đeo thử, bàn hàn và lúc tháo nhẫn. Chọn khay và đo cỡ tay bằng dải giấy.",
+  "art": "lua-bac",
+  "path": "jewelry/lua-bac/index.html",
+  "poster": "assets/lua-bac.webp",
+  "video": "assets/lua-bac.mp4",
+  "headline": "Nhẫn bạc xếp theo khay",
+  "sections": [
+    "Tại quầy",
+    "Chọn một khay",
+    "Đo cỡ nhẫn"
+  ],
+  "accent": "#1F4A45",
+  "cta": "Xem từng khay",
+  "demoOnly": true
+}

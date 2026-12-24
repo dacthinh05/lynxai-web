@@ -1,0 +1,16 @@
+Nguồn ảnh, phim và font của mẫu Chịu Tắm
+
+meo/, poster.webp, preview.mp4
+  Người đăng ảnh: vlaaitje
+  Trang gốc: https://pixabay.com/photos/cats-feline-domestic-cat-8096279/
+  Giấy phép: Pixabay Content License, https://pixabay.com/service/license-summary/
+  Lấy qua API chính thức của Pixabay ngày 23/12/2026; API trả về isAiGenerated = false.
+  Đã sửa: tách nền, làm sạch mép lông, phóng to.
+  CÁC GÓC QUAY ĐẦU VÀ CỬ ĐỘNG DO AI DỰNG, không phải quay thật: từ tấm ảnh trên, dựng bằng Wan 2.2
+  (https://github.com/Wan-Video/Wan2.2, Apache License 2.0) trên máy của mình ngày 23/12/2026,
+  rồi chèn khung ở giữa bằng RIFE (https://github.com/hzwer/ECCV2022-RIFE, MIT) cho mượt và tách nền.
+  Con mèo chỉ để minh họa, không phải khách hay mèo của tiệm nào.
+  Không bán hay phát lại ảnh gốc riêng lẻ. Bản gốc không nằm trong kho này.
+
+coiny.woff2: Coiny, SIL Open Font License 1.1, xem coiny-OFL.txt (đã cắt gọn bộ chữ)
+baloo.woff2: Baloo 2, SIL Open Font License 1.1, xem baloo2-OFL.txt (đã cắt gọn bộ chữ)

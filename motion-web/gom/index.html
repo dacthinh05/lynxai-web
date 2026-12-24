@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gom · Sổ góp theo mục tiêu · Lynx AI Motion Web</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Lynx AI">
+<meta property="og:url" content="https://lynxai.vn/motion-web/gom/">
+<meta property="og:title" content="Gom · Sổ góp theo mục tiêu · Lynx AI Motion Web">
+<meta property="og:description" content="Mẫu ứng dụng để dành tiền. Chọn mục tiêu, chỉnh số tiền mỗi tháng, bỏ qua tháng nào thì chạm vào tháng đó và xem ngày đủ tiền đổi theo.">
+<meta property="og:image" content="https://lynxai.vn/anh/gui-link-motion-web-1.jpg">
+<meta property="og:image:secure_url" content="https://lynxai.vn/anh/gui-link-motion-web-1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Làm web cho tiệm bạn, Lynx AI. Ba mẫu web: tiệm móng, đèn lồng lụa và nhà trẻ thú cưng.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gom · Sổ góp theo mục tiêu · Lynx AI Motion Web">
+<meta name="twitter:description" content="Mẫu ứng dụng để dành tiền. Chọn mục tiêu, chỉnh số tiền mỗi tháng, bỏ qua tháng nào thì chạm vào tháng đó và xem ngày đủ tiền đổi theo.">
+<meta name="twitter:image" content="https://lynxai.vn/anh/gui-link-motion-web-1.jpg">
+<meta name="twitter:image:alt" content="Làm web cho tiệm bạn, Lynx AI. Ba mẫu web: tiệm móng, đèn lồng lụa và nhà trẻ thú cưng.">
+<meta name="description" content="Mẫu ứng dụng để dành tiền. Chọn mục tiêu, chỉnh số tiền mỗi tháng, bỏ qua tháng nào thì chạm vào tháng đó và xem ngày đủ tiền đổi theo.">
+<meta name="theme-color" content="#e3eee8">
+<link rel="canonical" href="https://lynxai.vn/motion-web/gom/">
+<link rel="icon" href="/favicon.ico?v=lynx-orb-1">
+<link rel="preload" href="manrope-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="gom.css?v=1">
+<script defer src="gom.js?v=1"></script>
+</head>
+<body>
+<a class="nhay" href="#so">Đến sổ góp</a>
+<header><a class="ten" href="#dau">Gom</a><nav aria-label="Trong trang"><a href="#so">Sổ góp</a><a href="#cach">Cách tính</a><a href="../index.html#gallery">Thư viện</a></nav></header>
+<main>
+<section id="dau" class="cau">
+ <h1 id="cau" aria-live="polite">Để riêng 2 triệu mỗi tháng thì đủ tiền đi biển</h1>
+</section>
+
+<form id="so" class="so" autocomplete="off">
+ <fieldset class="dich"><legend>Đang gom cho</legend>
+  <label><input type="radio" name="dich" value="0" checked><img src="media/chuyen-di.webp" width="1500" height="1000" alt=""><span>Chuyến đi biển<b>18 triệu</b></span></label>
+  <label><input type="radio" name="dich" value="1"><img src="media/may-anh.webp" width="1200" height="800" alt=""><span>Máy ảnh<b>21 triệu</b></span></label>
+  <label><input type="radio" name="dich" value="2"><img src="media/ban-go.webp" width="960" height="640" alt=""><span>Bàn gỗ đặt đóng<b>9 triệu</b></span></label>
+ </fieldset>
+ <div class="chinh">
+  <div class="muc"><label for="tien">Mỗi tháng</label><button type="button" data-buoc="-0.5" aria-label="Bớt 500 nghìn">−</button><output id="muc" for="tien">2 triệu</output><button type="button" data-buoc="0.5" aria-label="Thêm 500 nghìn">+</button><input id="tien" type="range" min="0.5" max="10" step="0.5" value="2"></div>
+  <fieldset class="han"><legend>Trong</legend><label><input type="radio" name="han" value="6"><span>6 tháng</span></label><label><input type="radio" name="han" value="12" checked><span>12 tháng</span></label><label><input type="radio" name="han" value="24"><span>24 tháng</span></label></fieldset>
+ </div>
+ <div class="bang">
+  <div class="bieu"><p class="ghi" id="ghi"></p><i class="moc" id="moc"></i><div class="cot" id="cot" role="group" aria-label="Số dư cuối mỗi tháng. Chạm vào một tháng để bỏ qua hoặc góp lại."></div></div>
+  <figure class="anh" id="anh"><img alt="" width="1500" height="1000"><img alt="" width="1500" height="1000" class="mau"><figcaption><b id="phan"></b><span id="du"></span></figcaption></figure>
+ </div>
+ <p class="meo" id="meo" aria-live="polite"></p>
+</form>
+
+<section id="cach" class="cach">
+ <h2 id="ten-dich">Chuyến đi gồm những gì</h2>
+ <table><caption class="an">Các khoản của mục tiêu đang chọn</caption><tbody id="khoan"></tbody><tfoot><tr><th scope="row">Cộng</th><td id="cong"></td></tr></tfoot></table>
+ <p>Gom chỉ cộng số tiền bạn để riêng mỗi tháng, không tính lãi và không giữ tiền hộ. Bản mẫu này không kết nối ngân hàng; tải lại trang là về số ban đầu.</p>
+</section>
+</main>
+<footer><p>Gom là ứng dụng hư cấu trong mẫu của Lynx AI. Giá các khoản chỉ để minh họa.</p><p><a href="../assets/credits.txt">Nguồn ảnh</a><a href="../index.html#gallery">Về thư viện</a></p></footer>
+</body>
+</html>

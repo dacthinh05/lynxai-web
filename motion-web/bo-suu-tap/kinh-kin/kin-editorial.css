@@ -1,0 +1,55 @@
+/* Product editorial; browser and reference images use the same actual Mạch mesh. */
+.mach-hero{padding-block:clamp(24px,5vh,56px) 35px;grid-template-columns:minmax(0,.71fr) minmax(0,1.15fr);gap:clamp(22px,4.4vw,68px)}
+.mach-copy h1{font-size:clamp(54px,7.6vw,111px);color:#542b31;line-height:.9;letter-spacing:-.075em;margin:15px 0 17px}
+.mach-copy .kicker{color:#722e40;font-size:.78rem}
+.mach-copy .lead{max-width:26ch;line-height:1.5}
+.mach-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:20px}
+.mach-actions .cta{margin:0}
+.mach-detail{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid #8d5b60;color:#592839;text-decoration:none;font-weight:700;font-size:.89rem}
+.mach-detail:hover{background:#e8d2c8}
+.mach-portrait{background:none}
+.mach-portrait img{height:clamp(345px,54svh,550px);object-position:42% 60%;border:1px solid #7b5a54;}
+.mach-portrait figcaption{padding-top:9px}
+.story .note p.camera-note{font-size:1rem;color:#e4c2c3;margin-bottom:11px}
+@media(max-width:800px){.mach-copy h1{font-size:clamp(51px,8vw,78px)}}
+@media(max-width:530px){
+ .mach-hero{grid-template-columns:minmax(0,1fr);gap:18px;padding:25px 0 27px}
+ .mach-copy h1{font-size:clamp(50px,14vw,66px);margin:11px 0 12px}
+ .mach-copy .lead{max-width:31ch}
+ .mach-actions{gap:8px;margin-top:12px}
+ .mach-portrait img{height:clamp(245px,69vw,330px)}
+ .mach-portrait figcaption{padding-top:7px}
+ .story .note p.camera-note{font-size:.92rem}
+}
+
+.story{min-height:0}
+/* Chữ có đủ dấu tiếng Việt: Playfair Display cho tiêu đề, Be Vietnam Pro cho thân. */
+@font-face{font-family:KinTieuDe;src:url(../../assets/pf1.ttf);font-display:swap}
+@font-face{font-family:KinThan;src:url(../../assets/be0.woff2) format("woff2"),url(../../assets/be0.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:KinThan;src:url(../../assets/be2.woff2) format("woff2"),url(../../assets/be2.ttf);font-weight:600;font-display:swap}
+body{font-family:KinThan,system-ui,sans-serif;font-weight:400}
+.kicker{font-family:KinThan,system-ui,sans-serif;font-weight:600;letter-spacing:.1em}
+.hero h1,h2,.lab-head h2,.fit h2,.questions h2,dialog h2,.brand{font-family:KinTieuDe,serif;letter-spacing:-.025em;line-height:1.12;font-variant-numeric:lining-nums}
+.mach-copy h1{line-height:1.08;letter-spacing:-.035em;font-size:clamp(50px,6.7vw,98px)}
+/* Ba điểm và ảnh cận */
+.mach-spec{display:grid;gap:clamp(24px,4.5vw,64px);grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;padding-block:clamp(36px,5vw,76px)}
+.diem{list-style:none;margin:0;padding:0}.story .note .diem li{display:block;padding:0;border:0}
+.diem button{display:grid;grid-template-columns:2.4em 1fr;gap:4px;width:100%;text-align:left;background:none;border:0;border-top:1px solid #e6ac9d4d;padding:15px 12px 16px;color:#f1d8cd;transition:background .2s}
+.diem button:hover{background:#ffffff0d}.diem button[aria-pressed=true]{background:#5b2a37;color:#fff3e8}
+.diem b{color:#f0b59c;font-weight:600}.diem strong{display:block;font-weight:600;font-size:1.06rem}.diem small{display:block;font-size:.92rem;line-height:1.5;margin-top:3px;color:#e9c8bd}
+.can-canh{margin:0}.can-khung{position:relative;aspect-ratio:1280/860;overflow:hidden;background:#b98a78}
+.can-khung img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.can-khung img.dang-xem{opacity:1;visibility:visible}
+.can-canh figcaption{font-size:.8rem;color:#e4c2c3;margin-top:9px}
+/* Phòng thử */
+.lens-stage{padding:0;overflow:hidden;cursor:grab;touch-action:pan-y;aspect-ratio:1000/640;min-height:0;height:auto;background:#dcc4b5}.lens-stage:active{cursor:grabbing}
+#lab-image{width:100%;height:100%;object-fit:cover;user-select:none;transition:transform .3s}
+.lens-stage[data-size=S] #lab-image{transform:scale(.95)}
+.grid-label{font-family:KinThan,system-ui,sans-serif;letter-spacing:0;font-weight:600;font-size:13px;margin-bottom:9px}
+.diem b{font-family:KinThan,system-ui,sans-serif}
+@media(min-width:711px){.bench{grid-template-columns:1.62fr 1fr}}
+#lab-orbit{margin-top:12px}#orbit{min-height:44px}
+@media(max-width:710px){.mach-spec{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(prefers-reduced-motion:reduce){.can-khung img,#lab-image{transition:none}}
+/* Vùng chạm đủ rộng cho ngón tay */
+.back,footer.wrap>a{display:inline-flex;align-items:center;min-height:44px}

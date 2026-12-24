@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>Trục Z · Hành Lang Chiều Sâu 3D · Motion Web · Lynx AI</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Lynx AI">
+<meta property="og:url" content="https://lynxai.vn/motion-web/bo-suu-tap/hanh-lang-khong-gian-3d/">
+<meta property="og:title" content="Trục Z · Hành Lang Chiều Sâu 3D · Motion Web · Lynx AI">
+<meta property="og:description" content="Không gian triển lãm 3D tối giản dọc trục Z: cuộn trang để lướt camera xuyên qua 5 khung tác phẩm nổi có ánh sáng viền và chiều sâu.">
+<meta property="og:image" content="https://lynxai.vn/anh/gui-link-motion-web-1.jpg">
+<meta property="og:image:secure_url" content="https://lynxai.vn/anh/gui-link-motion-web-1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Làm web cho tiệm bạn, Lynx AI. Ba mẫu web: tiệm móng, đèn lồng lụa và nhà trẻ thú cưng.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trục Z · Hành Lang Chiều Sâu 3D · Motion Web · Lynx AI">
+<meta name="twitter:description" content="Không gian triển lãm 3D tối giản dọc trục Z: cuộn trang để lướt camera xuyên qua 5 khung tác phẩm nổi có ánh sáng viền và chiều sâu.">
+<meta name="twitter:image" content="https://lynxai.vn/anh/gui-link-motion-web-1.jpg">
+<meta name="twitter:image:alt" content="Làm web cho tiệm bạn, Lynx AI. Ba mẫu web: tiệm móng, đèn lồng lụa và nhà trẻ thú cưng.">
+<meta name="description" content="Không gian triển lãm 3D tối giản dọc trục Z: cuộn trang để lướt camera xuyên qua 5 khung tác phẩm nổi có ánh sáng viền và chiều sâu.">
+<link rel="canonical" href="https://lynxai.vn/motion-web/bo-suu-tap/hanh-lang-khong-gian-3d/">
+<link rel="stylesheet" href="../_shared-3d/studio-3d.css">
+<script type="module" src="scene.js"></script>
+</head>
+<body>
+<div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+
+<header class="top-bar">
+  <a class="brand-pill" href="#top"><span class="brand-dot" aria-hidden="true"></span><span>Trục Z · 3D</span><small>Hành Lang</small></a>
+  <div class="top-actions">
+    <button type="button" class="pill-btn" id="auto-btn" aria-pressed="false">Tự động trình chiếu</button>
+    <a class="pill-btn" href="../../#bo-suu-tap-moi">Kho mẫu</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="scroll-track" id="scroll-track" style="height:480vh" aria-label="Hành lang không gian 3D cuộn dọc trục Z">
+    <div class="stage-sticky">
+      <canvas class="webgl-canvas" id="webgl-canvas" aria-label="Hành lang triển lãm 3D với 5 khung tác phẩm nổi dọc trục Z"></canvas>
+
+      <div class="stage-hud">
+        <div class="hud-top-row">
+          <span class="eyebrow-tag">HÀNH LANG CHIỀU SÂU 3D · TRỤC Z</span>
+          <span class="metric-chip">Độ sâu <strong id="depth-meter">0.0 m</strong></span>
+        </div>
+        <div></div>
+        <div class="hud-bottom">
+          <article class="story-card" aria-live="polite">
+            <p class="step-kicker" id="station-kicker">TRẠM 01 / 05 · NGƯỠNG ÁNH SÁNG</p>
+            <h1 id="station-title">Khối Hình Học Khúc Xạ.</h1>
+            <p id="station-copy">Cuộn xuống để lướt camera dọc trục Z xuyên qua năm khung tác phẩm nổi trong không gian kiến trúc tối giản, mỗi trạm mang một sắc sáng viền riêng.</p>
+            <div class="spec-pills" id="station-pills">
+              <span class="spec-pill">Camera trục Z</span>
+              <span class="spec-pill">5 khung 3D nổi</span>
+              <span class="spec-pill">Parallax theo chuột</span>
+            </div>
+          </article>
+
+          <div class="hud-controls">
+            <div class="step-nav" role="group" aria-label="Chọn trạm triển lãm">
+              <button type="button" class="step-btn" data-jump="0.00" aria-pressed="true">01</button>
+              <button type="button" class="step-btn" data-jump="0.25" aria-pressed="false">02</button>
+              <button type="button" class="step-btn" data-jump="0.50" aria-pressed="false">03</button>
+              <button type="button" class="step-btn" data-jump="0.75" aria-pressed="false">04</button>
+              <button type="button" class="step-btn" data-jump="0.98" aria-pressed="false">05</button>
+            </div>
+            <span class="scroll-cue">Cuộn để tiến sâu vào hành lang 3D</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="after-stage" aria-labelledby="gallery-notes">
+    <div class="after-wrap">
+      <div class="after-head">
+        <div>
+          <span class="eyebrow-tag">CẤU TRÚC KHÔNG GIAN</span>
+          <h2 id="gallery-notes">Trải nghiệm triển lãm chiều sâu chạy mượt trực tiếp trên trình duyệt.</h2>
+        </div>
+        <a class="pill-btn primary" href="#top">Đi lại từ đầu hành lang</a>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-box">
+          <small>Chuyển động</small>
+          <h3>Camera trượt dọc trục Z</h3>
+          <p>Nhịp cuộn trang điều khiển trực tiếp vị trí camera xuyên qua các vòm ánh sáng kiến trúc, tự động nghiêng nhẹ khi lướt qua từng tác phẩm.</p>
+        </div>
+        <div class="spec-box">
+          <small>Thị giác</small>
+          <h3>Khung nổi & điêu khắc 3D</h3>
+          <p>Mỗi khung trưng bày kết hợp họa tiết sinh tự động độ phân giải cao, viền phát sáng và một khối điêu khắc 3D xoay thực phía trước mặt tranh.</p>
+        </div>
+        <div class="spec-box">
+          <small>Tương tác</small>
+          <h3>Tự động trình chiếu & chọn trạm</h3>
+          <p>Người xem trên điện thoại hay máy tính có thể bấm chọn nhanh trạm 01–05 hoặc bật chế độ tự động trình chiếu không cần cuộn tay.</p>
+        </div>
+      </div>
+      <footer class="after-footer">
+        <span>Mẫu 3D cuộn trang gốc thuộc bộ sưu tập Motion Web của Lynx AI.</span>
+        <a href="../../#bo-suu-tap-moi">Về kho mẫu Motion Web</a>
+      </footer>
+    </div>
+  </section>
+</main>
+</body>
+</html>

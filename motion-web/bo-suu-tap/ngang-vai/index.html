@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ngang Vai · Tiệm tóc · Motion Web</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Lynx AI">
+<meta property="og:url" content="https://lynxai.vn/motion-web/bo-suu-tap/ngang-vai/">
+<meta property="og:title" content="Mẫu web tiệm tóc: Ngang Vai | Lynx AI">
+<meta property="og:description" content="Mẫu trang tiệm tóc: kéo vạch trên ảnh để thử độ dài, trang báo giá cắt, uốn, nhuộm, phục hồi theo đúng độ dài đó.">
+<meta property="og:image" content="https://lynxai.vn/motion-web/gui-link/ngang-vai-1.jpg">
+<meta property="og:image:secure_url" content="https://lynxai.vn/motion-web/gui-link/ngang-vai-1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mẫu web tiệm tóc Ngang Vai của Lynx AI, ảnh chụp trang đang chạy.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mẫu web tiệm tóc: Ngang Vai | Lynx AI">
+<meta name="twitter:description" content="Mẫu trang tiệm tóc: kéo vạch trên ảnh để thử độ dài, trang báo giá cắt, uốn, nhuộm, phục hồi theo đúng độ dài đó.">
+<meta name="twitter:image" content="https://lynxai.vn/motion-web/gui-link/ngang-vai-1.jpg">
+<meta name="twitter:image:alt" content="Mẫu web tiệm tóc Ngang Vai của Lynx AI, ảnh chụp trang đang chạy.">
+<meta name="description" content="Mẫu trang tiệm tóc: kéo vạch trên ảnh để thử độ dài, trang báo giá cắt, uốn, nhuộm, phục hồi theo đúng độ dài đó.">
+<link rel="canonical" href="https://lynxai.vn/motion-web/bo-suu-tap/ngang-vai/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%239c3d1c'/%3E%3Cpath d='M4 19h24' stroke='%23fff4ec' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="font/big-shoulders-display-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="anh/lung.webp" as="image" crossorigin media="(min-width:861px)">
+<link rel="preload" href="anh/lung-nho.webp" as="image" crossorigin media="(max-width:860px)">
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('dong')</script>
+<link rel="stylesheet" href="style.css?v=net-3">
+<script type="module" src="app.js?v=4"></script>
+</head>
+<body>
+<main>
+<section class="dau" id="dau" aria-labelledby="h">
+  <div class="anh" id="anh"><canvas id="toc" width="1280" height="853" role="img" aria-label="Ảnh chụp sau lưng một người tóc đỏ dài, thẳng, ngồi trong tiệm tóc"></canvas></div>
+  <header><a href="#h" data-tiem="ten">Ngang Vai</a><a class="lk" href="#bang">Bảng giá</a><a class="goi" data-goi href="tel:0900000000">Gọi tiệm</a></header>
+  <div class="loi"><h1 id="h">Kéo vạch tới đâu, cắt tới đó.</h1><div class="viec" id="viec" role="group" aria-label="Việc muốn làm"></div></div>
+  <div class="vach" id="vach"><button type="button" id="nam" role="slider" aria-orientation="vertical" aria-label="Vạch cắt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M6.5 8.5 12 3l5.5 5.5M6.5 15.5 12 21l5.5-5.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button><output id="cm" for="nam"></output></div>
+  <ol class="muc" id="muc"></ol>
+  <div class="chot"><p id="tin"></p><button type="button" id="chep" data-chep>Chép lời nhắn Zalo</button></div>
+  <p class="noi" id="noi"><b data-tiem="gioNgan"></b><span data-tiem="diaChi"></span></p>
+  <p class="ghi">Tiệm ví dụ, giá mẫu. Ảnh đã sửa để thử độ dài.</p>
+</section>
+
+<section class="treo" id="treo" aria-labelledby="h-treo">
+  <h2 id="h-treo">Ba độ dài, nhìn từ sau lưng</h2>
+  <div class="ba" id="ba"><i class="soi" id="soi" aria-hidden="true"></i></div>
+  <p class="nho">Ảnh mẫu. Tiệm thật thì đưa ảnh tóc tiệm tự làm vào.</p>
+</section>
+
+<section class="bang" id="bang" aria-labelledby="h-bang">
+  <h2 id="h-bang">Bảng giá theo độ dài</h2>
+  <div class="khung"><table><caption>Đơn vị nghìn đồng. Bấm việc muốn làm và độ dài, trang cộng giúp.</caption><thead><tr id="cot"><td></td></tr></thead><tbody id="dong-gia"></tbody></table>
+  <div class="cong"><p id="cong" role="status"></p><button type="button" data-chep>Chép lời nhắn Zalo</button></div></div>
+</section>
+
+<section class="buoc" id="buoc" aria-labelledby="h-buoc"><div class="san" id="san"></div><div class="chu"><h2 id="h-buoc">Lên ghế rồi thì sao?</h2><ol id="chu"></ol></div></section>
+
+<section class="ghe" id="ghe" aria-labelledby="h-ghe">
+  <img id="anh-tiem" alt="" loading="lazy" decoding="async" width="1280" height="852">
+  <div><h2 id="h-ghe">Ghé tiệm</h2><p class="dc" data-tiem="diaChi"></p><dl id="gio"></dl><a class="goi" data-goi href="tel:0900000000">Gọi <span data-tiem="dienThoai"></span></a></div>
+</section>
+</main>
+<footer><p>Đây là tiệm ví dụ. Tên, giá, giờ, địa chỉ và số điện thoại đều là mẫu. <a href="../../#bo-suu-tap-moi">Xem mẫu khác</a></p><details><summary>Nguồn ảnh</summary><p id="nguon"></p></details></footer>
+<dialog id="hop"><p id="hop-loi"></p><textarea id="thu" rows="5" readonly aria-label="Lời nhắn soạn sẵn"></textarea><a id="mo-zalo" class="nut-zalo" hidden>Mở Zalo của tiệm</a><button type="button" id="dong">Đóng</button></dialog>
+</body>
+</html>

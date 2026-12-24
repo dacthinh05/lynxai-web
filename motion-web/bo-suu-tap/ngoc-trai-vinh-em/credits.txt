@@ -1,0 +1,15 @@
+Nguồn hình của mẫu Ngọc trai Vịnh Êm
+
+Các hạt ngọc và mặt nhung vẽ bằng SVG, mã dựng ở motion-web/nguon-svg/. Tệp bang, vong, hat-*, nhung*, dau* trong anh/ là bản kết xuất từ mã đó, không phải ảnh chụp.
+
+Ảnh chụp trên Pixabay, theo Pixabay Content License: https://pixabay.com/service/license-summary/
+Ảnh không thuộc phần code của Lynx AI. Đừng tách ra để đăng lại, bán hay phát riêng.
+Ảnh đã cắt. Tiệm, giá, địa chỉ trong mẫu là ví dụ.
+
+anh/lua-hat
+  Người chụp: Tho-Ge
+  Trang gốc: https://pixabay.com/photos/vietnam-cultured-pearls-jewellery-4870120/
+
+anh/chuoi
+  Người chụp: Security
+  Trang gốc: https://pixabay.com/photos/pearls-chain-silk-velvet-jewellery-713340/

@@ -1,0 +1,28 @@
+Photo and video credits, Late Shift Nails sample
+
+anh/tay.webp, anh/tay-nho.webp, anh/vung.webp
+  "Glitter nail polish (purple)" by Romina Campos
+  License: CC BY 2.0, https://creativecommons.org/licenses/by/2.0/
+  Source: https://commons.wikimedia.org/wiki/File:Glitter_nail_polish_(purple).jpg
+  Changes: resized, color graded, bottle cap and background darkened. vung.webp is a mask traced from the photo.
+  On the page, a shader changes the gel color and moves the light across the nails and the bottle.
+anh/ban.webp
+  "Red nail polish in application" by Zitona
+  License: CC BY 2.0, https://creativecommons.org/licenses/by/2.0/
+  Source: https://commons.wikimedia.org/wiki/File:Red_nail_polish_in_application.jpg
+  Changes: cropped, resized, brand name on the cap painted out. The page darkens it and moves a light over it.
+
+From Pixabay. License: Pixabay Content License, https://pixabay.com/service/license-summary/
+anh/quay.webp
+  Hand and glass at a bar, by OurWhiskyFoundation, https://pixabay.com/photos/drink-woman-toast-bar-restaurant-7933279/
+anh/den.mp4, anh/den.webp
+  Wet street at night, by waiguobox, https://pixabay.com/videos/id-5277/
+anh/mua.mp4, anh/mua.webp
+  Rainy street with umbrellas, by waiguobox, https://pixabay.com/videos/id-5278/
+anh/son.mp4, anh/son.webp
+  Painting nails, by olenailinska, https://pixabay.com/videos/id-121293/
+  Changes to the videos: shortened, resized, sound removed, the end blended into the start so they loop.
+
+Fonts: Gloock and Figtree, SIL Open Font License 1.1. See font/*-OFL.txt.
+The photos, videos and fonts are not covered by the license of the Lynx AI code. Do not resell or repost the videos on their own.
+The salon, address, prices, hours and phone number are examples. The people in the photos have nothing to do with the salon.

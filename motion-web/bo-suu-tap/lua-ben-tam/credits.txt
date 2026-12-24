@@ -1,0 +1,15 @@
+Nguồn hình của mẫu Lụa Bến Tằm
+
+Các tấm lụa vẽ bằng SVG, mã dựng ở motion-web/nguon-svg/. Tệp dau*, treo* trong anh/ là bản kết xuất từ mã đó, không phải ảnh chụp.
+
+Ảnh chụp trên Pixabay, theo Pixabay Content License: https://pixabay.com/service/license-summary/
+Ảnh không thuộc phần code của Lynx AI. Đừng tách ra để đăng lại, bán hay phát riêng.
+Ảnh đã cắt, thu nhỏ. Tiệm, giá, địa chỉ trong mẫu là ví dụ.
+
+anh/ken
+  Người chụp: LoggaWiggler
+  Trang gốc: https://pixabay.com/photos/cocoon-silkworm-silk-cut-open-196533/
+
+anh/soi
+  Người chụp: Hans
+  Trang gốc: https://pixabay.com/photos/wool-silk-carpet-weaving-center-73670/

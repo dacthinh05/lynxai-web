@@ -1,0 +1,33 @@
+/* Galaxy: brighter night-indigo around the stage, the actual site's color
+   tokens carry the cool palette into long-form sections and forms. */
+:root {
+  --nen:#edf3ff;--nen-2:#e4ecff;--the:#f8faff;--chu:#17254a;--chu-2:#3e527c;--ke:#bcccf2;
+  --nut:#294dc4;--lien:#2549b7;--nhip:#3558c7;--mach:#7560aa;--chop:#9d489b;--gap:#237e81;
+  --den:#f3eaff;--bong:0 2px 4px #15295712,0 18px 38px -20px #27438148;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --nen:#182746;--nen-2:#1d3156;--the:#273c62;--chu:#f3f7ff;--chu-2:#c9dbf8;--ke:#466394;
+    --nut:#adcaff;--nut-chu:#10264f;--lien:#c3ddff;--nhip:#9dc2ff;--mach:#c5b5f9;--chop:#e5adee;
+    --gap:#98e8e0;--den:#949de23a;--bong:0 2px 4px #0b183651,0 18px 38px -20px #090f25;
+  }
+}
+
+:root {
+  --lynx-hero-ink:#f6f8ff;--lynx-hero-gold:#ffe4a7;--lynx-hero-muted:#e1ebfc;
+  --lynx-hero-chrome:#0e1735;--lynx-hero-border:#afcdf666;
+  --lynx-hero-button:linear-gradient(105deg,#ffe7ab,#ffc477);
+  --lynx-hero-button-ink:#272442;--lynx-hero-button-hover:#ffe9af;
+  --lynx-hero-button-shadow:0 7px 30px #ffbd701f;
+  --lynx-hero-bg:
+    radial-gradient(ellipse 45% 66% at 83% 50%,#354a9e 0%,#293979 35%,transparent 96%),
+    radial-gradient(ellipse 76% 75% at 96% 0%,#624eae 0%,#3c438e 46%,transparent 95%),
+    radial-gradient(ellipse 73% 65% at 72% 112%,#235794,transparent 97%),
+    linear-gradient(118deg,#0e1735 0%,#172654 58%,#272861 100%);
+}
+@media(max-width:899px) {
+  :root {--lynx-hero-bg:
+      radial-gradient(ellipse 95% 52% at 58% 26%,#4a55af,transparent 86%),
+      radial-gradient(ellipse 75% 58% at 88% 3%,#6856ae,transparent 81%),#17244c;
+  }
+}

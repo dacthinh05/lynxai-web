@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2b1208">
+<link rel="canonical" href="https://lynxai.vn/motion-web/bo-suu-tap/moi-dau/">
+<title>Mỏi Đâu · Tiệm xoa bóp trong hẻm · Motion Web</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Lynx AI">
+<meta property="og:url" content="https://lynxai.vn/motion-web/bo-suu-tap/moi-dau/">
+<meta property="og:title" content="Mẫu web spa: Mỏi Đâu | Lynx AI">
+<meta property="og:description" content="Mẫu trang cho tiệm xoa bóp nhỏ. Chỉ vào chỗ đang mỏi, trang gợi ý gói hợp, bao nhiêu phút, giá bao nhiêu và còn giờ nào tối nay.">
+<meta property="og:image" content="https://lynxai.vn/motion-web/gui-link/moi-dau-1.jpg">
+<meta property="og:image:secure_url" content="https://lynxai.vn/motion-web/gui-link/moi-dau-1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mẫu web spa Mỏi Đâu của Lynx AI, ảnh chụp trang đang chạy.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mẫu web spa: Mỏi Đâu | Lynx AI">
+<meta name="twitter:description" content="Mẫu trang cho tiệm xoa bóp nhỏ. Chỉ vào chỗ đang mỏi, trang gợi ý gói hợp, bao nhiêu phút, giá bao nhiêu và còn giờ nào tối nay.">
+<meta name="twitter:image" content="https://lynxai.vn/motion-web/gui-link/moi-dau-1.jpg">
+<meta name="twitter:image:alt" content="Mẫu web spa Mỏi Đâu của Lynx AI, ảnh chụp trang đang chạy.">
+<meta name="description" content="Mẫu trang cho tiệm xoa bóp nhỏ. Chỉ vào chỗ đang mỏi, trang gợi ý gói hợp, bao nhiêu phút, giá bao nhiêu và còn giờ nào tối nay.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232b1208'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23f0a94e'/%3E%3C/svg%3E">
+<link rel="preload" href="chu-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="chu-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="anh/mo-lon.webp" imagesrcset="anh/mo-nho.webp 900w, anh/mo-vua.webp 1600w, anh/mo-lon.webp 2400w" imagesizes="(max-width:760px) 100vw, 160svh" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js?v=2"></script>
+</head>
+<body>
+<a class="nhay" href="#phieu">Tới phiếu giữ giờ</a>
+<header><a class="ten" href="#dau" data-tiem="ten">Mỏi Đâu</a><nav aria-label="Trong trang"><a href="#bai">Gói và giá</a><a href="#phieu">Giữ giờ</a><a class="kho" href="../../#bo-suu-tap-moi">Xem mẫu khác</a></nav></header>
+
+<main>
+<section id="dau" class="dau">
+  <div class="hoi">
+    <h1>Mỏi đâu?</h1>
+    <p class="chi" data-tiem="gioiThieu">Tiệm xoa bóp ba giường trong hẻm. Chỉ chỗ đang mỏi, tiệm gợi ý gói, giá và giờ trống.</p>
+    <div class="cho" id="cho" role="group" aria-label="Chọn chỗ đang mỏi"></div>
+  </div>
+  <div class="kinh">
+    <div class="canh"><img class="mo" src="anh/mo-lon.webp" srcset="anh/mo-nho.webp 900w, anh/mo-vua.webp 1600w, anh/mo-lon.webp 2400w" sizes="(max-width:760px) 100vw, 160svh" width="2400" height="1600" alt="Phòng xoa bóp tường đá, khăn cuộn trắng, đá ấm đặt dọc lưng một người đắp khăn" fetchpriority="high"></div>
+    <div class="tay-tho" id="tay-tho"></div>
+    <video class="hoi-nuoc" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+    <div class="ghi"><button type="button" class="dung" hidden>Dừng hơi nước</button><button type="button" class="tieng" data-bat="Bật tiếng nước" data-tat="Tắt tiếng nước"><span>Bật tiếng nước</span></button></div>
+    <a class="xem-nguon" href="#nguon">Nguồn ảnh</a>
+    <div class="dap" id="dap"></div>
+  </div>
+  <p class="an" role="status" id="noi"></p>
+</section>
+
+<section class="tra" aria-labelledby="h-tra">
+  <figure class="hinh"><img src="anh/tra-lon.webp" srcset="anh/tra-nho.webp 900w, anh/tra-vua.webp 1600w, anh/tra-lon.webp 2400w" sizes="(max-width:760px) 130vw, 160svh" width="2400" height="1536" alt="Chén trà vàng và ấm đất nung trên khăn vải thô" loading="lazy" decoding="async"><video class="hoi-nuoc" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button type="button" class="dung" hidden>Dừng hơi nước</button></figure>
+  <div class="loi"><h2 id="h-tra">Ngồi xuống đã.</h2><p>Tiệm rót cho bạn chén trà ấm. Uống hết nửa chén rồi mình mới bắt đầu.</p></div>
+</section>
+
+<section class="bai" id="bai" aria-labelledby="h-bai">
+  <h2 id="h-bai">Các gói, giá ghi sẵn</h2>
+  <div id="ds"></div>
+  <p class="dan">Đây là xoa bóp thư giãn, không phải chữa bệnh. Bạn đang sốt, đang sưng, mới té hoặc đang mang thai thì hỏi bác sĩ trước, hôm khác hãy ghé.</p>
+</section>
+
+<section class="nghi" aria-labelledby="h-nghi">
+  <div class="phong"><div class="loi"><h2 id="h-nghi">Hết giờ rồi, cứ nằm thêm năm phút.</h2><p>Thợ kéo khăn lên, vặn đèn nhỏ lại rồi ra ngoài. Năm phút này không tính tiền.</p></div>
+  <figure class="hinh"><img src="anh/nen-lon.webp" srcset="anh/nen-nho.webp 900w, anh/nen-lon.webp 1536w" sizes="(max-width:760px) 100vw, 58vw" width="1536" height="1862" alt="Tay thợ ôm bàn chân đã thoa dầu, phía sau là nến" loading="lazy" decoding="async"><i class="toi" aria-hidden="true"></i></figure></div>
+</section>
+
+<section class="phieu" id="phieu" aria-labelledby="h-phieu"><h2 id="h-phieu">Giữ giờ</h2><div id="to"></div><div class="o-dau" id="o-dau"></div></section>
+<button type="button" class="tieng noi" data-bat="Bật tiếng nước" data-tat="Tắt tiếng nước"><span>Tắt tiếng nước</span></button>
+</main>
+<footer><p data-tiem="mauVi"></p>
+<div class="nguon" id="nguon"><h2>Nguồn ảnh, phim và tiếng</h2><ul id="ds-nguon"></ul><p>Lynx AI đã cắt và chỉnh màu các ảnh, phim này. Chúng không thuộc phần code của Lynx AI, nên đừng tách ra dùng riêng.</p></div>
+<p><a href="credits.txt">Nguồn đầy đủ và phông chữ</a> <a href="../../#bo-suu-tap-moi">Xem mẫu khác</a></p></footer>
+</body>
+</html>

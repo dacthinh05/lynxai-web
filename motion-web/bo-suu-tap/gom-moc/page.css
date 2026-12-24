@@ -1,0 +1,33 @@
+:root{--page:#f5f0e5;--ink:#293e32;--head-bg:#f5f0e5;--head-ink:#293e32;--head-edge:#465b4539;--line:#415f4946;--focus:#557928;--accent:#334c3d;--action:#fff7df;--muted:#5b6655;--cam-bg:#655d50}
+.brand{font:400 clamp(25px,3vw,41px)/1 var(--d);white-space:nowrap;letter-spacing:-.08em}.brand span{padding-left:5px;font:700 12px var(--s);color:#9b694e;vertical-align:top}
+.hero{display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);align-items:center;gap:clamp(22px,5vw,88px);padding:clamp(38px,6.8vw,100px) 0}
+.hero h1{font-size:clamp(67px,9.3vw,142px);line-height:.86;margin:12px 0 17px}.hero h1 em{color:#966847}.hero .lede{max-width:26ch;font-size:clamp(16px,1.55vw,21px);margin-bottom:19px}.lead-photo img{width:100%;aspect-ratio:1.49;object-fit:cover;object-position:47% 50%}
+.band{border-block:1px solid var(--line);background:#dedcc6}.band .shell{display:flex;justify-content:space-between;gap:9px;font-size:12px;font-weight:700;letter-spacing:.1em;padding-block:12px}
+.materials{padding-block:clamp(54px,9vw,132px)}.materials h2{margin:8px 0 25px}.materials h2 em,.care h2 em{color:#966847}
+.material-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(17px,4vw,75px)}.material-grid article{border-top:1px solid var(--line);padding-top:10px}.order{font-size:12px;letter-spacing:.1em;color:#7e5842;font-weight:700}.material-grid h3{font-size:clamp(27px,3.22vw,44px);margin:5px 0 7px}.material-grid article p{max-width:28ch}
+.camera{background:#293c32;color:#f8f0da;--accent:#dee3ba;--action:#2a402f;--line:#fff6d04d}.process{display:grid;grid-template-columns:minmax(0,.66fr) minmax(0,1.34fr);gap:clamp(23px,5vw,83px);align-items:center}.process h2{margin:8px 0 13px}.process-copy>p:not(.token):not(.scroll-hint){max-width:36ch;min-height:4.6em}.shot-list{margin-top:12px}
+.collection{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);gap:clamp(25px,6vw,100px);align-items:start;padding-block:clamp(53px,9vw,138px)}.product-figure{position:sticky;top:98px;isolation:isolate}.product-figure img{width:100%;aspect-ratio:1.20;object-fit:cover}.product-figure span{position:absolute;left:10px;bottom:10px;background:#f5f0e4ee;padding:4px 8px;font-size:12px;font-weight:700;letter-spacing:.08em;color:#2d4035}.shop h2{font-size:clamp(43px,5.1vw,75px);margin:7px 0 10px}.shop #product-desc{max-width:40ch}.specs{margin:9px 0 11px;font-size:14px;color:var(--muted)}.price{font-size:25px;font-weight:700;margin:0 0 14px}.price small{font-size:11px;font-weight:400;color:var(--muted);margin-left:6px}.swatches i{width:14px;height:14px;background:var(--swatch);border:1px solid #cbbda6;border-radius:50%;flex:none}.shop .muted{margin-top:8px}
+.care{background:#e7dfcd;padding-block:clamp(46px,7vw,102px)}.care-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px}.care h2{margin:7px 0}
+@media(max-width:680px){.hero,.process,.collection,.care-grid{grid-template-columns:minmax(0,1fr);gap:19px}.hero{padding:30px 0 23px}.hero h1{font-size:clamp(57px,13vw,86px);margin:9px 0 12px}.hero .lede{margin-bottom:10px}.lead-photo img{aspect-ratio:1.67}.band .shell{flex-wrap:wrap;justify-content:flex-start;gap:4px 18px;letter-spacing:.06em}.material-grid{grid-template-columns:minmax(0,1fr);gap:12px}.material-grid article p{max-width:none}.materials h2{margin-bottom:15px}.process{gap:13px}.process-copy{order:2}.process h2{font-size:clamp(40px,10vw,63px);margin:4px 0 7px}.process-copy>p:not(.token):not(.scroll-hint){min-height:3em;font-size:14px}.shot-list{margin-top:7px}.product-figure{position:relative;top:0}.collection .shop .cta{width:100%}}
+
+.lead-photo img,.product-figure img,.tasting-image img{height:auto}
+
+.camera{--focus:#f0e7c8}
+
+.material-grid article{border-top:0;padding-top:0}.material-grid article>img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:14px}
+.thumbs button{display:grid;justify-items:center;gap:6px;padding:7px 7px 9px;min-width:84px;font-size:13px}.thumbs img{width:68px;height:68px;object-fit:cover}
+@media(max-width:680px){.material-grid{gap:26px}.thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.thumbs button{min-width:0;padding:5px 3px 7px;font-size:11px}.thumbs img{width:100%;height:auto;aspect-ratio:1}}
+/* Vùng chạm đủ rộng cho ngón tay */
+header nav a,.foot a{display:inline-flex;align-items:center;min-height:44px}
+/* Màn laptop thấp: nút đầu trang phải nằm trọn trong màn đầu */
+@media(min-width:681px) and (max-height:760px){.hero h1{font-size:min(9.6vw,15vh)}}
+/* Một lề chung cho thanh đầu trang và mọi phần bên dưới */
+:root{--shell:1660px}
+/* Khung phim là phần chính: rộng gần hai phần ba màn, luôn vừa một màn và không vượt cỡ phim 1600x900 */
+.camera[data-scroll="on"] .pin{padding-block:20px}
+@media(min-width:1200px){.process{--khung:min(63vw,1216px,calc((100svh - var(--head) - 90px) * 16 / 9));grid-template-columns:minmax(0,1fr) var(--khung);gap:clamp(40px,3.6vw,70px)}.process h2{font-size:clamp(46px,4.3vw,75px)}}
+/* Điện thoại: khung vuông, màn thấp thì khung thấp theo để nút vẫn nằm trong màn */
+@media(max-width:680px){.camera[data-scroll="on"] .pin{min-height:calc(100svh - var(--head));padding-block:14px}.shot{aspect-ratio:auto;height:max(190px,min(calc(100vw - var(--pad) * 2),100svh - 390px))}}
+#lines>p{margin-bottom:16px}
+/* Màn rất hẹp: bỏ bớt một mục, nút ngay dưới cũng dẫn tới bàn xoay */
+@media(max-width:350px){.head nav a:first-child{display:none}}

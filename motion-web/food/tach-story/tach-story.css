@@ -1,0 +1,92 @@
+/* Tách only. The full 16:9 rendition keeps kettle, stream and carafe in view. */
+.presentation .scene.ca-phe.tach-native{
+ --copper:#f0b580;background:#2a170f;color:#ffdfb6;
+}
+.presentation .scene.ca-phe.tach-native :is(.pane,.stamp){display:none}
+.tach-hero-jump{display:inline-flex;align-items:center;gap:.65rem;min-height:44px;margin-top:.9em;color:#ffe0bd;text-decoration-thickness:1px;text-underline-offset:5px;font-size:.92rem}
+.tach-story{--copper:#f1bd90;--cream:#faf0df;color:var(--cream);background:#1f1c23;scroll-margin-top:74px}
+.tach-story [hidden],.tach-native [hidden]{display:none!important}
+.tach-story *{box-sizing:border-box}
+.tach-story-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,29ch);align-items:end;gap:16px;margin:0 0 14px}
+.tach-story-head p{margin:0;line-height:1.5;font-size:.98rem;color:#e6dcd2}
+.tach-story-head .tach-kicker{letter-spacing:.13em;text-transform:uppercase;font-size:.74rem;color:#f1b47d;margin-bottom:.25rem}
+.tach-story-head h2{font:500 clamp(2.4rem,5.9vw,5.4rem)/1.02 Display,Cambria,'Times New Roman',serif;letter-spacing:-.025em;margin:0;color:#fff1db}
+.tach-story-run{position:relative;min-height:180vh;}
+.tach-story-deck{position:sticky;top:72px;min-width:0;margin-inline:auto;max-width:min(1260px,max(760px,122svh + 100px));padding:22px max(18px, min(4vw,50px)) 18px}
+.tach-story-visual{margin:0;position:relative;background:#2b2731;border:1px solid #7d738375;overflow:hidden;border-radius:12px}
+.tach-shot{display:grid;place-items:center;background:#17141a;width:100%;max-height:52svh;aspect-ratio:16/9}
+.tach-shot img,.tach-shot canvas{grid-area:1/1;width:100%;height:100%;inset:0;position:relative;max-height:52svh;object-fit:cover}
+.tach-story-visual figcaption{padding:7px 12px;color:#e6dcd2;font-size:.81rem}
+.tach-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px}
+.tach-steps button,.tach-story-controls button{color:#fbe8d9;background:#322d39;border:1px solid #7d7383;border-radius:7px;font:650 .9rem var(--sans,system-ui);padding:5px 9px;min-height:44px;cursor:pointer}
+.tach-steps button[aria-pressed=true]{font-weight:750;color:#2a170f;background:#f1bc8d}
+.tach-story-foot{display:grid;grid-template-columns:minmax(26ch,1fr) minmax(12rem,.75fr);gap:10px;align-items:start;margin-top:10px}
+.tach-story-foot p{font-size:.9rem;line-height:1.45;margin:2px 0}
+.tach-story-foot b{color:#f2bc86}
+.tach-story-controls{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:end;gap:8px}
+.tach-story-controls .tach-range{display:grid;gap:2px;min-width:0;color:#f1e6da;font-size:.82rem;align-items:center}
+.tach-range input{accent-color:#e9ae80;width:100%;min-height:32px}
+.tach-story :is(button,input, a):focus-visible,.tach-hero-jump:focus-visible{outline:3px solid #f9d992;outline-offset:3px}
+@media(max-height:780px) and (min-width:751px){
+ .tach-story-deck{padding-block:12px}
+ .tach-shot,.tach-shot :is(img,canvas){max-height:43svh}
+ .tach-story-deck{max-width:max(760px,101svh + 100px)} .tach-story-deck .tach-story-head h2{font-size:2.4rem;white-space:nowrap}
+}
+@media(max-width:750px){
+ .tach-story-run{min-height:0}
+ .tach-story-deck{position:relative;top:auto;padding-block:24px}
+ .tach-story-head,.tach-story-foot{grid-template-columns:minmax(0,1fr);gap:8px;align-items:start}
+ .tach-shot,.tach-shot :is(img,canvas){max-height:none}
+ .tach-steps button{font-size:.8rem;padding-inline:4px}
+ .tach-story-controls{grid-template-columns:minmax(0,1fr) auto}
+}
+@media(prefers-reduced-motion:reduce){.tach-story-run{min-height:0}.tach-story-deck{position:relative;top:auto}}
+.tach-story.tach-static .tach-story-run{min-height:0}
+.tach-story.tach-static .tach-story-deck{position:relative;top:auto}
+.tach-story-deck{background:#1f1c23}
+.tach-hero-jump{text-decoration:underline;text-underline-offset:.31em}
+@media(min-width:751px) {
+}
+/* Màn đầu: một tấm ảnh thật, bình cà phê đứng giữa, chữ và thanh độ đậm nằm ở khoảng tối bên phải.
+   --cao là chiều cao khung; ảnh cao 1.297 lần khung để từ miệng phễu tới mặt cân vừa đủ lọt. */
+.presentation .scene.ca-phe.tach-native{--cao:clamp(560px,100svh - 72px,62cqw);min-height:var(--cao);height:var(--cao);background:#28252d;color:#fff3e2;--accent:#ffbf78}
+.tach-hero-still{position:absolute;inset:0;z-index:0;margin:0;max-width:none;overflow:hidden}
+.tach-anh{position:absolute;height:calc(var(--cao)*1.297);aspect-ratio:3/2;top:calc(var(--cao)*-.124);left:calc(43% - var(--cao)*1.1325);-webkit-mask:linear-gradient(90deg,#000 80%,transparent 99%);mask:linear-gradient(90deg,#000 80%,transparent 99%)}
+.tach-anh img{display:block;position:static;width:100%;height:100%;max-width:none;object-fit:fill}
+.tach-anh .tach-loang{position:absolute;left:40%;top:64.062%;width:36.708%;height:22.375%;opacity:var(--loang,.5);transition:opacity .45s}
+.tach-hero-still::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#17141ab3,transparent 17%),linear-gradient(270deg,#1f1c23e6 24%,#1f1c2399 38%,transparent 52%)}
+.tach-hero-still figcaption{position:absolute;z-index:1;left:clamp(16px,2.6cqw,46px);bottom:16px;margin:0;padding:4px 10px;border-radius:6px;background:#17141ab8;font:500 .82rem/1.4 var(--sans,system-ui);color:#f5e6d4}
+.presentation .scene.ca-phe.tach-native .wordmark{z-index:2;color:#fff}
+.presentation .scene.ca-phe.tach-native .brew{z-index:2;left:auto;right:clamp(24px,4.2cqw,76px);width:33cqw;top:50%;transform:translateY(-50%)}
+.presentation .scene.ca-phe.tach-native .brew h2{margin:0;font-size:min(8.4cqw,calc(var(--cao)*.185));line-height:1.04;color:#fff}
+.presentation .scene.ca-phe.tach-native .recipe{display:block;width:100%;margin-top:clamp(18px,2.4cqw,44px);padding:clamp(14px,1.5cqw,28px) 0 0;border-top:1px solid #ffffff4d;font-size:clamp(1rem,1.15cqw,1.4rem)}
+.tach-native .recipe .cup{display:none}
+.tach-native .recipe label{align-items:baseline;font-size:1em}.tach-native .recipe label b{font-size:1.5em;color:#ffcf98}
+.tach-native .recipe input{width:100%;min-height:48px;margin:6px 0 2px;accent-color:#ffbf78}
+.tach-native .recipe output{font-size:1.12em;color:#fff3e2}
+.tach-hero-jump{color:#fff;font-size:clamp(1rem,1.05cqw,1.25rem)}
+@media(max-width:750px){
+ .presentation .scene.ca-phe.tach-native{--cao:clamp(220px,100svh - 346px,132cqw);height:auto;min-height:calc(100svh - 65px);display:block;padding:calc(var(--cao) + 14px) max(18px,5.5vw) 22px;background:#1f1c23}
+ .tach-hero-still{inset:0 0 auto;height:var(--cao)}
+ .tach-anh{height:calc(var(--cao)*1.12);top:calc(var(--cao)*.03);left:calc(50% - var(--cao)*.978)}
+ .tach-hero-still::after{background:linear-gradient(180deg,#1f1c23 4%,#1f1c2399 11%,transparent 26%),linear-gradient(0deg,#1f1c23,transparent 15%)}
+ .tach-hero-still figcaption{left:max(18px,5.5vw);bottom:0;font-size:.76rem;padding:3px 8px}
+ .presentation .scene.ca-phe.tach-native .brew{position:static;width:100%;transform:none}
+ .presentation .scene.ca-phe.tach-native .brew h2{font-size:min(12.4vw,7.6svh);white-space:nowrap}
+ .presentation .scene.ca-phe.tach-native .brew h2 br{display:none}
+ .presentation .scene.ca-phe.tach-native .recipe{margin-top:12px;padding:10px 0 0;font-size:1rem}
+ .presentation .scene.ca-phe.tach-native .recipe output{font-size:1rem}
+ .tach-hero-jump{margin-top:4px}
+}
+@media(prefers-reduced-motion:reduce){.tach-anh .tach-loang{transition:none}}
+.tach-story-head h2{font-family:StudioSerif,Display,Cambria,"Times New Roman",serif}
+@media(min-width:1440px) and (min-height:800px){
+ .tach-story-head{grid-template-columns:minmax(0,1fr) minmax(0,34ch)}.tach-story-head p,.tach-story-foot p{font-size:1.15rem}.tach-story-head .tach-kicker{font-size:.9rem}
+ .tach-steps button,.tach-story-controls button{font-size:1.08rem;min-height:50px}.tach-story-controls .tach-range{font-size:1rem}.tach-story-visual figcaption{font-size:.95rem}
+}
+/* Khung xem của thư viện đổi theo màu quán khi mở Tách */
+.tach-view{min-height:100dvh}
+html:has(.tach-view),html:has(.tach-view) body{background:#17141a}
+.tach-view .demo-bar{background:#17141af9}
+.tach-view .story-teaser{display:none}
+.tach-view .demo-tail{background:#1f1c23}.tach-view .demo-tail p{color:#e6dcd2}.tach-view .demo-tail small{color:#c9bdb6}

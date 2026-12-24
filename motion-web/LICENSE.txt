@@ -1,0 +1,12 @@
+Bản quyền © 2026 Lynx AI. Giữ mọi quyền.
+
+Tệp này áp dụng cho phần code do Lynx AI viết trong thư mục motion-web/.
+
+Bạn được xem và bấm thử các mẫu trên lynxai.vn. Muốn chép lại, dùng cho web khác
+hay bán thì phải hỏi Lynx AI trước.
+
+Bản phát hành theo giấy phép MIT trước khi đổi vào ngày 24/12/2026 thì người đã nhận vẫn giữ
+quyền theo bản đó.
+
+Thư viện, font, ảnh, video và âm thanh của bên khác vẫn theo giấy phép gốc của
+từng thứ, xem THIRD-PARTY-NOTICES.md.

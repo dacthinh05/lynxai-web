@@ -1,0 +1,29 @@
+/* Bếp Vui: cảnh cuộn bằng phim quay thật, từ khối bột tới miếng đầu tiên. */
+.bep-camera{--bep-paper:#f8ebdb;--bep-ink:#352218;--bep-accent:#8a442e;--bep-line:#754d3f3b;background:#241713;color:#f8eedf;max-width:none;border-bottom:1px solid #ffcfb442}
+.bep-camera *{box-sizing:border-box}
+.bep-camera-intro{width:min(1160px,100% - 66px);margin:auto;padding:clamp(25px,4vw,61px) 0 20px;display:grid;grid-template-columns:1.2fr 1fr;align-items:end;gap:20px}
+.bep-camera-intro p{margin:0;color:#e5cbb8;line-height:1.53;font-size:16px;max-width:25em}
+.bep-camera-intro .bep-camera-tag{font-size:11px;letter-spacing:.16em;font-weight:750;color:#f7bb8a;display:block;margin-bottom:.6em}
+.bep-camera-intro h2{font:500 clamp(39px,5.2vw,69px)/1.03 Display,Cambria,'Times New Roman',serif;letter-spacing:-.025em;color:#fff1dc;margin:0}
+.bep-camera-track{position:relative;min-height:165svh;width:min(1160px,100% - 66px);margin:auto;padding-bottom:29px}
+.bep-camera-stick{position:sticky;top:clamp(74px,9vh,92px);display:grid;grid-template-columns:1fr;align-items:center;margin:auto;max-width:min(930px,100%);padding:10px 0}
+.bep-camera-media{position:relative;isolation:isolate;background:#281c12;aspect-ratio:16/9;overflow:hidden;max-height:65svh;width:100%;border-radius:10px 10px 0 0;border:1px solid #ffefda3a}
+.bep-camera-media img,.bep-camera-media canvas{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;display:block}
+.bep-camera-media canvas{opacity:0}
+.bep-camera-media canvas.bep-frame-drawn{opacity:1}
+.bep-camera-ui{background:var(--bep-paper);color:var(--bep-ink);padding:clamp(11px,1.8vw,22px);display:grid;grid-template-columns:1fr 1.35fr;gap:17px;align-items:center;border-radius:0 0 10px 10px}
+.bep-camera-copy strong{display:block;font-size:17px;margin-bottom:1px;font-weight:760}
+.bep-camera-copy small{display:block;font-size:13px;color:#604538;line-height:1.42}
+.bep-camera-controls{min-width:0}
+.bep-camera-shots{display:flex;gap:6px;flex-wrap:wrap}
+.bep-camera button{cursor:pointer;padding:6px 9px;font:700 12px/1.25 system-ui;border:1px solid var(--bep-line);background:#fff0;color:var(--bep-ink);min-height:36px;border-radius:5px}
+.bep-camera button[aria-pressed=true]{background:#783f2d;border-color:#783f2d;color:#fff5e4}
+.bep-camera button:focus-visible,.bep-camera input:focus-visible{outline:2px solid #461a43;outline-offset:2px}
+.bep-camera-range{display:flex;gap:10px;align-items:center;margin-top:7px}
+.bep-camera-range input{accent-color:#783f2d;min-width:0;flex:auto}
+.bep-camera-range .bep-camera-follow{padding:4px 6px;min-height:28px;background:#6c392713;white-space:nowrap}
+.bep-camera [hidden]{display:none!important}
+.bep-camera.bep-still .bep-camera-track{min-height:0}
+.bep-camera.bep-still .bep-camera-stick{position:static}
+@media(max-width:640px){.bep-camera-intro,.bep-camera-track{width:calc(100% - 32px)}.bep-camera-intro{display:block;padding:26px 0 13px}.bep-camera-intro p{font-size:14px;margin-top:9px}.bep-camera-intro h2{font-size:41px}.bep-camera-track{min-height:145svh}.bep-camera-stick{top:66px}.bep-camera-ui{grid-template-columns:1fr;gap:10px;padding:11px}.bep-camera-copy small{font-size:12px}.bep-camera button{padding:6px 7px}.bep-camera-media{border-radius:6px 6px 0 0}.bep-camera-ui{border-radius:0 0 6px 6px}}
+@media(prefers-reduced-motion:reduce){.bep-camera-track{min-height:0}.bep-camera-stick{position:static}}

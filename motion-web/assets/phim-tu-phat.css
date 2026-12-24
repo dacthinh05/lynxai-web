@@ -1,0 +1,24 @@
+/* Phần chung của cảnh cuộn. Bố cục riêng nằm ở từng mẫu. */
+/* Phim tự phát nên đoạn ghim chỉ cần đủ để đổi cảnh: nửa màn hình cho mỗi cảnh. Mẫu không có bốn cảnh thì đặt --so-canh. */
+[data-phim]{position:relative;height:calc(100vh + var(--so-canh,4)*50vh)}
+[data-phim] .phim :is(canvas,img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+[data-phim] .phim video{visibility:hidden}
+[data-phim] .phim canvas{opacity:0}
+.nut-phim{position:absolute;z-index:4;right:var(--nut-phai,8px);bottom:var(--nut-duoi,12px);width:44px;height:44px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#0b0b0eb8;box-shadow:inset 0 0 0 1px #ffffff59;color:#fff;cursor:pointer}
+.nut-phim:hover{background:#0b0b0e}.nut-phim:focus-visible{outline:2px solid #fff;outline-offset:2px}
+[data-phim].tinh .nut-phim{display:none}
+[data-nhip]>.tam{display:none}
+/* Nút trong đoạn chưa tới lượt vẫn nhận phím Tab (đoạn đó còn ẩn bằng opacity hoặc clip-path), nhưng chuột không bấm nhầm được. */
+[data-phim] [data-nhip] :is(a,button){visibility:visible}
+[data-phim]:not(.tinh) [data-nhip]:not(.on) :is(a,button){pointer-events:var(--nut-an,none)}
+/* Thẻ chữ cũ mờ hết (lâu nhất .42s) rồi thẻ mới mới hiện, để hai thẻ không chồng chữ lên nhau. */
+[data-phim] [data-nhip].on,[data-phim] [data-nhip].on>div{z-index:3}
+[data-phim] [data-nhip].on{transition-delay:var(--cho-the,.36s)}
+/* Không chạy phim (tắt chuyển động, tắt JavaScript): mỗi nhịp là một ảnh kèm lời, xếp dọc. */
+html:not(.co-js) [data-phim],[data-phim].tinh{height:auto!important;display:block!important}
+html:not(.co-js) [data-khung],[data-phim].tinh [data-khung]{position:static!important;height:auto!important;overflow:visible!important}
+html:not(.co-js) .phim,[data-phim].tinh .phim{display:none!important}
+html:not(.co-js) [data-nhip],[data-phim].tinh [data-nhip]{display:block!important;position:static!important;visibility:visible!important;opacity:1!important;transform:none!important;width:auto!important;max-width:900px!important;min-height:0!important;margin:0 auto!important;padding:28px 20px!important}
+html:not(.co-js) .loi,[data-phim].tinh .loi{position:static!important;height:auto!important;margin:0!important}
+html:not(.co-js) [data-nhip]>.tam,[data-phim].tinh [data-nhip]>.tam{display:block;width:100%;height:auto;margin-bottom:18px}
+html:not(.co-js) [data-nhip] :is(h1,h2),[data-phim].tinh [data-nhip] :is(h1,h2){margin-bottom:16px!important}

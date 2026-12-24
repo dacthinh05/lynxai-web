@@ -1,0 +1,123 @@
+/* Shared navigation portal for Lynx AI's resource rooms. Reading panels
+   stay still. The only ambient motion is behind the chapter's artwork. */
+.gp-page {
+  --gp-night:#101f3e;--gp-deep:#172e57;--gp-glow:#395dae;--gp-accent:#92deff;
+  --gp-text:#f4f8ff;--gp-muted:#c3d6f4;--gp-edge:#99bdf75c;
+}
+.gp-page[data-gp-realm="skill"] {--gp-night:#132043;--gp-deep:#202c61;--gp-glow:#4d62bb;--gp-accent:#9bdcff}
+.gp-page[data-gp-realm="docs"] {--gp-night:#10263f;--gp-deep:#153c51;--gp-glow:#267d8b;--gp-accent:#9bf4ea}
+.gp-page[data-gp-realm="articles"] {--gp-night:#1b2048;--gp-deep:#2d3067;--gp-glow:#6859ab;--gp-accent:#d1c1ff}
+.gp-page .gp-stage {
+  isolation:isolate;position:relative;
+  color:var(--gp-text);background:
+      radial-gradient(ellipse 54% 110% at 92% 31%,var(--gp-glow),transparent 90%),
+      radial-gradient(ellipse 50% 82% at 77% 90%,#405fac66,transparent 91%),
+      linear-gradient(116deg,var(--gp-night),var(--gp-deep));
+  border-color:var(--gp-edge);
+  view-transition-name:none;
+}
+.gp-page .gp-stage :is(.thanh,.gp-copy,.gp-scene) {color:var(--gp-text)}
+.gp-page .gp-stage .thanh {position:relative;z-index:1;border-bottom:1px solid #b9d3ff27}
+.gp-page .gp-stage .tem {
+  color:var(--gp-text);background:#13234e90;border-color:#a7c6f26b;rotate:none;
+}
+.gp-page .gp-stage .tem span {color:#ffd68b}
+.gp-page .gp-stage .thanh a:not(.tem) {color:var(--gp-text)}
+.gp-page .gp-stage .thanh a:is(:hover,[aria-current]) {
+  color:var(--gp-accent);text-decoration-color:var(--gp-accent);
+}
+.gp-page .gp-stage :is(a,button,input):focus-visible {outline-color:var(--gp-accent)}
+.gp-page .gp-scene {isolation:isolate;position:relative}
+.gp-page :is(.gp-scene,.gp-art) .mc {view-transition-name:none}
+.gp-page .gp-art {isolation:isolate;position:relative;display:grid;place-items:center;min-width:0}
+.gp-page .gp-art::before {
+  content:"";position:absolute;inset:9% 2% -5%;z-index:-1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse,#c1d8ff23,transparent 67%);
+  box-shadow:inset 0 0 0 1px #add7fb55;
+}
+.gp-page .gp-art::after {
+  content:"";position:absolute;z-index:-1;inset:10% -14% 10%;border-radius:50%;pointer-events:none;
+  border:1px solid #8cc9fe74;
+  background:radial-gradient(circle at 8% 67%,#dbf8ff 0 2px,transparent 3px),
+    radial-gradient(circle at 90% 35%,var(--gp-accent) 0 1.4px,transparent 2.45px);
+  transform:rotate(-24deg);
+}
+.gp-scene h1,.gp-scene .gp-copy h1 {color:var(--gp-text)}
+.gp-scene .dan,.gp-scene .gp-copy p {color:var(--gp-muted)}
+.gp-routes {margin-block:clamp(14px,2vw,24px) 0;position:relative;z-index:1}
+.gp-routes ol {list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1vw,12px);padding:0;margin:0}
+.gp-routes li {min-width:0}
+.gp-door {
+  --gp-door-ray:#92ceff;
+  position:relative;display:flex;align-items:center;gap:clamp(8px,1.2vw,16px);
+  min-height:68px;padding:7px clamp(9px,1.5vw,16px);
+  border-radius:16px;border:1px solid #bdd7ff55;
+  background:linear-gradient(112deg,#99bddb14,#92aae90c),#132754a1;
+  text-decoration:none;color:#f6f9ff;isolation:isolate;overflow:hidden;
+  transition:background .18s,border-color .18s;
+}
+.gp-door[data-gp-target="docs"] {--gp-door-ray:#8ee8de}
+.gp-door[data-gp-target="articles"] {--gp-door-ray:#cfb6ff}
+.gp-door:is(:hover,:focus-visible,[aria-current="page"]) {
+  color:#fff;border-color:var(--gp-door-ray);background:linear-gradient(125deg,#476aab,#304878);outline-offset:3px;
+}
+.gp-door[aria-current="page"]::before {
+  content:"";position:absolute;inset:auto 14% 0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gp-door-ray),transparent);
+}
+.gp-door-icon {
+  flex:none;display:grid;place-items:center;position:relative;
+  width:clamp(30px,4vw,47px);height:clamp(30px,4vw,47px);border-radius:44% 56% 47% 53%;
+  color:var(--gp-door-ray);isolation:isolate;
+  border:1px solid currentColor;background:#111d4975;
+}
+.gp-door-icon::before {
+  content:"";width:52%;height:52%;display:block;background:currentColor;
+  mask:var(--gp-icon) center / contain no-repeat;
+}
+.gp-door[data-gp-target="skill"] {--gp-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18'/%3E%3C/svg%3E")}
+.gp-door[data-gp-target="docs"] {--gp-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 5Q8 2 3 4v15q5-2 9 1 4-3 9-1V4q-5-2-9 1v15'/%3E%3C/svg%3E")}
+.gp-door[data-gp-target="articles"] {--gp-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M7 8h10M7 12h10m-10 4h5'/%3E%3C/svg%3E")}
+.gp-door-text {display:grid;min-width:0}
+.gp-door strong {font-size:clamp(.875rem,1.45vw,1.0625rem);line-height:1.22}
+.gp-door small {color:#d2e3fb;font-size:.78rem;line-height:1.45;text-wrap:balance}
+@media(max-width:450px) {
+  .gp-door {display:grid;justify-items:center;align-content:center;text-align:center;gap:5px;padding:7px 3px;min-height:76px;border-radius:12px}
+  .gp-door-icon {width:29px;height:29px}
+  .gp-door small {font-size:.68rem}
+  .gp-door strong {font-size:.83rem}
+}
+@media(prefers-reduced-motion:no-preference) {
+  @view-transition {navigation:auto}
+  .gp-page .gp-scene {view-transition-name:lynx-portal-scene}
+  /* Render new content right away. Only the hero snapshot moves. */
+  ::view-transition {pointer-events:none}
+  ::view-transition-old(root) {animation:none;opacity:0}
+  ::view-transition-new(root) {animation:none;opacity:1}
+  ::view-transition-group(lynx-portal-scene) {animation:none}
+  ::view-transition-old(lynx-portal-scene) {animation:gp-exit .18s ease-in both}
+  ::view-transition-new(lynx-portal-scene) {animation:gp-enter .34s cubic-bezier(.24,.7,.25,1) both}
+  .gp-art::after {animation:gp-orbit-in .62s cubic-bezier(.22,.72,.26,1) both}
+}
+@keyframes gp-exit {to{opacity:0;transform:translateX(-22px) scale(.97)}}
+@keyframes gp-enter {from{opacity:.36;transform:translateX(22px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes gp-orbit-in {from{opacity:.26;transform:rotate(-33deg) scale(.88)}to{opacity:1;transform:rotate(-24deg)}}
+@media(prefers-reduced-motion:reduce) {
+  @view-transition {navigation:none}
+  .gp-page .gp-door {transition:none}
+}
+
+/* Fourth station: the actual Repo catalog, not a new URL alias. */
+.gp-page[data-gp-realm="repo"] {--gp-night:#112539;--gp-deep:#193957;--gp-glow:#347fa9;--gp-accent:#9de6ff}
+.gp-door[data-gp-target="repo"] {
+  --gp-door-ray:#80dff7;
+  --gp-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='5' r='2'/%3E%3Ccircle cx='6' cy='19' r='2'/%3E%3Ccircle cx='17' cy='5' r='2'/%3E%3Cpath d='M6 7v10m11-10a7 7 0 0 1-7 7H6'/%3E%3C/svg%3E");
+}
+@media(max-width:540px) {
+  .gp-routes ol {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gp-routes .gp-door {
+    display:flex;justify-content:flex-start;text-align:left;gap:8px;
+    min-height:53px;padding:6px 9px;border-radius:12px;
+  }
+  .gp-routes .gp-door-icon {width:29px;height:29px}
+}

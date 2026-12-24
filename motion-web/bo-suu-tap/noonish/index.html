@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e8eef2">
+<title>Noonish · Meeting times for teams in far-apart places · Motion Web</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Lynx AI">
+<meta property="og:url" content="https://lynxai.vn/motion-web/bo-suu-tap/noonish/">
+<meta property="og:title" content="Software website: Noonish | Lynx AI">
+<meta property="og:description" content="Sample launch page for a time zone app. Drag the sky and watch four cities go from day to night while the headline works out who can make the call.">
+<meta property="og:image" content="https://lynxai.vn/motion-web/gui-link/noonish-1.jpg">
+<meta property="og:image:secure_url" content="https://lynxai.vn/motion-web/gui-link/noonish-1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Software website sample Noonish by Lynx AI, captured from the live page.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Software website: Noonish | Lynx AI">
+<meta name="twitter:description" content="Sample launch page for a time zone app. Drag the sky and watch four cities go from day to night while the headline works out who can make the call.">
+<meta name="twitter:image" content="https://lynxai.vn/motion-web/gui-link/noonish-1.jpg">
+<meta name="twitter:image:alt" content="Software website sample Noonish by Lynx AI, captured from the live page.">
+<meta name="description" content="Sample launch page for a time zone app. Drag the sky and watch four cities go from day to night while the headline works out who can make the call.">
+<link rel="canonical" href="https://lynxai.vn/motion-web/bo-suu-tap/noonish/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c1524'/%3E%3Ccircle cx='18.5' cy='14' r='7.5' fill='%23ff5a3c'/%3E%3Cpath d='M5 25h22' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="font/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+<script type="module" src="duoi.js?v=3"></script>
+</head>
+<body>
+<main>
+<section class="hero" aria-labelledby="h">
+  <header>
+    <a class="name" href="#h"><i aria-hidden="true"></i>Noonish</a>
+    <p>In private beta. Free for teams of five or fewer.</p>
+    <a class="cta" href="mailto:hello@noonish.example?subject=Beta%20invite">Ask for an invite</a>
+  </header>
+  <div class="say">
+    <h1 id="h">9 AM in Honolulu works for everyone but Linh.</h1>
+    <div class="side">
+      <p>Noonish finds the hour that hurts least. Then it remembers whose turn it is to stay up late.</p>
+      <div class="ruler">
+        <div class="bars" id="bars" aria-hidden="true"></div>
+        <input type="range" id="t" min="0" max="23.75" step="0.25" value="9" aria-label="Meeting time in Honolulu">
+        <p id="hint">How many of the four are up, hour by hour</p>
+      </div>
+    </div>
+  </div>
+  <div class="sky" id="sky"></div>
+</section>
+
+<section class="luot" aria-labelledby="luot-h">
+  <div class="dau"><h2 id="luot-h">It counts in yawns.</h2>
+    <p>A call at 10 PM costs you one yawn. A call at 2 AM costs four. Every week Noonish picks the hour that keeps the piles even.</p></div>
+  <div class="ban" id="ban"></div>
+  <div class="ke"><p id="tuan" aria-live="off"></p><div><button type="button" id="them">Next week</button><button type="button" id="lai">Start over</button></div></div>
+</section>
+
+<section class="lat" aria-labelledby="lat-h">
+  <div class="dau"><h2 id="lat-h">One day, cut into hours.</h2><p>Midnight to midnight in Honolulu, left to right. Each slice is what that city looks like at that moment. We put you in the last row.</p></div>
+  <div class="dai" id="dai"><canvas id="cat" role="img" aria-label="Four skylines cut into 24 slices, one per hour, with your own sky below"></canvas><div id="ten"></div><input type="range" id="gio" min="0" max="23" value="6" step="1" aria-label="Hour in Honolulu"></div>
+  <p class="gia" id="gia"></p>
+</section>
+
+<section class="moi" aria-labelledby="moi-h">
+  <h2 id="moi-h">Send one link. That’s the whole setup.</h2>
+  <p class="link"><span id="link">noonish.example/t/harbor</span><button type="button" id="chep">Copy</button></p>
+  <div><p>Your team opens it, picks a city and says when they sleep. Nobody makes an account.</p><p>It takes most people less time than finding the invite in their inbox.</p><p>When someone really can’t, they tap <b>Not this week</b>. The turn moves on and nobody has to explain.</p></div>
+</section>
+
+<section class="tien" aria-labelledby="tien-h">
+  <div><h2 id="tien-h">Free for five.</h2><p>After the beta, teams of six or more pay $4 a person each month. Five or fewer stays free. You can leave with your whole history as a spreadsheet.</p></div>
+  <div class="hoi"><details open><summary>Does it read my calendar?</summary><p>Only busy or free, from Google or Outlook. It never sees what a meeting is called or who is in it.</p></details><details><summary>What about daylight saving?</summary><p>The clocks change on different weekends in different countries, and some never change at all. Noonish checks every week and moves the call if an hour turned bad.</p></details><details><summary>Can I pin a meeting?</summary><p>Yes. If the client can only do Thursday at nine, pin it. Whoever loses sleep still gets the yawns, so the next call goes easier on them.</p></details><details><summary>What if someone works nights?</summary><p>They set their own sleeping hours. The app has no idea what normal is, it goes by what each person says.</p></details></div>
+</section>
+
+<section class="ket" aria-labelledby="ket-h">
+  <video id="phim" muted loop playsinline preload="none" poster="anh/ket.webp" data-src="anh/ket.mp4" aria-hidden="true" tabindex="-1"></video>
+  <button type="button" id="dung">Pause video</button>
+  <h2 id="ket-h">Right now it’s noonish in <span id="trua">Lagos</span>.</h2>
+  <p>Someone there could take the call. Tell us who’s on your team and we’ll send an invite.</p>
+  <a class="cta" href="mailto:hello@noonish.example?subject=Beta%20invite&amp;body=Hi%2C%20we%E2%80%99d%20like%20an%20invite.%0A%0AHow%20many%20of%20us%3A%20%0ACities%3A%20">Ask for an invite</a>
+</section>
+</main>
+<footer>
+  <p>Noonish is a made-up app in the Motion Web library by Lynx AI. The team, the prices, the beta and the email address are examples. The clocks are real and follow current time zone rules.</p>
+  <p><a href="credits.txt">Video credits</a> <a href="../../#bo-suu-tap-moi">More samples</a></p>
+</footer>
+<p class="only-read" id="live" aria-live="polite"></p>
+</body>
+</html>

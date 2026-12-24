@@ -1,0 +1,46 @@
+@font-face{font-family:Flex;src:url(roboto-flex.woff2) format("woff2");font-weight:100 1000;font-stretch:25% 151%;font-display:swap}
+:root{--nen:#e6e7e2;--chu:#121311;--mo:#4b4e47;--do:#e23a12;--le:clamp(18px,3.4vw,56px);--to:clamp(56px,min(9.2vw,14vh),170px)}
+*{box-sizing:border-box}html{background:var(--nen);scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;color:var(--chu);font:450 17px/1.5 Flex,"Segoe UI",system-ui,sans-serif}
+h1,h2,p,fieldset{margin:0;padding:0;border:0;min-width:0}a{color:inherit}
+h1,h2{font-weight:900;font-stretch:125%;font-size:var(--to);line-height:1.02;letter-spacing:-.035em}
+.nhay{position:absolute;left:-999px}.nhay:focus{left:12px;top:12px;z-index:9;background:var(--do);color:#fff;padding:12px}
+:focus-visible{outline:3px solid var(--do);outline-offset:3px}
+header{position:fixed;inset:0 0 auto;z-index:5;height:56px;padding:0 var(--le);display:flex;align-items:center;justify-content:space-between;background:var(--nen)}
+header a{display:inline-flex;align-items:center;min-height:48px;text-decoration:none}header a:hover{color:var(--do)}.ten{font-weight:900;font-stretch:125%;font-size:20px;letter-spacing:-.02em}nav{display:flex;gap:26px;font-size:16px;font-weight:600}
+.khung{position:sticky;top:0;height:100vh;height:100svh;padding-top:56px;display:flex;flex-direction:column;overflow:hidden}
+.phim{position:relative;flex:1;min-height:0;background:#111}
+.loi{position:relative;flex:none;height:calc(var(--to) + 122px)}
+.nhip{position:absolute;inset:0;padding:14px var(--le) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;column-gap:40px;row-gap:10px;visibility:hidden;clip-path:inset(0 100% 0 0);transition:clip-path .42s cubic-bezier(.7,0,.2,1),visibility 0s .42s}
+.nhip.on{visibility:visible;clip-path:inset(0 0 0 0);transition-delay:.06s,0s}
+.nhip h1,.nhip h2{grid-column:1/-1;white-space:nowrap}.nhip p{max-width:58ch;font-size:20px;font-weight:600;line-height:1.45}.nhip .nut{align-self:start}
+.nut,.phu{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:0;font:inherit;font-weight:750;text-decoration:none;cursor:pointer;background:var(--do);color:#fff}.nut:hover{background:#b92a08}.nut:active,.phu:active{transform:translateY(2px)}
+.phu{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.phu:hover{background:#ffffff1c}
+.hiep{background:var(--chu);color:#f1f2ec;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);padding:clamp(64px,10vh,120px) var(--le);align-items:end}
+.dong{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}#pha{font-size:22px;font-weight:700}
+#giay{font-size:clamp(200px,32vw,600px);line-height:.8;font-weight:900;font-stretch:100%;letter-spacing:.035em;font-variant-numeric:tabular-nums;margin-left:-.04em}
+.thanh{height:10px;background:#34362f;margin-top:28px}.thanh i{display:block;height:100%;background:var(--do);transform-origin:left;transform:scaleX(var(--con,1))}
+.nghi #giay{color:#8e9187}.hiep h2{font-size:clamp(32px,3.6vw,64px);margin:26px 0 12px}.hiep video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#000}.ben p{color:#c3c6bb;max-width:52ch}.bam{display:flex;gap:12px;margin:24px 0 12px}#bao{min-height:1.5em}
+.lop{padding:clamp(72px,12vh,140px) var(--le)}.lop h2{font-size:clamp(34px,5vw,92px);margin-bottom:34px}legend{padding:0;margin-bottom:12px;font-weight:700}
+.lop label{display:block;cursor:pointer;position:relative}.lop input{position:absolute;opacity:0}
+.lop span{display:grid;grid-template-columns:minmax(150px,.6fr) minmax(0,1fr) minmax(0,1.3fr) 150px;gap:24px;align-items:center;border-top:2px solid var(--chu);padding-right:0;min-height:112px;transition:padding .3s}
+.lop label:last-child span{border-bottom:2px solid var(--chu)}.lop b{font-size:clamp(34px,4vw,68px);font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.lop strong{font-size:clamp(21px,2vw,32px);font-weight:750}.lop small{font-size:20px;font-weight:600;color:#2b2d28}
+.lop img{width:150px;height:112px;object-fit:cover;object-position:50% 40%;display:block}
+.lop label:hover span{background:#d8dad2}.lop input:checked+span{background:var(--chu);color:#f1f2ec;padding-left:22px}.lop input:checked+span small{color:#c3c6bb}.lop input:focus-visible+span{outline:3px solid var(--do);outline-offset:3px}
+.lop .nut{margin-top:26px}#giu-ra{min-height:1.5em;margin-top:14px}
+footer{display:flex;justify-content:space-between;gap:24px;padding:28px var(--le) 34px;font-size:16px;color:var(--mo)}footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:22px}
+@media(max-width:760px){
+ nav a:nth-child(2){display:none}nav{gap:18px}
+ .loi{height:226px}.nhip{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-top:16px}.nhip h1,.nhip h2{font-size:min(9.4vw,42px);font-stretch:104%}.nhip p{font-size:17px;line-height:1.4}.nhip .nut{margin-top:4px}
+ .hiep{display:block;padding-block:56px}#giay{display:block;font-size:60vw;margin-top:10px}.thanh{margin:20px 0 28px}.hiep h2{font-size:32px}
+ .lop span{grid-template-columns:auto 1fr 84px;gap:4px 16px;padding-block:14px;min-height:0}.lop b{grid-row:1/3;font-size:34px;min-width:92px}.lop small{grid-column:2;grid-row:2;font-size:16px;line-height:1.35}.lop img{grid-column:3;grid-row:1/3;width:84px;height:84px}.lop input:checked+span{padding-left:12px;padding-right:12px}
+ footer{display:block}
+}
+/* Màn hẹp: chữ nhỏ lại cho đủ chỗ. Hẹp nữa thì bỏ đường về lưới trên đầu trang, chân trang vẫn còn. */
+@media(max-width:380px){nav{gap:14px;font-size:15px}}
+@media(max-width:350px){nav a:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.nhip{clip-path:none}}
+.tinh .nhip,html:not(.co-js) .nhip{clip-path:none!important}.tinh .loi,html:not(.co-js) .loi{height:auto!important}.tinh .nhip :is(h1,h2),html:not(.co-js) .nhip :is(h1,h2){white-space:normal;font-size:clamp(34px,4.6vw,64px)}
+.san .phim img{object-position:50% 62%}
+/* Chỗ đặt nút dừng phim, tránh chữ và nút của trang. */
+@media(min-width:761px){.san{--nut-duoi:calc(var(--to) + 134px)}}

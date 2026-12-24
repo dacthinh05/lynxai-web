@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bánh mứt Hiên Sau · Nhận đơn Tết · Motion Web</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Lynx AI">
+<meta property="og:url" content="https://lynxai.vn/motion-web/bo-suu-tap/banh-mut-hien-sau/">
+<meta property="og:title" content="Mẫu web tiệm bánh mứt: Bánh mứt Hiên Sau | Lynx AI">
+<meta property="og:description" content="Mẫu trang nhận đơn Tết cho tiệm bánh mứt: khách chọn món, chọn ngày nhận, thấy luôn tổng tiền rồi chép một tin đặt hàng gửi qua Zalo.">
+<meta property="og:image" content="https://lynxai.vn/motion-web/gui-link/banh-mut-hien-sau-3.jpg">
+<meta property="og:image:secure_url" content="https://lynxai.vn/motion-web/gui-link/banh-mut-hien-sau-3.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mẫu web tiệm bánh mứt Bánh mứt Hiên Sau của Lynx AI, ảnh chụp trang đang chạy.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mẫu web tiệm bánh mứt: Bánh mứt Hiên Sau | Lynx AI">
+<meta name="twitter:description" content="Mẫu trang nhận đơn Tết cho tiệm bánh mứt: khách chọn món, chọn ngày nhận, thấy luôn tổng tiền rồi chép một tin đặt hàng gửi qua Zalo.">
+<meta name="twitter:image" content="https://lynxai.vn/motion-web/gui-link/banh-mut-hien-sau-3.jpg">
+<meta name="twitter:image:alt" content="Mẫu web tiệm bánh mứt Bánh mứt Hiên Sau của Lynx AI, ảnh chụp trang đang chạy.">
+<meta name="description" content="Mẫu trang nhận đơn Tết cho tiệm bánh mứt: khách chọn món, chọn ngày nhận, thấy luôn tổng tiền rồi chép một tin đặt hàng gửi qua Zalo.">
+<link rel="canonical" href="https://lynxai.vn/motion-web/bo-suu-tap/banh-mut-hien-sau/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c2460c'/%3E%3Cpath d='M7 7h18v18H7zM13 7v18M19 7v18M7 13h18M7 19h18' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="font/yeseva-one-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="anh/khay-5.webp" as="image" fetchpriority="high">
+<meta name="theme-color" content="#16342a">
+<link rel="stylesheet" href="style.css?v=6">
+<script type="module" src="app.js?v=7"></script>
+</head>
+<body>
+<header class="thanh"><a class="hieu" href="#dau">Bánh mứt Hiên Sau</a><span class="vi-du">Tiệm ví dụ</span><nav aria-label="Các phần của trang"><a href="#mon">Chọn món</a><a class="khi-mo" href="#phieu">Phiếu của bạn</a><a href="#coc">Đặt cọc</a><a href="#hoi">Hỏi trước</a></nav></header>
+<main>
+<section class="dau" id="dau" aria-labelledby="h">
+  <h1 id="h">Bánh mứt Tết, <span class="lien"><span class="khi-mo">nhận đơn tới</span><span class="khi-khoa">khóa sổ từ</span> <b data-khoa="ngan">25/1</b></span></h1>
+  <div class="canh"><div class="ben phai"></div><div class="ben trai"></div><div class="khay" id="khay-dau" role="img"></div></div>
+  <div class="loi"><p class="khi-mo">Bạn bấm món nào thì khay đầy món đó, tiền cộng sẵn ở giữa.</p><p class="khi-khoa">Bếp đang làm cho kịp các đơn đã nhận. Bạn đặt rồi thì tiệm giao đúng ngày đã hẹn.</p><a class="nut khi-mo" href="#mon">Xếp khay của bạn</a><p class="ngung khi-khoa">Tiệm ngưng nhận đơn Tết rồi</p></div>
+  <p class="han khi-mo"><b id="con"></b> <span id="han"></span></p>
+</section>
+<section class="dat" id="mon" aria-labelledby="h1">
+  <div class="ban"><div class="canh"><div class="ben phai"></div><div class="ben trai"></div><div class="khay bam" id="khay-chon"></div></div></div>
+  <div class="cot"><h2 id="h1">Khay nhà mình có gì?</h2><ul class="mon" id="ds"></ul>
+  <aside class="phieu" id="phieu" aria-labelledby="h3">
+    <h2 id="h3"><span class="khi-mo">Phiếu của bạn</span><span class="khi-khoa">Đơn Tết đã khóa sổ</span></h2>
+    <ul class="dong khi-mo" id="dong"></ul>
+    <div id="nhan" class="khi-mo">
+      <fieldset><legend>Nhận hôm nào?</legend><div class="o ngay" id="o-ngay"></div></fieldset>
+      <fieldset><legend>Nhận cách nào?</legend><div class="o giao" id="o-giao"></div></fieldset>
+    </div>
+    <p class="tong khi-mo"><span id="tong-la">Tổng cộng</span><b id="tong" role="status"></b></p>
+    <p class="nho khi-mo" id="tien-coc"></p>
+    <p class="khi-khoa">Tiệm nhận đơn tới <span data-khoa="dai"></span>. Bạn đã đặt rồi mà cần đổi thì gọi tiệm, số <span data-tiem="dienThoai"></span>.</p>
+    <button type="button" class="nut" id="chep">Chép tin đặt hàng</button>
+    <p class="nhac" id="nhac" role="alert"></p>
+    <p class="nho khi-mo">Chép xong bạn dán vào Zalo rồi bấm gửi thì tiệm mới nhận được.</p>
+    <button type="button" class="thu-khoa" id="thu-khoa">Xem thử lúc khóa sổ</button>
+  </aside></div>
+</section>
+<section class="coc" id="coc" aria-labelledby="h4">
+  <h2 id="h4">Tiệm báo còn hàng rồi hãy cọc</h2>
+  <ol><li><b>Bạn gửi tin qua Zalo.</b> Chưa phải trả đồng nào.</li><li><b>Tiệm coi lại rồi nhắn bạn.</b> Còn đủ hàng thì tiệm gửi luôn mã chuyển khoản.</li><li><b>Bạn cọc <span data-coc></span>% tiền món.</b> Hôm nhận hàng thì trả nốt.</li></ol>
+  <div class="chia"><p id="o-coc"><span>Cọc trước</span><b></b></p><p id="o-sau"><span>Trả lúc nhận hàng</span><b></b></p></div>
+  <p class="mo"><span class="khi-mo" id="vi-du-coc"></span> Đây là trang mẫu, đừng chuyển tiền vào đâu hết.</p>
+</section>
+<section class="hoi" id="hoi" aria-labelledby="h5">
+  <img id="hinh-hoi" alt="" loading="lazy">
+  <div><h2 id="h5">Mấy câu khách hay hỏi</h2>
+  <dl>
+    <div><dt>Bánh chưng để được mấy ngày?</dt><dd>Để chỗ mát thì ăn trong khoảng 4 ngày. Nhà ăn chậm thì cất tủ lạnh, lúc ăn hấp hoặc chiên lại.</dd></div>
+    <div><dt>Đặt rồi có đổi được không?</dt><dd>Được, miễn là trước lúc khóa sổ. Bạn sửa lại trên trang rồi gửi tiệm tin mới, nhớ nói là thay cho tin cũ.</dd></div>
+    <div><dt>Tiệm giao mấy giờ?</dt><dd>Từ 8 giờ sáng tới 6 giờ chiều. Người giao gọi trước khi tới.</dd></div>
+    <div><dt>Nhà ở xa hơn 12 km thì sao?</dt><dd>Bạn nhắn tiệm trước, gửi đi tỉnh cũng vậy. Tiệm hỏi phí xe rồi báo lại cho bạn.</dd></div>
+  </dl></div>
+</section>
+<section class="chu-tiem" aria-labelledby="h6">
+  <div><h2 id="h6">Bạn cũng bán bánh mứt Tết?</h2>
+  <p>Có trang như vầy thì bạn khỏi ngồi trả lời từng tin hỏi giá, hỏi còn hàng không. Khách tự xếp khay, tự tính tiền, rồi gửi bạn đúng một tin có đủ món, đủ ngày.</p>
+  <p>Tiệm bán bốn loại mứt hay tám loại thì khay cũng tự chia ngăn theo.</p>
+  <a class="nut" href="../../#bo-suu-tap-moi">Xem các mẫu khác của Lynx AI</a></div>
+  <div class="canh"><div class="khay" id="khay-moi" aria-hidden="true"></div></div>
+</section>
+</main>
+<footer><p><b data-tiem="ten"></b>. <span data-tiem="diaChi"></span>. <span data-tiem="dienThoai"></span></p><p>Đây là tiệm ví dụ. Tên, món, giá, địa chỉ và số điện thoại đều là mẫu.</p><details><summary>Nguồn ảnh</summary><ul id="nguon"></ul><p>Ảnh đã tách nền, chỉnh màu. Riêng cái khay với hai cái đĩa là hình dựng trên máy. Đừng tách ảnh ra dùng riêng.</p></details></footer>
+<div class="day" id="day" hidden><p><span id="day-so"></span><b id="day-tien"></b></p><a class="nut" href="#nhan">Chọn ngày nhận</a></div>
+<dialog id="hop" aria-labelledby="hop-loi"><h2 id="hop-loi"></h2><p id="hop-y"></p><div class="khung-tin"><textarea id="thu" rows="9" readonly aria-label="Tin đặt hàng"></textarea></div><p class="nhac" id="hop-nhac" role="alert"></p><div class="hang"><a id="mo-zalo" class="nut" href="#" rel="noopener" autofocus>Mở Zalo của tiệm</a><button type="button" class="nut vien" id="dong-hop">Đóng</button></div></dialog>
+</body>
+</html>

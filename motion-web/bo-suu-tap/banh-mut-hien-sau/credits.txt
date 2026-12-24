@@ -1,0 +1,37 @@
+Nguồn hình của mẫu Bánh mứt Hiên Sau
+
+Bánh, mứt, kẹo, hạt là ảnh chụp thật, đã tách nền, chỉnh màu, ghép thành đống và nén.
+Riêng cái khay sơn mài và cái đĩa cùng bộ (khay-4 tới khay-8, bong-4 tới bong-8, dia) là hình dựng bằng mã, xem nguon-anh/khay-mut.py.
+Tiệm, món, giá, địa chỉ trong mẫu là ví dụ.
+poster.webp, preview.mp4, phim ngoài kệ và ảnh gửi link chụp từ trang này nên có hình của các ảnh dưới đây.
+Ảnh không thuộc phần code của Lynx AI. Đừng tách ra để đăng lại, bán hay phát riêng.
+
+anh/chung, anh/nho-chung
+    Quách Triều, phạm vi công cộng
+    https://www.flickr.com/photos/143279016@N06/31731277312
+anh/tet, anh/nho-tet
+    Quách Triều, phạm vi công cộng
+    https://www.flickr.com/photos/143279016@N06/31731273152
+anh/dua-*, anh/nho-dua
+    Phương Huy, phạm vi công cộng
+    https://commons.wikimedia.org/wiki/File:B%C3%A1nh_x%E1%BB%91p_m%E1%BB%A9t_d%E1%BB%ABa_T%E1%BA%BFt_2018_nh%C3%A0_c%E1%BA%ADu_C%E1%BA%A3m_(1).jpg
+anh/gung-*, anh/nho-gung
+    François Nguyen (2508256625), CC BY 2.0
+    https://www.flickr.com/photos/198613871@N06/53467556173
+anh/tac-*, anh/nho-tac
+    Hans, Pixabay
+    https://pixabay.com/photos/kumquat-dried-fruits-dried-candied-357877/
+anh/cam-*, anh/nho-cam
+    Rebecca Siegel (grongar), CC BY 2.0
+    https://www.flickr.com/photos/70757891@N00/11595271984
+anh/lac-*, anh/nho-lac
+    WikimediaImages, Pixabay
+    https://pixabay.com/photos/candy-sugar-sweet-unhealthy-food-2201931/
+anh/dieu-*, anh/nho-dieu
+    Michael_Luenen, Pixabay
+    https://pixabay.com/photos/cashew-nuts-nuts-snack-salty-1549580/
+
+Trong ngoặc là tên tài khoản Flickr.
+Hai ảnh của Quách Triều có dấu phạm vi công cộng trên Flickr, xem lại ngày 23/12/2026.
+CC BY 2.0: https://creativecommons.org/licenses/by/2.0/
+Pixabay Content License: https://pixabay.com/service/license-summary/

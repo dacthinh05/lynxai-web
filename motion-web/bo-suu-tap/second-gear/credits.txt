@@ -1,0 +1,28 @@
+Video and photo credits, Second Gear sample
+
+All videos are from Pixabay. License: Pixabay Content License, https://pixabay.com/service/license-summary/
+
+anh/deo.mp4, anh/deo-nho.mp4, anh/deo.webp
+  Drone video of a mountain pass in Ha Giang, by Hoangbuifilms
+  https://pixabay.com/videos/id-374807/
+  Changes: resized, color graded, first five seconds played forward then backward so it loops.
+  bam.js holds the road line and camera motion measured from this video.
+anh/ngay-1.mp4, anh/ngay-1.webp
+  Riders on a pass in Ha Giang, by Hoangbuifilms, https://pixabay.com/videos/id-366953/
+anh/ngay-2.mp4, anh/ngay-2.webp
+  Limestone in Ha Giang, by Quankawa, https://pixabay.com/videos/id-173734/
+anh/ngay-3.mp4, anh/ngay-3.webp
+  Nho Que River and Tu San Canyon, by Quankawa, https://pixabay.com/videos/id-173739/
+anh/ngay-4.mp4, anh/ngay-4.webp
+  Valley in Meo Vac, by Quankawa, https://pixabay.com/videos/id-175358/
+anh/chieu.mp4, anh/chieu.webp
+  Valley in Ha Giang, by Hoangbuifilms, https://pixabay.com/videos/id-367684/
+anh/nga-ba.webp
+  First frame of a video of a valley road near Ma Pi Leng, by Quankawa, https://pixabay.com/videos/id-175360/
+Changes to these: cropped, shortened, resized, sound removed, the end blended into the start so they loop.
+
+Font: Overpass, SIL Open Font License 1.1. See font/overpass-OFL.txt.
+The videos and font are not covered by the license of the Lynx AI code. Do not resell or repost the videos on their own.
+The company, prices, distances, times and email are examples. The road book is a sketch, not a map.
+
+License rules were read on December 23, 2026 from GOV.UK, the Australian Embassy in Hanoi, New Zealand MFAT and the Government of Canada. The links are on the page.

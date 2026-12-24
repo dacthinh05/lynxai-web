@@ -1,0 +1,116 @@
+Lynx AI Motion Web
+
+Ảnh minh họa: Unsplash · https://unsplash.com/license
+Không hàm ý cá nhân, nhãn hàng hay công trình thật có liên hệ với các thương hiệu hư cấu.
+
+travel0: https://images.unsplash.com/photo-1528127269322-539801943592
+travel1: https://images.unsplash.com/photo-1557750255-c76072a7aad1
+travel3: https://images.unsplash.com/photo-1509030450996-dd1a26dda07a
+house1: https://images.unsplash.com/photo-1613490493576-7fde63acd811
+house3: https://images.unsplash.com/photo-1600210492486-724fe5c67fb0
+house4: https://images.unsplash.com/photo-1600585154340-be6161a56a0c
+coffee0: https://images.unsplash.com/photo-1509042239860-f550ce710b93
+coffee1: https://images.unsplash.com/photo-1495474472287-4d71bcdd2085
+coffee3: https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd
+wear1: https://images.unsplash.com/photo-1539109136881-3be0616acf4b
+wear3: https://images.unsplash.com/photo-1529139574466-a303027c1d8b
+wear5: https://images.unsplash.com/photo-1515886657613-9f3515b0c78f
+flower2: https://images.unsplash.com/photo-1526047932273-341f2a7631f9
+flower3: https://images.unsplash.com/photo-1561181286-d3fee7d55364
+flower4: https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11
+learn2: https://images.unsplash.com/photo-1513258496099-48168024aec0
+learn3: https://images.unsplash.com/photo-1523240795612-9a054b0db644
+food4: https://images.unsplash.com/photo-1546069901-ba9599a7e63c
+food2: https://images.unsplash.com/photo-1513104890138-7c749659a591
+food3: https://images.unsplash.com/photo-1551183053-bf91a1d81141
+spa3: https://images.unsplash.com/photo-1608571423902-eed4a5ad8108
+spa1: https://images.unsplash.com/photo-1570172619644-dfd03ed5d881
+spa4: https://images.unsplash.com/photo-1515377905703-c4788e51af15
+
+Lynx AI · https://lynxai.vn/anh/lynx-icon-96.png
+Các mẫu gốc do Lynx AI giới thiệu tại https://lynxai.vn/motion-web/
+Afterlight, Stillwild, Relay: poster và clip tại https://lynxai.vn/motion-web/assets/
+
+Phông chữ Be Vietnam Pro và Playfair Display từ Google Fonts, SIL Open Font License (xem các tệp OFL).
+
+Các clip-* là preview do Lynx AI thiết kế cho bản thử, dựng từ minh họa Unsplash đã ghi nguồn và đồ họa gốc; không có nhạc/giọng nói.
+
+Forme: ảnh studio hư cấu tạo bằng AI, ảnh cận lấy từ đúng bộ phối trong bản demo.
+
+Relay (v6): cảnh, UI và video minh họa dựng riêng. Không dùng yêu cầu của khách hàng thật. Xem giấy phép phông chữ đi kèm.
+
+
+feature-bep: cắt từ food2. feature-vay: cắt từ travel0. Cả hai theo Unsplash License.
+
+Kín Studio (mach-02) và Lối R1 (r1-dung): hình 3D do Lynx AI dựng bằng code, mã nguồn trong nguon-3d/.
+
+Ảnh chụp thật của Gốm Mộc, Gian, Stillwild, Hạt Đậm, Tách và Afterlight (CC0, đã cắt và chỉnh màu):
+Gốm Mộc · Jared Sluyter: https://commons.wikimedia.org/wiki/File:Making_pottery_(Unsplash).jpg · https://unsplash.com/photos/znw9Xs5I9ro
+Gốm Mộc · Igor Ovsyannykov: https://commons.wikimedia.org/wiki/File:Handmade_Terracotta_Ceramics_(Unsplash).jpg · https://unsplash.com/photos/HT_MKv4MuVc
+Gốm Mộc · Bát Nấc, Cleveland Museum of Art: https://commons.wikimedia.org/wiki/File:Korea,_Joseon_dynasty_-_Tea_Bowl_-_1996.4_-_Cleveland_Museum_of_Art.tif · https://clevelandart.org/art/1996.4
+Gốm Mộc · Bát Loe, Cleveland Museum of Art: https://commons.wikimedia.org/wiki/File:Japan,_Momoyama_Period_-_Tea_Bowl_-_1983.158_-_Cleveland_Museum_of_Art.tif · https://clevelandart.org/art/1983.158
+Gốm Mộc · Bát Ngà, Cleveland Museum of Art: https://commons.wikimedia.org/wiki/File:Korea,_Joseon_dynasty_-_Tea_Bowl_-_1991.106_-_Cleveland_Museum_of_Art.tif · https://clevelandart.org/art/1991.106
+Gốm Mộc · Chén Đen, The Metropolitan Museum of Art: https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9C%8B_%E5%8D%97%E5%AE%8B_%E5%BB%BA%E7%AA%AF_%E5%85%94%E6%AF%AB%E9%87%89%E8%8C%B6%E7%A2%97-Tea_Bowl_with_%E2%80%9CHare%E2%80%99s-Fur%E2%80%9D_Glaze_MET_DP372022.jpg
+Gốm Mộc · Chén Sen, The Metropolitan Museum of Art: https://commons.wikimedia.org/wiki/File%3ATea_bowl_and_saucer_with_lotus_decoration_MET_DP-14609-128.jpg · https://www.metmuseum.org/art/collection/search/61635
+Gian · mặt tiền (chưa xác nhận tên tác giả): https://images.unsplash.com/photo-1600585154340-be6161a56a0c
+Gian · Simon Rae: https://commons.wikimedia.org/wiki/File:Lake_St_Clair_(Unsplash).jpg · https://unsplash.com/photos/t4NvUGv1834
+Gian · Raining Huang: https://commons.wikimedia.org/wiki/File:Exotic_swimming_pool_at_sunset_(Unsplash).jpg · https://unsplash.com/photos/U50cEuM2LI0
+Stillwild · Geran de Klerk: https://commons.wikimedia.org/wiki/File:Cabin_in_the_woods_(Unsplash).jpg · https://unsplash.com/photos/5hGsBw6gsws
+Stillwild · Sandis Helvigs: https://commons.wikimedia.org/wiki/File:Sandis_Helvigs_2016-11-04_(Unsplash_nkiEYYgusBU).jpg · https://unsplash.com/photos/nkiEYYgusBU
+Stillwild · Joanna Kosinska: https://commons.wikimedia.org/wiki/File:Joanna_Kosinska_2016-10-30_(Unsplash).jpg · https://unsplash.com/photos/Oi7_fT7fBkw
+Stillwild · Paul Gilmore: https://commons.wikimedia.org/wiki/File:Lakeside_cabin_(Unsplash).jpg · https://unsplash.com/photos/BfLyP-vPoOI
+Hạt Đậm · Pablo Merchán Montes: https://commons.wikimedia.org/wiki/File:Hands_holding_cocoa_beans.jpg · https://unsplash.com/photos/SCbq6uKCyMY
+Hạt Đậm · Michał Grosicki: https://commons.wikimedia.org/wiki/File:Micha%C5%82_Grosicki_2017-04-14_(Unsplash).jpg · https://unsplash.com/photos/Pt851MU-nwk
+Hạt Đậm · Mx. Granger: https://commons.wikimedia.org/wiki/File:Righteously_Raw_chocolate.jpg
+Tách · Thomas Martinsen: https://commons.wikimedia.org/wiki/File:Drip_brewing_(Unsplash).jpg
+Tách · Karl Fredrickson: https://commons.wikimedia.org/wiki/File:Brewing_coffee_in_a_jug_(Unsplash).jpg
+Tách · Kim Sanso: https://commons.wikimedia.org/wiki/File:Manual_drip_(pour-over)_coffee.jpg
+Afterlight · Retired electrician (ba góc của một lọ): https://commons.wikimedia.org/wiki/File:Perfume_flask_with_ground-in_stopper_plug,_13.5_cm_01.jpg · https://commons.wikimedia.org/wiki/File:Perfume_flask_with_ground-in_stopper_plug,_13.5_cm_02.jpg · https://commons.wikimedia.org/wiki/File:Perfume_flask_with_ground-in_stopper_plug,_13.5_cm_03.jpg
+
+Ảnh món của Bơ Bông (đã cắt và chỉnh màu):
+Bơ Bông · bánh quy bơ, sdnet01, CC0: https://commons.wikimedia.org/wiki/File:Danish-butter-cookies_(ring-shaped).jpg
+Bơ Bông · bánh vòng tím, "Waffleboy", CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), đã cắt, nâng sáng và chỉnh lớp phủ sang tím: https://commons.wikimedia.org/wiki/File:Box_of_Duck_Donuts_2.jpg
+Bơ Bông · bánh vòng hồng, Andy Li, CC0, đã cắt và nâng sáng: https://commons.wikimedia.org/wiki/File:Coconut_and_strawberry_donut_-_Glazed_Coffee_2024-02-11.jpg
+
+Phim quay thật từ Wikimedia Commons, đã lấy đoạn, cắt khung và chỉnh màu:
+Gốm Mộc · Eltzegintza prozesua, Xslsan6 (Xabier Sánchez, Maren Alberdi, Uxue Poveda, Garazi Etxaniz), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), đoạn đã cắt giữ nguyên giấy phép này: https://commons.wikimedia.org/wiki/File:Eltzegintza_prozesua.webm
+Hạt Đậm · Cocoa pods to Chocolate, Bhat'n' Bhat, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/): https://commons.wikimedia.org/wiki/File:Cocoa_pods_to_Chocolate_%EF%BD%9C_100%25_Dark_chocolate_Making_%EF%BD%9C_%E0%B2%9A%E0%B2%BE%E0%B2%95%E0%B2%B2%E0%B3%87%E0%B2%9F%E0%B3%8D_%EF%BD%9C_How_to_make_Dark_chocolate_(Ej5J1qI0IWU).webm
+
+Phim quay thật từ Coverr (https://coverr.co/license), đã cắt thành khung hình hoặc đoạn ngắn, đổi khung và chỉnh màu. Không thuộc phần code của Lynx AI, không tách ra dùng lại:
+Apex · Nissan 300ZX headlights open up: https://coverr.co/videos/nissan-300zx-headlights-open-up-bg98le18on
+Apex · Car in the rain outside: https://coverr.co/videos/car-in-the-rain-outside-bencuv6uts
+Apex · Rotating shot of a retro car: https://coverr.co/videos/rotating-shot-of-a-retro-car-vnnicqpts4
+Apex · Close-up shot of a car in the rain: https://coverr.co/videos/close-up-shot-of-a-car-in-the-rain-cwzywjob3c
+Chảo Lửa · Flipping red meat in a cooking pan: https://coverr.co/videos/flipping-red-meat-in-a-cooking-pan-fqn0yfiloh
+Chảo Lửa · Stove: https://coverr.co/videos/stove-j9pwv9qgep
+Chảo Lửa · Cooking meat with bell pepper: https://coverr.co/videos/cooking-meat-with-bell-pepper-ovmk60fnyz
+Chảo Lửa · Chef adding parsley to a dish in a restaurant: https://coverr.co/videos/chef-adding-parsley-to-a-dish-in-a-restaurant-gm7sganei9
+Bơ Bông · Mixing dough with a spatula: https://coverr.co/videos/mixing-dough-with-a-spatula-xxsepgflqd
+Bơ Bông · Pouring sprinkles in a bowl: https://coverr.co/videos/pouring-sprinkles-in-a-bowl-uq3tmcsymg
+Bơ Bông · Putting pink hearts on cupcakes: https://coverr.co/videos/putting-pink-hearts-on-cupcakes-ji1umqscn4
+Bơ Bông · Taking treats out of a white box: https://coverr.co/videos/taking-treats-out-of-a-white-box-0zzpqmrjte
+Pace Club · Working out with two battle ropes: https://coverr.co/videos/working-out-with-two-battle-ropes-gazpnlu70j
+Pace Club · Wrapping hand with a bandage: https://coverr.co/videos/wrapping-hand-with-a-bandage-53if44eytn
+Pace Club · Punching bag swaying: https://coverr.co/videos/punching-bag-swaying-42wehilxuu
+Pace Club · A man squatting in the gym: https://coverr.co/videos/a-man-squatting-in-the-gym-mmuaegbtg2
+Afterhours · Live music concert: https://coverr.co/videos/live-music-concert-fhbyqqs1vm
+Afterhours · POV crowd at a concert: https://coverr.co/videos/pov-crowd-at-a-concert-qtehbzxw4l
+Afterhours · Cheering crowd: https://coverr.co/videos/cheering-crowd-v9qvvmj7id
+Lụa Bạc · Diverse Collection of Rings Elegantly Displayed: https://coverr.co/videos/diverse-collection-of-rings-elegantly-displayed
+Lụa Bạc · Close-Up of Woman Trying on Ring at Market Stall: https://coverr.co/videos/close-up-of-woman-trying-on-ring-at-market-stall
+Lụa Bạc · Welding metal: https://coverr.co/videos/welding-metal-eti2p2851w
+Lụa Bạc · A man taking a ring off one finger and putting it on another: https://coverr.co/videos/a-man-taking-a-ring-off-one-finger-and-putting-it-on-another-torf1ajdlt
+Tách · rót cà phê ra tách: https://coverr.co/videos/pouring-coffee-into-a-mug-fuenlxepfn
+Bếp Vui · rắc bột: https://coverr.co/videos/woman-sprinkling-flour-on-dough-b5uhjmor2r
+Bếp Vui · pizza ra bàn: https://coverr.co/videos/pizza-in-a-restaurant-iz4bklowwu
+Bếp Vui · nhấc miếng đầu: https://coverr.co/videos/picking-up-a-slice-of-pizza-tgfur035nk
+RẦM Studio · Woman dancing in the street: https://coverr.co/videos/woman-dancing-in-the-street-iwbwihngeq
+RẦM Studio · A woman taking a stroll down the street: https://coverr.co/videos/a-woman-taking-a-stroll-down-the-street-hkxqnwsg5k
+RẦM Studio · Businesswoman answering a call: https://coverr.co/videos/businesswoman-answering-a-call-p9npgi26sx
+RẦM Studio · Businesswoman walking in the street: https://coverr.co/videos/businesswoman-walking-in-the-street-qamvp8icqv
+Mono Lab · Woman putting on headphones: https://coverr.co/videos/woman-putting-on-headphones-o2znlscmsr
+Mono Lab · Listening to music by a window: https://coverr.co/videos/listening-to-music-by-a-window-dnhsq34mgn
+Mono Lab · Young Woman Connecting Online While Working Outdoors: https://coverr.co/videos/urban-professional-on-laptop-outdoors
+Gom · Couple driving a boat: https://coverr.co/videos/couple-driving-a-boat-mgwptofbmc
+Gom · A girl sets up a camera and starts vlogging: https://coverr.co/videos/a-girl-sets-up-a-camera-and-starts-vlogging-22q2sre0gc
+Gom · Carpenter cuts piece of wood: https://coverr.co/videos/carpenter-cuts-piece-of-wood-r7jiz3cqch

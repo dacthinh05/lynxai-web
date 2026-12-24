@@ -1,0 +1,32 @@
+Nguồn ảnh của mẫu Ba Nấc
+
+Tất cả là ảnh chụp trên Pexels, theo Pexels License: https://www.pexels.com/license/
+Đã mở từng trang gốc ngày 22/12/2026: ghi "Free", không có nhãn ảnh tạo bằng AI.
+Ảnh đã được cắt, thu nhỏ, chỉnh tông nhẹ. Ảnh chỉ để minh họa, không phải cơ sở hay sản phẩm có thật của thương hiệu trong mẫu.
+Không bán lại ảnh gốc riêng lẻ và không đăng lại lên kho ảnh khác.
+
+anh/ngu.webp
+  Người chụp: Maria Orlova
+  Trang gốc: https://www.pexels.com/photo/white-curtains-on-a-window-4946930/
+
+anh/an.webp
+  Người chụp: Vincent Rivaud
+  Trang gốc: https://www.pexels.com/photo/authentic-asian-cuisine-dinner-table-setting-29144275/
+
+anh/bep.webp
+  Người chụp: Ravi Sharma
+  Trang gốc: https://www.pexels.com/photo/a-broccoli-and-carrots-on-the-frying-pan-7515397/
+
+
+Nguồn tiếng của mẫu Ba Nấc
+
+Cả hai bản đều là tiếng thu thật trên Freesound, giấy phép CC0 1.0 (dùng lại tự do, không bắt buộc ghi tên): http://creativecommons.org/publicdomain/zero/1.0/
+Đã mở từng trang gốc ngày 22/12/2026 và thấy đúng giấy phép này. Cách cắt nằm trong nguon-am/dung-ba-so.py.
+
+am/nac-1.mp3, am/nac-2.mp3, am/nac-3.mp3
+  Người thu: ittou, "fan switch on off, 3 levels."
+  Trang gốc: https://freesound.org/people/ittou/sounds/465457/
+
+am/phim.mp3
+  Người thu: greatsoundstube, "Fan setting 123off.wav"
+  Trang gốc: https://freesound.org/people/greatsoundstube/sounds/631536/

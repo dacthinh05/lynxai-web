@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#132249">
+<meta name="description" content="Danh sách skill, công cụ và repo của Lynx AI ở dạng công khai, chỉ đọc, có nguồn.">
+<link rel="canonical" href="https://lynxai.vn/cho-agent/">
+<link rel="icon" href="../favicon.ico">
+<link rel="alternate" type="text/markdown" href="./huong-dan.md" title="Dữ liệu công khai, bản Markdown">
+<link rel="ai-catalog" type="application/json" href="../.well-known/ai-catalog.json">
+<script src="./tra-kho.js" defer></script>
+<title>Dữ liệu công khai | Lynx AI</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Lynx AI">
+<meta property="og:url" content="https://lynxai.vn/cho-agent/">
+<meta property="og:title" content="Dữ liệu công khai | Lynx AI">
+<meta property="og:description" content="Danh sách skill, công cụ và repo của Lynx AI ở dạng công khai, chỉ đọc, có nguồn.">
+<meta property="og:image" content="https://lynxai.vn/anh/gui-link-trang-chu-1.jpg">
+<meta property="og:image:secure_url" content="https://lynxai.vn/anh/gui-link-trang-chu-1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mẹo dùng AI, mẫu web, mẫu clip, Lynx AI. Trang chủ Lynx AI, mẫu web khách sạn và phim mẫu quán cà phê.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dữ liệu công khai | Lynx AI">
+<meta name="twitter:description" content="Danh sách skill, công cụ và repo của Lynx AI ở dạng công khai, chỉ đọc, có nguồn.">
+<meta name="twitter:image" content="https://lynxai.vn/anh/gui-link-trang-chu-1.jpg">
+<meta name="twitter:image:alt" content="Mẹo dùng AI, mẫu web, mẫu clip, Lynx AI. Trang chủ Lynx AI, mẫu web khách sạn và phim mẫu quán cà phê.">
+<style>
+:root{font-family:"Be Vietnam Pro",system-ui,sans-serif;color-scheme:light;--nen:#edf2fb;--the:#fff;--chu:#132249;--phu:#465679;--vien:#c2d1ef;--lien:#2353ac;--manh:#1a3e8c;--trang:#fff;--nhan:#284983}
+*{box-sizing:border-box}
+body{min-width:0;margin:0;background:radial-gradient(ellipse at top right,#dce9fc 0,transparent 50%),var(--nen);color:var(--chu);font-size:1rem;line-height:1.65}
+a{color:var(--lien);text-underline-offset:.18em;overflow-wrap:anywhere}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--lien);outline-offset:3px}
+.khung{width:min(71rem,100%);padding-inline:clamp(1rem,5vw,3rem);margin-inline:auto}
+header{background:var(--the);border-bottom:1px solid var(--vien)}
+header .khung{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;min-height:4rem}
+.logo{color:var(--chu);font-weight:800;text-decoration:none;font-size:1.125rem}
+header nav{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem 1rem}
+header nav a{font-size:.92rem;padding:.3rem 0}
+main{padding-block:clamp(2rem,6vw,5rem) 3rem}
+h1,p,h2,h3{margin:0}
+.nhan{color:var(--nhan);font-size:.82rem;font-weight:760;letter-spacing:.055em;text-transform:uppercase}
+h1{font-size:clamp(2rem,5vw,4rem);line-height:1.06;letter-spacing:-.035em;margin:.5rem 0 .75rem}
+.dan{color:var(--phu);max-width:55ch}
+.cap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.5rem 0 2.25rem}
+.the,.tim,.han{border:1px solid var(--vien);background:var(--the);border-radius:1rem;padding:clamp(1rem,3vw,1.5rem)}
+.the h2{font-size:1.18rem;line-height:1.28;margin-bottom:.35rem}
+.the p,.tim p,.han p,footer{color:var(--phu)}
+.the ul,.han ul{padding-left:1.25rem;margin:.65rem 0 0}
+.han li+li{margin-top:.55rem}
+.tim,.han{margin-bottom:1rem}
+.tim h2,.han h2{font-size:1.3rem;margin-bottom:.35rem}
+.tim label{display:block;font-weight:750;margin-bottom:.35rem}
+.tim form{margin:.75rem 0}
+.tim .hang{display:flex;flex-wrap:wrap;gap:.55rem}
+input{min-width:0;min-height:44px;flex:1 1 14rem;background:var(--the);border:1px solid var(--vien);color:var(--chu);border-radius:.55rem;padding:.55rem .75rem;font:inherit}
+button{border:0;border-radius:.55rem;background:var(--manh);color:var(--trang);font:700 1rem system-ui;min-height:44px;padding:.55rem 1rem;cursor:pointer}
+footer .khung{border-top:1px solid var(--vien);padding-block:1.25rem 2rem}
+@media(max-width:46rem){.cap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--nen:#101b34;--the:#172443;--chu:#e9f1ff;--phu:#bdcce6;--vien:#384d77;--lien:#a6c6ff;--manh:#b7d1ff;--trang:#102040;--nhan:#adcaff}body{background:var(--nen)}}
+</style>
+</head>
+<body>
+<header><div class="khung"><a class="logo" href="../">Lynx AI</a><nav aria-label="Các kho"><a href="../kho-skill/">Kho Skill</a><a href="../kho-repo/">Kho Repo</a><a href="../bai-viet/">Bài viết</a></nav></div></header>
+<main class="khung">
+<p class="nhan">Chỉ đọc · Có link nguồn</p>
+<h1>Dữ liệu công khai của Lynx AI</h1>
+<p class="dan">Tra cứu skill và repo trên web hoặc tải danh sách về lọc theo nhu cầu. Không cần đăng nhập hay kết nối MCP.</p>
+<div class="cap">
+<section class="the"><h2>01. Kho Skill</h2><p>Tên, chủ đề, link nguồn và ngày kiểm của mỗi skill hoặc công cụ.</p><ul><li><a href="../kho-skill/">Mở Kho Skill</a></li><li><a href="../du-lieu/skills.json">Đọc skills.json</a></li></ul></section>
+<section class="the"><h2>02. Kho Repo</h2><p>Repo GitHub được chọn lọc theo công việc, kèm link tác giả.</p><ul><li><a href="../kho-repo/">Mở Kho Repo</a></li><li><a href="../du-lieu/repos.json">Đọc repos.json</a></li></ul></section>
+<section class="the"><h2>03. Tài liệu cho trợ lý AI</h2><p>Bản Markdown và mục lục bài hướng dẫn để đọc theo đường dẫn.</p><ul><li><a href="./huong-dan.md">Mở bản Markdown</a></li><li><a href="../llms.txt">Mở llms.txt</a></li></ul></section>
+</div>
+<section class="tim" aria-labelledby="tim-tieu-de">
+<h2 id="tim-tieu-de">Tìm trong Kho Skill</h2>
+<form role="search" action="../kho-skill/" method="get"><label for="tim">Từ khóa công việc</label><div class="hang"><input id="tim" type="search" name="tim" required maxlength="80" placeholder="Ví dụ: đối chiếu sao kê"><button type="submit">Tìm skill</button></div></form>
+<p id="trang-thai-webmcp">Trợ lý trên trình duyệt có hỗ trợ WebMCP có thể tìm trong Kho Skill. Bạn vẫn có thể dùng ô tìm kiếm mà không cần WebMCP.</p>
+</section>
+<section class="han" aria-labelledby="han-tieu-de">
+<h2 id="han-tieu-de">Đường dẫn cho trình tích hợp</h2>
+<ul>
+<li><a href="../.well-known/ai-catalog.json">Danh mục ARD</a> · <a href="../.well-known/ard.json">Đường dẫn ARD tương đương</a>. Mô tả skill tra cứu do Lynx AI soạn, không trỏ đến máy chủ MCP.</li>
+<li><a href="../.well-known/agent-skills/index.json">Chỉ mục Agent Skills</a> · <a href="../.well-known/agent-skills/lynxai-public-catalog/SKILL.txt">Đọc skill tra cứu Kho Lynx AI</a>. Có mã SHA-256 để đối chiếu tệp. Không đóng gói lại skill của bên khác.</li>
+</ul>
+<p style="margin-top:.8rem">Tệp JSON là dữ liệu tĩnh. Markdown có đường dẫn riêng. Công cụ WebMCP chỉ đọc danh mục công khai, không đọc ghi chú, mục đã lưu hay tài khoản. <a href="../robots.txt">Quy tắc robots.txt</a> giữ nguyên.</p>
+</section>
+</main>
+<footer><div class="khung"><a href="../">Về Lynx AI</a> · <a href="./huong-dan.md">Mô tả trường dữ liệu</a></div></footer>
+</body></html>

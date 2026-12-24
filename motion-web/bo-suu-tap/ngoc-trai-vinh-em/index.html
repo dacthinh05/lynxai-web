@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ngọc trai Vịnh Êm · Tiệm ngọc trai · Motion Web</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Lynx AI">
+<meta property="og:url" content="https://lynxai.vn/motion-web/bo-suu-tap/ngoc-trai-vinh-em/">
+<meta property="og:title" content="Mẫu web ngọc trai: Ngọc trai Vịnh Êm | Lynx AI">
+<meta property="og:description" content="Mẫu trang tiệm ngọc trai: chọn cỡ hạt, chiều dài và màu là ra số hạt và tiền, xem ngọc nào hợp màu da, hẹn giờ ghé đeo thử.">
+<meta property="og:image" content="https://lynxai.vn/motion-web/gui-link/ngoc-trai-vinh-em-1.jpg">
+<meta property="og:image:secure_url" content="https://lynxai.vn/motion-web/gui-link/ngoc-trai-vinh-em-1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mẫu web ngọc trai Ngọc trai Vịnh Êm của Lynx AI, ảnh chụp trang đang chạy.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mẫu web ngọc trai: Ngọc trai Vịnh Êm | Lynx AI">
+<meta name="twitter:description" content="Mẫu trang tiệm ngọc trai: chọn cỡ hạt, chiều dài và màu là ra số hạt và tiền, xem ngọc nào hợp màu da, hẹn giờ ghé đeo thử.">
+<meta name="twitter:image" content="https://lynxai.vn/motion-web/gui-link/ngoc-trai-vinh-em-1.jpg">
+<meta name="twitter:image:alt" content="Mẫu web ngọc trai Ngọc trai Vịnh Êm của Lynx AI, ảnh chụp trang đang chạy.">
+<meta name="description" content="Mẫu trang tiệm ngọc trai: chọn cỡ hạt, chiều dài và màu là ra số hạt và tiền, xem ngọc nào hợp màu da, hẹn giờ ghé đeo thử.">
+<link rel="canonical" href="https://lynxai.vn/motion-web/bo-suu-tap/ngoc-trai-vinh-em/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23082c25'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23f1ebe2'/%3E%3Ccircle cx='13' cy='12' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="font/yeseva-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="anh/dau.webp" as="image" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" href="anh/dau-nho.webp" as="image" media="(max-width:760px)" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=1">
+<script type="module" src="app.js?v=2"></script>
+</head>
+<body>
+<header class="thanh"><a class="hieu" href="#dau">Ngọc trai Vịnh Êm</a><nav aria-label="Các phần của trang"><a href="#xau-vong">Xâu vòng</a><a href="#co-hat">Cỡ hạt</a><a href="#mau-da">Hợp màu da</a></nav><a class="hen" href="#dat-hen">Đặt hẹn</a></header>
+<main>
+<section class="dau" id="dau" aria-labelledby="h">
+  <div class="canh" id="canh-dau"><picture><source media="(max-width:760px)" srcset="anh/dau-nho.webp"><img src="anh/dau.webp" width="1920" height="1200" alt="Một đống ngọc trai trắng và xám đen trên nền nhung xanh, phồng lên ở giữa" fetchpriority="high"></picture></div>
+  <div class="loi"><h1 id="h">Ngọc trai lựa từng hạt, xâu vừa cổ bạn.</h1><p id="vi-du"></p><a class="nut" href="#dat-hen">Hẹn đeo thử</a></div>
+  <button type="button" class="nut-phim" id="dung" aria-pressed="false">Dừng</button>
+</section>
+
+<section class="xau" id="xau-vong" aria-labelledby="h1">
+  <div class="mo"><h2 id="h1">Vòng bao nhiêu hạt, bao nhiêu tiền?</h2><p>Chọn ba thứ bên dưới là ra giá. Tiệm tính tiền theo hạt, công xâu và khóa bạc không tính thêm.</p></div>
+  <div class="ban-xau"><div class="vong" id="vong"><canvas role="img" aria-label="Vòng ngọc trai đang chọn"></canvas><p id="gia" role="status"></p></div>
+    <form id="chon"><fieldset><legend>Cỡ hạt</legend><div class="o" id="o-co"></div><p class="nho" id="y-co"></p></fieldset><fieldset><legend>Chiều dài vòng</legend><div class="o" id="o-dai"></div><p class="nho" id="y-dai"></p></fieldset><fieldset><legend>Màu ngọc, màu nào cũng một giá</legend><div class="o" id="o-mau"></div><p class="nho">Hạt xám đen là ngọc nhuộm nên giá bằng mấy màu kia.</p></fieldset></form></div>
+  <p class="nho">Chiếc vòng nằm yên, chỉ có ánh đèn chạy quanh nên nhìn như nó đang lăn.</p>
+</section>
+
+<section class="co" id="co-hat" aria-labelledby="h2">
+  <div class="cum" id="cum"></div>
+  <div class="mo"><h2 id="h2">Hai hạt ở giữa to bằng nhau</h2><p>Hạt nằm giữa mấy hạt nhỏ thì nhìn to hơn, nằm giữa mấy hạt lớn thì nhìn bé lại. Vậy nên ghé tiệm đừng so trong khay, cứ nhấc riêng hạt đó ra mà coi.</p><button type="button" class="nut" id="cat" aria-pressed="false">Cất hạt xung quanh</button></div>
+</section>
+
+<section class="da" id="mau-da" aria-labelledby="h3">
+  <div class="mo"><h2 id="h3">Da mình hợp ngọc màu gì?</h2><p>Năm hạt này y như nhau, chỉ có nền bên dưới đổi màu. Trên nền sậm thì hạt sáng lên, qua nền nhạt thì tối lại. Chọn màu da gần giống mình để xem thử.</p></div>
+  <div class="dai" id="dai"><div class="nen-da" id="nen-da"></div><div class="hang-hat" id="hang-hat"></div></div>
+  <div class="chon-da"><fieldset><legend>Màu da của bạn</legend><div class="o" id="o-da"></div></fieldset><p id="y-da" role="status"></p></div>
+  <div class="that"><figure><img src="anh/lua-hat.webp" alt="Bàn tay đeo găng lựa từng hạt ngọc trong đống ngọc nhiều màu" loading="lazy" decoding="async" width="980" height="784"><figcaption>Lựa hạt bằng tay, xếp theo màu và cỡ.</figcaption></figure>
+    <div class="bang"><h3>Thử xem ngọc thật hay nhựa</h3><ul><li>Cà nhẹ hai hạt vào nhau. Ngọc thật thấy nhám nhám, hạt nhựa thì trơn tuột.</li><li>Cầm lên tay. Ngọc thật mát, một lúc sau mới ấm theo tay.</li><li>Nhìn cả chuỗi. Ngọc thật ít khi hạt nào cũng giống hạt nào.</li></ul><h3>Đeo sao cho bền</h3><ul><li>Xịt nước hoa trước, đeo ngọc sau.</li><li>Tháo ra thì lau bằng khăn mềm rồi mới cất.</li></ul></div>
+    <figure class="hai"><img src="anh/chuoi.webp" alt="Mấy chuỗi ngọc trai trắng quấn thành nút trên vải nhung đỏ" loading="lazy" decoding="async" width="980" height="784"><figcaption>Chuỗi ngọc xâu xong.</figcaption></figure></div>
+</section>
+
+<section class="hen-gap" id="dat-hen" aria-labelledby="h4">
+  <div class="khay-o"><div class="khay" id="khay"></div><p class="nho">Hạt nào cũng chỉ chạy tới chạy lui trên một đường thẳng, mà nhìn chung lại ra cái vòng đang lăn.</p><button type="button" class="nut vien" id="ke" aria-pressed="false">Kẻ đường chạy</button></div>
+  <form id="don"><h2 id="h4">Hẹn giờ ghé đeo thử</h2><p>Tiệm xâu tạm sẵn vòng bạn chọn. Đeo lên chưa ưng thì đổi hạt tại chỗ.</p>
+    <fieldset><legend>Ngày</legend><div class="o" id="ngay"></div></fieldset>
+    <fieldset><legend>Giờ</legend><div class="o" id="gio"></div></fieldset>
+    <label for="ten">Tên bạn</label><input id="ten" name="ten" autocomplete="name" maxlength="40">
+    <p id="tin"></p><button type="submit" class="nut">Chép lời nhắn Zalo</button></form>
+</section>
+</main>
+<footer><p><b data-tiem="ten"></b><br><span data-tiem="diaChi"></span><br><a data-goi href="tel:0900000000"><span data-tiem="dienThoai"></span></a></p><p>Đây là tiệm ví dụ. Tên, giá, địa chỉ và số điện thoại đều là mẫu. <a href="../../#bo-suu-tap-moi">Xem mẫu khác</a></p><details><summary>Nguồn ảnh</summary><p id="nguon"></p></details></footer>
+<dialog id="hop"><p id="hop-loi"></p><textarea id="thu" rows="6" readonly aria-label="Lời nhắn soạn sẵn"></textarea><a id="mo-zalo" class="nut" hidden>Mở Zalo của tiệm</a><button type="button" class="nut vien" id="dong">Đóng</button></dialog>
+</body>
+</html>

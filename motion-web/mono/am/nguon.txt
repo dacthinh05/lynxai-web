@@ -1,0 +1,12 @@
+Nguồn tiếng của mẫu Mono Lab
+
+Cả hai đều theo CC0 1.0, được dùng lại và đăng lại tự do: https://creativecommons.org/publicdomain/zero/1.0/
+Đã mở từng trang gốc ngày 22/12/2026 và thấy đúng giấy phép này. Cách cắt nằm trong nguon-am/dung-nhac.py.
+
+nhac.mp3 (một đoạn 16 giây, lặp)
+  Tác giả: HoliznaCC0, bài "Funky Pop", album "Power Pop", 2025. Trang gốc ghi "AI generated? No".
+  Trang gốc: https://freemusicarchive.org/music/holiznacc0/power-pop/funky-pop/
+
+pho.mp3 (tiếng phố nghe từ cửa sổ, Genoa, Ý)
+  Người thu: BonnyOrbit, "City streets from far away.wav"
+  Trang gốc: https://freesound.org/people/BonnyOrbit/sounds/645851/
