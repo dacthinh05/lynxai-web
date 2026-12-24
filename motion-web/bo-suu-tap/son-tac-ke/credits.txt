@@ -1,0 +1,73 @@
+ĐỔI Ý, mẫu trang tiệm sơn nhà
+
+ẢNH TẮC KÈ HOA, Wikimedia Commons
+
+Màn đầu (tac-ke.webp)
+  "Panther chameleon (Furcifer pardalis) male Montagne d’Ambre 2.jpg", người chụp: Charles J. Sharp
+  https://commons.wikimedia.org/wiki/File:Panther_chameleon_(Furcifer_pardalis)_male_Montagne_d%E2%80%99Ambre_2.jpg
+  Giấy phép: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+  Đã sửa: cắt nền, lật ngang, vẽ mặt cưa ở đầu cành, cắt khung. Màu da và cử động đổi bằng mã lúc trang chạy.
+
+Con mắt dò màu (mat.webp)
+  "Chameleon's eye.jpg", người chụp: Umberto Salvagnin
+  https://commons.wikimedia.org/wiki/File:Chameleon%27s_eye.jpg
+  Giấy phép: CC BY 2.0, https://creativecommons.org/licenses/by/2.0/
+  Đã sửa: thu nhỏ. Màu da và cử động đổi bằng mã lúc trang chạy.
+
+Đo tường (do-luoi.webp, luoi.webp)
+  "Chameleon-Stage 03.jpg", người chụp: SasanIAF
+  https://commons.wikimedia.org/wiki/File:Chameleon-Stage_03.jpg
+  Giấy phép: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+  Đã sửa: tách lưỡi ra lớp riêng, lấp chỗ lưỡi bằng màu nền quanh đó. Màu da và cử động đổi bằng mã lúc trang chạy.
+
+Hai vợ chồng (gianh.webp)
+  "Panther chameleon (Furcifer pardalis) male Nosy Be.jpg", người chụp: Charles J. Sharp
+  https://commons.wikimedia.org/wiki/File:Panther_chameleon_(Furcifer_pardalis)_male_Nosy_Be.jpg
+  Giấy phép: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+  Đã sửa: cắt nền, cắt khung. Màu da và cử động đổi bằng mã lúc trang chạy.
+
+Sơn mấy lớp (tuong.webp)
+  "Caméléon mâle.jpg", người chụp: N'golo
+  https://commons.wikimedia.org/wiki/File:Cam%C3%A9l%C3%A9on_m%C3%A2le.jpg
+  Giấy phép: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+  Đã sửa: bỏ nền cây sau bức tường, cắt khung. Màu da và cử động đổi bằng mã lúc trang chạy.
+
+Sàn còn ướt (san.webp)
+  "Flap-necked Chameleon (Chamaeleo dilepis) (51860443602).jpg", người chụp: Bernard Dupont
+  https://commons.wikimedia.org/wiki/File:Flap-necked_Chameleon_(Chamaeleo_dilepis)_(51860443602).jpg
+  Giấy phép: CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/
+  Đã sửa: cắt nền. Màu da và cử động đổi bằng mã lúc trang chạy.
+
+Trả giá (tra-gia.webp)
+  "The modern pet.jpg", người chụp: steffen (fRedi); andreas (andi.vs.zf)
+  https://commons.wikimedia.org/wiki/File:The_modern_pet.jpg
+  Giấy phép: CC BY 2.0, https://creativecommons.org/licenses/by/2.0/
+  Đã sửa: cắt khung. Màu da và cử động đổi bằng mã lúc trang chạy.
+
+Ban đêm (dem.webp)
+  "Parson's chameleon (Calumma parsonii cristifer) female Andasibe 2.jpg", người chụp: Charles J. Sharp
+  https://commons.wikimedia.org/wiki/File:Parson%27s_chameleon_(Calumma_parsonii_cristifer)_female_Andasibe_2.jpg
+  Giấy phép: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+  Đã sửa: thu nhỏ. Màu da và cử động đổi bằng mã lúc trang chạy.
+
+Các ảnh CC BY-SA (cả bản đã sửa, bản nhỏ "-nho", và ảnh chụp trang có hình các con này) giữ đúng giấy phép gốc:
+dùng lại thì ghi tên người chụp, ghi việc đã sửa và phát hành theo cùng giấy phép.
+Các tệp da-*.png là bản đồ da dựng từ chính những ảnh trên, theo cùng giấy phép của từng ảnh.
+
+VẬT MẪU Ở CẢNH DÒ MÀU, Pixabay, đã tách nền
+  Trái chanh: StevenGiacomelli, https://pixabay.com/photos/lemon-citrus-fruit-yellow-fresh-1256976/
+  Nửa trái cà: MockupGraphics, https://pixabay.com/photos/tomato-top-view-white-background-5074371/
+  Bông hồng: Buntysmum, https://pixabay.com/photos/flower-stem-pink-rose-bloom-4814753/
+  Nhúm húng: AS_Photography, https://pixabay.com/photos/tomatoes-cocktail-fresh-young-1436422/
+  Giấy phép: Pixabay Content License, https://pixabay.com/service/license-summary/
+  Lấy qua API của Pixabay ngày 24/12/2026, API trả về isAiGenerated = false cho cả bốn ảnh. Không bán hay phát lại ảnh gốc riêng lẻ.
+
+VẼ BẰNG MÃ
+  Bức tường màn đầu và nắng cửa sổ, tường hai màu, thước dây, dấu chân, thẻ màu, tấm giá.
+
+FONT
+  Phudu: phudu-OFL.txt, SIL Open Font License 1.1 (đã cắt gọn bộ chữ)
+  Archivo Narrow: archivo-hep-OFL.txt, SIL Open Font License 1.1 (đã cắt gọn bộ chữ)
+
+Tên tiệm, giá và lời thoại là nội dung mẫu. Con vật đều là ảnh chụp, không có ảnh nào do AI vẽ. Không phóng lớn ảnh nào.
+Cử động do con-roi.js uốn chính tấm ảnh trên lưới tam giác (WebGL2), không dùng thư viện ngoài.
