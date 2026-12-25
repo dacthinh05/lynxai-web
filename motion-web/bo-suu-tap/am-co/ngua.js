@@ -17,7 +17,7 @@ const ghi = () => { $('#soGai').textContent = dem; $('#loiNgua').textContent = K
 const canh = new Canh('#ngua', {
   dat(s) {
     const { W, H, nho } = s; if (coKhoi()) {
-      u = nho ? Math.min(W / 398, (s.duoi - s.tren - 70) / 292) : Math.min(W / 1440, H / 860) * 1.72; san = nho ? s.duoi - 36 * u : H * .865; con.dat(nho ? W * .46 : W * .645, san - 150 * u, u); con.san(tinh); v = u * (nho ? 1 : .92);
+      u = nho ? Math.min(W / 448, (s.duoi - s.tren - 70) / 292) : Math.min(W / 1440, H / 860) * 1.72; san = nho ? s.duoi - 36 * u : H * .865; con.dat(nho ? W * .49 : W * .645, san - 150 * u, u); con.san(tinh); v = u * (nho ? 1 : .92);
       const r = 17 * u, h = 176 * u, p = con.ra([XA_COC, -1.55, -.05]); coc = { a: cocGo(s.D, r, h, 'sang', 11), r, h, x: p[0], y: p[1] }; dinh = [p[0], p[1] - h + 26 * u]; mieng = [...dinh]; const q = con.ra([.1, 0, 0]); X = q[0]; Y = q[1]; $('#coXat').style.cssText = `left:${X - 160 * u}px;top:${Y - 100 * u}px;width:${380 * u}px;height:${200 * u}px;border-radius:40px`; return;
     }
     if (nho) { v = Math.min(W / 412, (s.duoi - s.tren - 58) / 312); X = W * .5 + 35 * v; Y = s.duoi - 158 * v; } else { v = Math.min(W * .56 / 370, H * .8 / 305); X = W - 215 * v; Y = H * .565; } mieng = [X - 45 * v, Y + 6 * v]; const k = $('#coXat'); k.style.cssText = `left:${X - 150 * v}px;top:${Y - 96 * v}px;width:${200 * v}px;height:${190 * v}px`; },
