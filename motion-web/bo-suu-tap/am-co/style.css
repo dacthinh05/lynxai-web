@@ -16,7 +16,8 @@ h1, h2, p, fieldset, blockquote, figure, ul { margin: 0; padding: 0; border: 0; 
 /* Màn đầu */
 header { position: absolute; z-index: 7; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 10px var(--le); font-weight: 700; } header span { font-weight: 500; margin-left: 12px; } header nav { display: flex; gap: clamp(16px, 2vw, 40px); } header a { min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: .25em; }
 .doi { position: relative; height: 100svh; min-height: 640px; background: var(--tim); overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; }
-.doi::before, .phieu-muc::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #7563c9 4%, #7563c9e0 30%, #7563c980 58%, #3d2f7fcc 100%), url(doi-suong.webp) 50% 34%/cover; background-blend-mode: normal, luminosity; background-color: #7563c9; }
+.doi::before { content: ""; position: absolute; inset: 0; background: url(doi-co.webp) 34% 34%/cover; } .go { position: absolute; left: 0; width: 100%; pointer-events: none; } .doi #soi :not(:checked) + span { background: #fff3dc2b; } .doi #soi label:hover :not(:checked) + span { background: #fff3dc45; }
+.phieu-muc::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #7563c9 4%, #7563c9e0 30%, #7563c980 58%, #3d2f7fcc 100%), url(doi-suong.webp) 50% 34%/cover; background-blend-mode: normal, luminosity; background-color: #7563c9; }
 h1 { position: absolute; z-index: 1; } #chu { display: block; pointer-events: none; }
 .tay { position: absolute; z-index: 5; left: 0; top: 0; padding: 0; border: 0; background: none; touch-action: pan-y; cursor: ew-resize; border-radius: 24px; }
 .gia { position: relative; z-index: 6; display: grid; grid-template-columns: auto auto 1fr auto; gap: 12px clamp(22px, 3.4vw, 110px); align-items: end; padding: 0 var(--le) clamp(20px, 2vw, 60px); }
