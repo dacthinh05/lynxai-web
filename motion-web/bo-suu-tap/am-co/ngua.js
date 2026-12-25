@@ -9,7 +9,8 @@ const cuu = new Cuu(), KIEU = {
   lot: ['to', .12, 'Có áo rồi, cọ thoải mái.', ['Hổng thấy gì.', 'Cho tui xin luôn cái áo này.'], 'Cũng sợi to đó, có lớp áo ở trong thì hết ngứa mà vẫn ấm.'],
 };
 let v, X, Y, kieu = 'vua', mieng = [0, 0], dich = null, truoc = null, no = 0, gai = 0, dem = 0, tuDong = 0, vet = [], aoLen = 0;
-const ghi = () => { $('#soGai').textContent = dem; $('#loiNgua').textContent = KIEU[kieu][4]; $('#laySoi').textContent = `Lấy ${SOI[KIEU[kieu][0]][0]}`; };
+const laySoi = $('#laySoi'), datDau = () => laySoi.classList.toggle('roi', so.soi == KIEU[kieu][0]);
+const ghi = () => { $('#soGai').textContent = dem; $('#loiNgua').textContent = KIEU[kieu][4]; laySoi.querySelector('span').textContent = `Lấy ${SOI[KIEU[kieu][0]][0]}`; datDau(); };
 const canh = new Canh('#ngua', {
   dat(s) { const { W, H, nho } = s; if (nho) { v = Math.min(W / 412, (s.duoi - s.tren - 58) / 312); X = W * .5 + 35 * v; Y = s.duoi - 158 * v; } else { v = Math.min(W * .56 / 370, H * .8 / 305); X = W - 215 * v; Y = H * .565; } mieng = [X - 45 * v, Y + 6 * v]; const k = $('#coXat'); k.style.cssText = `left:${X - 150 * v}px;top:${Y - 96 * v}px;width:${200 * v}px;height:${190 * v}px`; },
   vao() { tuDong = 1.7; },
@@ -30,5 +31,5 @@ const canh = new Canh('#ngua', {
 keo($('#coXat'), canh, { nhan(x, y) { tuDong = 0; dich = [x, y]; truoc = null; canh.noi(KIEU[kieu][2]); }, di(x, y) { dich = [x, y]; if (tinh) { no += 40 * KIEU[kieu][1]; } }, tha() { dich = truoc = null; } });
 $('#coThu').onclick = () => { tuDong = 1.7; truoc = null; canh.noi(KIEU[kieu][2]); if (tinh) { if (kieu == 'to') { dem++; ghi(); canh.noi(KIEU.to[3][0]); } canh.veLai(); } };
 $('#chonMieng').addEventListener('change', e => { kieu = e.target.value; dem = 0; no = 0; vet = []; ghi(); $('#coThu').click(); });
-$('#laySoi').onclick = () => { doiSo({ soi: KIEU[kieu][0] }); canh.noi(KIEU[kieu][0] == 'to' ? 'Nhớ mặc áo ở trong đó.' : 'Ừ, lấy cái êm đi.'); if (tinh) canh.veLai(); };
-canh.noi('Khoan, tay có lạnh không đó?'); ghi(); theoDoi(() => { $('#laySoi').classList.toggle('roi', so.soi == KIEU[kieu][0]); if (tinh) canh.veLai(); });
+laySoi.onclick = () => { doiSo({ soi: KIEU[kieu][0] }); datDau(); canh.noi(KIEU[kieu][0] == 'to' ? 'Nhớ mặc áo ở trong đó.' : 'Ừ, lấy cái êm đi.'); if (tinh) canh.veLai(); };
+canh.noi('Khoan, tay có lạnh không đó?'); ghi(); theoDoi(() => { datDau(); if (tinh) canh.veLai(); });
