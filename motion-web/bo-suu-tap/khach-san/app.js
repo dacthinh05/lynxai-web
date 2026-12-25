@@ -105,7 +105,9 @@ const mons = $$('.menu button'), dia = $$('[data-mon]'); let dang = 0, tu = 0;
 function dua(i) { if (i === dang) return; dia.forEach((m, k) => { m.classList.toggle('cu', k === dang); m.classList.toggle('len', k === i); }); mons.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); dang = i; }
 mons.forEach((b, i) => { const chon = () => { daMoi = true; clearInterval(tu); dia.forEach(m => { m.loading = 'eager'; }); dua(i); }; b.addEventListener('click', chon); b.addEventListener('focus', chon); b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') chon(); }); });
 let daMoi = false; function moiMon() { if (daMoi) return; daMoi = true; dia.forEach(m => { m.loading = 'eager'; }); if (still) return; let k = 0; tu = setInterval(() => { dua(++k % 4); if (k === 4) clearInterval(tu); }, 2600); }
-form.addEventListener('input', total); total();
+/* Ngày trên bộ chọn có thể phát nhiều sự kiện input lúc khách kéo. Chỉ cập nhật vùng đọc khi lựa chọn đã chốt bằng change. */
+form.addEventListener('input', e => { if (e.target.name === 'ten') $('#ai').textContent = e.target.value.trim() || 'Tên bạn ở đây'; });
+form.addEventListener('change', total); total();
 form.addEventListener('submit', e => {
   e.preventDefault(); const L = $('#loi'), stop = (m, f) => { L.textContent = m; $('#xong').textContent = ''; f.focus(); }; L.textContent = '';
   const l = loiNgay(); if (l) return stop(l, !form.den.value || form.den.value < form.den.min ? form.den : form.di); if (!form.ten.value.trim()) return stop('Bạn chưa ghi tên.', form.ten); if (!/^\d{9,12}$/.test(form.sdt.value.replace(/[\s.+-]/g, ''))) return stop('Số điện thoại cần 9 đến 12 chữ số.', form.sdt);
