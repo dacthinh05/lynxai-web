@@ -97,4 +97,4 @@ footer{grid-template-columns:auto 1fr auto;gap:22px clamp(30px,6vw,100px);color:
 .chu-tiem{--k:min(120vw,760px);display:flow-root;padding:64px var(--le) 0;min-height:0}.chu-tiem .nut{width:100%;padding:0 12px}.chu-tiem .canh{position:relative;right:auto;top:auto;translate:0;margin:34px 0 calc(var(--k)*-.42) 50%;left:calc(var(--k)*-.5)}
 footer{grid-template-columns:1fr;padding-bottom:110px}}
 @media (max-width:560px){.o.ngay{grid-template-columns:1fr 1fr}.o.giao{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition-duration:.01ms!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important;animation:none!important}}
