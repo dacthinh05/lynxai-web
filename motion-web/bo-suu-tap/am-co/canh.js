@@ -17,6 +17,8 @@ export class Canh {
     if (this.but) return; const W = this.W = this.el.clientWidth, H = this.H = this.el.clientHeight; this.nho = W < 761; const D = this.D = Math.min(devicePixelRatio || 1, 2, Math.sqrt(8e6 / (W * H))); this.cv.width = Math.round(W * D); this.cv.height = Math.round(H * D); this.c = this.cv.getContext('2d'); this.but = new But(this.c, D); const r0 = this.el.getBoundingClientRect().top, o = q => this.el.querySelector(q)?.getBoundingClientRect(); this.tren = (o('.chu')?.bottom ?? r0) - r0; this.duoi = (o('.duoi')?.top ?? r0 + H) - r0;   // khoảng trống giữa chữ và nút, màn hẹp đặt hình vào đây
     this.viec.dat(this); this.noiRong = 0; this.veLai();
   }
+  /* khung WebGL vừa mất hoặc vừa dựng lại: sắp chỗ lại cho đúng con cừu đang dùng */
+  datLai() { if (!this.but) return; this.nha(); this.xin(); }
   nha() { if (!this.but) return; this.viec.nha?.(this); this.but.vut(); this.but = null; this.cv.width = this.cv.height = 0; }
   ve() { const { c, D } = this; if (!this.but) return; c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, this.W, this.H); this.viec.ve(this); }
   khung(dt) { this.t += dt; const r = this.cv.getBoundingClientRect(); this.mo = [tro.x - r.left, tro.y - r.top]; this.dt = dt; this.viec.buoc?.(this, dt); this.ve(); }
@@ -29,6 +31,7 @@ export class Canh {
     p.style.transform = `translate(${kep(phai ? x - this.noiRong : x, 10, this.W - this.noiRong - 10)}px,${y - this.noiCao}px)`;
   }
 }
+export const datLaiHet = () => ds.forEach(s => s.datLai());
 /* Nhảy xa hoặc máy đang nghẽn thì tin báo cảnh tới gần tới trễ một nhịp. Sự kiện cuộn chạy trước khi màn hình được vẽ, nên cảnh nào đã hiện mà chưa có khung vẽ thì xin ngay ở đây, khách không thấy khung trống. */
 addEventListener('scroll', () => { for (const s of ds) if (!s.but && s.trongMan()) s.xin(); }, { passive: true });
 /* Kéo bằng chuột hay ngón tay trên một vùng của cảnh. nhan(x, y, e) trả false thì bỏ qua. */

@@ -1,10 +1,6 @@
 ẤM CỔ, mẫu trang tiệm khăn len
 
 ẢNH VÀ PHIM THẬT, Pixabay Content License, https://pixabay.com/service/license-summary/
-  doi-suong.webp (cảnh đặt khăn)
-    Quangpraha, đồi sương ở Việt Nam, nguồn không ghi rõ chỗ nào
-    https://pixabay.com/photos/mountains-foggy-vietnam-3059528/
-    Đã sửa: nén lại, trên trang phủ thêm màu tím.
   dan-tay.webp (cảnh mấy ngày thì có)
     Tho-Ge, hai bàn tay đang đan len
     https://pixabay.com/photos/knitting-hobby-leisure-woman-knit-9203575/
@@ -17,8 +13,8 @@
   Không bán hay phát lại ảnh, phim gốc riêng lẻ.
 
 VẼ BẰNG MÃ
-  doi-co.webp: đồi thông trong sương ở màn đầu, tính bằng công thức rồi lưu thành ảnh.
-  Con cừu có khối, gò cỏ và hàng rào ở màn đầu dựng lúc mở trang.
+  doi-co.webp: đồi thông trong sương ở màn đầu và cảnh đặt khăn, tính bằng công thức rồi lưu thành ảnh.
+  Con cừu có khối, gò cỏ, hàng rào, cọc, giá gỗ, ghế và bục dựng lúc mở trang.
   Con cừu, khăn, sợi len, que đan, cuộn len, áo, thau, bọt, mặt bàn, sàn gỗ và chữ Ấm Cổ. Không có ảnh nào do AI vẽ.
 
 FONT
