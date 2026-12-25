@@ -80,10 +80,11 @@ SOI = r'''async () => {
 }'''.replace('NHO', str(NHO))
 
 
-# Canvas còn đúng cỡ mặc định 300x150 là chưa vẽ lần nào (cảnh 3D đang dựng): chờ, quá hạn mới đo và báo trượt.
+# Canvas còn đúng cỡ mặc định 300x150, hoặc 0x0 (cảnh đã nhả bộ nhớ) mà vẫn chiếm chỗ trên màn, là cảnh đang dựng:
+# chờ, quá hạn mới đo và báo trượt.
 CHO_VE = '''() => [...document.querySelectorAll('canvas')].every(c => {
-  const r = c.getBoundingClientRect();
-  return c.width != 300 || c.height != 150 || !r.width || r.bottom <= 0 || r.top >= innerHeight || !c.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  const r = c.getBoundingClientRect(), chua = c.width == 300 && c.height == 150 || !c.width && !c.height;
+  return !chua || !r.width || !r.height || r.bottom <= 0 || r.top >= innerHeight || !c.checkVisibility({ opacityProperty: true, visibilityProperty: true });
 })'''
 
 
