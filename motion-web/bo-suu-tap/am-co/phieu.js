@@ -9,17 +9,21 @@ import { bongSan } from './do-vat.js';
 import { truiCua } from './man-dau.js';
 const cuu = new Cuu(), LOI = [[90, 'Có nhiêu đó à? Lấy dài thêm đi.'], [150, 'Thêm chút nữa, còn nóng lắm.'], [200, 'Rồi, thoáng được cái lưng.'], [DAI, 'Mát rồi. Cảm ơn chị nghen.']];
 const con = new ConCuu({ vt: .48, hay: ['khach', 'xa', 'nhai', 'tro', 'len'] }), nenCo = document.createElement('canvas'); nenCo.className = 'go'; nenCo.setAttribute('aria-hidden', 'true'); $('#phieu').prepend(nenCo);
-let san = 0, xc = -1e4, lan = 0, gio = 99, bui = null, u, S, Q, cm = so.cm, dung = false;
+let san = 0, xc = -1e4, lan = 0, gio = tinh ? 99 : 0, daVao = tinh, xuatPhat = 2.1, bui = null, u, S, Q, cm = so.cm, dung = false;
+/* màn hẹp chia hai tầng: tiêu đề và bong bóng nằm trên vạch TREN, con cừu đi bên dưới */
+const TREN = 72;
 const canh = new Canh('#phieu', {
-  dat(s) { const { W, H, nho } = s; if (nho) { u = Math.min(W / 420, H / 860); const z = Math.min(.48, W / 780); S = [W - 10 - 165 * z, 88, z]; Q = [W * .2, H * .215, u]; } else { u = Math.min(W / 1440, H / 860); S = [W * .245, H * .615, u * 1.3]; Q = [W * .455, H * .81, u]; }
-    if (!coKhoi()) { nenCo.width = nenCo.height = 0; return; } const z = nho ? Math.min(.45, W / 840) : u * 1.42; san = nho ? 146 : H * .845; con.dat(nho ? W - 158 * z - 38 : W * .235, san - 152 * z, z, true); con.san(tinh); veGo(nenCo, { W, H, D: s.D, y: san - 40 * z, u: nho ? .5 : u, sang: W * .3 }); bui = buiCo(s.D, nho ? .5 : u); S = [con.B[0], con.B[1], z];
+  dat(s) { const { W, H, nho } = s; if (nho) { u = Math.min(W / 420, H / 860); const z = Math.min(.48, W / 780); S = [W - 10 - 165 * z, TREN + 78, z]; Q = [W * .2, H * .215, u]; } else { u = Math.min(W / 1440, H / 860); S = [W * .245, H * .615, u * 1.3]; Q = [W * .455, H * .81, u]; }
+    if (!coKhoi()) { nenCo.width = nenCo.height = 0; return; } const z = nho ? Math.min(.5, W / 780) : u * 1.42; san = nho ? TREN + 160 : H * .845; con.dat(nho ? W - 24 - 216 * z : W * .235, san - 152 * z, z, true);
+    /* màn hẹp: đi từ mép trái, cả con nằm trong màn ngay từ bước đầu */
+    xuatPhat = nho ? kep((con.B[0] - 10 - 172 * z) / (89 * z), 0, 2.8) : 2.1; con.san(tinh); if (!daVao) { con.d.datCho(xuatPhat); con.d.buoc(.001, { tinh, di: xuatPhat }); } veGo(nenCo, { W, H, D: s.D, y: san - 40 * z, u: nho ? .5 : u, sang: W * .3 }); bui = buiCo(s.D, nho ? .5 : u); S = [con.B[0], con.B[1], z];
   },
-  vao() { if (coKhoi() && !tinh) { gio = 0; con.d.datCho(2.1); } },
+  vao() { daVao = true; },
   nha() { nenCo.width = nenCo.height = 0; bui?.forEach(a => { a.width = 0; }); bui = null; },
   buoc(s, dt) {
-    cm = tinh ? so.cm : dan(cm, so.cm, 7, dt); if (!coKhoi()) return; gio += dt; const tru = truiCua(cm), nong = 1 - em(tru * 1.15), di = gio < 4.2, hich = gio > 3.3 && gio < 4.6 ? Math.sin(kep((gio - 3.3) / 1.3) * Math.PI) : 0, YV = Math.PI / 2 - con.d.vt;
+    cm = tinh ? so.cm : dan(cm, so.cm, 7, dt); if (!coKhoi()) return; if (daVao) gio += dt; const tru = truiCua(cm), nong = 1 - em(tru * 1.15), di = gio < 4.2, hich = gio > 3.3 && gio < 4.6 ? Math.sin(kep((gio - 3.3) / 1.3) * Math.PI) : 0, YV = Math.PI / 2 - con.d.vt;
     /* vừa đi vừa ủi cuộn len tới chỗ tờ phiếu, rồi đứng chờ coi khách ghi gì */
-    con.buoc(s, dt, { trui: kep(tru), lanh: 0, tinh, di: 0, nhanh: .72, cao: .17, bo: { ny: -.05 * hich - (di ? .26 : 0), x: -.06 * hich },
+    con.buoc(s, dt, { trui: kep(tru), lanh: 0, tinh, di: daVao ? 0 : xuatPhat, nhanh: s.nho ? .9 : .72, cao: .17, bo: { ny: -.05 * hich - (di ? .26 : 0), x: -.06 * hich },
       rieng: di || hich > .05 ? { huong: [.22, .82 + .10 * hich, 0], ngo: [-1.2, -.9, 2], mi: .55, mieng: [.12, 0] } : nong > .5 && s.t % 7 < 4.6 ? { huong: [YV - .25 + Math.sin(s.t * .7) * .3, .04, .06], mi: .24, hip: .4, mieng: [-.04, .05 + .025 * Math.sin(s.t * 11)], tai: .2 } : null });
   },
   ve(s) { if (coKhoi()) this.veKhoi(s); else this.vePhang(s); },
@@ -31,13 +35,13 @@ const canh = new Canh('#phieu', {
     if (tru < 1) { const a = con.da(10.4, .30, .10), p = new Path2D(), g = san + 4 * z; p.moveTo(a[0], a[1]); p.bezierCurveTo(a[0] + 8 * z, g - 6 * z, a[0] + 40 * z, g + 16 * z, (a[0] + x) / 2, g + 12 * z); p.bezierCurveTo(x - r * 1.6, g + 8 * z, x - r * 1.1, g - 4 * z, x - r * .45, y + r * .80); but.soiLen(p, so.mau, 4.6 * z, -cm * 5, 2 * z); }
     c.save(); c.translate(x, y); c.rotate(lan); but.cuon(0, 0, r, so.mau); c.restore(); const h = c.createRadialGradient(x - r * .35, y - r * .42, r * .1, x, y, r); h.addColorStop(0, 'rgba(255,255,255,.22)'); h.addColorStop(.5, 'rgba(30,14,60,0)'); h.addColorStop(1, 'rgba(30,14,60,.42)'); c.fillStyle = h; c.beginPath(); c.arc(x, y, r * .97, 0, 7); c.fill();
     for (const [d, i] of [[-.7, 0], [.55, 2]]) { const w = 56 * z, k = 42 * z; c.drawImage(bui[i], x + d * r - w / 2, san + 13 * z - k, w, k); }
-    const p = con.dinhDau(); if (nho) s.datNoi(158, 140, true); else s.datNoi(p[0] - 150 * z, Math.min(p[1] - 14 * z, con.B[1] - 128 * z));
+    const p = con.dinhDau(); if (nho) s.datNoi(s.W - 12, TREN, true); else s.datNoi(p[0] - 150 * z, Math.min(p[1] - 14 * z, con.B[1] - 128 * z));
   },
   vePhang(s) {
     const { c, but, t, nho } = s, tru = truiCua(cm), nong = 1 - em(tru * 1.15), z = S[2], r = (nho ? 19 : 30 + cm * .17) * u, a = [S[0] + (128 - tru * 190) * z, S[1] + 40 * z];
     cuu.ve(but, { x: S[0], y: S[1], u: z, t, dt: s.dt || 0, tinh, tru, phong: .02 + .98 * (1 - em(tru)), lanh: 0, mau: so.mau, mo: s.mo, ao: ['do', 'nghe', 'reu', 'hong', 'kem'], mieng: nong > .5 ? 'o' : 'cuoi', mi: nong > .5 ? .25 : .5, nong });
     if (!nho) { const g = c.createRadialGradient(Q[0], 0, 4, Q[0], 0, r * 1.3); g.addColorStop(0, 'rgba(28,14,66,.55)'); g.addColorStop(1, 'rgba(28,14,66,0)'); c.save(); c.translate(0, Q[1] + r * .95); c.scale(1, .18); c.fillStyle = g; c.fillRect(Q[0] - r * 1.4, -r * 1.4, r * 2.8, r * 2.8); c.restore(); const p = new Path2D(); p.moveTo(...a); p.bezierCurveTo(a[0] + 40 * u, a[1] + 210 * u, Q[0] - 150 * u, Q[1] + r * 1.1, Q[0] - r * .5, Q[1] + r * .72); but.soiLen(p, so.mau, 5.2 * u, -cm * 5); but.cuon(Q[0], Q[1], r, so.mau); }
-    if (nho) s.datNoi(S[0] - 226 * z, 138, true); else s.datNoi(S[0] - 96 * z, S[1] - 160 * z);
+    if (nho) s.datNoi(s.W - 12, TREN, true); else s.datNoi(S[0] - 96 * z, S[1] - 160 * z);
   },
 });
 $('#mauPhieu').innerHTML = Object.entries(MAU).map(([m, v]) => `<label><input type="radio" name="mau2" value="${m}"><canvas width="96" height="96"></canvas><span>${v[0]}</span></label>`).join('');

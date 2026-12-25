@@ -18,9 +18,9 @@ export class ConCuu {
   get dat_() { return this.ra([0, DAT, 0])[1]; }
   buoc(s, dt, o = {}) { this.im += dt; if (Math.hypot(s.mo[0] - this.moCu[0], s.mo[1] - this.moCu[1]) > 3) { if (this.moCu[0]) this.im = 0; this.moCu = [...s.mo]; } this.d.buoc(dt, { tro: this.vao(s.mo).map(v => kep(v, -4, 6)), moi: this.im < 1.6 && !s.nho, ...o }); }
   san(tinh) { if (!this.d.B.length) this.d.buoc(.001, { tinh }); }
-  /* o như CuuKhoi.ve, thêm mo: độ đậm */
+  /* o như CuuKhoi.ve. Khung hình đi theo con cừu, nó đứng xa gốc cũng không bị xén */
   ve(s, o) {
-    const { c } = s, [w, h, kx, ky] = o.khung || this.khung, k = 100 * this.u, t = Math.min(k * s.D, 2600 / w), [pw, ph] = khoi.ve(t, this.d, { khung: this.khung, lat: this.lat, ...o }), x = this.B[0] + (kx - w / 2) * k, y = this.B[1] + (-ky - h / 2) * k;
+    const { c } = s, [w, h, kx0, ky] = o.khung || this.khung, kx = kx0 + chieu([this.d.goc || 0, 0, 0], this.d.V)[0], k = 100 * this.u, t = Math.min(k * s.D, 2600 / w), [pw, ph] = khoi.ve(t, this.d, { lat: this.lat, ...o, khung: [w, h, kx, ky] }), x = this.B[0] + (kx - w / 2) * k, y = this.B[1] + (-ky - h / 2) * k;
     c.save(); if (this.lat) { c.translate(this.B[0] * 2, 0); c.scale(-1, 1); } c.drawImage(khoi.cv, 0, 0, pw, ph, x, y, pw / t * k, ph / t * k); c.restore();
   }
   /* chỗ đang rút len, tính trên màn hình */

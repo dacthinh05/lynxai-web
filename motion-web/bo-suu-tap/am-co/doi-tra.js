@@ -35,16 +35,23 @@ const canh = new Canh('#doi-tra', {
     const kieu = { mau: m, tru: 1.03 }, cuu3 = () => { con.bong(c, { mau: '34,6,24', a: .62, rx: 175, ry: 30, x: 28 }); con.ve(s, kieu); hoi.ve(c, con, .3); };
     const ghe = () => { if (!nho) { const d = H * .93; for (const X of [40 * u, bg.xr - 78 * u]) { bongSan(c, X + 40 * u, d, 90 * u, 11 * u, .5, '34,6,24'); dan_(c, bg.chan, D, X, bg.duoi + bg.day - 2); } bongSan(c, bg.xr * .5, d + 4 * u, bg.xr * .55, 16 * u, .34, '34,6,24'); }
       dan_(c, bg.mat, D, 0 - 20, bg.tren); let g = c.createLinearGradient(0, bg.tren, 0, bg.duoi); g.addColorStop(0, 'rgba(255,238,206,.30)'); g.addColorStop(1, 'rgba(60,20,20,.10)'); c.fillStyle = g; c.fillRect(0, bg.tren, bg.xr, bg.duoi - bg.tren); dan_(c, bg.canh, D, -20, bg.duoi); c.fillStyle = 'rgba(255,240,212,.65)'; c.fillRect(0, bg.duoi - .5, bg.xr, 2 * u); g = c.createLinearGradient(0, bg.duoi + bg.day, 0, bg.duoi + bg.day + 34 * u); g.addColorStop(0, 'rgba(34,6,24,.34)'); g.addColorStop(1, 'rgba(34,6,24,0)'); c.fillStyle = g; c.fillRect(0, bg.duoi + bg.day, bg.xr - 4 * u, 34 * u); };
-    if (nho) { cuu3(); ghe(); } else { ghe(); cuu3(); }
+    if (nho) { cuu3(); ghe(); } else ghe();
     const nam = f => Math.sin(f * 4.4 + .6) * 4 * u, bang = { R, soi: so.soi, u: C, t: 0, bong: [2, 5] }, L = L0 * (1 - bot);
     if (ca == 'mau') {
-      /* khăn bị chê bay qua, vắt lên lưng nó: nửa bên kia khuất sau lưng, nửa bên này thả xuống hông */
+      /* khăn bị chê vắt lên lưng nó: nửa bên kia khuất sau lưng, nửa bên này thả xuống hông */
       const day_ = [.8, .68, .56, .44].map(q => con.da(13, q, .09)), dinh = con.da(13, .93, .10), Rb = Math.round((nho ? 27 : 26) * z), cong = [[tron(dinh[0], day_[0][0], .82), dinh[1] - 3 * z], ...day_.map((p, i) => [tron(p[0], day_[0][0], .6) + i * 2 * z, p[1]])], cuoi = cong.at(-1); cong.push([cuoi[0] + 2 * z, cuoi[1] + 34 * z]); const Lb = 124 * z, V = duong(cong, Lb), moi = THE[m];
       if (cho > .45) { const v = em((cho - .45) / .55); but.khan({ ...bang, mau: moi, P: f => [x0 + L0 * f - (1 - v) * L0, Y + nam(f)], L: L0 }); }
-      const P = f => { const a = [x0 + L0 * f, Y + nam(f)], b = V(1 - f), q = em(kep(cho * 1.9 - (1 - f) * .9)); return [tron(a[0], b[0], q), tron(a[1], b[1], q) - Math.sin(q * 3.14) * 210 * u]; }, d = Array.from({ length: 49 }, (_, i) => P(i / 48)), Lm = d.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - d[i][0], p[1] - d[i][1]), 0);
-      if (cho < .985) but.khan({ ...bang, mau: m, R: Math.round(tron(R, Rb, em(cho * 1.4) * .999 + .001) / 3) * 3, u: tron(C, z * .62, 0), P: duong(d, Lm, 0), L: Lm, tua: [0, 1], bong: [4, 8] }); else but.khan({ ...bang, mau: m, R: Rb, u: z * .62, P: V, L: Lb, tua: [0, 1], bong: [4, 4], t: t * song }); if (cho > .6) con.ve(s, { ...kieu, phan: 1 });
+      if (!nho) {
+        /* khăn trườn khỏi mặt bàn, chui sau lưng con cừu, trèo qua sống lưng rồi thả đầu xuống hông bên này. Không đi ngang mặt nó. */
+        const T = [...Array.from({ length: 25 }, (_, i) => [x0 + L0 * i / 24, Y + nam(i / 24)]), [tron(x1, dinh[0], .5), Y + 6 * u], [dinh[0] - 34 * z, Y - 4 * z], [dinh[0] - 5 * z, tron(Y, dinh[1], .5)], [dinh[0], dinh[1] + 5 * z]], dai = d => d.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - d[i][0], p[1] - d[i][1]), 0), Ls = dai(T), sau = duong(T, Ls, 0), V2 = duong(cong, Lb, 0);
+        const dau = L0 + (Ls + Lb - L0) * em(cho * 1.15), duoi = (Ls - 20 * z) * em(cho * 1.25), h = Math.min(dau, Ls), Ln = h - duoi, qua = dau - Ls, hep = Math.round(tron(R, Rb, em(cho * 1.5)) / 3) * 3;
+        if (Ln > 4) but.khan({ ...bang, mau: m, R: hep, P: f => sau((duoi + Ln * f) / Ls), L: Ln, tua: [0, qua > 0 ? 0 : 1], bong: [4, 8] });
+        cuu3(); if (qua > 4) but.khan({ ...bang, mau: m, R: Rb, u: z * .62, P: f => V2(f * qua / Lb), L: qua, tua: [0, 1], bong: [4, 4], t: t * song }); if (cho > .6) con.ve(s, { ...kieu, phan: 1 });
+      } else {
+      const P = f => { const a = [x0 + L0 * f, Y + nam(f)], b = V(1 - f), q = em(kep(cho * 1.9 - (1 - f) * .9)); return [tron(a[0], b[0], q), tron(a[1], b[1], q) - Math.sin(q * 3.14) * 30 * u]; }, d = Array.from({ length: 49 }, (_, i) => P(i / 48)), Lm = d.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - d[i][0], p[1] - d[i][1]), 0);
+      if (cho < .985) but.khan({ ...bang, mau: m, R: Math.round(tron(R, Rb, em(cho * 1.4) * .999 + .001) / 3) * 3, u: tron(C, z * .62, 0), P: duong(d, Lm, 0), L: Lm, tua: [0, 1], bong: [4, 8] }); else but.khan({ ...bang, mau: m, R: Rb, u: z * .62, P: V, L: Lb, tua: [0, 1], bong: [4, 4], t: t * song }); if (cho > .6) con.ve(s, { ...kieu, phan: 1 }); }
     } else {
-      but.khan({ ...bang, mau: m, P: f => [x0 + L * f, Y + nam(f)], L, tua: [0, 1], ho });
+      but.khan({ ...bang, mau: m, P: f => [x0 + L * f, Y + nam(f)], L, tua: [0, 1], ho }); if (!nho) cuu3();
       if (ca == 'tuot' && ho.mo > .02) { const hs = so.soi == 'to' ? 1.65 : 1, n = L / (9.2 * C * hs), q = ho.f + ho.mo * 17 / hs / n; if (gio > 1.7 || tinh) this.kim(c, [x0 + L * kep(q), Y + nam(q) + ho.y * R], u * (nho ? .8 : 1.25), Math.sin(gio * 16) * .12 * song); }
       /* sợi tháo ra chạy từ mép khăn vô miệng nó, võng xuống theo sức nặng */
       if (ca == 'dai' && (gio > .4 && gio < 7.5 || tinh)) { const e = [x0 + L + 4 * u, Y + R * .3], b = con.mom(), p = new Path2D(), rut = Math.sin(gio * 9) * .5 + .5; p.moveTo(...e); const vx = b[0] - e[0], vy = b[1] - e[1], vo = (34 + 22 * rut) * u; for (let i = 1; i <= 40; i++) { const f = i / 40, quan = Math.sin(f * 46 + gio * 7 * song) * 6 * u * (1 - f) ** .7 * Math.min(1, f * 8); p.lineTo(e[0] + vx * f + quan * .4, e[1] + vy * f + Math.sin(f * 3.14) * vo + quan); } but.soiLen(p, m, 5 * u, -gio * 60 * song, 3 * u); }

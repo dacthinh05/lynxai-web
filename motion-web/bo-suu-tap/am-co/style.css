@@ -75,6 +75,6 @@ footer { position: relative; padding: 34px var(--le) 40px; font-size: var(--c1);
   .quang .duoi { margin: 0 -18px -18px; padding: 10px 18px 18px; width: calc(100% + 36px); background: #ffc93c; } .quang .truot span { position: absolute; clip-path: inset(50%); } .ngay .chu-tiem { display: none; }
   .giat .duoi { color: var(--kem); min-height: 178px; } .giat .lon { font-size: 21px; } .doi-tra .duoi { width: 100%; } .doi-tra .duoi span { min-height: 50px; }
   .ao .duoi { min-height: 176px; } .vun { align-items: flex-start; } .vun b { font-size: 13px; display: block; }
-  .phieu-muc { justify-content: flex-start; } .phieu-muc .chu { height: 128px; } .phieu-muc .chu h2 { font-size: 35px; } .phieu-muc .noi { max-width: 172px; font-size: 15px; }
+  .phieu-muc { justify-content: flex-start; } .phieu-muc .chu { height: 214px; } .phieu-muc .chu h2 { font-size: min(35px, 9vw); } .phieu-muc .noi { max-width: min(172px, 43vw); font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
