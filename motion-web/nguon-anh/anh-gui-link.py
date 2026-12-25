@@ -9,7 +9,7 @@ from pathlib import Path
 MW = Path(__file__).resolve().parent.parent
 KHO = MW.parent
 SITE = 'https://lynxai.vn/'
-BAN = {'banh-mut-hien-sau': 3, 'quat-ba-so': 2}  # mẫu: số bản ảnh, không ghi là bản 1
+BAN = {'am-co': 2, 'banh-mut-hien-sau': 3, 'quat-ba-so': 2}  # mẫu: số bản ảnh, không ghi là bản 1
 CHO = set()  # mẫu đang có người sửa, --tat-ca bỏ qua
 CHUNG = ('anh/gui-link-motion-web-1.jpg', 'Làm web cho tiệm bạn, Lynx AI. Ba mẫu web: tiệm móng, đèn lồng lụa và nhà trẻ thú cưng.')
 # Tên nghề ngoài kệ viết cụt thì ghi rõ ở đây
