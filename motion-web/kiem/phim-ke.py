@@ -2,6 +2,7 @@
 Mỗi thẻ ngoài kệ chạy một phim ke/<mẫu>.mp4 và chờ bằng ảnh ke/<mẫu>.webp, quay bằng nguon-anh/quay-phim-ke.py.
 Báo trượt khi: phim hoặc ảnh thiếu, thừa, quá nặng; phim không phải 5 tới 8 giây, không phải 16:9, còn tiếng;
 thẻ trong màn hình không chạy; thẻ đã cuộn đi mà phim vẫn chạy hoặc vẫn giữ tệp; giảm chuyển động hay tiết kiệm dữ liệu mà vẫn tải phim.
+Thẻ .rieng là trang làm cho một tiệm thật, chỉ có ảnh bìa tĩnh nên không xét ở đây.
 Cần Playwright cho Python, Chrome và ffprobe."""
 import argparse, json, os, subprocess, sys
 from playwright.sync_api import sync_playwright
@@ -9,7 +10,7 @@ from playwright.sync_api import sync_playwright
 KE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ke')
 PHIM, ANH = 400 * 1024, 70 * 1024
 AN = {'ca-phe', 'gom'}  # mẫu đã rút khỏi kệ nhưng giữ tệp phim
-THE = """()=>[...document.querySelectorAll('.tile')].map(t=>{const v=t.querySelector('video'),b=t.getBoundingClientRect();
+THE = """()=>[...document.querySelectorAll('.tile:not(.rieng)')].map(t=>{const v=t.querySelector('video'),b=t.getBoundingClientRect();
 return {ma:t.dataset.id,trong:b.top>=60&&b.bottom<=innerHeight,xa:b.bottom<-innerHeight||b.top>innerHeight*2,chay:!v.paused,giu:v.hasAttribute('src')}})"""
 
 

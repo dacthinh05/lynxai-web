@@ -6,6 +6,7 @@ Cuộn trang thư viện từ đầu đến cuối, báo lỗi khi:
 - hàng mẫu đầu tiên không nằm trọn trong màn hình lúc mới mở;
 - lưới sai số cột, hàng cuối của cả kệ còn chỗ trống, khung phim không đúng 16:9, thẻ cùng hàng lệch nhau, thẻ thiếu tên hoặc loại;
 - số mẫu viết sẵn trong index.html khác số mẫu trong dữ liệu;
+- thẻ trang tiệm (.tile.rieng, không phải mẫu bán, không tính vào số mẫu) thiếu khi xem cả kệ, còn hiện khi lọc, hoặc có nút lưu, giá, nút mua;
 - lọc theo ngành, xếp Mới, Đã lưu làm thanh lọc nhảy khỏi chỗ đang đứng hoặc ra số thẻ sai.
 Trả mã 1 nếu có lỗi. Cần Playwright cho Python và Chrome."""
 import argparse, re, sys, urllib.request
@@ -66,14 +67,24 @@ LUOI = r'''() => {
     if (!ten.textContent.trim() || !loai.textContent.trim() || !loai.getBoundingClientRect().height) loi.push(t.dataset.id + ' thiếu tên hoặc loại');
     if (ten.scrollWidth > ten.clientWidth + 1) loi.push(t.dataset.id + ': tên bị cắt');
     if (Math.abs(f.width / f.height - 16 / 9) > .02) loi.push(t.dataset.id + ': khung phim không phải 16:9');
+    /* thẻ trang tiệm có thêm hai dòng lời nên không đem so chiều cao; khung ảnh của nó phải bằng khung thẻ mẫu */
+    if (t.matches('.rieng')) {
+      const g = document.querySelector('.tile:not(.rieng):not([hidden]) .film');
+      if (g && (Math.abs(g.offsetWidth - f.width) > 1.5 || Math.abs(g.offsetHeight - f.height) > 1.5)) loi.push(t.dataset.id + ': khung ảnh khác cỡ thẻ mẫu');
+      if (t.querySelector('.star, button') || /\d\s*(đ|₫)|mua mẫu|giá mẫu/i.test(t.textContent)) loi.push(t.dataset.id + ': trang tiệm không được có nút lưu, giá hay nút mua');
+      continue;
+    }
+    const tim = t.querySelector('.star').getBoundingClientRect(), chan = t.querySelector('.tile-line').getBoundingClientRect();
+    if (tim.bottom > chan.bottom + 2) loi.push(t.dataset.id + ': nút lưu tụt khỏi dòng tên ' + Math.round(tim.bottom - chan.bottom) + 'px');
     if (!hang.has(y)) hang.set(y, []); hang.get(y).push(Math.round(o.height));
   }
   for (const [y, c] of hang) if (new Set(c).size > 1) loi.push('hàng ở ' + y + ' cao thấp không đều');
-  if (hien.length == shelf.length) {
+  const mau = hien.filter(t => !t.matches('.rieng')).length;
+  if (mau == shelf.length) {
     const mep = document.querySelector('#cards').getBoundingClientRect().right - hien.at(-1).getBoundingClientRect().right;
     if (mep > 2) loi.push('hàng cuối của cả kệ còn trống ' + Math.round(mep) + 'px');
   }
-  return { loi, so: hien.length, hang: hang.size + ' hàng, ' + cot + ' cột' };
+  return { loi, so: mau, rieng: hien.length - mau, hang: hang.size + ' hàng, ' + cot + ' cột' };
 }'''
 
 def main():
@@ -131,15 +142,17 @@ def main():
             tong = g.evaluate('shelf.length')
             NEO = "()=>document.querySelector('.filter-dock').getBoundingClientRect().top"
 
-            def do_luoi(can, viec, truoc=None):
+            def do_luoi(can, viec, truoc=None, rieng=0):
                 g.wait_for_timeout(250)
                 r = g.evaluate(LUOI)
                 if r['so'] != can:
                     r['loi'].append('cần %d thẻ, thấy %d' % (can, r['so']))
+                if r['rieng'] != rieng:
+                    r['loi'].append('cần %d thẻ trang tiệm, thấy %d' % (rieng, r['rieng']))
                 if truoc is not None and abs(g.evaluate(NEO) - truoc) > 1.5:
                     r['loi'].append('thanh lọc nhảy %d px' % round(g.evaluate(NEO) - truoc))
                 bao(co, '%s, %d mẫu' % (viec, r['so']), r['loi'], r['hang'])
-            do_luoi(tong, 'cả kệ')
+            do_luoi(tong, 'cả kệ', rieng=1)
             nguon = urllib.request.urlopen(a.goc).read().decode('utf-8')
             so = re.findall(r'data-so-mau>(\d+)<', nguon) + re.findall(r'<meta name="description" content="[^"]*?(\d+) mẫu', nguon)
             bao(co, 'số mẫu viết sẵn', ['trang ghi %s, dữ liệu có %d' % (x, tong) for x in so if int(x) != tong] + ([] if len(so) > 1 else ['không thấy số nào']), '%d chỗ đều ghi %d' % (len(so), tong))
@@ -151,7 +164,7 @@ def main():
                 do_luoi(g.evaluate('m=>shelf.filter(d=>inField(d.id,m)).length', ma), 'lọc ' + ma, neo)
             g.evaluate('document.querySelector(`[data-cat="all"]`).click()')
             g.evaluate('document.querySelector(`[data-sort="new"]`).click()')
-            do_luoi(tong, 'xếp Mới')
+            do_luoi(tong, 'xếp Mới', rieng=1)
             g.evaluate('[...document.querySelectorAll(".tile .star")].slice(3, 5).forEach(s => s.click())')
             neo = g.evaluate(NEO)
             g.evaluate('document.querySelector("#favorites").click()')

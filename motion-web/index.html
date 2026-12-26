@@ -63,14 +63,14 @@
 <link rel="stylesheet" href="assets/forme-camera.css?v=forme-physical-2">
 <script defer src="assets/scene-camera.js?v=physical-1"></script>
 <script defer src="assets/forme-camera.js?v=forme-physical-2"></script>
- <script defer src="app.js?v=am-co-1"></script>
+ <script defer src="app.js?v=thon-mai-1"></script>
  <script defer src="showroom.js?v=luoi-phim-1"></script>
 <script defer src="assets/cinematic-sfx.js"></script>
 <script defer src="../lynx-audio.js"></script>
 <link rel="stylesheet" href="../lynx-theme.css?v=galaxy-1">
 <link rel="stylesheet" href="showroom.css?v=tiem-1">
 <link rel="stylesheet" href="../pho/pho.css" data-tiem>
-<link rel="stylesheet" href="tiem.css?v=am-co-1" data-tiem>
+<link rel="stylesheet" href="tiem.css?v=thon-mai-1" data-tiem>
 <script defer src="tiem.js?v=1"></script>
 </head>
 <body>
@@ -108,7 +108,10 @@
 
    <div class="khung">
     <p class="only-read" role="status" id="count"></p>
-    <div id="cards"></div>
+    <div id="cards">
+     <!-- Trang làm riêng cho một tiệm thật: không nằm trong kệ mẫu (app.js), không tính vào số mẫu, không bán. -->
+     <article class="tile rieng" data-id="thon-mai" data-tim="hoa tươi gốm nến nhang tinh dầu Huế"><a class="tile-link" href="bo-suu-tap/thon-mai/"><span class="film"><img src="bo-suu-tap/thon-mai/bia.webp" alt="" width="704" height="396" loading="lazy" decoding="async"></span><span class="tile-line"><h3>Tiệm Thôn Mai</h3><span class="kind">Trang thăm tiệm</span></span><span class="loi">Bấm vào đi một vòng, thấy món nào thích thì bấm coi giá.</span><small>Trang làm riêng cho tiệm, không phải mẫu bán.</small></a></article>
+    </div>
     <section id="empty" hidden><h3>Chưa có mẫu phù hợp</h3><p id="emptytext"></p><button type="button" class="nut vang" id="reset">Xem lại cả <span data-so-mau>35</span> mẫu</button></section>
     <aside class="dai-moi" aria-labelledby="h-moi">
      <h2 id="h-moi">Ưng mẫu nào rồi?</h2>

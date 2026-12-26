@@ -451,3 +451,7 @@ Dùng theo [Pixabay Content License](https://pixabay.com/service/license-summary
 | [mountains-foggy-vietnam-3059528](https://pixabay.com/photos/mountains-foggy-vietnam-3059528/) | Quangpraha | `doi-suong.webp` |
 | [knitting-hobby-leisure-woman-knit-9203575](https://pixabay.com/photos/knitting-hobby-leisure-woman-knit-9203575/) | Tho-Ge | `dan-tay.webp` |
 | [Phim biển mây 337275](https://pixabay.com/videos/id-337275/) | Longbell | `bien-may*.mp4`, `bien-may*.webp` |
+
+## Trang thăm tiệm Thôn Mai
+
+Tệp nằm trong `bo-suu-tap/thon-mai/`. Ảnh chụp tiệm, ảnh món, logo và tên tiệm thuộc tiệm Thôn Mai, **không thuộc phần code của Lynx AI**, đừng tách ra đăng lại hay bán. Đây là trang làm riêng cho tiệm, không phải mẫu bán. Trang dùng Three.js (giấy phép MIT, `three/LICENSE`, `three/SPARK-LICENSE`) và font Be Vietnam Pro (`font/LICENSE`).

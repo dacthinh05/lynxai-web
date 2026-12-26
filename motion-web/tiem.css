@@ -31,7 +31,7 @@ html:has(#library:not([hidden])){color-scheme:only light;scrollbar-gutter:auto;s
 .t-motion .shelf :focus-visible{outline-color:var(--vang)}.t-motion .bien :focus-visible{outline-color:var(--lam)}
 
 /* Màn hình: viền mỏng, dưới viền là đèn báo, tên, nghề, nút lưu. Không chữ nào nằm trên clip */
-#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;gap:1.3rem 1.5rem;margin:1rem .3rem 0;overflow-anchor:none;min-height:calc(100svh - 5rem)}
+#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;align-items:start;gap:1.3rem 1.5rem;margin:1rem .3rem 0;overflow-anchor:none;min-height:calc(100svh - 5rem)}
 #cards:has(~#empty:not([hidden])){min-height:0}
 .tile{position:relative;min-width:0}.tile-link{display:block;color:#fff;text-decoration:none}
 .film{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:.3rem;background:var(--thanh);box-shadow:0 0 0 .3rem #0d0f13;isolation:isolate;contain:paint}
@@ -44,6 +44,7 @@ html:has(#library:not([hidden])){color-scheme:only light;scrollbar-gutter:auto;s
 .tieng{display:inline-block;margin-left:.3rem;padding:0 .4rem .1rem;border:1px solid currentColor;border-radius:.3rem;font-size:.9375rem;line-height:1.35}
 .tile .star{position:absolute;right:-.5rem;bottom:0;display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:.45rem;background:none;color:var(--chu-nhat)}
 .tile .star:hover{background:#ffffff1f;color:#fff}.tile .star svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2.2}.tile .star[aria-pressed=true]{color:var(--vang)}.tile .star[aria-pressed=true] svg{fill:currentColor}
+.tile.rieng .tile-line{padding-right:0}.tile.rieng :is(.loi,small){display:block;line-height:1.45}.tile.rieng .loi{font-size:1rem;color:#fff}.tile.rieng small{margin-top:.25rem;font-size:.9375rem;color:var(--chu-nhat)}
 #empty{padding:10vh 0 16vh;text-align:center;color:#fff}#empty h3{font-size:1.5rem}#empty p{margin:.4rem 0 1.2rem;color:var(--chu-nhat)}
 .t-motion #reset{min-height:3rem;padding:.2rem 1.2rem .35rem;gap:.3em;border:0;border-radius:.55rem;background:var(--vang);color:var(--muc);font-size:1rem}
 .t-motion .chan p{max-width:70ch}.t-motion .chan p a{color:inherit;text-decoration:underline}
@@ -60,10 +61,7 @@ html:has(#library:not([hidden])){color-scheme:only light;scrollbar-gutter:auto;s
 @media(max-width:1719px){.tile-line{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 .6rem;align-content:center;min-height:3.4rem}.kind{grid-column:2;margin:0}.tile .star{bottom:.3rem}}
 @media(max-width:1599px){.filter-row{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 2rem),#0000);mask:linear-gradient(90deg,#000 calc(100% - 2rem),#0000)}#filters{padding-right:2rem}:is(.sorts button,#filters button,#favorites){padding-inline:.55rem}}
 @media(max-width:1279px){#cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-/* 35 màn: bốn cột thì hàng cuối ba màn, ba cột thì hàng cuối hai màn, hai cột thì màn cuối nằm trọn hàng. Thêm bớt mẫu thì chia lại ở đây, kiem/bo-cuc-thu-vien.py sẽ báo. */
-@media(min-width:1280px){#cards.whole{grid-template-columns:repeat(12,minmax(0,1fr))}.whole>.tile{grid-column:span 3}.whole>.tile:nth-last-child(-n+3){grid-column:span 4}}
-@media(min-width:901px) and (max-width:1279px){#cards.whole{grid-template-columns:repeat(6,minmax(0,1fr))}.whole>.tile{grid-column:span 2}.whole>.tile:nth-last-child(-n+2){grid-column:span 3}}
-@media(min-width:561px) and (max-width:900px){.whole>.tile:last-child{grid-column:1/-1}}
+/* 35 mẫu và một trang tiệm là 36 thẻ, chia hết cho 4, 3 và 2 cột nên hàng cuối luôn kín. Thêm bớt thẻ thì xem lại, kiem/bo-cuc-thu-vien.py sẽ báo. */
 @media(max-width:1023px){.t-motion #menu.open{display:grid}.t-motion .bien .tim{flex:1 1 100%}}
 @media(max-width:900px){#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.2rem}}
 @media(max-width:759px){.t-motion .bien{padding:.8rem 1rem 1rem}.t-motion .bien>div{flex:1 1 100%}.filter-dock{margin-top:.5rem;padding:.35rem 0}.filter-dock .khung{gap:.2rem}}

@@ -40,6 +40,8 @@ const studioFilters=[
  {id:'dich-vu',label:'Dịch vụ'},{id:'sang-tao',label:'Sáng tạo'},{id:'tieng-anh',label:'Tiếng Anh'}
 ].filter(f=>f.id==='all'||shelf.some(d=>inField(d.id,f.id)));
 const cardNodes=new Map();
+/* A page made for one real shop sits in the grid but is not a sample: it stays out of the shelf, its counts and saving. */
+const own=$('.tile.rieng',ui.cards);
 /* Raise this whenever a film in ke/ is recorded again. */
 const filmVersion=7;
 /* Films wait for a tap when the visitor saves data or the line is slow. */
@@ -84,7 +86,7 @@ function gallery(){
   card.innerHTML='<a class="tile-link" '+attrs+'><span class="film"><img alt="" width="704" height="396" decoding="async" '+(i<4?'fetchpriority="high"':'loading="lazy"')+' src="ke/'+d.id+'.webp?v='+filmVersion+'">'+
    '<video muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true" data-src="ke/'+d.id+'.mp4?v='+filmVersion+'"></video>'+'</span>'+
    '<span class="tile-line"><h3>'+d.name.split(' · ')[0]+'</h3><span class="kind">'+kindOf[d.id]+(english.has(d.id)?' <span class="tieng">Tiếng Anh</span>':'')+'</span></span></a>'+star(d);
-  cardNodes.set(d.id,card);ui.cards.append(card);
+  cardNodes.set(d.id,card);ui.cards.insertBefore(card,own);
  });
  filter();
 }
@@ -125,11 +127,11 @@ function filter(){
    /* moveBefore keeps a playing film running while its card changes place. */
    if(there!==card)ui.cards.moveBefore&&card.isConnected?ui.cards.moveBefore(card,there):ui.cards.insertBefore(card,there);
   });
-  /* The whole shelf ends in wider cards, so its last row is full. */
-  ui.cards.classList.toggle('whole',count===shelf.length);
+  const ownText=fold([own.textContent,own.dataset.tim].join(' '));
+  own.hidden=!(!onlyPicks&&cat==='all'&&words.every(w=>ownText.includes(w)));
  });
  ui.count.textContent='Hiển thị '+count+' trong '+shelf.length+' mẫu';
- $('#empty').hidden=!!count;
+ $('#empty').hidden=!!count||!own.hidden;
  $('#emptytext').textContent=onlyPicks?'Bấm trái tim trên thẻ mẫu để lưu lại, mẫu đã lưu sẽ nằm ở đây.':'Thử một từ khác, hoặc xem lại tất cả các ngành.';
  ui.favorites.innerHTML=icon('heart')+'Đã lưu';
  ui.favorites.setAttribute('aria-pressed',String(onlyPicks));

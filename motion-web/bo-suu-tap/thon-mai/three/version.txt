@@ -1,0 +1,2 @@
+three@0.187.0 (MIT) from npm via jsDelivr, 2026-11-28
+Bản .min.js nén từ đúng bản trên bằng esbuild 0.25 (--minify), không đổi mã.

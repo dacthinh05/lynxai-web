@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Ghé tiệm Thôn Mai: đi một vòng, xem món trên kệ</title>
+<meta name="description" content="Đi một vòng tiệm Thôn Mai bằng ảnh chụp thật: hoa tươi, gốm, nến, nhang, tinh dầu Huế. Bấm vào món trên kệ để xem, rồi nhắn Zalo hỏi tiệm.">
+<meta property="og:url" content="https://lynxai.vn/motion-web/bo-suu-tap/thon-mai/">
+<link rel="canonical" href="https://lynxai.vn/motion-web/bo-suu-tap/thon-mai/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Thôn Mai">
+<meta property="og:title" content="Ghé tiệm Thôn Mai">
+<meta property="og:description" content="Đi một vòng tiệm bằng ảnh chụp thật, bấm vào món trên kệ để xem.">
+<meta property="og:image" content="https://lynxai.vn/motion-web/bo-suu-tap/thon-mai/anh-chia-se.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kệ gốm ở tiệm Thôn Mai">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lynxai.vn/motion-web/bo-suu-tap/thon-mai/anh-chia-se.jpg">
+<meta name="theme-color" content="#1C1713">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="bieu-tuong-180.png">
+<link rel="preload" href="font/be-vietnam-pro-vietnamese-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tham-tiem.css">
+<script type="importmap">{"imports":{"three":"./three/three.module.min.js"}}</script>
+<link rel="modulepreload" href="tham-tiem.js">
+<link rel="modulepreload" href="bang-hang.js">
+<link rel="modulepreload" href="canh-lop.js">
+<link rel="modulepreload" href="three/three.module.min.js">
+<link rel="modulepreload" href="three/three.core.min.js">
+<link rel="preload" href="goc.json" as="fetch" crossorigin>
+<link rel="preload" href="mon.json" as="fetch" crossorigin>
+<link rel="preload" href="goc/loi-vao.json" as="fetch" crossorigin>
+<link rel="preload" href="goc/goc-hoa.json" as="fetch" crossorigin>
+<link rel="preload" href="goc/ke-gom.json" as="fetch" crossorigin>
+<link rel="preload" href="goc/ke-cham.json" as="fetch" crossorigin>
+<link rel="preload" href="goc/tinh-dau.json" as="fetch" crossorigin>
+<link rel="preload" href="canh/loi-vao/canh.json" as="fetch" crossorigin>
+</head>
+<body>
+<canvas id="canh" aria-hidden="true"></canvas>
+<div id="nen-toi" aria-hidden="true"></div>
+<div id="cho-mon" role="group" aria-label="Món trên kệ"></div>
+
+<header>
+  <a class="hieu" href="https://www.thonmai.vn/" target="_blank" rel="noopener"><img src="logo.png" alt="" width="44" height="44"><span>Thôn Mai</span></a>
+  <div class="loc" hidden>
+    <label class="cong-tac"><input type="checkbox" id="chi-con" role="switch"><i></i><span>Chỉ hiện món còn hàng</span></label>
+    <p id="bao-bang" hidden>Chưa đọc được bảng hàng</p>
+  </div>
+  <div class="lien"><a href="https://www.google.com/maps/place/Th%C3%B4n+Mai+%7C+Hoa+t%C6%B0%C6%A1i+-+Tinh+d%E1%BA%A7u+-+N%E1%BA%BFn+th%C6%A1m+-+Nhang+tr%E1%BA%A7m/@10.8659791,106.6638339,67m/data=!3m1!1e3!4m14!1m7!3m6!1s0x317529007d4a49c3:0x51a7c27245e3a7b9!2sBuilding+C2,+PiCity+High+Park!8m2!3d10.8661276!4d106.6641157!16s%2Fg%2F11m5y4lrsf!3m5!1s0x317529047a4b9231:0xdb218a958c86be86!8m2!3d10.8659705!4d106.6638363!16s%2Fg%2F11_1pf8_vj?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Chỉ đường</a><a href="https://zalo.me/0909852530" target="_blank" rel="noopener">Nhắn Zalo</a><a href="../../">← Motion Web</a></div>
+</header>
+<div class="so-do" id="do-ngang"><p>Sơ đồ vẽ phỏng theo ảnh</p></div>
+
+<nav aria-label="Đi trong tiệm">
+  <button id="mo-do"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"/></svg>Sơ đồ</button>
+  <div class="cho" aria-live="polite"><h1 id="ten-cho"></h1><p id="loi-cho"></p></div>
+  <div class="di">
+    <button class="mui" id="lui" aria-label="Chỗ trước"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <ol id="ds-cho"></ol>
+    <button class="mui" id="toi" aria-label="Chỗ tiếp theo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button id="tu-di" aria-pressed="true"></button>
+  </div>
+</nav>
+
+<p id="bao" role="status"></p>
+<main id="phang" hidden></main>
+<noscript><p class="khong-js">Trang này cần bật JavaScript. Bạn <a href="https://zalo.me/0909852530">nhắn Zalo cho tiệm</a>, hoặc xem <a href="https://www.thonmai.vn/">www.thonmai.vn</a>.</p></noscript>
+
+<dialog id="bang-do" aria-label="Sơ đồ tiệm">
+  <div class="to"><button class="dong" aria-label="Đóng sơ đồ"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2>Muốn tới góc nào?</h2><div class="so-do"><p>Sơ đồ vẽ phỏng theo ảnh, có thể lệch đôi chút.</p></div></div>
+</dialog>
+
+<template id="mau-so-do"><svg viewBox="0 0 220 164" class="ban-do">
+  <path class="tuong" d="M180 156H8V8H212V156H208"/>
+  <path class="kinh" d="M8 60V150M14 156H96M212 20V60"/>
+  <path class="canh-cua" d="M180 156A28 28 0 0 1 208 128V156"/>
+  <g data-goc="tinh-dau"><path class="cham" d="M82 8h120v36h-120z"/><rect x="88" y="16" width="52" height="12" rx="1.5"/><text x="145" y="27">Tinh dầu</text></g>
+  <g data-goc="ke-cham"><path class="cham" d="M14 34h84v42h-84z"/><rect x="22" y="60" width="60" height="10" rx="1.5"/><text x="22" y="53">Gốm Chăm</text></g>
+  <g data-goc="ke-gom"><path class="cham" d="M12 112h124v40h-124z"/><rect x="18" y="138" width="50" height="11" rx="1.5"/><text x="73" y="149">Gốm, nến</text></g>
+  <g data-goc="goc-hoa"><path class="cham" d="M150 46h60v66h-60z"/><rect x="196" y="66" width="11" height="44" rx="1.5"/><text x="181" y="58">Hoa</text></g>
+  <g data-goc="loi-vao"><path class="cham" d="M137 114h74v48h-74z"/><text x="137" y="128">Lối vào</text></g>
+  <g class="dung"><path class="nhin" d="M0 0L22 -11A25 25 0 0 1 22 11Z"/><circle r="5.5"/></g>
+</svg></template>
+
+<dialog id="the" aria-labelledby="the-ten">
+  <div class="san-khau"><div class="bong"></div><img id="the-tach" alt=""><img id="the-anh" alt="" hidden><div id="the-nho"></div></div>
+  <article>
+    <button class="dong" id="dong" aria-label="Đặt lại lên kệ"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <p id="the-con"></p>
+    <h2 id="the-ten" tabindex="-1" autofocus></h2>
+    <p id="the-gia"></p>
+    <p id="the-ghi" hidden></p>
+    <p id="the-ngan"></p>
+    <fieldset id="the-kieu"><legend></legend><div></div></fieldset>
+    <ul id="the-dac"></ul>
+    <div class="nut"><a id="the-zalo" target="_blank" rel="noopener"></a><a id="the-trang" target="_blank" rel="noopener">Xem trên trang của tiệm</a></div>
+  </article>
+</dialog>
+
+<div id="mo-cua"><i></i><i></i><div><img src="logo.png" alt="Thôn Mai" width="104" height="104"><p>Đang mở cửa tiệm</p></div></div>
+<script type="module" src="tham-tiem.js"></script>
+</body>
+</html>
