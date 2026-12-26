@@ -41,7 +41,7 @@ const canh = new Canh('#ngua', {
     bongSan(c, coc.x + 46 * u, coc.y + 2, 84 * u, 11 * u, .42, '92,46,40'); dan_(c, coc.a, D, coc.x - coc.r, coc.y - coc.h - coc.r * .36);
     /* chưa cầm thì miếng len vắt trên đầu cọc */
     const w = 92 * v, R = Math.round(30 * v), vat = !co ? 1 : 0; if (vat) { const x = coc.x, y = coc.y - coc.h, q = 19 * u, P = [[x - q - 3 * u, y + 46 * u], [x - q - 1 * u, y + 12 * u], [x - q * .6, y - 5 * u], [x, y - 8 * u], [x + q * .6, y - 5 * u], [x + q + 1 * u, y + 12 * u], [x + q + 4 * u, y + 40 * u]], L = 122 * u; but.khan({ P: duong(P, L), L, R: Math.round(15 * u), mau: mauMieng, soi, u: u * .55, tua: [0, 0], bong: [2, 4] }); }
-    con.bong(c, { mau: '92,46,40', a: .5, rx: 190, ry: 32, x: 34 }); con.ve(s, { mau: so.mau, tru: 1.03, vet: aoLen > .5 ? [] : vet.map(q => ({ p: q.p, a: q.a })), ao: aoLen > .5 ? ['reu', 'reu', 'reu', 'reu', 'reu'] : null });
+    con.bong(c, { mau: '92,46,40', a: .5, rx: 190, ry: 32, x: 34 }); con.ve(s, { mau: so.mau, tru: 1.03, vet: aoLen > .5 ? [] : vet.filter(q => q.p) /* vết cọ lên con cừu phẳng không có chỗ trên da */.map(q => ({ p: q.p, a: q.a })), ao: aoLen > .5 ? ['reu', 'reu', 'reu', 'reu', 'reu'] : null });
     if (!vat) { const T = con.vao(mieng), cong = 2.5 * v; c.save(); c.translate(...mieng); c.rotate(kep(T[0] * .10, -.2, .25) + (dich ? Math.sin(t * 20) * .04 * song : 0)); but.khan({ P: f => [-w / 2 + w * f, (Math.cos((f - .5) * 3.14) - .6) * -cong], L: w, R, mau: mauMieng, soi, u: v * .62, tua: [0, 0], bong: [3, 5] }); c.restore(); }
     const p = con.dinhDau(); s.datNoi(p[0] - (nho ? 30 : 70) * u, p[1] - 12 * u);
   },
