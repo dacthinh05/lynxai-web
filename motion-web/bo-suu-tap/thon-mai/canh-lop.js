@@ -5,12 +5,12 @@ import * as THREE from 'three';
 const VS = `varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position.x,-position.y,-position.z,1.); }`;
 // Mỗi điểm trên lớp tự tìm lại đúng điểm ảnh đã chụp ra nó.
 const FS = `precision highp float; varying vec3 vP;
-uniform mat3 uR; uniform vec3 uT; uniform float uF,uToi,uAn,uSang,uMo; uniform vec2 uC; uniform vec4 uK,uVien; uniform sampler2D uH;
+uniform mat3 uR; uniform vec3 uT; uniform float uF,uToi,uAn,uMo; uniform vec2 uC; uniform vec4 uK,uVien; uniform sampler2D uH;
 void main(){ vec3 q = uR*(vP-uT); vec2 px = q.xy/q.z*uF+uC; vec2 uv = (px-uK.xy)/(uK.zw-uK.xy);
  if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.) discard;
  vec4 c = texture2D(uH, vec2(uv.x,1.-uv.y), uToi*uMo);
  vec3 m = c.rgb/max(c.a,.001); m = mix(m, m*m*(3.-2.*m), .26); m = mix(vec3(dot(m,vec3(.3,.59,.11))), m, .9); m *= vec3(1.025,1.,.965); c.rgb = min(m,vec3(1.))*c.a; // chỉnh tương phản và ánh ấm nhẹ, cả tiệm như nhau
- c.rgb *= mix(1.,.24,uToi); c.rgb = min(c.rgb*(1.+uSang*.42)+c.a*uSang*.05, vec3(c.a));
+ c.rgb *= mix(1.,.24,uToi);
  vec2 e = 2.*uC-px; float v = 1.; // mép ảnh dọc tan vào nền tối khi xem trên màn hình ngang
  if(uVien.x>0.) v *= smoothstep(0.,uVien.x,px.x); if(uVien.y>0.) v *= smoothstep(0.,uVien.y,px.y); if(uVien.z>0.) v *= smoothstep(0.,uVien.z,e.x); if(uVien.w>0.) v *= smoothstep(0.,uVien.w,e.y);
  c *= v; gl_FragColor = c*uAn; }`;
@@ -38,7 +38,7 @@ export async function moCanh(renderer, duong) {
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(l.dinh), 3)); g.setIndex(l.mat);
     const m = new THREE.ShaderMaterial({
       vertexShader: VS, fragmentShader: FS, transparent: true, premultipliedAlpha: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
-      uniforms: { ...chung, uK: { value: new THREE.Vector4(...l.khung) }, uH: { value: await layHinh(l.hinh) }, uAn: { value: 1 }, uSang: { value: 0 }, uMo: { value: 3.2 } },
+      uniforms: { ...chung, uK: { value: new THREE.Vector4(...l.khung) }, uH: { value: await layHinh(l.hinh) }, uAn: { value: 1 }, uMo: { value: 3.2 } },
     });
     const o = new THREE.Mesh(g, m); o.renderOrder = l.thuTu; o.frustumCulled = false; scene.add(o); lop.set(l.id, { ...l, o, m });
   }));
@@ -47,7 +47,7 @@ export async function moCanh(renderer, duong) {
     scene,
     /** an: 1 là món nằm trên kệ, 0 là đã nhấc đi; sang: đang rê chuột vào. */
     datMon(id, an, sang) {
-      const l = lop.get(id); if (!l) return; l.an = an; l.m.uniforms.uAn.value = an; l.m.uniforms.uSang.value = sang; l.o.visible = an > 0.004;
+      const l = lop.get(id); if (!l) return; l.an = an; l.m.uniforms.uAn.value = an; l.o.visible = an > 0.004;
       l.o.position.set(0, (1 - an) * 0.035 + sang * 0.006, sang * 0.02);
     },
     datToi(v) { chung.uToi.value = v; },

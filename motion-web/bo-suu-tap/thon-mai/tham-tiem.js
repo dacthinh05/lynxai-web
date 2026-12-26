@@ -96,12 +96,13 @@ const PHAI = 0.33;                                             // ảnh dọc tr
 function tinhCho(c) {
   const tv = Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2), th = tv * cam.aspect;
   if (c.nhin) {
-    const doc_ = !hep && c.g.chuTrai, m = doc_ ? PHAI / 2 : 0, cao = hep ? 0.6 : 0.8;
-    const xa = Math.max(c.w / 2 / (th * (doc_ ? 1 - PHAI : 1)), hep ? 0 : c.h / 2 / tv / cao), [x, y, z] = c.nhin, h = c.huong, l = c.lech * Math.min(1, xa);
+    const doc_ = !hep && c.g.chuTrai, m = doc_ ? PHAI / 3 : 0, cao = hep ? 0.6 : 0.8;
+    let xa = Math.max(c.w / 2 / (th * (doc_ ? 1 - PHAI : 1)), hep ? 0 : c.h / 2 / tv / cao); if (c.rong) xa = Math.min(xa, c.rong / 2 / th); // không lùi quá bề ngang tấm ảnh
+    const [x, y, z] = c.nhin, h = c.huong, l = c.lech * Math.min(1, xa);
     const px = h[2], pz = -h[0], pn = Math.hypot(px, pz) || 1; // hướng ngang, để máy đứng lệch một chút cho có chiều sâu
     return { x: x + h[0] * xa + px / pn * l, y: y + h[1] * xa, z: z + h[2] * xa + pz / pn * l, tx: x, ty: y, tz: z, m };
   }
-  const xa = Math.max(c.w / 2 / th, c.h / 2 / tv / (hep ? 0.68 : 0.94));
+  let xa = Math.max(c.w / 2 / th, c.h / 2 / tv / (hep ? 0.68 : 0.94)); if (c.rong) xa = Math.min(xa, c.rong / 2 / th);
   return { x: c.x + c.lech, y: c.mat, z: 0.1 - xa, tx: c.x, ty: c.y, tz: 0.1, m: 0 };
 }
 function doCo() {
@@ -269,6 +270,11 @@ function datMay(m, k) {
   const hx = m.tx - m.x, hz = m.tz - m.z, n = Math.hypot(hx, hz) || 1, rx = hz / n, rz = -hx / n; // sang ngang so với hướng nhìn
   cam.position.set(m.x + rx * gx, -(m.y + gy), -(m.z + rz * gx)); cam.lookAt(m.tx + rx * keo * k * 0.7, -m.ty, -(m.tz + rz * keo * k * 0.7)); datKhungHinh(m.m); cam.updateMatrixWorld();
 }
+const mauNen = new THREE.Color();
+function veGocNay(g) { // chỗ ảnh không phủ tới thì là màu tường của góc đó
+  const m = g.nen || [28, 23, 19], k = (1 - 0.76 * toiDan) / 255;
+  renderer.setClearColor(mauNen.setRGB(m[0] * k, m[1] * k, m[2] * k, THREE.LinearSRGBColorSpace), 1); g.canhVe.truocKhiVe(); renderer.render(g.canhVe.scene, cam);
+}
 function buoc(bay_gio) {
   const dt = Math.min(0.1, (bay_gio - truoc) / 1000); truoc = bay_gio; dongHo += dt;
   if (di) {
@@ -284,12 +290,12 @@ function buoc(bay_gio) {
     if (chuyen) {
       chuyen.t += dt / chuyen.giay; const c = chuyen, k = em(Math.min(1, c.t)), m = {}; for (const n in c.mayTu) m[n] = c.mayTu[n] + (c.mayRa[n] - c.mayTu[n]) * k;
       if ((c.dung || c.tu.canhVe) && c.den.canhVe) {
-        if (!c.dung) { const k0 = keo; keo = c.keo; khiVe = c.cho; datMay(m, 1); keo = k0; khiVe = null; c.tu.canhVe.truocKhiVe(); renderer.setRenderTarget(rt[0]); renderer.render(c.tu.canhVe.scene, cam); tamChuyen.material.uniforms.uA.value = rt[0].texture; }
-        datMay(may, 1); c.den.canhVe.truocKhiVe(); renderer.setRenderTarget(rt[1]); renderer.render(c.den.canhVe.scene, cam); renderer.setRenderTarget(null);
+        if (!c.dung) { const k0 = keo; keo = c.keo; khiVe = c.cho; datMay(m, 1); keo = k0; khiVe = null; renderer.setRenderTarget(rt[0]); veGocNay(c.tu); tamChuyen.material.uniforms.uA.value = rt[0].texture; }
+        datMay(may, 1); renderer.setRenderTarget(rt[1]); veGocNay(c.den); renderer.setRenderTarget(null);
         tamChuyen.material.uniforms.uK.value = k; tamChuyen.material.uniforms.uC.value = c.chieu; renderer.render(canhChuyen, camChuyen);
       }
       if (c.t >= 1) { chuyen = null; donGoc(gocNay().i); }
-    } else { datMay(may, 1); if (g.canhVe) { g.canhVe.datToi(toiDan); g.canhVe.truocKhiVe(); renderer.render(g.canhVe.scene, cam); } }
+    } else { datMay(may, 1); if (g.canhVe) { g.canhVe.datToi(toiDan); veGocNay(g); } }
   } else datMay(may, 1);
   datNut(g);
 }

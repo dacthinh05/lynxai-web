@@ -18,6 +18,8 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 /* món trên kệ: vùng bấm trong suốt, tem giấy nằm ở mép kệ như tem thật của tiệm */
 #cho-mon{position:fixed;inset:0;overflow:hidden;pointer-events:none;transition:opacity .35s}
 .mon{position:absolute;left:0;top:0;padding:0;pointer-events:auto;touch-action:none;will-change:transform}
+.mon::after{content:"";position:absolute;inset:-5px;border:2px solid var(--kem);border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+@media (hover:hover){.mon:hover::after{opacity:.9}}
 .mon:focus-visible{outline:2px solid var(--kem);outline-offset:4px;border-radius:4px}
 .tem{position:absolute;left:0;top:0;display:flex;gap:8px;background:var(--kem);color:var(--muc);font-weight:600;font-size:14px;line-height:1;white-space:nowrap;padding:8px 11px;border-radius:3px;box-shadow:0 8px 20px rgba(12,9,6,.4);pointer-events:none;opacity:0;transition:opacity .35s,background .2s,color .2s;will-change:transform}
 .tem[hidden]{display:none}.tem.hien{opacity:1}.tem small{font:inherit;font-weight:400}.tem .gia{color:var(--go)}
