@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Ghé tiệm Thôn Mai: đi một vòng, xem món trên kệ</title>
-<meta name="description" content="Đi một vòng tiệm Thôn Mai bằng ảnh chụp thật: hoa tươi, gốm, nến, nhang, tinh dầu Huế. Bấm vào món trên kệ để xem, rồi nhắn Zalo hỏi tiệm.">
+<meta name="description" content="Đi một vòng tiệm Thôn Mai, dựng theo ảnh chụp thật của tiệm: hoa tươi, gốm, nến, nhang, tinh dầu Huế. Bấm vào món trên kệ để xem, rồi nhắn Zalo hỏi tiệm.">
 <meta property="og:url" content="https://lynxai.vn/motion-web/bo-suu-tap/thon-mai/">
 <link rel="canonical" href="https://lynxai.vn/motion-web/bo-suu-tap/thon-mai/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="Thôn Mai">
 <meta property="og:title" content="Ghé tiệm Thôn Mai">
-<meta property="og:description" content="Đi một vòng tiệm bằng ảnh chụp thật, bấm vào món trên kệ để xem.">
+<meta property="og:description" content="Đi một vòng trong tiệm dựng theo ảnh chụp thật, bấm vào món trên kệ để xem.">
 <meta property="og:image" content="https://lynxai.vn/motion-web/bo-suu-tap/thon-mai/anh-chia-se.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,24 +25,22 @@
 <link rel="preload" href="font/be-vietnam-pro-vietnamese-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="tham-tiem.css">
 <script type="importmap">{"imports":{"three":"./three/three.module.min.js"}}</script>
-<link rel="modulepreload" href="tham-tiem.js">
-<link rel="modulepreload" href="bang-hang.js">
-<link rel="modulepreload" href="canh-lop.js">
-<link rel="modulepreload" href="three/three.module.min.js">
-<link rel="modulepreload" href="three/three.core.min.js">
-<link rel="preload" href="goc.json" as="fetch" crossorigin>
-<link rel="preload" href="mon.json" as="fetch" crossorigin>
-<link rel="preload" href="goc/loi-vao.json" as="fetch" crossorigin>
-<link rel="preload" href="goc/goc-hoa.json" as="fetch" crossorigin>
-<link rel="preload" href="goc/ke-gom.json" as="fetch" crossorigin>
-<link rel="preload" href="goc/ke-cham.json" as="fetch" crossorigin>
-<link rel="preload" href="goc/tinh-dau.json" as="fetch" crossorigin>
-<link rel="preload" href="canh/loi-vao/canh.json" as="fetch" crossorigin>
+<script>
+// Chọn bản: máy vẽ được 3D thì đi trong tiệm dựng 3D; không có WebGL, bật giảm chuyển động hoặc bản 3D lỗi (?anh) thì xem bản ảnh.
+(function () {
+  var co = false; try { co = !!document.createElement('canvas').getContext('webgl2'); } catch (e) {}
+  var d3 = window.TIEM_3D = co && !matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]anh\b/.test(location.search);
+  var tai = function (rel, ds, as) { ds.forEach(function (h) { var l = document.createElement('link'); l.rel = rel; l.href = h; if (as) { l.as = as; l.crossOrigin = ''; } document.head.append(l); }); };
+  tai('modulepreload', ['bang-hang.js', 'three/three.module.min.js', 'three/three.core.min.js']); tai('preload', ['mon.json'], 'fetch');
+  if (d3) { document.documentElement.classList.add('tiem-3d'); tai('stylesheet', ['tiem-3d/di-tiem.css']); tai('modulepreload', ['tiem-3d/di-tiem.js', 'tiem-3d/khoi.js']); tai('preload', ['tiem-3d/phong.json', 'tiem-3d/khoi.json'], 'fetch'); }
+  else { tai('modulepreload', ['tham-tiem.js', 'canh-lop.js']); tai('preload', ['goc.json', 'goc/loi-vao.json', 'goc/goc-hoa.json', 'goc/ke-gom.json', 'goc/ke-cham.json', 'goc/tinh-dau.json', 'canh/loi-vao/canh.json'], 'fetch'); }
+})();
+</script>
 </head>
 <body>
 <canvas id="canh" aria-hidden="true"></canvas>
 <div id="nen-toi" aria-hidden="true"></div>
-<div id="cho-mon" role="group" aria-label="Món trên kệ"></div>
+<div id="cho-mon" role="group" aria-label="Món trên kệ"><span class="tem" id="tem"></span></div>
 
 <header>
   <a class="hieu" href="https://www.thonmai.vn/" target="_blank" rel="noopener"><img src="logo.png" alt="" width="44" height="44"><span>Thôn Mai</span></a>
@@ -52,6 +50,7 @@
   </div>
   <div class="lien"><a href="https://www.google.com/maps/place/Th%C3%B4n+Mai+%7C+Hoa+t%C6%B0%C6%A1i+-+Tinh+d%E1%BA%A7u+-+N%E1%BA%BFn+th%C6%A1m+-+Nhang+tr%E1%BA%A7m/@10.8659791,106.6638339,67m/data=!3m1!1e3!4m14!1m7!3m6!1s0x317529007d4a49c3:0x51a7c27245e3a7b9!2sBuilding+C2,+PiCity+High+Park!8m2!3d10.8661276!4d106.6641157!16s%2Fg%2F11m5y4lrsf!3m5!1s0x317529047a4b9231:0xdb218a958c86be86!8m2!3d10.8659705!4d106.6638363!16s%2Fg%2F11_1pf8_vj?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Chỉ đường</a><a href="https://zalo.me/0909852530" target="_blank" rel="noopener">Nhắn Zalo</a><a href="../../">← Motion Web</a></div>
 </header>
+<p id="ghi">Dựng phỏng theo ảnh tiệm</p>
 <div class="so-do" id="do-ngang"><p>Sơ đồ vẽ phỏng theo ảnh</p></div>
 
 <nav aria-label="Đi trong tiệm">
@@ -73,6 +72,20 @@
   <div class="to"><button class="dong" aria-label="Đóng sơ đồ"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <h2>Muốn tới góc nào?</h2><div class="so-do"><p>Sơ đồ vẽ phỏng theo ảnh, có thể lệch đôi chút.</p></div></div>
 </dialog>
+
+<template id="mau-so-do-3d"><svg viewBox="0 0 220 186" class="ban-do">
+  <path class="tuong" d="M178 156H212V8H8V156"/>
+  <path class="kinh" d="M8 60V152M11 156H33.6M75 156H114M150 156H159M183 156H210"/>
+  <path class="canh-cua" d="M159 156V179"/>
+  <path class="tuong" d="M22 8V18H75V8M98 8V11H163V8"/>
+  <g data-khu="Quầy tinh dầu"><path class="cham" d="M98 14h70v52h-70z"/><rect x="103" y="31" width="52" height="13" rx="1.5"/><text x="103" y="57">Tinh dầu</text></g>
+  <g data-khu="Gốm Chăm"><path class="cham" d="M24 40h70v54h-70z"/><rect x="34" y="83" width="46" height="7" rx="1.5"/><text x="28" y="77">Gốm Chăm</text></g>
+  <g data-khu="Tủ mát"><path class="cham" d="M156 62h54v42h-54z"/><rect x="198" y="64" width="14" height="41" rx="1.5"/><text x="159" y="88">Tủ mát</text></g>
+  <g data-khu="Góc hoa"><path class="cham" d="M160 106h50v48h-50z"/><rect x="198" y="109.6" width="14" height="45" rx="1.5"/><text x="172" y="128">Hoa</text></g>
+  <g data-khu="Gốm và nến"><path class="cham" d="M14 112h100v42h-100z"/><rect x="34.4" y="149" width="40" height="7" rx="1.5"/><text x="80" y="147">Gốm, nến</text></g>
+  <g data-khu="Trước cửa"><path class="cham" d="M130 158h64v24h-64z"/><text x="112" y="175">Lối vào</text></g>
+  <g class="dung"><path class="nhin" d="M0 0L22 -11A25 25 0 0 1 22 11Z"/><circle r="5.5"/></g>
+</svg></template>
 
 <template id="mau-so-do"><svg viewBox="0 0 220 164" class="ban-do">
   <path class="tuong" d="M180 156H8V8H212V156H208"/>
@@ -102,6 +115,9 @@
 </dialog>
 
 <div id="mo-cua"><i></i><i></i><div><img src="logo.png" alt="Thôn Mai" width="104" height="104"><p>Đang mở cửa tiệm</p></div></div>
-<script type="module" src="tham-tiem.js"></script>
+<script type="module">
+if (!window.TIEM_3D) await import('./tham-tiem.js');
+else try { await import('./tiem-3d/di-tiem.js'); } catch (e) { console.warn('Bản 3D không mở được, chuyển sang bản ảnh:', e); const u = new URL(location.href); u.searchParams.set('anh', '1'); location.replace(u); }
+</script>
 </body>
 </html>

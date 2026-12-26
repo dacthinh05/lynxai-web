@@ -1,0 +1,19 @@
+.tem{transition:opacity .2s}
+#nen-toi{background:linear-gradient(to top,rgba(24,20,17,.82) 0,rgba(24,20,17,.5) 15%,rgba(24,20,17,0) 34%),linear-gradient(rgba(24,20,17,.55),rgba(24,20,17,0) 15%)}
+nav h1{font-size:clamp(32px,2.9vw,48px)}.cho p{min-height:0;margin-top:8px}.di{margin-top:16px}
+@media (min-width:761px){#ds-cho{gap:8px}#ds-cho button{min-width:74px;font-size:15px}}
+#ds-cho [aria-current]::after{transform:scaleX(var(--qua,1));transition:transform .4s}#ds-cho button.dich{color:#fff}#ds-cho button.dich::before{background:rgba(248,243,233,.62)}
+#do-ngang p{display:none}
+@media (min-width:761px){#do-ngang{background:rgba(24,20,17,.46);padding:16px 18px 14px;border-radius:6px;width:262px}}
+#ghi{position:fixed;right:48px;top:40px;color:var(--kem);font-size:14px;z-index:1;pointer-events:none;transition:opacity .3s;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.dang-xem #ghi{opacity:0}
+.cham-mon{position:absolute;left:0;top:0;width:36px;height:36px;margin:-18px;padding:0;border:0;background:none;opacity:0;transition:opacity .4s;pointer-events:none}
+.cham-mon::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--kem);box-shadow:0 0 0 4px rgba(248,243,233,.24)}
+.cham-mon.hien{opacity:.95;pointer-events:auto;cursor:pointer}.cham-mon:focus-visible{outline:2px solid var(--kem);outline-offset:-4px;border-radius:50%}
+#tem{z-index:2;opacity:0}#tem.hien{opacity:1}
+#canh.bam{cursor:pointer}
+.dung{transition:none}
+#the .san-khau{touch-action:none;cursor:grab}
+@media (max-width:760px){#ghi{top:auto;right:auto;left:20px;bottom:auto;top:112px;font-size:13px}
+ #nen-toi{background:linear-gradient(to top,rgba(24,20,17,.94) 0,rgba(24,20,17,.86) 17%,rgba(24,20,17,0) 36%),linear-gradient(rgba(24,20,17,.6),rgba(24,20,17,0) 15%)}
+ nav h1{font-size:28px}.cho p{font-size:15px;min-height:46px}}
