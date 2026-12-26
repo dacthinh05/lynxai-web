@@ -94,7 +94,7 @@ dialog::backdrop{background:none}
 #the-nho{position:absolute;left:0;right:0;bottom:32px;display:flex;justify-content:center;gap:8px;opacity:0;transition:opacity .15s}.vao #the-nho{opacity:1;transition:opacity .4s .35s}
 #the-nho button{width:64px;height:64px;border-radius:4px;overflow:hidden;background:#6f6a64;box-shadow:0 0 0 2px transparent}
 #the-nho button[aria-pressed=true]{box-shadow:0 0 0 3px var(--giay)}
-#the-nho img{width:100%;height:100%;object-fit:cover;display:block}#the-nho .tron img{object-fit:contain;padding:6px}
+#the-nho img,#the-nho canvas{width:100%;height:100%;object-fit:cover;display:block}#the-nho .tron img,#the-nho .tron canvas{object-fit:contain;padding:6px}
 article{background:var(--giay);padding:88px 56px 0;overflow-y:auto;position:relative;transform:translateX(48px);opacity:0;transition:transform .55s var(--em) .1s,opacity .3s .1s;display:flex;flex-direction:column}
 .vao article{transform:none;opacity:1}
 .dong{position:absolute;right:24px;top:20px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}.dong:hover{background:#EFE9DF}

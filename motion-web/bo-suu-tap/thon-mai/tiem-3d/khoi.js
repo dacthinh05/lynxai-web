@@ -1,17 +1,20 @@
 // Dựng khối từ ảnh cắt nền: vật tròn xoay (bình, giỏ, hũ), tấm nổi (hoa, lá, tượng) và hộp.
 import * as THREE from 'three';
-const VS = `varying vec2 vU; varying float vN; varying vec3 vW; void main(){ vU = uv; vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz;
- vec3 n = normalize(mat3(modelMatrix)*normal); vN = abs(dot(n, normalize(cameraPosition-w.xyz))); gl_Position = projectionMatrix*viewMatrix*w; }`;
-const FS = `varying vec2 vU; varying float vN; varying vec3 vW; uniform sampler2D map; uniform float uToi,uSang,uCat,uMep,uDay; uniform vec3 uMau;
+const VS = `varying vec2 vU; varying float vN; varying vec3 vW,vC; void main(){ vU = uv; vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz;
+ vec3 n = normalize(mat3(modelMatrix)*normal); vN = abs(dot(n, normalize(cameraPosition-w.xyz))); vC = mat3(viewMatrix)*n; gl_Position = projectionMatrix*viewMatrix*w; }`;
+// uTay: đang cầm trên tay (0 tới 1), uKhoi: món đó ăn sáng tối theo khối nhiều hay ít
+const FS = `varying vec2 vU; varying float vN; varying vec3 vW,vC; uniform sampler2D map; uniform float uToi,uSang,uCat,uMep,uDay,uTay,uKhoi; uniform vec3 uMau;
 void main(){ if(vU.y<uDay) discard; vec4 c = texture2D(map, vU); if(uCat>0.){ c.a = (c.a-.5)/max(fwidth(c.a),.0001)+.5; if(c.a<.02) discard; } else c.a = 1.;
- c.rgb *= uMau*uSang*mix(1., mix(.62,1.,smoothstep(0.,.75,vN)), uMep)*uToi; gl_FragColor = vec4(c.rgb, clamp(c.a,0.,1.)); }`;
+ c.rgb *= uMau*uSang*mix(1., mix(.62,1.,smoothstep(0.,.75,vN)), uMep)*uToi;
+ if(uTay>0.){ vec3 n = normalize(vC); if(n.z<0.) n = -n; float s = dot(n, vec3(-.47,.45,.76)); c.rgb *= mix(1., mix(.6,1.06,smoothstep(-.15,.8,s)), uKhoi*uTay); c.rgb -= max(c.rgb-.78,0.)*.5*uTay; }
+ gl_FragColor = vec4(c.rgb, clamp(c.a,0.,1.)); }`;
 export function taoKho(renderer, K) {
   const hinh = {}, nap = new THREE.ImageLoader(), geo = {}; const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy()), cho = [];
   const layHinh = (n) => (hinh[n] ??= (() => { const t = new THREE.Texture();
     // mạng chập chờn thì tải lại vài lần; vẫn hỏng thì báo lỗi để trang chuyển sang bản ảnh, không để món đen thui
     cho.push(new Promise((xong, hong) => { const thu = (lan) => nap.load(`tiem-3d/hinh/${n}.webp`, (im) => { t.image = im; t.needsUpdate = true; xong(); }, undefined, () => (lan < 4 ? setTimeout(thu, 400 * lan, lan + 1) : hong(new Error('thiếu hình ' + n)))); thu(1); }));
     t.colorSpace = THREE.NoColorSpace; t.anisotropy = aniso; t.wrapS = t.wrapT = K[n] || n.startsWith('hop') || ['tu', 'tuong-sau', 'so-103'].includes(n) ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping; return t; })());
-  const vatLieu = (n, cat, mep = 1) => { const m = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, side: THREE.DoubleSide, uniforms: { map: { value: layHinh(n) }, uToi: { value: 1 }, uSang: { value: 1 }, uDay: { value: 0 }, uCat: { value: cat ? 1 : 0 }, uMep: { value: mep }, uMau: { value: new THREE.Color(1, 1, 1) } } }); m.alphaToCoverage = !!cat; return m; };
+  const vatLieu = (n, cat, mep = 1) => { const m = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, side: THREE.DoubleSide, uniforms: { map: { value: layHinh(n) }, uToi: { value: 1 }, uSang: { value: 1 }, uDay: { value: 0 }, uTay: { value: 0 }, uKhoi: { value: cat ? (/hoa$|^cay|^bui/.test(n) ? 0.35 : 1) : mep ? 0.8 : 0 }, uCat: { value: cat ? 1 : 0 }, uMep: { value: mep }, uMau: { value: new THREE.Color(1, 1, 1) } } }); m.alphaToCoverage = !!cat; return m; };
   function hinhTron(k) {
     const N = k.r.length - 1, S = N < 20 ? 18 : 40, p = [], u = [], ix = [], H = (k.yb - k.yt) * k.ml, X = (x) => (k.doi === 'phai' ? Math.abs(x) : k.doi === 'trai' ? -Math.abs(x) : x);
     const diem = (r, x, z, y, hang) => { p.push(x * k.mx, y, z * k.mx); u.push((k.truc + X(x) * 0.955) / k.w, 1 - Math.min(k.h - 1.5, Math.max(1.5, hang)) / k.h); };
