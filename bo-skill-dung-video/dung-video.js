@@ -135,7 +135,7 @@ nutDung.onclick=()=>datDung(!dung);giam.addEventListener('change',e=>datDung(e.m
 let ds=len,so=0,ve=null;
 function ghiNguon(box,s){   // đổi [chữ](https://...) thành link
   box.hidden=!s;
-  box.replaceChildren('Nguồn: ',...s.split(/(\[[^\]]+\]\(https:\/\/[^)\s]+\))/).map(x=>{const m=x.match(/^\[([^\]]+)\]\((https:.+)\)$/);return m?tao('a',{textContent:m[1],href:m[2],target:'_blank',rel:'noopener'}):x}));
+  box.replaceChildren(s.startsWith('Nguồn')?'':'Nguồn: ',...s.split(/(\[[^\]]+\]\(https:\/\/[^)\s]+\))/).map(x=>{const m=x.match(/^\[([^\]]+)\]\((https:.+)\)$/);return m?tao('a',{textContent:m[1],href:m[2],target:'_blank',rel:'noopener'}):x}));
 }
 function xem(id,list,luc=0){
   const c=phim(id);if(!c)return;
