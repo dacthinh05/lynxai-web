@@ -1,0 +1,17 @@
+/* Trang đọc: dùng màu và chữ của trang chủ, thêm khổ giấy một cột. */
+.cs { padding: clamp(20px, 4.5vw, 64px) clamp(12px, 4.17vw, 60px); }
+.to-cs { max-width: calc(820 * var(--d)); margin-inline: auto; padding: clamp(20px, 5vw, 64px); background: var(--giay); border-radius: calc(16 * var(--d)); box-shadow: 0 calc(18 * var(--d)) calc(40 * var(--d)) calc(-24 * var(--d)) #26140f66; overflow-wrap: break-word; }
+.to-cs h1 { font-size: clamp(calc(36 * var(--d)), 6vw, calc(62 * var(--d))); line-height: 1.1; color: var(--lam); }
+.to-cs h2 { margin: calc(44 * var(--d)) 0 calc(12 * var(--d)); font-size: clamp(calc(26 * var(--d)), 3vw, calc(34 * var(--d))); line-height: 1.18; }
+.to-cs h3 { margin: calc(24 * var(--d)) 0 calc(6 * var(--d)); font-size: calc(18 * var(--c)); }
+.to-cs p, .to-cs ul, .to-cs ol { margin: 0 0 calc(14 * var(--d)); }
+.to-cs ul, .to-cs ol { padding-left: 1.3em; }
+.to-cs li { margin-bottom: calc(6 * var(--d)); }
+.to-cs a { color: var(--lam); text-underline-offset: calc(4 * var(--d)); }
+.to-cs .ngay { margin-top: calc(10 * var(--d)); font-size: calc(14.5 * var(--c)); color: #6b4a3d; }
+.to-cs .mo-dau { font-size: calc(19 * var(--c)); }
+.to-cs .loi-tat { display: flex; flex-wrap: wrap; column-gap: calc(24 * var(--d)); }
+.loi-tat a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.to-cs .xoa { margin-top: calc(44 * var(--d)); padding: calc(22 * var(--d)) clamp(16px, 3vw, 32px) calc(12 * var(--d)); background: var(--kem); border: calc(2 * var(--d)) solid var(--lam); border-radius: calc(12 * var(--d)); }
+.to-cs .xoa h2 { margin-top: 0; }
+.to-cs .anh-van { margin-top: calc(56 * var(--d)); padding-top: calc(4 * var(--d)); border-top: calc(2 * var(--d)) solid var(--muc); font-size: calc(16 * var(--c)); }
