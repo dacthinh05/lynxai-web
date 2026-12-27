@@ -25,6 +25,7 @@ Các nút lọc, ô tìm theo nghề, số tầng kệ và màu vỏ hộp tự 
 - **Phim ngang:** ghi nhóm `phim-ngang` thì hộp chỉ nằm ở kệ dưới tivi nằm. Phim ngang mà muốn có mặt cả trên kệ chính thì ghi nhóm khác và thêm mã vào `alsoWide`, kèm bìa đứng `b-bs-p-<mã>-doc.webp`.
 - **Cất một phim:** đổi ô nhóm thành `''`. Tệp vẫn giữ.
 - **Thay phim hay bìa mà giữ mã cũ:** tăng số của mã đó ở `editions`.
+- **Dựng lại phim mà muốn tên tệp mới:** ghi tên mới của tệp phim vào `files`, mã và bìa giữ nguyên.
 - **Phim mở màn:** dòng đầu tiên trong `rows`.
 - **Phim có phụ đề rời:** thêm mã vào `vietSubs`.
 

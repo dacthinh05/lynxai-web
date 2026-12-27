@@ -26,7 +26,7 @@ def main():
         sys.exit('phim.js không có phim nào')
     for c in ds:
         loi, i = [], c['id']
-        mp4, bia, nho = ANH / f'b-bs-v-{i}.mp4', ANH / f'b-bs-p-{i}.webp', ANH / f'b-bs-p-{i}-nho.webp'
+        mp4, bia, nho = ANH / c['videoURL'].split('/')[-1].split('?')[0], ANH / f'b-bs-p-{i}.webp', ANH / f'b-bs-p-{i}-nho.webp'
         if not mp4.is_file():
             loi.append(f'thiếu anh/{mp4.name}')
         else:
