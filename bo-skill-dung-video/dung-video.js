@@ -9,6 +9,9 @@ const phim=id=>P.clips.find(c=>c.id===id),giay=c=>c.length+' giây',nghe=c=>c.tr
 const tao=(t,a={})=>Object.assign(document.createElement(t),a);
 const LOA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 
+// Phông tiêu đề chỉ có chữ hoa, nên đơn vị m² phải mượn phông thân bài để khỏi thành M².
+const tua=(o,s)=>o.replaceChildren(...s.split(/(m²)/).map(x=>x==='m²'?tao('span',{className:'dong',textContent:x}):x));
+
 /* Hộp phim: vỏ màu là hình có sẵn, bìa là ảnh của phim */
 const MAU=['do','lam','vang','la','tim','den'],MAU_NAM=['lam','do','vang'];
 function hop(c,i,nam){
@@ -68,7 +71,7 @@ function Tivi(id,dau,keHop){
   function choi(){doi();v.play().catch(e=>{noi('');if(e.name==='NotAllowedError'&&t.tieng){t.tieng=false;v.muted=v.loop=true;v.play().catch(()=>{})}nhan()})}
   t.ghi=()=>{
     const c=t.c;v.poster=c.posterURL;v.style.backgroundImage='url('+c.posterURL+')';noi('');
-    $('.nghe',g).textContent=c.trade+', '+giay(c);$('h2',g).textContent=c.title;$('.cau',g).textContent=c.teaser;$('.mua',g).hidden=!(P.saleOpen&&P.saleIds.has(c.id));
+    $('.nghe',g).textContent=c.trade+', '+giay(c);tua($('h2',g),c.title);$('.cau',g).textContent=c.teaser;$('.mua',g).hidden=!(P.saleOpen&&P.saleIds.has(c.id));
     $$('button.hop',keHop).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===c.id)));nhan();
   };
   t.im=()=>{if(!v.paused)v.pause()};
@@ -139,7 +142,7 @@ function xem(id,list,luc=0){
   if(list)ds=list;
   if(!dlg.open){ve=document.activeElement;cacTivi.forEach(t=>t.im());dlg.showModal()}
   so=ds.indexOf(c);
-  $('#x-ten').textContent=c.title;$('#x-nghe').textContent=c.trade+', '+giay(c);$('#x-giup').textContent=c.help;
+  tua($('#x-ten'),c.title);$('#x-nghe').textContent=c.trade+', '+giay(c);$('#x-giup').textContent=c.help;
   $('#x-ghi').textContent=c.group==='goi'?P.KIT_NOTE:c.realPerson?P.REAL_NOTE:P.EXAMPLE;
   ghiNguon($('.nguon',dlg),c.source);$('#x-tep').href=c.videoURL;
   $('.xem').classList.toggle('ngang',c.wide);dlg.scrollTop=0;
