@@ -5,7 +5,7 @@ window.PHIM=(()=>{
 // Thay tệp phim hay bìa mà giữ nguyên mã thì tăng số ở đây, để máy khách tải bản mới.
 const editions = {'nha-xe':2,'nha-xe-ngang':2,'thu-cung':2,'can-ho':2,'can-ho-ngang':2,'tiem-toc-xe-buyt':2,'dau-hu-thoi':2,'tho-ve-dia':2,'mot-phan-tram':3,'tra-50-nam':3,'muoi-bay-tuoi':3,'can-ho-325':2,'kit-squoosh':3,'kit-hoi-ai':2};
 // Dựng lại phim mà muốn đổi hẳn tên tệp thì ghi tên mới ở đây. Mã phim giữ nguyên nên bìa và link ?mau=<mã> vẫn dùng được.
-const files = {'tra-50-nam':'tra-50-nam-dai','mot-phan-tram':'mot-phan-tram-sang-2','muoi-bay-tuoi':'muoi-bay-tuoi-sang'};
+const files = {'tra-50-nam':'tra-50-nam-dai','mot-phan-tram':'mot-phan-tram-sang-3','muoi-bay-tuoi':'muoi-bay-tuoi-sang'};
 // Phim sẽ bán làm mẫu, phải khớp gói bán thật.
 // Đổi saleOpen thành true là lúc chiếu các phim này có thêm link "Mua mẫu này", bấm vào là mở Zalo để hỏi giá.
 const saleOpen = false;
