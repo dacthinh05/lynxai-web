@@ -3,7 +3,7 @@
 window.PHIM=(()=>{
 'use strict';
 // Thay tệp phim hay bìa mà giữ nguyên mã thì tăng số ở đây, để máy khách tải bản mới.
-const editions = {'nha-xe':2,'nha-xe-ngang':2,'thu-cung':2,'can-ho':2,'can-ho-ngang':2,'tiem-toc-xe-buyt':2,'dau-hu-thoi':2,'tho-ve-dia':2,'mot-phan-tram':2};
+const editions = {'nha-xe':2,'nha-xe-ngang':2,'thu-cung':2,'can-ho':2,'can-ho-ngang':2,'tiem-toc-xe-buyt':2,'dau-hu-thoi':2,'tho-ve-dia':2,'mot-phan-tram':3,'tra-50-nam':2,'muoi-bay-tuoi':2,'can-ho-325':2,'kit-squoosh':2,'kit-hoi-ai':2};
 // Dựng lại phim mà muốn đổi hẳn tên tệp thì ghi tên mới ở đây. Mã phim giữ nguyên nên bìa và link ?mau=<mã> vẫn dùng được.
 const files = {'tra-50-nam':'tra-50-nam-dai','mot-phan-tram':'mot-phan-tram-sang-2'};
 // Phim sẽ bán làm mẫu, phải khớp gói bán thật.
