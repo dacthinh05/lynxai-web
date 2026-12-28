@@ -198,8 +198,27 @@ body.tn-page {
 .tn-page .chu-bai blockquote {border-left:3px solid #bcb1ff}
 .tn-page .chu-bai img {max-width:100%}
 .tn-page .chu-bai :is(pre,.bang) {max-width:100%;scrollbar-width:thin}
-.tn-page .chu-bai .bang td:first-child {min-width:95px}
-.tn-page .chu-bai .bang table {min-width:min(420px,92vw)}
+/* Bảng: vừa màn hình hẹp, không gãy giữa từ hay giữa số. bang-so.js thêm dòng nhắc khi còn cột bị khuất. */
+.tn-page .chu-bai .bang {padding:.35rem .8rem}
+.tn-page .chu-bai .bang table {min-width:0;font-size:.875rem;overflow-wrap:normal;word-break:normal;hyphens:none}
+.tn-page .chu-bai .bang :is(a,code) {overflow-wrap:normal}
+.tn-page .chu-bai .bang :is(th,td) {padding:.65rem .7rem .65rem 0}
+.tn-page .chu-bai .bang :is(th,td):last-child {padding-right:0}
+.tn-page .chu-bai .bang td:first-child {min-width:0}
+/* Bảng chữ từ bốn cột: đủ rộng để đọc rồi vuốt ngang, đừng bóp thành cột dài. Bảng số (ô .lien) tự định độ rộng. */
+.tn-page .chu-bai .bang table:has(tr>:nth-child(4)):not(:has(td.lien)) {min-width:37rem}
+.tn-page .chu-bai .bang .so {text-align:right}
+.tn-page .chu-bai .bang .lien {white-space:nowrap}
+.tn-page .chu-bai .bang .dai {min-width:8.5rem}
+.tn-page .chu-bai .vuot {margin-bottom:0;font-size:.875rem;color:#ffdf90}
+.tn-page .chu-bai :is(.vuot:not([hidden])+.bang,.vuot+.bang:has(tr>:nth-child(4)):has(td.lien)) {margin-top:.4rem}
+@media(max-width:600px) {
+  .tn-page .chu-bai .bang {padding-inline:.6rem}
+  .tn-page .chu-bai .bang :is(th,td) {padding-right:.6rem}
+  /* Bảng hai, ba cột thiếu chỗ (bang-so.js gắn .khit): lấn ra lề khung đọc thay vì bắt vuốt. */
+  .tn-page .chu-bai .bang.khit {max-width:none;margin-inline:-13px;padding-inline:.2rem}
+  .tn-page .chu-bai .bang.khit :is(th,td):not(:last-child) {padding-right:.4rem}
+}
 .tn-page footer {padding-block:clamp(50px,7vw,110px) clamp(38px,5vw,82px);color:var(--chu-2);font-size:.92rem}
 .tn-page footer .ca-nhom {width:min(100%,350px);filter:drop-shadow(0 10px 24px #111426)}
 /* Keep the site's real Ebook/waitlist forms and events; use the same tokens as the station. */
