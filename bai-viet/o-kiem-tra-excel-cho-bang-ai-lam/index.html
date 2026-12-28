@@ -305,6 +305,8 @@ footer{padding-top:var(--k5)}
 <script src="../tro-ly-doc.js?v=3" defer></script>
 <link rel="stylesheet" href="../minh-hoa.css?v=1">
 <link rel="stylesheet" href="../../ebook-thue-tam-an.css">
+<link rel="stylesheet" href="../bang-so.css">
+<script src="../bang-so.js" defer></script>
 </head>
 <body class="bai gp-page tn-page" data-gp-realm="articles">
 <a class="tn-skip" href="#tn-doc">Đến nội dung</a>
@@ -352,8 +354,9 @@ footer{padding-top:var(--k5)}
 <p>Vì vậy vẫn nên <a href="../ai-bao-xong-5-cau-hoi/">hỏi AI năm câu và tự mở ba dòng</a>. Muốn so khớp tới từng hóa đơn, bạn xem <a href="../mau-excel-doi-chieu-hoa-don-dien-tu/">mẫu Excel đối chiếu hóa đơn điện tử đầu vào với sổ kế toán</a>.</p>
 <h2>Thử thêm với sổ quỹ: ba công thức, hai lỗi cài sẵn</h2>
 <p>Khi nhờ AI viết công thức kiểm sổ, bạn cũng làm như vậy: cho công thức chạy trên một bộ số nhỏ đã biết trước lỗi, đúng rồi mới dùng với sổ của mình. Bộ số dưới đây là số tự đặt.</p>
-<p>Trang <code>SoQuy</code> có cột A là ngày, B số chứng từ, C số hóa đơn, D diễn giải, E thu, F chi, G tồn.</p>
-<div class="bang"><table><thead><tr><th scope="col">Ngày</th><th scope="col">Số CT</th><th scope="col">Số HĐ</th><th scope="col">Diễn giải</th><th scope="col" style="text-align:right;white-space:nowrap">Thu (đồng)</th><th scope="col" style="text-align:right;white-space:nowrap">Chi (đồng)</th></tr></thead><tbody><tr><td>01/12</td><td></td><td></td><td>Tồn đầu kỳ</td><td style="text-align:right;white-space:nowrap"></td><td style="text-align:right;white-space:nowrap"></td></tr><tr><td>02/12</td><td>PC001</td><td>0000231</td><td>Trả NCC01</td><td style="text-align:right;white-space:nowrap"></td><td style="text-align:right;white-space:nowrap">4.400.000</td></tr><tr><td>03/12</td><td>PC002</td><td></td><td>Tạm ứng NV03</td><td style="text-align:right;white-space:nowrap"></td><td style="text-align:right;white-space:nowrap">12.000.000</td></tr><tr><td>03/12</td><td>PT001</td><td></td><td>Rút tiền gửi nhập quỹ</td><td style="text-align:right;white-space:nowrap">10.000.000</td><td style="text-align:right;white-space:nowrap"></td></tr><tr><td>05/12</td><td>PC003</td><td>0000231</td><td>Trả NCC01</td><td style="text-align:right;white-space:nowrap"></td><td style="text-align:right;white-space:nowrap">4.400.000</td></tr><tr><td>06/12</td><td>PC004</td><td></td><td>Mua văn phòng phẩm</td><td style="text-align:right;white-space:nowrap"></td><td style="text-align:right;white-space:nowrap">1.150.000</td></tr></tbody></table></div>
+<p>Trang <code>SoQuy</code> có cột A là ngày, B số chứng từ, C số hóa đơn, D diễn giải, E thu, F chi, G tồn. Số tiền tính bằng đồng.</p>
+<p class="vuot" aria-hidden="true" hidden>Vuốt ngang để xem đủ cột</p>
+<div class="bang bang-so"><table><thead><tr><th scope="col">Ngày</th><th scope="col">Số CT</th><th scope="col">Số HĐ</th><th scope="col">Diễn giải</th><th scope="col" class="so">Thu</th><th scope="col" class="so">Chi</th></tr></thead><tbody><tr><td class="lien">01/12</td><td></td><td></td><td class="lien">Tồn đầu kỳ</td><td class="so"></td><td class="so"></td></tr><tr><td class="lien">02/12</td><td class="lien">PC001</td><td class="lien">0000231</td><td class="lien">Trả NCC01</td><td class="so"></td><td class="so lien">4.400.000</td></tr><tr><td class="lien">03/12</td><td class="lien">PC002</td><td></td><td class="lien">Tạm ứng NV03</td><td class="so"></td><td class="so lien">12.000.000</td></tr><tr><td class="lien">03/12</td><td class="lien">PT001</td><td></td><td class="dai">Rút tiền gửi nhập quỹ</td><td class="so lien">10.000.000</td><td class="so"></td></tr><tr><td class="lien">05/12</td><td class="lien">PC003</td><td class="lien">0000231</td><td class="lien">Trả NCC01</td><td class="so"></td><td class="so lien">4.400.000</td></tr><tr><td class="lien">06/12</td><td class="lien">PC004</td><td></td><td class="dai">Mua văn phòng phẩm</td><td class="so"></td><td class="so lien">1.150.000</td></tr></tbody></table></div>
 <p>Tồn đầu ở G2 là 15.000.000 đồng.</p>
 <p>Tồn cuối phải là:</p>
 <p>15.000.000 + 10.000.000 − 4.400.000 − 12.000.000 − 4.400.000 − 1.150.000 = 3.050.000 đồng.</p>
