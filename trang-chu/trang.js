@@ -632,7 +632,7 @@
     if (dangNghe) tatTieng(true);
     dangNghe = n; n.el.classList.add('nghe'); n.nhan.textContent = 'Đang tải…'; n.nut.setAttribute('aria-label', 'Tắt tiếng phim ' + n.ten);
     const ma = n.el.dataset.ma, v = document.createElement('video'), t = document.createElement('i');
-    v.playsInline = true; v.preload = 'auto'; v.src = `anh/b-bs-v-${ma}.mp4`; v.tabIndex = -1; v.className = 'to'; v.setAttribute('aria-hidden', 'true');
+    v.playsInline = true; v.preload = 'auto'; v.src = `anh/b-bs-v-${ma}.mp4?v=${n.el.dataset.ban}`; v.tabIndex = -1; v.className = 'to'; v.setAttribute('aria-hidden', 'true');
     t.className = 'tien'; n.o.insertBefore(v, n.nut); n.o.append(t); n.to = v; n.tien = t;
     v.addEventListener('playing', () => { v.classList.add('chay'); if (dangNghe === n) { n.nhan.textContent = 'Tắt tiếng'; n.nho.pause(); } });
     v.addEventListener('timeupdate', () => t.style.setProperty('--t', v.duration ? v.currentTime / v.duration : 0));
