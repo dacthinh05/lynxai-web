@@ -48,7 +48,7 @@ export class Canh {
   /* Bề rộng ảnh vừa đủ nét cho khung vẽ đang có, không quá cỡ tệp gốc. */
   canRong() { return Math.ceil(this.rong * this.dat[2] * this.q * 1.6); }
   async mo() {
-    if (this.dang || this.xong) return; const luot = ++this.luot, { anh, el } = this; this.dang = true; let a, cv;
+    if (this.dang || this.xong) return; const luot = ++this.luot, { anh, el } = this; this.dang = true; el.dataset.dangDung = ''; let a, cv;
     try {
       anh.loading = 'eager'; this.kho(); const can = this.canRong(), ban = this.lop || this.ban, chon = ban.find(b => b[1] >= can * .8) || ban.at(-1), goc = await tai(!chon || chon == this.ban[0] ? this.nho : chon[0]);
       if (luot != this.luot) return; const w = Math.min(goc.naturalWidth, can), h = Math.round(w * goc.naturalHeight / goc.naturalWidth), [x, b] = await Promise.all([createImageBitmap(await (await fetch(goc.src)).blob(), { resizeWidth: w, resizeHeight: h, resizeQuality: 'high' }), this.da && tai(this.da)]); a = x;
@@ -56,10 +56,10 @@ export class Canh {
       this.roi = new ConRoi(cv, this.luoi); this.cv = cv; await this.roi.san(); if (luot != this.luot) return; this.rongAnh = w < can ? 1e9 : w; this.roi.nap('a', a); if (b) this.roi.nap('b', b, 1, true); anh.after(cv);
       this.banDo = b; await this.chuan?.(this, a); if (luot != this.luot) return; this.kho(); this.xong = true; this.t += .001; this.khung(.016); if (!this.xong) return; el.classList.add('song'); danhThuc();
     } catch (e) { console.warn('Cảnh không chạy được, giữ ảnh gốc:', e?.message || e); if (luot == this.luot) { this.nha(); this.traAnh(); } }
-    finally { a?.close(); if (luot == this.luot) this.dang = false; }
+    finally { a?.close(); if (luot == this.luot) { this.dang = false; delete el.dataset.dangDung; } }
   }
   traAnh() { const { anh } = this; if (this.ban.length && !anh.srcset) { anh.sizes = anh.dataset.co; anh.srcset = anh.dataset.ban; } }
-  nha() { this.luot++; this.dang = this.xong = false; this.el.classList.remove('song'); this.nhaRieng?.(this); const { roi, cv } = this; this.roi = this.cv = null; cv?.remove(); roi?.huy(); }
+  nha() { this.luot++; this.dang = this.xong = false; delete this.el.dataset.dangDung; this.el.classList.remove('song'); this.nhaRieng?.(this); const { roi, cv } = this; this.roi = this.cv = null; cv?.remove(); roi?.huy(); }
   /* Máy lấy lại bộ nhớ đồ họa: hiện ảnh tĩnh, còn đứng ở cảnh đó thì thử dựng lại vài lần. */
   matKhung(cv) { if (cv != this.cv && cv != this.phu) return; this.nha(); this.traAnh(); if (this.mat++ < 3) setTimeout(() => { if (this.gan) this.mo(); }, 1200 * this.mat); }
   kho() {

@@ -2,7 +2,7 @@
    Giảm chuyển động (tinh): mọi thứ nhảy thẳng tới tư thế cuối, màu và lời vẫn đổi. */
 import { LoXo, kep, em, tai } from './con-roi.js?v=dich-ngam-1';
 import { MAU, so, theoDoi, doiSo, met, keLon, tinh as tinhTien } from './tiem.js';
-import { CHUNG, TUONG, Canh, tinhLang as tinh } from './son.js?v=dich-ngam-1';
+import { CHUNG, TUONG, Canh, tinhLang as tinh } from './son.js?v=dich-ngam-2';
 const $ = s => document.querySelector(s);
 const noi = (p, chu) => { const s = document.createElement('span'); s.textContent = chu; p.replaceChildren(s); };
 const gan = (g, r, o) => { for (const [k, v] of Object.entries(o)) Array.isArray(v) ? g[`uniform${v.length}f`](r.u(k), ...v) : g.uniform1f(r.u(k), v); };

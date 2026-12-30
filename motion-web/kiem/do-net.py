@@ -81,8 +81,8 @@ SOI = r'''async () => {
 
 
 # Canvas còn đúng cỡ mặc định 300x150, hoặc 0x0 (cảnh đã nhả bộ nhớ) mà vẫn chiếm chỗ trên màn, là cảnh đang dựng:
-# chờ, quá hạn mới đo và báo trượt.
-CHO_VE = '''() => [...document.querySelectorAll('canvas')].every(c => {
+# chờ, quá hạn mới đo và báo trượt. Cảnh dựng ngầm sau ảnh tạm thì tự đánh dấu data-dang-dung, cũng chờ như vậy.
+CHO_VE = '''() => ![...document.querySelectorAll('[data-dang-dung]')].some(e => { const r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }) && [...document.querySelectorAll('canvas')].every(c => {
   const r = c.getBoundingClientRect(), chua = c.width == 300 && c.height == 150 || !c.width && !c.height;
   return !chua || !r.width || !r.height || r.bottom <= 0 || r.top >= innerHeight || !c.checkVisibility({ opacityProperty: true, visibilityProperty: true });
 })'''

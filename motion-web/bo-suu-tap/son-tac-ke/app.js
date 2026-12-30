@@ -1,8 +1,8 @@
 /* Màn đầu: tường được lăn lại theo thẻ màu, tắc kè đổi màu từng khúc, đuôi giữ sáu màu gần nhất. */
 import { ConRoi, kep, em } from './con-roi.js?v=dich-ngam-1';
 import { MAU, so, theoDoi, doiSo } from './tiem.js';
-import { CHUNG, TUONG, Canh, tinhLang as tinh } from './son.js?v=dich-ngam-1';
-import './canh.js?v=dich-ngam-1';
+import { CHUNG, TUONG, Canh, tinhLang as tinh } from './son.js?v=dich-ngam-2';
+import './canh.js?v=dich-ngam-2';
 import './phieu.js';
 const $ = s => document.querySelector(s), dau = $('#dau'), khungCon = $('#con'), quat = $('#quat'), theo = $('#theo'), noi = $('#noi'), lan = $('#lan'), giu = $('#giu');
 const VOI = ['Khoan. Mới tới cái lưng.', 'Từ từ, đuôi tôi còn màu cũ.', 'Chốt giùm một màu đi.', 'Da tôi chớ đâu phải công tắc.'], LAI = ['Biết ngay là quay lại màu này.', 'Màu này hồi nãy chê mà.'], TRON = ['Đừng kiếm. Tôi không có ở đây.', 'Chốt rồi hả? Tôi nghỉ đây.', 'Thấy gì đâu mà nhìn.'];
