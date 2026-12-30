@@ -26,15 +26,34 @@
 <meta name="description" content="Mẫu trang tiệm khăn len: kéo khăn dài tới đâu thì con cừu trụi lông tới đó, giá tính theo từng phân. Quàng thử, cọ thử, giặt thử rồi mới đặt.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237563c9'/%3E%3Cg fill='%23fff3dc'%3E%3Ccircle cx='10' cy='12' r='6'/%3E%3Ccircle cx='22' cy='12' r='6'/%3E%3Ccircle cx='16' cy='9' r='6'/%3E%3C/g%3E%3Cellipse cx='16' cy='19' rx='7' ry='9' fill='%23382149'/%3E%3C/svg%3E">
 <link rel="preload" href="gluten.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="grandstander.woff2" as="font" type="font/woff2" crossorigin>
+<!-- app.js gọi các tệp này nối đuôi nhau; báo trước để máy tải cùng lúc -->
+<link rel="modulepreload" href="tiem.js">
+<link rel="modulepreload" href="len.js">
+<link rel="modulepreload" href="canh.js">
+<link rel="modulepreload" href="cuu.js">
+<link rel="modulepreload" href="dan-cuu.js">
+<link rel="modulepreload" href="cuu-khoi.js">
+<link rel="modulepreload" href="dang-cuu.js">
+<link rel="modulepreload" href="doi-co.js">
+<link rel="modulepreload" href="do-vat.js">
+<link rel="modulepreload" href="man-dau.js">
+<link rel="modulepreload" href="quang.js">
+<link rel="modulepreload" href="ngua.js">
+<link rel="modulepreload" href="ngay.js">
+<link rel="modulepreload" href="giat.js">
+<link rel="modulepreload" href="doi-tra.js">
+<link rel="modulepreload" href="ao-cuu.js">
+<link rel="modulepreload" href="phieu.js">
 <link rel="stylesheet" href="style.css">
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=may-doc-1"></script>
 </head>
 <body>
 <a class="skip" href="#phieu">Tới phiếu đặt khăn</a>
 <main>
 <section class="doi" id="doi" aria-labelledby="ten">
   <header><p>Tiệm khăn len Đà Lạt <span id="ngayDau"></span></p><nav><a href="#phieu">Phiếu đặt khăn</a><a href="../../#bo-suu-tap-moi">Kho mẫu</a></nav></header>
-  <h1 id="ten" aria-label="Ấm Cổ"><canvas id="chu" aria-hidden="true"></canvas></h1>
+  <h1 id="ten" aria-label="Ấm Cổ"><canvas id="chu" width="0" height="0" aria-hidden="true"></canvas></h1>
   <button class="tay" id="tay" type="button" role="slider" aria-label="Khăn dài bao nhiêu phân, kéo đầu khăn hoặc bấm phím mũi tên" aria-valuemin="60" aria-valuemax="240" aria-valuenow="120"></button>
   <p class="noi" aria-live="polite"></p>
   <div class="gia" id="gia" role="group" aria-label="Chọn len và tính tiền">
@@ -77,7 +96,7 @@
 </section>
 
 <section class="muc ao" id="ao" aria-labelledby="m6"><i class="mep" aria-hidden="true"></i>
-  <video id="may" muted loop playsinline preload="none" poster="bien-may.webp" data-to="bien-may.mp4" data-nho="bien-may-nho.mp4" aria-hidden="true" tabindex="-1"></video>
+  <video id="may" muted loop playsinline preload="none" poster="bien-may.webp" data-to="bien-may.mp4" data-nho="bien-may-nho.mp4" data-doc="bien-may-m.mp4" aria-hidden="true" tabindex="-1"></video>
   <div class="chu"><h2 id="m6">Áo của con cừu</h2><p>Khăn bị chê thì tiệm đem đan áo cho nó. Nhà có khăn len cũ cũng đem lại, tiệm bớt 20.000&nbsp;đ cho khăn mới.</p><blockquote class="chu-tiem"><small id="aiNoi">Chủ tiệm</small><span id="cheGi" aria-live="polite">Mấy cái này khách chê, bỏ thì uổng.</span></blockquote></div>
   <p class="noi" aria-live="polite"></p>
   <div class="duoi"><p class="lon" id="demManh" aria-live="polite"></p><div class="vun" id="vun" role="group" aria-label="Đắp từng miếng khăn lên mình nó"></div><p class="hang"><a class="nut" id="diDat" href="#phieu" hidden>Hớt giùm nó</a><button class="nut" type="button" id="motNam" hidden>Một năm sau</button></p></div>

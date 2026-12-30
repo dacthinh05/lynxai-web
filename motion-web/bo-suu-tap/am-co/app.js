@@ -17,5 +17,5 @@ theoDoi((s, cu) => { if (cu.mau && cu.mau != s.mau) veMep(document.querySelector
 
 /* Phim biển mây chỉ chạy lúc đang nhìn thấy, đi xa thì nhả. */
 const phim = document.querySelector('#may'), it = matchMedia('(prefers-reduced-motion:reduce)').matches;
-if (!it) { new IntersectionObserver(([e]) => { if (e.isIntersecting && !phim.src) { phim.src = innerWidth * D > 1400 ? phim.dataset.to : phim.dataset.nho; phim.play().catch(() => {}); } else if (!e.isIntersecting && phim.src) { phim.pause(); phim.removeAttribute('src'); phim.load(); } }, { rootMargin: '35% 0px' }).observe(phim); }
+if (!it) { new IntersectionObserver(([e]) => { if (e.isIntersecting && !phim.src) { phim.src = innerWidth <= 500 ? phim.dataset.doc : innerWidth * D > 1400 ? phim.dataset.to : phim.dataset.nho; phim.play().catch(() => {}); } else if (!e.isIntersecting && phim.src) { phim.pause(); phim.removeAttribute('src'); phim.load(); } }, { rootMargin: '35% 0px' }).observe(phim); }
 document.documentElement.dataset.xong = 1;
