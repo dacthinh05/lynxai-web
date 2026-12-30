@@ -238,13 +238,13 @@ Dùng theo [Pixabay Content License](https://pixabay.com/service/license-summary
 | Second Gear | [id-366953](https://pixabay.com/videos/id-366953/) | Hoangbuifilms | `bo-suu-tap/second-gear/anh/ngay-1.*` | Cắt ngắn, cắt khung, bỏ tiếng, nối vòng lặp |
 | Second Gear | [id-173734](https://pixabay.com/videos/id-173734/) | Quankawa | `bo-suu-tap/second-gear/anh/ngay-2.*` | Cắt ngắn, cắt khung, bỏ tiếng, nối vòng lặp |
 | Second Gear | [id-173739](https://pixabay.com/videos/id-173739/) | Quankawa | `bo-suu-tap/second-gear/anh/ngay-3.*` | Cắt ngắn, cắt khung, bỏ tiếng, nối vòng lặp |
-| Second Gear | [id-175358](https://pixabay.com/videos/id-175358/) | Quankawa | `bo-suu-tap/second-gear/anh/ngay-4.*` | Cắt ngắn, cắt khung, bỏ tiếng, nối vòng lặp |
-| Second Gear | [id-367684](https://pixabay.com/videos/id-367684/) | Hoangbuifilms | `bo-suu-tap/second-gear/anh/chieu.*` | Cắt ngắn, cắt khung, bỏ tiếng, nối vòng lặp |
+| Second Gear | [id-175358](https://pixabay.com/videos/id-175358/) | Quankawa | `bo-suu-tap/second-gear/anh/ngay-4.*`, `ngay-4-m.mp4` | Cắt ngắn, cắt khung, bỏ tiếng, nối vòng lặp |
+| Second Gear | [id-367684](https://pixabay.com/videos/id-367684/) | Hoangbuifilms | `bo-suu-tap/second-gear/anh/chieu.*`, `chieu-m.mp4` | Cắt ngắn, cắt khung, bỏ tiếng, nối vòng lặp |
 | Second Gear | [id-175360](https://pixabay.com/videos/id-175360/) | Quankawa | `bo-suu-tap/second-gear/anh/nga-ba.webp` | Lấy một khung hình, cắt khung |
 | Late Shift | [id-5277](https://pixabay.com/videos/id-5277/) | waiguobox | `bo-suu-tap/late-shift/anh/den.*` | Cắt ngắn, cắt khung, bỏ tiếng, nối vòng lặp |
-| Late Shift | [id-5278](https://pixabay.com/videos/id-5278/) | waiguobox | `bo-suu-tap/late-shift/anh/mua.*` | Cắt ngắn, cắt khung, bỏ tiếng, nối vòng lặp |
-| Late Shift | [id-121293](https://pixabay.com/videos/id-121293/) | olenailinska | `bo-suu-tap/late-shift/anh/son.*` | Cắt ngắn, cắt khung, bỏ tiếng, nối vòng lặp |
-| Noonish | [id-21113](https://pixabay.com/videos/id-21113/) | RafterJr72 | `bo-suu-tap/noonish/anh/honolulu-*`, `dai-honolulu.webp`, `ket.*` | Lấy 12 khung hình, ghép dải ngang; `ket.mp4` chạy xuôi rồi ngược, làm chậm |
+| Late Shift | [id-5278](https://pixabay.com/videos/id-5278/) | waiguobox | `bo-suu-tap/late-shift/anh/mua.*`, `mua-m.mp4` | Cắt ngắn, cắt khung, bỏ tiếng, nối vòng lặp |
+| Late Shift | [id-121293](https://pixabay.com/videos/id-121293/) | olenailinska | `bo-suu-tap/late-shift/anh/son.*`, `son-m.mp4` | Cắt ngắn, cắt khung, bỏ tiếng, nối vòng lặp |
+| Noonish | [id-21113](https://pixabay.com/videos/id-21113/) | RafterJr72 | `bo-suu-tap/noonish/anh/honolulu-*`, `dai-honolulu.webp`, `ket.*`, `ket-m.mp4` | Lấy 12 khung hình, ghép dải ngang; `ket.mp4` chạy xuôi rồi ngược, làm chậm |
 | Noonish | [id-20980](https://pixabay.com/videos/id-20980/) | Pelao76 | `bo-suu-tap/noonish/anh/santiago-*`, `dai-santiago.webp` | Lấy 12 khung hình, ghép dải ngang |
 | Noonish | [id-12864](https://pixabay.com/videos/id-12864/) | lukasbieri | `bo-suu-tap/noonish/anh/dubrovnik-*`, `dai-dubrovnik.webp` | Lấy 12 khung hình, ghép dải ngang |
 | Noonish | [id-191518](https://pixabay.com/videos/id-191518/) | quangthoi1190 | `bo-suu-tap/noonish/anh/saigon-*`, `dai-saigon.webp` | Lấy 12 khung hình, ghép dải ngang |

@@ -4,7 +4,7 @@ const MONTHS = $$('#mo option').map(o => o.textContent);
 
 /* Phim chỉ nạp và chạy khi nằm trong tầm nhìn */
 const live = new Map(); let stop = false;
-const sync = () => live.forEach((ok, v) => { if (ok && !stop && !still.matches && !document.hidden) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => { }); } else v.pause(); });
+const sync = () => live.forEach((ok, v) => { if (ok && !stop && !still.matches && !document.hidden) { if (!v.src) v.src = innerWidth <= 500 && v.dataset.nho || v.dataset.src; v.play().catch(() => { }); } else v.pause(); });
 const CAP = ['Riders on a pass in Ha Giang', 'Limestone country, Ha Giang', 'Nho Que River, Tu San Canyon', 'A valley in Meo Vac'];
 const boxes = $$('.khung'), vids = boxes.map(b => b.firstElementChild); let day = 0, onStage = false;
 const pick = () => { boxes.forEach((b, i) => b.classList.toggle('on', i == day)); vids.forEach((v, i) => live.set(v, onStage && i == day)); $('#cap').textContent = CAP[day]; sync(); };

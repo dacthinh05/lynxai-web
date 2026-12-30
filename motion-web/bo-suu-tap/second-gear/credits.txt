@@ -13,9 +13,9 @@ anh/ngay-2.mp4, anh/ngay-2.webp
   Limestone in Ha Giang, by Quankawa, https://pixabay.com/videos/id-173734/
 anh/ngay-3.mp4, anh/ngay-3.webp
   Nho Que River and Tu San Canyon, by Quankawa, https://pixabay.com/videos/id-173739/
-anh/ngay-4.mp4, anh/ngay-4.webp
+anh/ngay-4.mp4, anh/ngay-4-m.mp4, anh/ngay-4.webp
   Valley in Meo Vac, by Quankawa, https://pixabay.com/videos/id-175358/
-anh/chieu.mp4, anh/chieu.webp
+anh/chieu.mp4, anh/chieu-m.mp4, anh/chieu.webp
   Valley in Ha Giang, by Hoangbuifilms, https://pixabay.com/videos/id-367684/
 anh/nga-ba.webp
   First frame of a video of a valley road near Ma Pi Leng, by Quankawa, https://pixabay.com/videos/id-175360/

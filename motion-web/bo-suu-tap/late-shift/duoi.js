@@ -7,7 +7,7 @@ let item = menu[0], chair = chairs[0];
 
 /* Phim chỉ nạp và chạy khi vào tầm nhìn */
 const live = new Map(); let stop = false;
-const sync = () => live.forEach((ok, v) => { if (ok && !stop && !still.matches && !document.hidden) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => { }); } else v.pause(); });
+const sync = () => live.forEach((ok, v) => { if (ok && !stop && !still.matches && !document.hidden) { if (!v.src) v.src = innerWidth <= 500 && v.dataset.nho || v.dataset.src; v.play().catch(() => { }); } else v.pause(); });
 const eye = new IntersectionObserver(es => { es.forEach(e => live.set(e.target, e.isIntersecting)); sync(); }); $$('video').forEach(v => eye.observe(v));
 const tell = () => $$('.dung').forEach(b => { b.hidden = still.matches; b.textContent = stop ? 'Play video' : 'Pause video'; });
 $$('.dung').forEach(b => b.addEventListener('click', () => { stop = !stop; tell(); sync(); })); tell();

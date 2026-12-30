@@ -98,5 +98,5 @@ const NOON = { Auckland: 'Pacific/Auckland', Sydney: 'Australia/Sydney', Tokyo: 
 const noon = () => { const u = Date.now() / 36e5; let best = 99, who = ''; for (const [c, z] of Object.entries(NOON)) { const d = Math.abs(wrap(u + offset(z)) - 12.2); if (d < best) { best = d; who = c; } } $('#trua').textContent = who; };
 noon(); setInterval(noon, 60000);
 const film = $('#phim'); let on = false, stop = false;
-const play = () => { const b = $('#dung'); b.hidden = still.matches; b.textContent = stop ? 'Play video' : 'Pause video'; if (on && !stop && !still.matches && !document.hidden) { if (!film.src) film.src = film.dataset.src; film.play().catch(() => { }); } else film.pause(); };
+const play = () => { const b = $('#dung'); b.hidden = still.matches; b.textContent = stop ? 'Play video' : 'Pause video'; if (on && !stop && !still.matches && !document.hidden) { if (!film.src) film.src = innerWidth <= 500 && film.dataset.nho || film.dataset.src; film.play().catch(() => { }); } else film.pause(); };
 $('#dung').addEventListener('click', () => { stop = !stop; play(); }); seenBy(film, x => { on = x; play(); }); still.addEventListener('change', play); document.addEventListener('visibilitychange', play); play();

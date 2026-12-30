@@ -17,9 +17,9 @@ anh/quay.webp
   Hand and glass at a bar, by OurWhiskyFoundation, https://pixabay.com/photos/drink-woman-toast-bar-restaurant-7933279/
 anh/den.mp4, anh/den.webp
   Wet street at night, by waiguobox, https://pixabay.com/videos/id-5277/
-anh/mua.mp4, anh/mua.webp
+anh/mua.mp4, anh/mua-m.mp4, anh/mua.webp
   Rainy street with umbrellas, by waiguobox, https://pixabay.com/videos/id-5278/
-anh/son.mp4, anh/son.webp
+anh/son.mp4, anh/son-m.mp4, anh/son.webp
   Painting nails, by olenailinska, https://pixabay.com/videos/id-121293/
   Changes to the videos: shortened, resized, sound removed, the end blended into the start so they loop.
 
