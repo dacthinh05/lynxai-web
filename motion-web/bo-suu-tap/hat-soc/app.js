@@ -1,6 +1,6 @@
-import { ConRoi, LoXo, kep, em, tai } from './con-roi.js';
+import { ConRoi, LoXo, kep, em, taiHinh } from './con-roi.js?v=dich-ngam-1';
 import { HAT, tien } from './hat.js';
-import { them } from './trang.js';
+import { them } from './trang.js?v=dich-ngam-1';
 const $ = s => document.querySelector(s), tinh = matchMedia('(prefers-reduced-motion:reduce)').matches, doc = n => n < 1e5 && n % 1e4 == 0 ? (n == 1e4 ? 'mười' : ['hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'][n / 1e4 - 2] + ' chục') + ' ngàn' : n.toLocaleString('vi-VN') + ' đồng';
 const dau = $('#dau'), cCon = $('#con'), khay = $('#khay'), eSoc = $('#soc'), eChu = $('#chu'), chu2 = [...document.querySelectorAll('#ten span')];
 const DAY = 10;
@@ -66,7 +66,7 @@ function khung(gio) {
   con.ve(uon, [S.x, S.y, S.s], null, [88 * S.s, 62 * S.s, [0, .11, .09, .5]]); const n = kep(net.x, 0, 1.12); if (Math.abs(n - netCu) > .002) { netCu = n; chu2.forEach((e, i) => { e.style.fontWeight = Math.round(100 + (S.dt ? 230 : 720) * Math.min(1, n)); e.style.transform = `scale(${(1 + n * .05).toFixed(4)},${(1 + n * .02).toFixed(4)})`; }); }
 }
 const veLai = () => { if (tinh && con) requestAnimationFrame(khung); };
-(async () => { const a = await tai('soc.webp'); con = new ConRoi(cCon, { rong: 1550, cao: 1560, cot: 150, hang: 150 }); con.nap('a', a); kho(); requestAnimationFrame(khung); dau.dataset.xong = 1; })().catch(e => { console.warn(e); cCon.style.background = 'url(soc.webp) 50% 60%/auto 60% no-repeat'; });
+(async () => { const r = new ConRoi(cCon, { rong: 1550, cao: 1560, cot: 150, hang: 150 }), [a] = await Promise.all([taiHinh('soc.webp'), r.san()]); r.nap('a', a); a.close(); con = r; kho(); requestAnimationFrame(khung); dau.dataset.xong = 1; })().catch(e => { console.warn(e); cCon.style.background = 'url(soc.webp) 50% 60%/auto 60% no-repeat'; });
 addEventListener('resize', () => { kho(); veLai(); }); document.fonts?.ready.then(() => { kho(); veLai(); });
 
 /* Bấm bằng chuột hay ngón tay thì không vẽ dấu chọn, chỉ bàn phím mới cần. */

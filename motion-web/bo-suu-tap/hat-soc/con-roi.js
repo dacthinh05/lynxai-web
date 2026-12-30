@@ -12,14 +12,21 @@ export class ConRoi {
   constructor(canvas, { rong, cao, cot = 60, hang = 40, nguoc = false, mau = MAU }) {
     const g = this.g = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!g) throw Error('Máy không có WebGL2');
     Object.assign(this, { c: canvas, rong, cao, cot, hang }); const p = this.p = g.createProgram();
-    for (const [k, s] of [[g.VERTEX_SHADER, DINH], [g.FRAGMENT_SHADER, mau]]) { const o = g.createShader(k); g.shaderSource(o, s); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw Error(g.getShaderInfoLog(o)); g.attachShader(p, o); }
-    g.bindAttribLocation(p, 0, 'p'); g.bindAttribLocation(p, 1, 'q'); g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw Error(g.getProgramInfoLog(p)); g.useProgram(p); this.cho = {};
+    for (const [k, s] of [[g.VERTEX_SHADER, DINH], [g.FRAGMENT_SHADER, mau]]) { const o = g.createShader(k); g.shaderSource(o, s); g.compileShader(o); g.attachShader(p, o); }
+    g.bindAttribLocation(p, 0, 'p'); g.bindAttribLocation(p, 1, 'q'); g.linkProgram(p); this.cho = {};
     const n = (cot + 1) * (hang + 1), uv = new Float32Array(n * 2), i = []; this.goc = new Float32Array(n * 2); this.q = new Float32Array(n * 3);
     for (let y = 0, k = 0; y <= hang; y++) for (let x = 0; x <= cot; x++, k++) { uv[k * 2] = x / cot; uv[k * 2 + 1] = y / hang; this.goc[k * 2] = x / cot * rong; this.goc[k * 2 + 1] = y / hang * cao; }
     for (let b = 0; b < hang; b++) { const y = nguoc ? hang - 1 - b : b; for (let x = 0; x < cot; x++) { const a = y * (cot + 1) + x, d = a + cot + 1; i.push(a, a + 1, d, a + 1, d + 1, d); } }
     this.so = i.length; g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, uv, g.STATIC_DRAW); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
     this.dem = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, this.dem); g.bufferData(g.ARRAY_BUFFER, this.q.byteLength, g.DYNAMIC_DRAW); g.enableVertexAttribArray(1); g.vertexAttribPointer(1, 3, g.FLOAT, false, 0, 0);
     g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ELEMENT_ARRAY_BUFFER, new Uint16Array(i), g.STATIC_DRAW); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
+  }
+  /* Phải chờ hàm này rồi mới nạp ảnh và vẽ. Máy dịch mã đồ họa ở luồng riêng; hỏi kết quả sớm thì cả trang đứng lại chờ. */
+  san() {
+    return this.dich ??= (async () => {
+      const { g, p } = this, dich = g.getExtension('KHR_parallel_shader_compile'); if (dich) while (!g.isContextLost() && !g.getProgramParameter(p, dich.COMPLETION_STATUS_KHR)) await new Promise(x => setTimeout(x, 12));
+      if (!g.getProgramParameter(p, g.LINK_STATUS)) throw Error([g.getProgramInfoLog(p), ...(g.getAttachedShaders(p) || []).map(o => g.getShaderInfoLog(o))].filter(Boolean).join('\n')); g.useProgram(p);
+    })();
   }
   u(ten) { return this.cho[ten] ??= this.g.getUniformLocation(this.p, ten); }
   /* Nạp ảnh vào ô số "o". Gọi lại với cùng ô thì thay ảnh. tho: giữ nguyên số trong tệp, dùng cho bản đồ dữ liệu. */
@@ -42,3 +49,5 @@ export class ConRoi {
 export class LoXo { constructor(x = 0, cung = 120, ham = 12) { Object.assign(this, { x, v: 0, dich: x, cung, ham }); } di(dt) { for (let i = 0; i < 4; i++) { const d = dt / 4; this.v += ((this.dich - this.x) * this.cung - this.v * this.ham) * d; this.x += this.v * d; } return this.x; } dat(x) { this.x = this.dich = x; this.v = 0; } }
 export const kep = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), em = (a, b, x) => { const t = kep((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 export const tai = src => new Promise((ok, hong) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => hong(Error(src)); i.src = src; });
+/* Ảnh cho khung WebGL: giải mã ở luồng nền nên trang vẫn cuộn được. Dùng xong thì close(). */
+export const taiHinh = async src => createImageBitmap(await (await fetch(src)).blob(), { premultiplyAlpha: 'premultiply' });

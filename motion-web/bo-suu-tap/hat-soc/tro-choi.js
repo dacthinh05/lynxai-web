@@ -1,7 +1,7 @@
 /* Trò riêng của bốn cảnh. Mỗi hàm nhận khung ảnh, dựng đồ chơi, trả về hàm bấm(k) với k là câu thứ mấy.
    Tọa độ theo khung ảnh 1280x853. Bấm trả về số mili giây con sóc còn khuất mặt, lời đợi nó ló ra mới hiện.
    tinh: khách bật giảm chuyển động, đồ vật hiện thẳng ở chỗ cuối, không bay, không lóe đèn. */
-import { LoXo, kep } from './con-roi.js';
+import { LoXo, kep } from './con-roi.js?v=dich-ngam-1';
 const R = 1280, C = 853, the = (lop, cha, ten = 'div') => { const x = document.createElement(ten); x.className = lop; x.setAttribute('aria-hidden', 'true'); cha.append(x); return x; }, o = (x, r, y, c) => { x.style.left = r / R * 100 + '%'; x.style.top = y / C * 100 + '%'; if (c) x.style.width = c / R * 100 + '%'; };
 
 /* Gắn camera: đèn lóe, máy nhả ra một tấm hình làm bằng chứng. Lần thứ tư thì hết giấy, mấy tấm cũ tuột xuống. */

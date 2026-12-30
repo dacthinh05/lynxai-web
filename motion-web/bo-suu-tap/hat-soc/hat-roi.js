@@ -1,6 +1,6 @@
 /* Hạt rơi: hạt cắt từ chính tấm ảnh trông khay, bay lên có sức nặng, rớt xuống nảy, lăn rồi nằm yên, bóng đi theo.
    Đơn vị là điểm trên khung ảnh rộng 1280. z là chỗ chạm sàn nhìn trên ảnh, h là độ cao, nên điểm vẽ là (x, z - h). */
-import { tai, kep } from './con-roi.js';
+import { tai, kep } from './con-roi.js?v=dich-ngam-1';
 const O = 230, SO = 6, DAU_PHONG = 6, NANG = 3900, TOI_DA = 60, rd = (a, b) => a + Math.random() * (b - a);
 let tam, kho_; const nap = () => kho_ ??= tai('hat-roi.webp').then(a => { const b = document.createElement('canvas'); b.width = a.width; b.height = a.height; const g = b.getContext('2d'); g.shadowColor = '#000'; g.shadowBlur = 16; g.shadowOffsetX = a.width; g.drawImage(a, -a.width, 0); tam = { a, b }; });
 export class HatRoi {

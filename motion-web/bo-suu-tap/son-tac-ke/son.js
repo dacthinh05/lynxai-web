@@ -1,5 +1,5 @@
 /* Đoạn GLSL dùng chung và khung chạy cho mọi cảnh. Màu da luôn tính từ chính tấm ảnh: giữ vảy, giữ khối, chỉ thay màu. */
-import { ConRoi, tai } from './con-roi.js';
+import { ConRoi, tai } from './con-roi.js?v=dich-ngam-1';
 export const tinhLang = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export const CHUNG = `#version 300 es
@@ -51,9 +51,9 @@ export class Canh {
     if (this.dang || this.xong) return; const luot = ++this.luot, { anh, el } = this; this.dang = true; let a, cv;
     try {
       anh.loading = 'eager'; this.kho(); const can = this.canRong(), ban = this.lop || this.ban, chon = ban.find(b => b[1] >= can * .8) || ban.at(-1), goc = await tai(!chon || chon == this.ban[0] ? this.nho : chon[0]);
-      if (luot != this.luot) return; const w = Math.min(goc.naturalWidth, can), h = Math.round(w * goc.naturalHeight / goc.naturalWidth), [x, b] = await Promise.all([createImageBitmap(goc, { resizeWidth: w, resizeHeight: h, resizeQuality: 'high' }), this.da && tai(this.da)]); a = x;
+      if (luot != this.luot) return; const w = Math.min(goc.naturalWidth, can), h = Math.round(w * goc.naturalHeight / goc.naturalWidth), [x, b] = await Promise.all([createImageBitmap(await (await fetch(goc.src)).blob(), { resizeWidth: w, resizeHeight: h, resizeQuality: 'high' }), this.da && tai(this.da)]); a = x;
       if (luot != this.luot) return; cv = document.createElement('canvas'); cv.className = 've'; cv.setAttribute('aria-hidden', 'true'); cv.addEventListener('webglcontextlost', () => this.matKhung(cv));
-      this.roi = new ConRoi(cv, this.luoi); this.cv = cv; this.rongAnh = w < can ? 1e9 : w; this.roi.nap('a', a); if (b) this.roi.nap('b', b, 1, true); anh.after(cv);
+      this.roi = new ConRoi(cv, this.luoi); this.cv = cv; await this.roi.san(); if (luot != this.luot) return; this.rongAnh = w < can ? 1e9 : w; this.roi.nap('a', a); if (b) this.roi.nap('b', b, 1, true); anh.after(cv);
       this.banDo = b; await this.chuan?.(this, a); if (luot != this.luot) return; this.kho(); this.xong = true; this.t += .001; this.khung(.016); if (!this.xong) return; el.classList.add('song'); danhThuc();
     } catch (e) { console.warn('Cảnh không chạy được, giữ ảnh gốc:', e?.message || e); if (luot == this.luot) { this.nha(); this.traAnh(); } }
     finally { a?.close(); if (luot == this.luot) this.dang = false; }

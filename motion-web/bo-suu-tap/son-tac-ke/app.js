@@ -1,8 +1,8 @@
 /* Màn đầu: tường được lăn lại theo thẻ màu, tắc kè đổi màu từng khúc, đuôi giữ sáu màu gần nhất. */
-import { ConRoi, kep, em } from './con-roi.js';
+import { ConRoi, kep, em } from './con-roi.js?v=dich-ngam-1';
 import { MAU, so, theoDoi, doiSo } from './tiem.js';
-import { CHUNG, TUONG, Canh, tinhLang as tinh } from './son.js';
-import './canh.js';
+import { CHUNG, TUONG, Canh, tinhLang as tinh } from './son.js?v=dich-ngam-1';
+import './canh.js?v=dich-ngam-1';
 import './phieu.js';
 const $ = s => document.querySelector(s), dau = $('#dau'), khungCon = $('#con'), quat = $('#quat'), theo = $('#theo'), noi = $('#noi'), lan = $('#lan'), giu = $('#giu');
 const VOI = ['Khoan. Mới tới cái lưng.', 'Từ từ, đuôi tôi còn màu cũ.', 'Chốt giùm một màu đi.', 'Da tôi chớ đâu phải công tắc.'], LAI = ['Biết ngay là quay lại màu này.', 'Màu này hồi nãy chê mà.'], TRON = ['Đừng kiếm. Tôi không có ở đây.', 'Chốt rồi hả? Tôi nghỉ đây.', 'Thấy gì đâu mà nhìn.'];
@@ -96,8 +96,8 @@ canh = new Canh(khungCon, {
   vung: (w, h, [x, y, s]) => { const x0 = Math.max(0, Math.floor(x - 14 * s)), y0 = Math.max(0, Math.floor(y - 14 * s)), x1 = Math.min(w, Math.ceil(x + (R + 14) * s)), y1 = Math.min(h, Math.ceil(y + (C + 14) * s)); return [x0, y0, x1 - x0, y1 - y0]; },
   /* Tường và con vật là hai khung vẽ vì chữ nằm kẹp ở giữa. Tường chỉ cần bóng con vật nên nạp bản ảnh bé. */
   chuan: async (c, a) => {
-    const be = await createImageBitmap(a, { resizeWidth: 320, resizeHeight: 240, resizeQuality: 'high' }); if (!c.roi) return be.close(); const moi = cTuong.cloneNode(); cTuong.replaceWith(moi); cTuong = c.phu = moi; moi.addEventListener('webglcontextlost', () => c.matKhung(moi));
-    tg = new ConRoi(moi, { rong: 1, cao: 1, cot: 1, hang: 1, mau: M_TUONG }); tg.nap('a', be); be.close();
+    const luot = c.luot, be = await createImageBitmap(a, { resizeWidth: 320, resizeHeight: 240, resizeQuality: 'high' }); if (luot != c.luot) return be.close(); const moi = cTuong.cloneNode(); cTuong.replaceWith(moi); cTuong = c.phu = moi; moi.addEventListener('webglcontextlost', () => c.matKhung(moi));
+    tg = new ConRoi(moi, { rong: 1, cao: 1, cot: 1, hang: 1, mau: M_TUONG }); await tg.san(); if (luot != c.luot) return be.close(); tg.nap('a', be); be.close();
     if (!banDo) { const v = Object.assign(document.createElement('canvas'), { width: R, height: C }), x = v.getContext('2d', { willReadFrequently: true }); x.drawImage(c.banDo, 0, 0, R, C); banDo = x.getImageData(0, 0, R, C).data; } dau.dataset.xong = 1;
   },
   /* Khung đã nhả sẽ hiện màu trắng, nên thay bằng khung trống để lộ màu sơn của nền. */

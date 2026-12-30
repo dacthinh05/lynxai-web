@@ -1,7 +1,7 @@
-import { ConRoi, LoXo, em } from './con-roi.js';
+import { ConRoi, LoXo, em, taiHinh } from './con-roi.js?v=dich-ngam-1';
 import { HAT, tien, can } from './hat.js';
-import { HatRoi } from './hat-roi.js';
-import { mayAnh, soiRang, chonHat, denPin } from './tro-choi.js';
+import { HatRoi } from './hat-roi.js?v=dich-ngam-1';
+import { mayAnh, soiRang, chonHat, denPin } from './tro-choi.js?v=dich-ngam-1';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], tinh = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* Mỗi tấm ảnh: miệng để nhai, tai để giật, thân để giật mình. Tọa độ theo khung ảnh rộng 1280, cao 853 nếu không ghi khác. */
@@ -28,7 +28,7 @@ const TRO = {
 };
 
 /* Một khung WebGL dùng chung, tấm nào đang giữa màn hình thì khung nằm đè đúng lên tấm đó. */
-const O = $$('[data-soc]'), c = document.createElement('canvas'), nay = new LoXo(0, 520, 17), thay = new Set(); let con, o = null, d, t = 0, cu = 0, nhai = 0, y1 = 0, giat = 2, tg = 0, chay = false; c.setAttribute('aria-hidden', 'true'); c.className = 'con';
+const O = $$('[data-soc]'), c = document.createElement('canvas'), nay = new LoXo(0, 520, 17), thay = new Set(); let con, o = null, cho = null, d, t = 0, cu = 0, nhai = 0, y1 = 0, giat = 2, tg = 0, chay = false; c.setAttribute('aria-hidden', 'true'); c.className = 'con';
 function uon(x0, y0, r) {
   let x = x0, y = y0;
   const [mx, my, mr] = d.mieng, m = Math.exp(-((x0 - mx) ** 2 + (y0 - my - mr * .3) ** 2) / (mr * mr)); y += m * y1 * mr * .1; x += m * y1 * mr * .03;
@@ -38,8 +38,8 @@ function uon(x0, y0, r) {
 }
 function dat() { if (!o || !con) return; con.kho(o.clientWidth, o.clientWidth * con.cao / 1280, Math.min(devicePixelRatio, 2)); }
 async function chon(e) {
-  if (e == o || !e) return; const anh = e.querySelector('img'); o = e; if (!anh.complete) await new Promise(ok => { anh.addEventListener('load', ok, { once: true }); anh.addEventListener('error', ok, { once: true }); }); if (o != e) return; if (!anh.naturalWidth) { o = null; return; }
-  con ??= new ConRoi(c, { rong: 1280, cao: 853, cot: 150, hang: 100 }); d = DIEM[e.dataset.soc]; con.khoAnh(1280, d.cao || 853); con.nap('a', anh); nay.dat(0); nhai = 1.4; c.parentNode?.classList.remove('co'); dat(); ve(); e.append(c); e.classList.add('co'); if (!chay) { chay = true; requestAnimationFrame(khung); }
+  if (e == o) cho = null; if (e == o || e == cho || !e) return; const anh = e.querySelector('img'); cho = e; if (!anh.complete) await new Promise(ok => { anh.addEventListener('load', ok, { once: true }); anh.addEventListener('error', ok, { once: true }); }); if (cho != e) return; if (!anh.naturalWidth) { cho = null; return; }
+  con ??= new ConRoi(c, { rong: 1280, cao: 853, cot: 150, hang: 100 }); const [hinh] = await Promise.all([taiHinh(anh.currentSrc || anh.src), con.san()]); if (cho != e) return hinh.close(); cho = null; o = e; d = DIEM[e.dataset.soc]; con.khoAnh(1280, d.cao || 853); con.nap('a', hinh); hinh.close(); nay.dat(0); nhai = 1.4; c.parentNode?.classList.remove('co'); dat(); ve(); e.append(c); e.classList.add('co'); if (!chay) { chay = true; requestAnimationFrame(khung); }
 }
 const ve = () => con.ve(uon, [0, 0, o.clientWidth / 1280]);
 function khung(g) {
@@ -47,7 +47,7 @@ function khung(g) {
   nhai -= dt; if (nhai < -2.2) nhai = .9 + Math.random(); y1 = nhai > 0 ? Math.sin(t * 19) * Math.min(1, nhai * 4) : 0;
   giat -= dt; tg = giat < 0 ? Math.sin(giat * -26) * Math.exp(giat * 6) : 0; if (giat < -.8) giat = 1.5 + Math.random() * 4; nay.di(dt); if (!c.isConnected || con.w != o.clientWidth) dat(); ve();
 }
-if (!tinh) { let hen = 0; const lech = e => { const r = e.getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - innerHeight / 2); }, tim = () => { hen = 0; const e = [...thay].sort((a, b) => lech(a) - lech(b))[0]; if (e) chon(e).catch(() => { o = null; }); else if (!chay) o = null; }, goi = () => { hen ||= requestAnimationFrame(tim); }; const mat = new IntersectionObserver(ds => { ds.forEach(e => e.isIntersecting ? thay.add(e.target) : thay.delete(e.target)); goi(); }); O.forEach(e => mat.observe(e)); addEventListener('scroll', goi, { passive: true }); addEventListener('resize', dat); }
+if (!tinh) { let hen = 0; const lech = e => { const r = e.getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - innerHeight / 2); }, tim = () => { hen = 0; const e = [...thay].sort((a, b) => lech(a) - lech(b))[0]; if (e) chon(e).catch(() => { o = cho = null; }); else if (!chay) o = null; }, goi = () => { hen ||= requestAnimationFrame(tim); }; const mat = new IntersectionObserver(ds => { ds.forEach(e => e.isIntersecting ? thay.add(e.target) : thay.delete(e.target)); goi(); }); O.forEach(e => mat.observe(e)); addEventListener('scroll', goi, { passive: true }); addEventListener('resize', dat); }
 
 /* Bong bóng cạnh miệng và trò của từng cảnh. Cột chữ bên cạnh giữ nguyên câu gốc. */
 O.forEach(e => {
